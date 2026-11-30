@@ -528,8 +528,13 @@ function renderProfile(athlete) {
         ? "Fotografía del deportista"
         : "Fotografía de competición";
       image.loading = "lazy";
-      image.onerror = () => image.remove();
-      gallery.appendChild(image);
+image.referrerPolicy = "no-referrer";
+
+image.onerror = () => {
+  console.error("Error cargando imagen de galería:", url);
+  image.alt = "Imagen no disponible";
+  image.style.border = "2px solid red";
+};      gallery.appendChild(image);
     });
   }
 
