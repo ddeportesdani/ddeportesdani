@@ -425,14 +425,27 @@ function renderProfile(athlete) {
   const card = el(container, "article", "profile-card");
   const cover = el(card, "section", "profile-cover");
 
-  if (validImage(athlete.foto_url)) {
-    const image = document.createElement("img");
-    image.className = "profile-main-photo";
-    image.src = athlete.foto_url;
-    image.alt = `Fotografía de ${athlete.nombre || ""} ${athlete.apellido || ""}`;
-    image.onerror = () => image.remove();
-    cover.appendChild(image);
-  }
+ if (validImage(athlete.foto_url)) {
+  const image = document.createElement("img");
+
+  image.className = "profile-main-photo";
+  image.alt = `Fotografía de ${athlete.nombre || ""} ${athlete.apellido || ""}`;
+  image.referrerPolicy = "no-referrer";
+  image.loading = "eager";
+
+  image.onload = () => {
+    console.log("Foto cargada correctamente:", athlete.foto_url);
+  };
+
+  image.onerror = () => {
+    console.error("No se pudo cargar la fotografía:", athlete.foto_url);
+    image.alt = "No se pudo cargar la fotografía";
+    image.style.border = "3px solid red";
+  };
+
+  image.src = athlete.foto_url;
+  cover.appendChild(image);
+}
 
   const heading = el(cover, "div", "profile-heading");
 
