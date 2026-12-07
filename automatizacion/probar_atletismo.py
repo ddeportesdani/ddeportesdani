@@ -1,16 +1,20 @@
-from unittest.mock import Mock, patch
-from registrar_fuentes import ejecutar
-from automatizacion.conectores.supabase import (
-obtener_fuentes,
-    guardar_fuente,
-    crear_cabeceras,
-)
+
 import unittest
+from unittest.mock import Mock, patch
+
+from automatizacion.registrar_fuentes import ejecutar
 
 from automatizacion.conectores.atletismo import (
-identificar_modalidad,
+    identificar_modalidad,
     normalizar_resultado,
+)
+
 from automatizacion.conectores.fuentes import normalizar_fuente
+
+from automatizacion.conectores.supabase import (
+    obtener_fuentes,
+    guardar_fuente,
+    crear_cabeceras,
 )
 
 
