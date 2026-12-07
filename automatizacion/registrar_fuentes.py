@@ -17,8 +17,44 @@ from conectores.supabase import (
 
 # Aquí añadiremos fuentes oficiales verificadas.
 # No registrar fuentes inventadas ni direcciones sin comprobar.
-FUENTES = []
-
+FUENTES = [
+    {
+        "deporte_clave": "atletismo",
+        "nombre": "Wagner - Plantilla masculina",
+        "tipo": "universidad",
+        "url_base": "https://wagnerathletics.com/sports/mens-track-and-field/roster",
+        "activa": True,
+        "prioridad": 1,
+        "configuracion": {"temporada": "2026-2027"},
+    },
+    {
+        "deporte_clave": "atletismo",
+        "nombre": "Wagner - Plantilla femenina",
+        "tipo": "universidad",
+        "url_base": "https://wagnerathletics.com/sports/womens-track-and-field/roster",
+        "activa": True,
+        "prioridad": 1,
+        "configuracion": {"temporada": "2026-2027"},
+    },
+    {
+        "deporte_clave": "atletismo",
+        "nombre": "Wagner - Calendario masculino",
+        "tipo": "calendario",
+        "url_base": "https://wagnerathletics.com/sports/mens-track-and-field/schedule/2026-27",
+        "activa": True,
+        "prioridad": 1,
+        "configuracion": {"temporada": "2026-2027"},
+    },
+    {
+        "deporte_clave": "atletismo",
+        "nombre": "Wagner - Calendario femenino",
+        "tipo": "calendario",
+        "url_base": "https://wagnerathletics.com/sports/womens-track-and-field/schedule",
+        "activa": True,
+        "prioridad": 1,
+        "configuracion": {"temporada": "2026-2027"},
+    },
+]
 
 def preparar_fuentes(fuentes):
     """Valida las fuentes y separa las correctas de los errores."""
