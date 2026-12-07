@@ -116,12 +116,11 @@ def guardar_fuente(fuente):
     return datos[0]
 
 
+
 def obtener_deportistas_wagner():
     """Consulta deportistas de Wagner en Supabase sin modificar datos."""
 
-    import requests
-
-    url, cabeceras = obtener_configuracion()
+    url, clave = obtener_configuracion()
 
     parametros = {
         "select": "id,nombre,apellido,universidad,deporte,temporada",
@@ -131,11 +130,21 @@ def obtener_deportistas_wagner():
 
     respuesta = requests.get(
         f"{url}/rest/v1/deportistas",
-        headers=cabeceras,
+        headers=crear_cabeceras(clave),
         params=parametros,
-        timeout=20,
+        timeout=TIMEOUT,
     )
 
     respuesta.raise_for_status()
+
+    datos = respuesta.json()
+
+    if not isinstance(datos, list):
+        raise ValueError(
+            "Supabase devolvió un formato inesperado"
+        )
+
+    return datos
+
 
     return respuesta.json()
