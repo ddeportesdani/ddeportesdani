@@ -52,8 +52,13 @@ def normalizar_fuente(datos):
         datos.get("url_base") or ""
     ).strip() or None
 
-    if deporte_clave != "atletismo":
-        raise ValueError("Esta fase solo admite atletismo")
+    deporte_clave = str(datos.get("deporte_clave", "")).strip().lower()
+
+if not deporte_clave:
+    raise ValueError("Falta deporte_clave")
+
+if not all(c.isalnum() or c == "_" for c in deporte_clave):
+    raise ValueError("deporte_clave contiene caracteres no válidos")
 
     if not nombre:
         raise ValueError("Falta el nombre de la fuente")
