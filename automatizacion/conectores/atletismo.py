@@ -59,14 +59,18 @@ def generar_fingerprint(resultado):
     impedirá insertar dos veces el mismo resultado.
     """
 
+    
     campos = [
         resultado["deporte_clave"],
+        resultado["modalidad"],
         resultado["temporada"],
         resultado.get("fecha"),
         resultado.get("competicion"),
         resultado.get("prueba"),
         resultado.get("marca"),
         resultado.get("puesto"),
+    ]
+
     ]
 
     contenido = json.dumps(
