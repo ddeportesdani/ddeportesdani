@@ -114,11 +114,19 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             ).strip(" -|")
             continue
 
-        if len(valores) == 1:
+                if len(valores) == 1:
             ronda = valores[0].strip().upper()
 
             if ronda in ("(P)", "(F)", "(SF)", "(Q)"):
-                ronda_pendiente = ronda.strip("()")
+                ronda_detectada = ronda.strip("()")
+
+                if resultados:
+                    resultados[-1]["datos_extra"]["ronda"] = (
+                        ronda_detectada
+                    )
+                else:
+                    ronda_pendiente = ronda_detectada
+
             continue
 
         if len(valores) != 3:
