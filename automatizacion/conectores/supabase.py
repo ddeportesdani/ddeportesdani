@@ -159,3 +159,51 @@ def guardar_estadisticas_historial(resultados):
         raise ValueError("Supabase devolvió un formato inesperado")
 
     return datos
+def obtener_deportistas(universidad=None, deporte=None):
+    """Consulta todos los deportistas mediante paginación."""
+
+    if not universidad and not deporte:
+        raise ValueError("Indica una universidad o un deporte")
+
+    url, clave = obtener_configuracion()
+    resultados = []
+    limite = 1000
+    inicio = 0
+
+    parametros = {
+        "select": "id,nombre,apellido,universidad,deporte,temporada",
+        "order": "id.asc",
+    }
+
+    if universidad:
+        parametros["universidad"] = f"ilike.*{universidad}*"
+
+    if deporte:
+        parametros["deporte"] = f"ilike.*{deporte}*"
+
+    while True:
+        cabeceras = crear_cabeceras(clave)
+        cabeceras["Range-Unit"] = "items"
+        cabeceras["Range"] = f"{inicio}-{inicio + limite - 1}"
+
+        respuesta = requests.get(
+            f"{url}/rest/v1/deportistas",
+            headers=cabeceras,
+            params=parametros,
+            timeout=TIMEOUT,
+        )
+
+        respuesta.raise_for_status()
+        datos = respuesta.json()
+
+        if not isinstance(datos, list):
+            raise ValueError("Formato inesperado de deportistas")
+
+        resultados.extend(datos)
+
+        if len(datos) < limite:
+            break
+
+        inicio += limite
+
+    return resultados
