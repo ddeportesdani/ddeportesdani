@@ -72,6 +72,30 @@ class TestConectorAtletismo(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalizar_resultado(datos)
 
+    def test_modalidades_distintas_fingerprint_distinto(self):
+        base = {
+            "temporada": "2026-2027",
+            "fecha": "2026-12-05",
+            "competicion": "Test Meet",
+            "prueba": "Mile",
+            "marca": "4:12.50",
+            "puesto": 3,
+            "fuente": "Universidad",
+        }
 
+        indoor = normalizar_resultado({
+            **base,
+            "modalidad": "indoor",
+        })
+
+        outdoor = normalizar_resultado({
+            **base,
+            "modalidad": "outdoor",
+        })
+
+        self.assertNotEqual(
+            indoor["fingerprint"],
+            outdoor["fingerprint"]
+        )
 if __name__ == "__main__":
     unittest.main(verbosity=2)
