@@ -109,13 +109,20 @@ class TestConectorAtletismo(unittest.TestCase):
                 "url_base": "http://example.com",
             })
 
-    def test_rechazar_otro_deporte(self):
-        with self.assertRaises(ValueError):
-            normalizar_fuente({
-                "deporte_clave": "natacion",
-                "nombre": "Fuente de prueba",
-                "tipo": "universidad",
-            })
+    def test_aceptar_otro_deporte(self):
+    fuente = {
+        "deporte_clave": "baloncesto",
+        "nombre": "Universidad de prueba",
+        "tipo": "universidad",
+        "url_base": "https://example.com",
+        "activa": False,
+        "prioridad": 1,
+        "configuracion": {},
+    }
+
+    resultado = normalizar_fuente(fuente)
+
+    self.assertEqual(resultado["deporte_clave"], "baloncesto")
     def test_modalidades(self):
         self.assertEqual(
             identificar_modalidad("Indoor Track"),
