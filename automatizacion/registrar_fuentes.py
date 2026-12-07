@@ -8,8 +8,8 @@ Para escribir en Supabase hay que ejecutar con --aplicar.
 
 import argparse
 
-from conectores.fuentes import normalizar_fuente
-from conectores.supabase import (
+from automatizacion.conectores.fuentes import normalizar_fuente
+from automatizacion.conectores.supabase import (
     obtener_fuentes,
     guardar_fuente,
 )
