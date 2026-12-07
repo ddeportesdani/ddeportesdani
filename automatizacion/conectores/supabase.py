@@ -114,3 +114,28 @@ def guardar_fuente(fuente):
         raise ValueError("Supabase no confirmó el registro de la fuente")
 
     return datos[0]
+
+
+def obtener_deportistas_wagner():
+    """Consulta deportistas de Wagner en Supabase sin modificar datos."""
+
+    import requests
+
+    url, cabeceras = obtener_configuracion()
+
+    parametros = {
+        "select": "id,nombre,apellido,universidad,deporte,temporada",
+        "universidad": "ilike.*wagner*",
+        "order": "id.asc",
+    }
+
+    respuesta = requests.get(
+        f"{url}/rest/v1/deportistas",
+        headers=cabeceras,
+        params=parametros,
+        timeout=20,
+    )
+
+    respuesta.raise_for_status()
+
+    return respuesta.json()
