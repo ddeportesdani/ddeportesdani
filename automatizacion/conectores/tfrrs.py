@@ -1,27 +1,22 @@
 
 """
 Conector TFRRS para DDeportes Dani.
-
-- Valida las fuentes TFRRS.
-- Prepara resultados para el conector de atletismo.
-- Conserva la URL original.
-- No realiza descargas ni escrituras en Supabase.
+Descarga páginas y prepara resultados sin escribir en Supabase.
 """
 
 from urllib.parse import urlparse
 
+import requests
+from bs4 import BeautifulSoup
+
 from conectores.atletismo import normalizar_lote
 
 
-DOMINIOS_TFRRS = {
-    "tfrrs.org",
-    "www.tfrrs.org",
-}
+DOMINIOS_TFRRS = {"tfrrs.org", "www.tfrrs.org"}
+TIMEOUT = 25
 
 
 def validar_url_tfrrs(url):
-    """Comprueba que la URL pertenece a TFRRS y utiliza HTTPS."""
-
     if not url:
         raise ValueError("Falta la URL de TFRRS")
 
@@ -36,13 +31,43 @@ def validar_url_tfrrs(url):
     return url
 
 
+def descargar_pagina_tfrrs(url):
+    """Descarga una página pública de TFRRS."""
+
+    validar_url_tfrrs(url)
+
+    respuesta = requests.get(
+        url,
+        headers={
+            "User-Agent": "DDeportesDani/1.0 (sports statistics)"
+        },
+        timeout=TIMEOUT,
+    )
+
+    respuesta.raise_for_status()
+
+    if not respuesta.text.strip():
+        raise ValueError("La página TFRRS está vacía")
+
+    soup = BeautifulSoup(respuesta.text, "html.parser")
+
+    titulo = soup.title.get_text(" ", strip=True) if soup.title else ""
+
+    texto = soup.get_text(" ", strip=True)
+
+    if not texto:
+        raise ValueError("No se pudo extraer texto de TFRRS")
+
+    return {
+        "url": url,
+        "titulo": titulo,
+        "html": respuesta.text,
+        "texto": texto,
+        "soup": soup,
+    }
+
+
 def preparar_resultados_tfrrs(resultados, url):
-    """
-    Normaliza resultados previamente obtenidos de una fuente autorizada.
-
-    No descarga páginas ni inventa información.
-    """
-
     validar_url_tfrrs(url)
 
     if not isinstance(resultados, list):
@@ -57,7 +82,6 @@ def preparar_resultados_tfrrs(resultados, url):
         datos = dict(resultado)
         datos["fuente"] = "TFRRS"
         datos["url_fuente"] = url
-
         preparados.append(datos)
 
     return normalizar_lote(preparados)
