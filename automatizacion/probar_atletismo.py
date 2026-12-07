@@ -176,11 +176,20 @@ class TestConectorAtletismo(unittest.TestCase):
             segundo["fingerprint"]
         )
 
-    def test_rechazar_modalidad_desconocida(self):
-        datos = {
-            "modalidad": "natacion",
-            "temporada": "2026-2027",
-            "fuente": "Universidad"
+        def test_aceptar_otro_deporte(self):
+        fuente = {
+            "deporte_clave": "baloncesto",
+            "nombre": "Universidad de prueba",
+            "tipo": "universidad",
+            "url_base": "https://example.com",
+            "activa": False,
+            "prioridad": 1,
+            "configuracion": {},
+        }
+
+        resultado = normalizar_fuente(fuente)
+
+        self.assertEqual(resultado["deporte_clave"], "baloncesto")
         }
 
         with self.assertRaises(ValueError):
