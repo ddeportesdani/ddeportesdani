@@ -4,10 +4,11 @@ from unittest.mock import patch
 
 from procesar_tfrrs import procesar_resultados_tfrrs
 
+
 class PruebasProcesarTFRRS(unittest.TestCase):
 
-@patch("procesar_tfrrs.buscar_deportistas_atletismo")
-def test_proceso_completo(self, buscar):
+    @patch("procesar_tfrrs.buscar_deportistas_atletismo")
+    def test_proceso_completo(self, buscar):
         buscar.return_value = [
             {
                 "deportista_id": 101,
