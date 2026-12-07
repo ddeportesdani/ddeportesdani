@@ -1,5 +1,5 @@
 from unittest.mock import Mock, patch
-
+from registrar_fuentes import ejecutar
 from conectores.supabase import (
     obtener_fuentes,
     guardar_fuente,
@@ -23,7 +23,24 @@ class TestConectorAtletismo(unittest.TestCase):
             "url_base": "https://example.com",
             "prioridad": 1,
         })
+    @patch("registrar_fuentes.FUENTES", [{
+        "deporte_clave": "atletismo",
+        "nombre": "Universidad de prueba",
+        "tipo": "universidad",
+        "url_base": "https://example.com",
+        "prioridad": 1,
+    }])
+    @patch("registrar_fuentes.guardar_fuente")
+    @patch("registrar_fuentes.obtener_fuentes")
+    def test_simulacion_no_modifica_supabase(
+        self,
+        consultar,
+        guardar,
+    ):
+        ejecutar(aplicar=False)
 
+        consultar.assert_not_called()
+        guardar.assert_not_called()
     def test_cabeceras_supabase(self):
         cabeceras = crear_cabeceras("clave-prueba")
 
