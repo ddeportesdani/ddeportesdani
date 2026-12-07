@@ -2,8 +2,7 @@
 import unittest
 from unittest.mock import patch
 
-from conectores.procesar_tfrrs import procesar_resultados_tfrrs
-
+from procesar_tfrrs import procesar_resultados_tfrrs
 
 class PruebasProcesarTFRRS(unittest.TestCase):
 
