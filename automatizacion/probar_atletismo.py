@@ -23,15 +23,15 @@ class TestConectorAtletismo(unittest.TestCase):
             "url_base": "https://example.com",
             "prioridad": 1,
         })
-    @patch("registrar_fuentes.FUENTES", [{
+    @patch("automatizacion.registrar_fuentes.FUENTES", [{
         "deporte_clave": "atletismo",
         "nombre": "Universidad de prueba",
         "tipo": "universidad",
         "url_base": "https://example.com",
         "prioridad": 1,
     }])
-    @patch("registrar_fuentes.guardar_fuente")
-    @patch("registrar_fuentes.obtener_fuentes")
+    @patch("automatizacion.registrar_fuentes.guardar_fuente")
+    @patch("automatizacion.registrar_fuentes.obtener_fuentes")
     def test_simulacion_no_modifica_supabase(
         self,
         consultar,
