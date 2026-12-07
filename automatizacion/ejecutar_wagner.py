@@ -4,8 +4,12 @@ from automatizacion.conectores.gestor_fuentes import (
     separar_fuentes_por_tipo,
 )
 from automatizacion.conectores.wagner import (
+    PLANTILLAS,
     analizar_plantilla,
     filtrar_espanoles,
+)
+from automatizacion.conectores.descargar_plantillas import (
+    descargar_html,
 )
 from automatizacion.conectores.buscar_deportistas_wagner import (
     buscar_deportistas_wagner,
@@ -61,6 +65,39 @@ def analizar_plantillas(html_masculino, html_femenino):
         "espanoles": espanoles,
         "total_espanoles": len(espanoles),
     }
+
+
+def descargar_y_analizar_plantillas(autorizado=False):
+    """
+    Descarga y analiza las dos plantillas oficiales.
+
+    Solo debe utilizarse cuando exista autorización para
+    descargar y reutilizar los datos de la fuente.
+    """
+
+    if not autorizado:
+        raise PermissionError(
+            "La descarga está desactivada hasta verificar "
+            "la autorización de la fuente."
+        )
+
+    url_masculino = PLANTILLAS["masculino"]["url"]
+    url_femenino = PLANTILLAS["femenino"]["url"]
+
+    html_masculino = descargar_html(
+        url_masculino,
+        autorizado=True,
+    )
+
+    html_femenino = descargar_html(
+        url_femenino,
+        autorizado=True,
+    )
+
+    return analizar_plantillas(
+        html_masculino,
+        html_femenino,
+    )
 
 
 def generar_informe_completo(
