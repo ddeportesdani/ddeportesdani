@@ -8,6 +8,9 @@ from automatizacion.conectores.wagner import (
     analizar_plantilla,
     filtrar_espanoles,
 )
+from automatizacion.conectores.supabase import (
+    obtener_deportistas_wagner,
+)
 from automatizacion.conectores.descargar_plantillas import (
     descargar_html,
 )
@@ -121,7 +124,22 @@ def generar_informe_completo(
         "resumen": generar_resumen_vinculacion(vinculaciones),
     }
 
+def generar_informe_desde_supabase(
+    html_masculino,
+    html_femenino,
+):
+    """
+    Analiza las plantillas y consulta Supabase.
+    Solo lee datos: no realiza modificaciones.
+    """
 
+    registros_supabase = obtener_deportistas_wagner()
+
+    return generar_informe_completo(
+        html_masculino,
+        html_femenino,
+        registros_supabase,
+    )
 def mostrar_informe_completo(informe):
     analisis = informe["analisis"]
     resumen = informe["resumen"]
