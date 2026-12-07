@@ -1,9 +1,9 @@
 
 """
-Registro controlado de fuentes deportivas en Supabase.
+Registro general de fuentes deportivas en Supabase.
 
-Por defecto funciona en modo simulación.
-Para escribir en Supabase hay que ejecutar con --aplicar.
+Por defecto funciona en simulación.
+Solo escribe con --aplicar.
 """
 
 import argparse
@@ -15,15 +15,13 @@ from automatizacion.conectores.supabase import (
 )
 
 
-# Aquí añadiremos fuentes oficiales verificadas.
-# No registrar fuentes inventadas ni direcciones sin comprobar.
 FUENTES = [
     {
         "deporte_clave": "atletismo",
         "nombre": "Wagner - Plantilla masculina",
         "tipo": "universidad",
         "url_base": "https://wagnerathletics.com/sports/mens-track-and-field/roster",
-       "activa": False,
+        "activa": False,
         "prioridad": 1,
         "configuracion": {"temporada": "2026-2027"},
     },
@@ -50,15 +48,14 @@ FUENTES = [
         "nombre": "Wagner - Calendario femenino",
         "tipo": "calendario",
         "url_base": "https://wagnerathletics.com/sports/womens-track-and-field/schedule",
-       "activa": False,
+        "activa": False,
         "prioridad": 1,
         "configuracion": {"temporada": "2026-2027"},
     },
 ]
 
-def preparar_fuentes(fuentes):
-    """Valida las fuentes y separa las correctas de los errores."""
 
+def preparar_fuentes(fuentes):
     validas = []
     errores = []
 
@@ -74,67 +71,62 @@ def preparar_fuentes(fuentes):
     return validas, errores
 
 
-def ejecutar(aplicar=False):
-    """Valida, compara y registra fuentes si se solicita."""
+def ejecutar(aplicar=False, fuentes=None):
+    """Registra fuentes de cualquier deporte, si se autoriza."""
 
-    validas, errores = preparar_fuentes(FUENTES)
+    if fuentes is None:
+        fuentes = FUENTES
 
-    print(f"Fuentes recibidas: {len(FUENTES)}")
+    validas, errores = preparar_fuentes(fuentes)
+
+    print(f"Fuentes recibidas: {len(fuentes)}")
     print(f"Fuentes válidas: {len(validas)}")
     print(f"Fuentes rechazadas: {len(errores)}")
 
     for error in errores:
-        print(
-            f"ERROR en posición {error['posicion']}: "
-            f"{error['error']}"
-        )
+        print(f"ERROR {error['posicion']}: {error['error']}")
 
     if not validas:
-        print("No hay fuentes verificadas para registrar.")
+        print("No hay fuentes válidas.")
         return
 
     if not aplicar:
         print("\nSIMULACIÓN: no se ha modificado Supabase.")
-
         for fuente in validas:
-            print(
-                f"- {fuente['nombre']} "
-                f"({fuente['tipo']})"
-            )
-
+            print(f"- {fuente['nombre']} ({fuente['deporte_clave']})")
         return
 
-    existentes = obtener_fuentes("atletismo")
+    deportes = {fuente["deporte_clave"] for fuente in validas}
+    existentes = {}
 
-    nombres_existentes = {
-        fuente["nombre"].strip().casefold()
-        for fuente in existentes
-    }
+    for deporte in deportes:
+        existentes[deporte] = {
+            fuente["nombre"].strip().casefold()
+            for fuente in obtener_fuentes(deporte)
+        }
 
     registradas = 0
 
     for fuente in validas:
+        deporte = fuente["deporte_clave"]
         nombre = fuente["nombre"].strip().casefold()
 
-        if nombre in nombres_existentes:
-            print(f"Actualizando: {fuente['nombre']}")
-        else:
-            print(f"Registrando: {fuente['nombre']}")
+        accion = (
+            "Actualizando"
+            if nombre in existentes[deporte]
+            else "Registrando"
+        )
 
+        print(f"{accion}: {fuente['nombre']}")
         guardar_fuente(fuente)
         registradas += 1
 
-    print(f"\nFuentes procesadas correctamente: {registradas}")
+    print(f"Fuentes procesadas correctamente: {registradas}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--aplicar",
-        action="store_true",
-        help="Permite escribir las fuentes en Supabase",
-    )
-
+    parser.add_argument("--aplicar", action="store_true")
     argumentos = parser.parse_args()
-    ejecutar(aplicar=argumentos.aplicar)
 
+    ejecutar(aplicar=argumentos.aplicar)
