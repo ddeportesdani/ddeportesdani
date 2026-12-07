@@ -1,6 +1,9 @@
 
 """
 Conexión general con Supabase para fuentes y estadísticas deportivas.
+
+Incluye consultas paginadas y operaciones de escritura
+limitadas a las tablas de fuentes e historial estadístico.
 """
 
 import os
@@ -8,6 +11,7 @@ import requests
 
 
 TIMEOUT = 20
+LIMITE_PAGINACION = 500
 
 
 def obtener_configuracion():
@@ -29,6 +33,54 @@ def crear_cabeceras(clave):
         "Authorization": f"Bearer {clave}",
         "Content-Type": "application/json",
     }
+
+
+def consultar_paginado(tabla, columnas, filtros=None):
+    """Consulta todos los registros de una tabla mediante paginación."""
+
+    url, clave = obtener_configuracion()
+
+    parametros = {
+        "select": columnas,
+        "order": "id.asc",
+    }
+
+    if filtros:
+        parametros.update(filtros)
+
+    resultados = []
+    inicio = 0
+
+    while True:
+        cabeceras = crear_cabeceras(clave)
+        cabeceras["Range-Unit"] = "items"
+        cabeceras["Range"] = (
+            f"{inicio}-{inicio + LIMITE_PAGINACION - 1}"
+        )
+
+        respuesta = requests.get(
+            f"{url}/rest/v1/{tabla}",
+            headers=cabeceras,
+            params=parametros,
+            timeout=TIMEOUT,
+        )
+
+        respuesta.raise_for_status()
+        datos = respuesta.json()
+
+        if not isinstance(datos, list):
+            raise ValueError(
+                f"Formato inesperado al consultar {tabla}"
+            )
+
+        resultados.extend(datos)
+
+        if len(datos) < LIMITE_PAGINACION:
+            break
+
+        inicio += LIMITE_PAGINACION
+
+    return resultados
 
 
 def obtener_fuentes(deporte_clave="atletismo"):
@@ -82,40 +134,40 @@ def guardar_fuente(fuente):
     return datos[0]
 
 
+def obtener_registros_inventario():
+    """
+    Obtiene universidad y deporte de todos los registros.
+
+    Solo lectura. No descarga fuentes ni modifica datos.
+    """
+
+    return consultar_paginado(
+        tabla="deportistas",
+        columnas="id,universidad,deporte",
+    )
+
+
 def obtener_deportistas(universidad=None, deporte=None):
     """Consulta deportistas filtrando por universidad o deporte."""
 
     if not universidad and not deporte:
         raise ValueError("Indica una universidad o un deporte")
 
-    url, clave = obtener_configuracion()
-
-    parametros = {
-        "select": "id,nombre,apellido,universidad,deporte,temporada",
-        "order": "id.asc",
-        "limit": "1000",
-    }
+    filtros = {}
 
     if universidad:
-        parametros["universidad"] = f"ilike.*{universidad}*"
+        filtros["universidad"] = f"ilike.*{universidad}*"
 
     if deporte:
-        parametros["deporte"] = f"ilike.*{deporte}*"
+        filtros["deporte"] = f"ilike.*{deporte}*"
 
-    respuesta = requests.get(
-        f"{url}/rest/v1/deportistas",
-        headers=crear_cabeceras(clave),
-        params=parametros,
-        timeout=TIMEOUT,
+    return consultar_paginado(
+        tabla="deportistas",
+        columnas=(
+            "id,nombre,apellido,universidad,deporte,temporada"
+        ),
+        filtros=filtros,
     )
-
-    respuesta.raise_for_status()
-    datos = respuesta.json()
-
-    if not isinstance(datos, list):
-        raise ValueError("Formato inesperado de deportistas")
-
-    return datos
 
 
 def obtener_deportistas_wagner():
@@ -159,51 +211,3 @@ def guardar_estadisticas_historial(resultados):
         raise ValueError("Supabase devolvió un formato inesperado")
 
     return datos
-def obtener_deportistas(universidad=None, deporte=None):
-    """Consulta todos los deportistas mediante paginación."""
-
-    if not universidad and not deporte:
-        raise ValueError("Indica una universidad o un deporte")
-
-    url, clave = obtener_configuracion()
-    resultados = []
-    limite = 1000
-    inicio = 0
-
-    parametros = {
-        "select": "id,nombre,apellido,universidad,deporte,temporada",
-        "order": "id.asc",
-    }
-
-    if universidad:
-        parametros["universidad"] = f"ilike.*{universidad}*"
-
-    if deporte:
-        parametros["deporte"] = f"ilike.*{deporte}*"
-
-    while True:
-        cabeceras = crear_cabeceras(clave)
-        cabeceras["Range-Unit"] = "items"
-        cabeceras["Range"] = f"{inicio}-{inicio + limite - 1}"
-
-        respuesta = requests.get(
-            f"{url}/rest/v1/deportistas",
-            headers=cabeceras,
-            params=parametros,
-            timeout=TIMEOUT,
-        )
-
-        respuesta.raise_for_status()
-        datos = respuesta.json()
-
-        if not isinstance(datos, list):
-            raise ValueError("Formato inesperado de deportistas")
-
-        resultados.extend(datos)
-
-        if len(datos) < limite:
-            break
-
-        inicio += limite
-
-    return resultados
