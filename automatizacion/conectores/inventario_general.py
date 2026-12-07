@@ -2,11 +2,11 @@
 """
 Inventario general de universidades y deportes NCAA.
 
-- Normaliza nombres para facilitar comparaciones.
-- Agrupa universidades y deportes.
-- Detecta deportes combinados.
+- Lee registros individuales o agrupados.
+- Normaliza mayúsculas y acentos.
+- Cuenta deportistas y combinaciones.
+- Detecta deportes compuestos.
 - No modifica Supabase.
-- No descarga ni recopila información externa.
 """
 
 import re
@@ -15,6 +15,7 @@ import unicodedata
 
 def normalizar_texto(valor):
     """Normaliza texto sin modificar el dato original."""
+
     if valor is None:
         return ""
 
@@ -25,13 +26,12 @@ def normalizar_texto(valor):
         for caracter in texto
         if not unicodedata.combining(caracter)
     )
-    texto = re.sub(r"\s+", " ", texto)
-
-    return texto
+    return re.sub(r"\s+", " ", texto)
 
 
 def es_deporte_compuesto(deporte):
-    """Detecta si un registro contiene varios deportes."""
+    """Detecta registros que contienen varios deportes."""
+
     texto = normalizar_texto(deporte)
 
     separadores = [
@@ -48,25 +48,25 @@ def es_deporte_compuesto(deporte):
 
 def construir_inventario(registros):
     """
-    Construye un inventario agrupado a partir de registros
-    con las columnas universidad, deporte y deportistas.
+    Construye el inventario a partir de registros individuales
+    de Supabase o de registros previamente agrupados.
     """
+
+    if not isinstance(registros, list):
+        raise ValueError("Los registros deben estar en una lista")
 
     universidades = {}
     deportes = {}
     combinados = []
+    combinaciones = set()
 
     for registro in registros:
-        universidad = registro.get("universidad")
-        deporte = registro.get("deporte")
-        cantidad = registro.get("deportistas", 0)
-
         universidad_original = str(
-            universidad or ""
+            registro.get("universidad") or ""
         ).strip()
 
         deporte_original = str(
-            deporte or ""
+            registro.get("deporte") or ""
         ).strip()
 
         if not universidad_original or not deporte_original:
@@ -75,7 +75,6 @@ def construir_inventario(registros):
         universidad_clave = normalizar_texto(
             universidad_original
         )
-
         deporte_clave = normalizar_texto(
             deporte_original
         )
@@ -83,18 +82,25 @@ def construir_inventario(registros):
         if not universidad_clave or not deporte_clave:
             continue
 
+        # Un registro individual cuenta como un deportista.
+        # Un registro agrupado utiliza su columna deportistas.
+        cantidad = registro.get("deportistas", 1)
+
         try:
             cantidad = int(cantidad)
         except (TypeError, ValueError):
             raise ValueError(
-                "Cantidad de deportistas no válida: "
-                f"{cantidad}"
+                f"Cantidad de deportistas no válida: {cantidad}"
             )
 
         if cantidad < 0:
             raise ValueError(
-                "La cantidad de deportistas no puede ser negativa"
+                "La cantidad no puede ser negativa"
             )
+
+        combinaciones.add(
+            (universidad_clave, deporte_clave)
+        )
 
         if universidad_clave not in universidades:
             universidades[universidad_clave] = {
@@ -139,9 +145,13 @@ def construir_inventario(registros):
         )
 
     return {
-        "total_combinaciones": len(registros),
+        "total_combinaciones": len(combinaciones),
         "total_universidades": len(universidades),
         "total_deportes": len(deportes),
+        "total_deportistas": sum(
+            universidad["total_deportistas"]
+            for universidad in universidades.values()
+        ),
         "universidades": universidades,
         "deportes": deportes,
         "combinados": combinados,
@@ -149,10 +159,7 @@ def construir_inventario(registros):
 
 
 def generar_inventario_supabase():
-    """
-    Obtiene los registros reales de Supabase
-    y construye el inventario general.
-    """
+    """Obtiene los registros reales de Supabase y crea el inventario."""
 
     from automatizacion.conectores.supabase import (
         obtener_registros_inventario,
@@ -164,12 +171,13 @@ def generar_inventario_supabase():
 
 
 def generar_resumen(inventario):
-    """Genera un resumen sencillo del inventario."""
+    """Genera un resumen del inventario."""
 
     return {
         "total_combinaciones": inventario["total_combinaciones"],
         "total_universidades": inventario["total_universidades"],
         "total_deportes": inventario["total_deportes"],
+        "total_deportistas": inventario["total_deportistas"],
         "total_deportes_compuestos": len(
             inventario["combinados"]
         ),
