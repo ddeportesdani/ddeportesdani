@@ -147,3 +147,30 @@ def construir_inventario(registros):
         "combinados": combinados,
     }
 
+
+def generar_inventario_supabase():
+    """
+    Obtiene los registros reales de Supabase
+    y construye el inventario general.
+    """
+
+    from automatizacion.conectores.supabase import (
+        obtener_registros_inventario,
+    )
+
+    registros = obtener_registros_inventario()
+
+    return construir_inventario(registros)
+
+
+def generar_resumen(inventario):
+    """Genera un resumen sencillo del inventario."""
+
+    return {
+        "total_combinaciones": inventario["total_combinaciones"],
+        "total_universidades": inventario["total_universidades"],
+        "total_deportes": inventario["total_deportes"],
+        "total_deportes_compuestos": len(
+            inventario["combinados"]
+        ),
+    }
