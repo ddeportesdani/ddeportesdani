@@ -19,6 +19,7 @@ from automatizacion.conectores.supabase import (
 
 
 class TestConectorAtletismo(unittest.TestCase):
+
     def test_fuente_valida(self):
         fuente = normalizar_fuente({
             "deporte_clave": "atletismo",
@@ -27,6 +28,8 @@ class TestConectorAtletismo(unittest.TestCase):
             "url_base": "https://example.com",
             "prioridad": 1,
         })
+        self.assertEqual(fuente["deporte_clave"], "atletismo")
+
     @patch("automatizacion.registrar_fuentes.FUENTES", [{
         "deporte_clave": "atletismo",
         "nombre": "Universidad de prueba",
@@ -36,18 +39,13 @@ class TestConectorAtletismo(unittest.TestCase):
     }])
     @patch("automatizacion.registrar_fuentes.guardar_fuente")
     @patch("automatizacion.registrar_fuentes.obtener_fuentes")
-    def test_simulacion_no_modifica_supabase(
-        self,
-        consultar,
-        guardar,
-    ):
+    def test_simulacion_no_modifica_supabase(self, consultar, guardar):
         ejecutar(aplicar=False)
-
         consultar.assert_not_called()
         guardar.assert_not_called()
+
     def test_cabeceras_supabase(self):
         cabeceras = crear_cabeceras("clave-prueba")
-
         self.assertEqual(cabeceras["apikey"], "clave-prueba")
         self.assertEqual(
             cabeceras["Authorization"],
@@ -96,7 +94,6 @@ class TestConectorAtletismo(unittest.TestCase):
 
         self.assertEqual(resultado["id"], 1)
         peticion.assert_called_once()
-
         self.assertEqual(fuente["deporte_clave"], "atletismo")
         self.assertTrue(fuente["activa"])
 
@@ -110,28 +107,22 @@ class TestConectorAtletismo(unittest.TestCase):
             })
 
     def test_aceptar_otro_deporte(self):
-    fuente = {
-        "deporte_clave": "baloncesto",
-        "nombre": "Universidad de prueba",
-        "tipo": "universidad",
-        "url_base": "https://example.com",
-        "activa": False,
-        "prioridad": 1,
-        "configuracion": {},
-    }
+        fuente = {
+            "deporte_clave": "baloncesto",
+            "nombre": "Universidad de prueba",
+            "tipo": "universidad",
+            "url_base": "https://example.com",
+            "activa": False,
+            "prioridad": 1,
+            "configuracion": {},
+        }
 
-    resultado = normalizar_fuente(fuente)
+        resultado = normalizar_fuente(fuente)
+        self.assertEqual(resultado["deporte_clave"], "baloncesto")
 
-    self.assertEqual(resultado["deporte_clave"], "baloncesto")
     def test_modalidades(self):
-        self.assertEqual(
-            identificar_modalidad("Indoor Track"),
-            "indoor"
-        )
-        self.assertEqual(
-            identificar_modalidad("Outdoor Track"),
-            "outdoor"
-        )
+        self.assertEqual(identificar_modalidad("Indoor Track"), "indoor")
+        self.assertEqual(identificar_modalidad("Outdoor Track"), "outdoor")
         self.assertEqual(
             identificar_modalidad("Cross Country"),
             "cross_country"
@@ -152,10 +143,7 @@ class TestConectorAtletismo(unittest.TestCase):
 
         resultado = normalizar_resultado(datos)
 
-        self.assertEqual(
-            resultado["deporte_clave"],
-            "atletismo"
-        )
+        self.assertEqual(resultado["deporte_clave"], "atletismo")
         self.assertEqual(resultado["modalidad"], "indoor")
         self.assertTrue(resultado["fingerprint"])
 
@@ -176,24 +164,15 @@ class TestConectorAtletismo(unittest.TestCase):
             segundo["fingerprint"]
         )
 
-        def test_aceptar_otro_deporte(self):
-        fuente = {
-            "deporte_clave": "baloncesto",
-            "nombre": "Universidad de prueba",
-            "tipo": "universidad",
-            "url_base": "https://example.com",
-            "activa": False,
-            "prioridad": 1,
-            "configuracion": {},
-        }
-
-        resultado = normalizar_fuente(fuente)
-
-        self.assertEqual(resultado["deporte_clave"], "baloncesto")
-        
-
+    def test_rechazar_modalidad_desconocida(self):
         with self.assertRaises(ValueError):
-            normalizar_resultado(datos)
+            normalizar_resultado({
+                "modalidad": "desconocida",
+                "temporada": "2026-2027",
+                "prueba": "Mile",
+                "marca": "4:12",
+                "fuente": "Universidad",
+            })
 
     def test_modalidades_distintas_fingerprint_distinto(self):
         base = {
@@ -220,5 +199,7 @@ class TestConectorAtletismo(unittest.TestCase):
             indoor["fingerprint"],
             outdoor["fingerprint"]
         )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
