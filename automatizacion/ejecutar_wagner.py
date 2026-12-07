@@ -1,17 +1,55 @@
 
-from conectores.wagner import (
+from automatizacion.conectores.gestor_fuentes import (
+    obtener_fuentes_wagner,
+    separar_fuentes_por_tipo,
+)
+from automatizacion.conectores.wagner import (
     analizar_plantilla,
     filtrar_espanoles,
 )
-from informe_wagner import generar_resumen_vinculacion
-from conectores.buscar_deportistas_wagner import (
+from automatizacion.conectores.buscar_deportistas_wagner import (
     buscar_deportistas_wagner,
+)
+from automatizacion.conectores.vincular_deportistas_wagner import (
+    generar_resumen_vinculacion,
 )
 
 
-def analizar_plantillas(html_masculino, html_femenino):
-    """Analiza ambas plantillas a partir de HTML proporcionado."""
+def preparar_plan():
+    fuentes = obtener_fuentes_wagner(solo_activas=True)
+    organizadas = separar_fuentes_por_tipo(fuentes)
 
+    return {
+        "universidad": organizadas["universidad"],
+        "calendario": organizadas["calendario"],
+        "total_fuentes": len(fuentes),
+        "plantillas_disponibles": len(organizadas["universidad"]),
+        "calendarios_disponibles": len(organizadas["calendario"]),
+    }
+
+
+def mostrar_informe(plan):
+    print("=" * 45)
+    print("INFORME DEL CONECTOR WAGNER")
+    print("=" * 45)
+    print(f"Fuentes activas: {plan['total_fuentes']}")
+    print(f"Plantillas disponibles: {plan['plantillas_disponibles']}")
+    print(f"Calendarios disponibles: {plan['calendarios_disponibles']}")
+
+    if plan["total_fuentes"] == 0:
+        print("No hay fuentes activas. No se realizará extracción.")
+        return
+
+    for fuente in plan["universidad"]:
+        print(f"- {fuente['nombre']}: {fuente['url_base']}")
+
+    for fuente in plan["calendario"]:
+        print(f"- {fuente['nombre']}: {fuente['url_base']}")
+
+    print("MODO SEGURO: no se han modificado datos.")
+
+
+def analizar_plantillas(html_masculino, html_femenino):
     masculino = analizar_plantilla(html_masculino, "masculino")
     femenino = analizar_plantilla(html_femenino, "femenino")
 
@@ -30,8 +68,6 @@ def generar_informe_completo(
     html_femenino,
     registros_supabase,
 ):
-    """Analiza plantillas y compara con registros existentes."""
-
     analisis = analizar_plantillas(
         html_masculino,
         html_femenino,
@@ -49,7 +85,7 @@ def generar_informe_completo(
     }
 
 
-def mostrar_informe(informe):
+def mostrar_informe_completo(informe):
     analisis = informe["analisis"]
     resumen = informe["resumen"]
 
@@ -62,17 +98,17 @@ def mostrar_informe(informe):
     print(f"Coincidencias ambiguas: {resumen['coincidencias_ambiguas']}")
     print(f"Sin coincidencia: {resumen['sin_coincidencia']}")
 
-    print("\nDEPORTISTAS ESPAÑOLES:")
     for atleta in analisis["espanoles"]:
-        print(
-            f"- {atleta['nombre']} | "
-            f"{atleta['equipo']} | "
-            f"{atleta['procedencia']}"
-        )
+        print(f"- {atleta['nombre']} | {atleta['procedencia']}")
 
-    print("\nMODO SEGURO: no se han modificado datos.")
+    print("MODO SEGURO: no se han modificado datos.")
+
+
+def ejecutar():
+    plan = preparar_plan()
+    mostrar_informe(plan)
+    return plan
 
 
 if __name__ == "__main__":
-    print("Coordinador preparado.")
-    print("Pendiente de HTML autorizado de las plantillas.")
+    ejecutar()
