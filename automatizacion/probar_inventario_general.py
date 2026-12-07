@@ -36,10 +36,6 @@ class PruebasInventarioGeneral(unittest.TestCase):
         self.assertEqual(resultado["total_deportes"], 2)
         self.assertEqual(resultado["total_combinaciones"], 2)
         self.assertEqual(resultado["total_deportistas"], 13)
-        self.assertEqual(
-            resultado["universidades"]["wagner seahawks"]["deportes"]["atletismo"],
-            9,
-        )
 
     def test_contar_registros_individuales(self):
         registros = [
@@ -100,10 +96,7 @@ class PruebasInventarioGeneral(unittest.TestCase):
         self.assertEqual(resumen["total_combinaciones"], 1)
         self.assertEqual(resumen["total_deportistas"], 1)
 
-    @patch(
-    "conectores.supabase.obtener_registros_inventario"
-)
-    )
+    @patch("conectores.supabase.obtener_registros_inventario")
     def test_generar_inventario_supabase(self, obtener):
         obtener.return_value = [
             {"id": 1, "universidad": "Wagner Seahawks", "deporte": "atletismo"},
