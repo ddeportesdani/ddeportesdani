@@ -101,7 +101,8 @@ class PruebasInventarioGeneral(unittest.TestCase):
         self.assertEqual(resumen["total_deportistas"], 1)
 
     @patch(
-        "automatizacion.conectores.supabase.obtener_registros_inventario"
+    "conectores.supabase.obtener_registros_inventario"
+)
     )
     def test_generar_inventario_supabase(self, obtener):
         obtener.return_value = [
