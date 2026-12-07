@@ -7,8 +7,8 @@ from conectores.supabase import (
 )
 import unittest
 
-from conectores.atletismo import (
-    identificar_modalidad,
+from automatizacion.conectores.atletismo import (
+identificar_modalidad,
     normalizar_resultado,
 from conectores.fuentes import normalizar_fuente
 )
