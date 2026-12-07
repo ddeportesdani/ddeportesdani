@@ -1,0 +1,29 @@
+
+name: Informe inventario NCAA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generar-informe:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r automatizacion/requirements.txt
+
+      - name: Generar inventario
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python automatizacion/informe_inventario.py
