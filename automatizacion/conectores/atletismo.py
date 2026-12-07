@@ -51,6 +51,7 @@ def limpiar_texto(valor):
     return texto or None
 
 
+
 def generar_fingerprint(resultado):
     """
     Genera una huella estable para identificar un resultado.
@@ -59,7 +60,6 @@ def generar_fingerprint(resultado):
     impedirá insertar dos veces el mismo resultado.
     """
 
-    
     campos = [
         resultado["deporte_clave"],
         resultado["modalidad"],
@@ -71,8 +71,6 @@ def generar_fingerprint(resultado):
         resultado.get("puesto"),
     ]
 
-    ]
-
     contenido = json.dumps(
         campos,
         ensure_ascii=False,
@@ -80,7 +78,6 @@ def generar_fingerprint(resultado):
     )
 
     return hashlib.sha256(contenido.encode("utf-8")).hexdigest()
-
 
 def normalizar_resultado(datos):
     """
