@@ -1,88 +1,78 @@
 
-"""
-Coordinador del conector de Wagner College.
-
-Consulta las fuentes activas y prepara el plan
-de análisis de las plantillas.
-
-No descarga páginas ni modifica Supabase.
-"""
-
-from automatizacion.conectores.gestor_fuentes import (
-    obtener_fuentes_wagner,
-    separar_fuentes_por_tipo,
+from conectores.wagner import (
+    analizar_plantilla,
+    filtrar_espanoles,
+)
+from informe_wagner import generar_resumen_vinculacion
+from conectores.buscar_deportistas_wagner import (
+    buscar_deportistas_wagner,
 )
 
 
-def preparar_plan():
-    """Prepara las fuentes disponibles para Wagner."""
+def analizar_plantillas(html_masculino, html_femenino):
+    """Analiza ambas plantillas a partir de HTML proporcionado."""
 
-    fuentes = obtener_fuentes_wagner(solo_activas=True)
+    masculino = analizar_plantilla(html_masculino, "masculino")
+    femenino = analizar_plantilla(html_femenino, "femenino")
 
-    organizadas = separar_fuentes_por_tipo(fuentes)
+    todos = masculino + femenino
+    espanoles = filtrar_espanoles(todos)
 
-    plan = {
-        "universidad": organizadas["universidad"],
-        "calendario": organizadas["calendario"],
-        "total_fuentes": len(fuentes),
-        "plantillas_disponibles": len(
-            organizadas["universidad"]
-        ),
-        "calendarios_disponibles": len(
-            organizadas["calendario"]
-        ),
+    return {
+        "total_detectados": len(todos),
+        "espanoles": espanoles,
+        "total_espanoles": len(espanoles),
     }
 
-    return plan
 
+def generar_informe_completo(
+    html_masculino,
+    html_femenino,
+    registros_supabase,
+):
+    """Analiza plantillas y compara con registros existentes."""
 
-def mostrar_informe(plan):
-    """Muestra el estado del conector."""
-
-    print("=" * 45)
-    print("INFORME DEL CONECTOR WAGNER")
-    print("=" * 45)
-
-    print(f"Fuentes activas: {plan['total_fuentes']}")
-    print(
-        "Plantillas disponibles: "
-        f"{plan['plantillas_disponibles']}"
-    )
-    print(
-        "Calendarios disponibles: "
-        f"{plan['calendarios_disponibles']}"
+    analisis = analizar_plantillas(
+        html_masculino,
+        html_femenino,
     )
 
-    if plan["total_fuentes"] == 0:
-        print()
-        print("No hay fuentes activas.")
-        print("No se realizará ninguna extracción.")
-        return
+    vinculaciones = buscar_deportistas_wagner(
+        analisis["espanoles"],
+        registros_supabase,
+    )
 
-    print()
-    print("PLANTILLAS:")
-
-    for fuente in plan["universidad"]:
-        print(f"- {fuente['nombre']}: {fuente['url_base']}")
-
-    print()
-    print("CALENDARIOS:")
-
-    for fuente in plan["calendario"]:
-        print(f"- {fuente['nombre']}: {fuente['url_base']}")
-
-    print()
-    print("MODO SEGURO: no se han modificado datos.")
+    return {
+        "analisis": analisis,
+        "vinculaciones": vinculaciones,
+        "resumen": generar_resumen_vinculacion(vinculaciones),
+    }
 
 
-def ejecutar():
-    """Ejecuta el coordinador."""
+def mostrar_informe(informe):
+    analisis = informe["analisis"]
+    resumen = informe["resumen"]
 
-    plan = preparar_plan()
-    mostrar_informe(plan)
+    print("=" * 45)
+    print("INFORME WAGNER ATHLETICS")
+    print("=" * 45)
+    print(f"Atletas detectados: {analisis['total_detectados']}")
+    print(f"Atletas españoles: {analisis['total_espanoles']}")
+    print(f"Coincidencias exactas: {resumen['coincidencias_exactas']}")
+    print(f"Coincidencias ambiguas: {resumen['coincidencias_ambiguas']}")
+    print(f"Sin coincidencia: {resumen['sin_coincidencia']}")
 
-    return plan
+    print("\nDEPORTISTAS ESPAÑOLES:")
+    for atleta in analisis["espanoles"]:
+        print(
+            f"- {atleta['nombre']} | "
+            f"{atleta['equipo']} | "
+            f"{atleta['procedencia']}"
+        )
+
+    print("\nMODO SEGURO: no se han modificado datos.")
 
 
 if __name__ == "__main__":
-    ejecutar()
+    print("Coordinador preparado.")
+    print("Pendiente de HTML autorizado de las plantillas.")
