@@ -6,8 +6,6 @@ No escribe en Supabase.
 """
 
 import re
-from datetime import datetime
-
 from bs4 import BeautifulSoup
 
 
@@ -19,36 +17,38 @@ MESES = {
 
 
 def convertir_fecha(texto):
-    """Convierte fechas inglesas de TFRRS a formato ISO."""
-
     texto = re.sub(r"\s+", " ", texto.strip())
 
-    patron = (
-        r"([A-Za-z]{3})\s+(\d{1,2}),?\s+(\d{4})"
-    )
+    patron = r"([A-Za-z]{3})\s+\d{1,2},?\s+\d{4}"
     coincidencia = re.search(patron, texto)
 
     if not coincidencia:
         return None
 
-    mes = MESES.get(coincidencia.group(1).lower())
+    partes = re.search(
+        r"([A-Za-z]{3})\s+(\d{1,2}),?\s+(\d{4})",
+        texto
+    )
+
+    mes = MESES.get(partes.group(1).lower())
 
     if not mes:
         return None
 
-    dia = int(coincidencia.group(2))
-    anio = int(coincidencia.group(3))
+    dia = int(partes.group(2))
+    anio = int(partes.group(3))
 
     return f"{anio:04d}-{mes:02d}-{dia:02d}"
 
 
 def convertir_puesto(texto):
-    """Extrae puestos como 1st, 42nd o 3rd."""
-
     if not texto:
         return None
 
-    coincidencia = re.search(r"\b(\d+)(?:st|nd|rd|th)\b", texto.lower())
+    coincidencia = re.search(
+        r"\b(\d+)(?:st|nd|rd|th)\b",
+        texto.lower()
+    )
 
     return int(coincidencia.group(1)) if coincidencia else None
 
@@ -69,8 +69,6 @@ def identificar_modalidad(competicion, prueba):
 
 
 def parece_marca(texto):
-    """Comprueba formatos habituales de marcas de atletismo."""
-
     texto = texto.strip()
 
     return bool(
@@ -82,8 +80,6 @@ def parece_marca(texto):
 
 
 def extraer_filas_tabla(tabla, url, temporada=None):
-    """Extrae resultados individuales de una tabla."""
-
     filas = tabla.find_all("tr")
     resultados = []
 
@@ -102,7 +98,6 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             continue
 
         texto_fila = " ".join(valores)
-
         fecha_detectada = convertir_fecha(texto_fila)
 
         if fecha_detectada:
@@ -114,7 +109,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             ).strip(" -|")
             continue
 
-                if len(valores) == 1:
+        if len(valores) == 1:
             ronda = valores[0].strip().upper()
 
             if ronda in ("(P)", "(F)", "(SF)", "(Q)"):
@@ -140,18 +135,12 @@ def extraer_filas_tabla(tabla, url, temporada=None):
         if not re.match(r"^[A-Za-z0-9xX() -]+$", prueba):
             continue
 
-        anio = (
-            fecha[:4] if fecha
-            else str(temporada or "")[:4]
-        )
+        anio = fecha[:4] if fecha else str(temporada or "")[:4]
 
         if not anio:
             continue
 
-        modalidad = identificar_modalidad(
-            competicion,
-            prueba
-        )
+        modalidad = identificar_modalidad(competicion, prueba)
 
         if modalidad is None:
             continue
@@ -177,9 +166,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
     return resultados
 
 
-def extraer_resultados_pagina(pagina, temporada=None):
-    """Extrae resultados de todas las tablas de una página TFRRS."""
-
+def extraer_resultados_pagina(pagina, temporada=None, url=""):
     if isinstance(pagina, str):
         soup = BeautifulSoup(pagina, "html.parser")
     else:
@@ -191,7 +178,7 @@ def extraer_resultados_pagina(pagina, temporada=None):
         resultados.extend(
             extraer_filas_tabla(
                 tabla,
-                url="",
+                url=url,
                 temporada=temporada,
             )
         )
