@@ -1,1 +1,149 @@
 
+"""
+Inventario general de universidades y deportes NCAA.
+
+- Normaliza nombres para facilitar comparaciones.
+- Agrupa universidades y deportes.
+- Detecta deportes combinados.
+- No modifica Supabase.
+- No descarga ni recopila información externa.
+"""
+
+import re
+import unicodedata
+
+
+def normalizar_texto(valor):
+    """Normaliza texto sin modificar el dato original."""
+    if valor is None:
+        return ""
+
+    texto = str(valor).strip().casefold()
+    texto = unicodedata.normalize("NFKD", texto)
+    texto = "".join(
+        caracter
+        for caracter in texto
+        if not unicodedata.combining(caracter)
+    )
+    texto = re.sub(r"\s+", " ", texto)
+
+    return texto
+
+
+def es_deporte_compuesto(deporte):
+    """Detecta si un registro contiene varios deportes."""
+    texto = normalizar_texto(deporte)
+
+    separadores = [
+        r"\s*\+\s*",
+        r"\s*&\s*",
+        r"\s+y\s+",
+    ]
+
+    return any(
+        re.search(separador, texto)
+        for separador in separadores
+    )
+
+
+def construir_inventario(registros):
+    """
+    Construye un inventario agrupado a partir de registros
+    con las columnas universidad, deporte y deportistas.
+    """
+
+    universidades = {}
+    deportes = {}
+    combinados = []
+
+    for registro in registros:
+        universidad = registro.get("universidad")
+        deporte = registro.get("deporte")
+        cantidad = registro.get("deportistas", 0)
+
+        universidad_original = str(
+            universidad or ""
+        ).strip()
+
+        deporte_original = str(
+            deporte or ""
+        ).strip()
+
+        if not universidad_original or not deporte_original:
+            continue
+
+        universidad_clave = normalizar_texto(
+            universidad_original
+        )
+
+        deporte_clave = normalizar_texto(
+            deporte_original
+        )
+
+        if not universidad_clave or not deporte_clave:
+            continue
+
+        try:
+            cantidad = int(cantidad)
+        except (TypeError, ValueError):
+            raise ValueError(
+                "Cantidad de deportistas no válida: "
+                f"{cantidad}"
+            )
+
+        if cantidad < 0:
+            raise ValueError(
+                "La cantidad de deportistas no puede ser negativa"
+            )
+
+        if universidad_clave not in universidades:
+            universidades[universidad_clave] = {
+                "nombre": universidad_original,
+                "deportes": {},
+                "total_deportistas": 0,
+            }
+
+        if deporte_clave not in deportes:
+            deportes[deporte_clave] = {
+                "nombre": deporte_original,
+                "universidades": set(),
+                "total_deportistas": 0,
+            }
+
+        universidad_info = universidades[universidad_clave]
+        deporte_info = deportes[deporte_clave]
+
+        universidad_info["deportes"][deporte_clave] = (
+            universidad_info["deportes"].get(
+                deporte_clave, 0
+            ) + cantidad
+        )
+
+        universidad_info["total_deportistas"] += cantidad
+
+        deporte_info["universidades"].add(
+            universidad_clave
+        )
+        deporte_info["total_deportistas"] += cantidad
+
+        if es_deporte_compuesto(deporte_original):
+            combinados.append({
+                "universidad": universidad_original,
+                "deporte": deporte_original,
+                "deportistas": cantidad,
+            })
+
+    for deporte_info in deportes.values():
+        deporte_info["universidades"] = sorted(
+            deporte_info["universidades"]
+        )
+
+    return {
+        "total_combinaciones": len(registros),
+        "total_universidades": len(universidades),
+        "total_deportes": len(deportes),
+        "universidades": universidades,
+        "deportes": deportes,
+        "combinados": combinados,
+    }
+
