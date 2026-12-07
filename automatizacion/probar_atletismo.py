@@ -4,11 +4,39 @@ import unittest
 from conectores.atletismo import (
     identificar_modalidad,
     normalizar_resultado,
+from conectores.fuentes import normalizar_fuente
 )
 
 
 class TestConectorAtletismo(unittest.TestCase):
+    def test_fuente_valida(self):
+        fuente = normalizar_fuente({
+            "deporte_clave": "atletismo",
+            "nombre": "Universidad de prueba",
+            "tipo": "universidad",
+            "url_base": "https://example.com",
+            "prioridad": 1,
+        })
 
+        self.assertEqual(fuente["deporte_clave"], "atletismo")
+        self.assertTrue(fuente["activa"])
+
+    def test_rechazar_url_sin_https(self):
+        with self.assertRaises(ValueError):
+            normalizar_fuente({
+                "deporte_clave": "atletismo",
+                "nombre": "Fuente de prueba",
+                "tipo": "universidad",
+                "url_base": "http://example.com",
+            })
+
+    def test_rechazar_otro_deporte(self):
+        with self.assertRaises(ValueError):
+            normalizar_fuente({
+                "deporte_clave": "natacion",
+                "nombre": "Fuente de prueba",
+                "tipo": "universidad",
+            })
     def test_modalidades(self):
         self.assertEqual(
             identificar_modalidad("Indoor Track"),
