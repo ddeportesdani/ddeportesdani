@@ -22,11 +22,10 @@ class SupabaseREST:
     def rows(self, table: str, select: str):
         all_rows, offset = [], 0
         while True:
-            response = requests.get(
-                f"{SUPABASE_URL}/rest/v1/{table}",
-                headers={**self.headers, "Range-Unit": "items", "Range": f"{offset}-{offset + PAGE_SIZE - 1}"},
-                params={"select": select, **({"order": "id.asc"} if table == "deportistas" else {"order": "deportista_id.asc"} if table == "deportista_deportes" else {})},
-                timeout=45,
+            response = requests.get(url, headers=self.headers, params=params, timeout=60)
+        if not response.ok:
+            raise RuntimeError(f"Supabase {response.status_code}: {response.text}")
+        return response.json()
             )
            if not response.ok:
     raise RuntimeError(f"Supabase {response.status_code}: {response.text}")
