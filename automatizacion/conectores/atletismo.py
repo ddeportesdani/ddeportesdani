@@ -126,6 +126,11 @@ def normalizar_resultado(datos):
 
     resultado = {
         "deporte_clave": "atletismo",
+                "nombre_deportista": limpiar_texto(
+            datos.get("nombre_deportista")
+            or datos.get("nombre")
+            or datos.get("atleta")
+        ),
         "modalidad": modalidad,
         "temporada": temporada,
         "fecha": fecha,
