@@ -4,8 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Seguimiento diario de los deportes olímpicos. Noticias propias, resultados, competiciones y deportistas españoles.">
+
 <title>Seguimiento Diario | D Deportes Dani</title>
+
+<meta name="description" content="Periódico deportivo de D Deportes Dani. Noticias propias, actualidad, crónicas y resultados de los deportes olímpicos.">
+
+<meta name="theme-color" content="#071b38">
 
 <style>
 :root {
@@ -15,177 +19,325 @@
   --bg:#f1f5fa;
   --text:#26364a;
   --muted:#687b91;
-  --white:#fff;
+  --white:#ffffff;
+  --border:#e1e8f0;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:85px;
+  scroll-padding-top:100px;
 }
 
 body {
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   color:var(--text);
-  line-height:1.65;
   background:#fff;
+  line-height:1.6;
 }
 
-a {text-decoration:none;color:inherit}
+a {
+  text-decoration:none;
+  color:inherit;
+}
 
 .container {
-  width:min(1120px,90%);
+  width:min(1200px,92%);
   margin:auto;
 }
+
+/* CABECERA */
 
 header {
   background:var(--navy);
   color:white;
-  padding:12px 5%;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px #071b3820;
+}
+
+.header-inner {
+  width:min(1200px,92%);
+  margin:auto;
+  min-height:72px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:20px;
-  flex-wrap:wrap;
 }
 
 .logo {
   display:flex;
   align-items:center;
   gap:10px;
-  font-size:19px;
   font-weight:900;
+  font-size:19px;
+  white-space:nowrap;
 }
 
 .logo img {
-  height:40px;
   width:auto;
+  height:40px;
+  object-fit:contain;
 }
 
-.logo strong {color:var(--lightblue)}
+.logo strong {
+  color:var(--lightblue);
+}
 
 nav {
   display:flex;
+  gap:20px;
+  align-items:center;
   flex-wrap:wrap;
-  gap:18px;
 }
 
 nav a {
   font-size:12px;
   font-weight:bold;
-}
-
-nav a:hover {color:var(--lightblue)}
-
-.hero {
-  background:
-  linear-gradient(115deg,#071b38e8,#071b38b8),
-  url('/portada-deportes.jpg') center/cover no-repeat;
   color:white;
-  padding:90px 0 100px;
 }
 
-.eyebrow {
+nav a:hover {
   color:var(--lightblue);
+}
+
+/* FRANJA EDITORIAL */
+
+.topline {
+  background:#eaf3fc;
+  border-bottom:1px solid var(--border);
+  padding:9px 0;
   font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
+  color:var(--blue);
+  font-weight:bold;
 }
 
-.hero h1 {
-  font-size:clamp(42px,7vw,72px);
-  line-height:1.05;
-  margin:20px 0;
+.topline-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
 }
 
-.hero h1 span {color:var(--lightblue)}
+/* CABECERA DEL PERIÓDICO */
 
-.hero p {
-  max-width:650px;
-  color:#d4e2f1;
-  font-size:17px;
-  margin-bottom:28px;
+.masthead {
+  padding:35px 0 25px;
+  border-bottom:4px solid var(--navy);
+  text-align:center;
 }
 
-.btn {
-  display:inline-block;
-  padding:13px 20px;
-  border-radius:5px;
+.masthead .brand {
+  color:var(--blue);
   font-size:12px;
   font-weight:900;
+  letter-spacing:4px;
 }
 
-.btn-primary {
-  background:var(--lightblue);
+.masthead h1 {
+  font-size:clamp(35px,6vw,65px);
   color:var(--navy);
-}
-
-.quick {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  margin-top:-30px;
-  position:relative;
-}
-
-.quick a {
-  background:white;
-  border:1px solid #e4eaf0;
-  border-radius:9px;
-  padding:22px;
-  box-shadow:0 8px 25px #071b3810;
-  transition:.2s;
-}
-
-.quick a:hover {
-  transform:translateY(-4px);
-  border-color:var(--lightblue);
-}
-
-.quick small {
-  color:#2875bd;
+  line-height:1.1;
   font-weight:900;
-}
-
-.quick h3 {
-  color:var(--navy);
-  margin:7px 0;
-  font-size:17px;
-}
-
-.quick p {
-  color:var(--muted);
-  font-size:12px;
-}
-
-section {padding:70px 0}
-
-.section-heading {margin-bottom:28px}
-
-.section-heading h2 {
-  color:var(--navy);
-  font-size:clamp(27px,4vw,36px);
   margin:8px 0;
+  letter-spacing:-2px;
 }
 
-.section-heading p {
+.masthead h1 span {
+  color:#2875bd;
+}
+
+.masthead p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.masthead-line {
+  height:1px;
+  background:var(--navy);
+  margin-top:20px;
+}
+
+/* MENÚ DE SECCIONES */
+
+.sports-nav {
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+
+.sports-nav .container {
+  display:flex;
+  gap:22px;
+  padding:15px 0;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+.sports-nav a {
+  font-size:12px;
+  font-weight:900;
+  color:var(--navy);
+}
+
+.sports-nav a:hover {
+  color:#2875bd;
+}
+
+/* CONTENIDO GENERAL */
+
+main {
+  padding-bottom:60px;
+}
+
+.section-label {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.section-label span {
+  background:var(--navy);
+  color:white;
+  padding:7px 12px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.section-label:after {
+  content:"";
+  height:1px;
+  background:var(--border);
+  flex:1;
+}
+
+/* PORTADA PRINCIPAL */
+
+.lead-section {
+  padding:38px 0;
+}
+
+.lead-grid {
+  display:grid;
+  grid-template-columns:1.7fr 1fr;
+  gap:25px;
+}
+
+.lead-story {
+  min-width:0;
+}
+
+.lead-image {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+  display:block;
+  border-radius:4px;
+}
+
+.lead-content {
+  padding:19px 0;
+}
+
+.category {
+  color:#2875bd;
+  font-size:10px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.lead-content h2 {
+  color:var(--navy);
+  font-size:clamp(25px,3.5vw,39px);
+  line-height:1.15;
+  margin:10px 0;
+}
+
+.lead-content p {
+  color:var(--muted);
+  font-size:15px;
+  max-width:750px;
+}
+
+.meta {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+.read-more {
+  display:inline-block;
+  color:#2875bd;
+  font-size:12px;
+  font-weight:900;
+  margin-top:14px;
+}
+
+/* NOTICIAS LATERALES */
+
+.side-news {
+  border-left:1px solid var(--border);
+  padding-left:22px;
+}
+
+.side-news h3 {
+  color:var(--navy);
+  font-size:20px;
+  margin-bottom:15px;
+}
+
+.side-story {
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.side-story img {
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  display:block;
+  margin-bottom:10px;
+}
+
+.side-story h4 {
+  font-size:17px;
+  line-height:1.3;
+  color:var(--navy);
+  margin:6px 0;
+}
+
+.side-story p {
+  font-size:12px;
   color:var(--muted);
 }
 
-.news-section {background:white}
+/* ÚLTIMAS NOTICIAS */
 
-.news-grid {
+.latest-section {
+  background:var(--bg);
+  padding:50px 0;
+}
+
+.latest-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
+  gap:22px;
 }
 
 .news-card {
-  border:1px solid #e4eaf0;
-  border-radius:9px;
-  overflow:hidden;
   background:white;
+  border:1px solid var(--border);
+  border-radius:5px;
+  overflow:hidden;
 }
 
 .news-card img {
@@ -195,111 +347,109 @@ section {padding:70px 0}
   display:block;
 }
 
-.news-content {padding:20px}
-
-.category {
-  color:#2875bd;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
-  text-transform:uppercase;
+.news-content {
+  padding:18px;
 }
 
 .news-content h3 {
   color:var(--navy);
   font-size:18px;
-  margin:9px 0;
+  line-height:1.3;
+  margin:8px 0;
 }
 
 .news-content p {
+  color:var(--muted);
   font-size:13px;
-  color:var(--muted);
-}
-
-.news-date {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:12px;
-}
-
-.more {
-  display:inline-block;
-  color:#2875bd;
-  font-size:12px;
-  font-weight:900;
-  margin-top:13px;
 }
 
 .empty {
-  grid-column:1/-1;
-  background:var(--bg);
-  border-radius:9px;
-  padding:35px 20px;
+  background:white;
+  border:1px dashed #b7c8da;
+  padding:35px;
   text-align:center;
+  grid-column:1/-1;
   color:var(--muted);
+  border-radius:5px;
 }
 
-.sports-section {background:var(--bg)}
+.empty h3 {
+  color:var(--navy);
+  margin-bottom:8px;
+}
 
-.sports-grid {
+/* DISCIPLINAS */
+
+.disciplines-section {
+  padding:55px 0;
+}
+
+.disciplines-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px;
+  gap:17px;
 }
 
-.sport-card {
-  display:block;
+.discipline {
+  border:1px solid var(--border);
   background:white;
-  border:1px solid #e4eaf0;
-  border-radius:9px;
   overflow:hidden;
   transition:.2s;
 }
 
-.sport-card:hover {
-  transform:translateY(-5px);
-  border-color:#80bcff;
+.discipline:hover {
+  transform:translateY(-4px);
+  border-color:var(--lightblue);
+  box-shadow:0 8px 20px #071b3810;
 }
 
-.sport-card img {
+.discipline img {
   width:100%;
   height:145px;
   object-fit:cover;
   display:block;
 }
 
-.sport-content {padding:16px}
+.discipline-content {
+  padding:15px;
+}
 
-.sport-content h3 {
+.discipline h3 {
   color:var(--navy);
   font-size:16px;
 }
 
-.sport-content p {
+.discipline p {
   color:var(--muted);
   font-size:12px;
   margin-top:5px;
 }
 
-.sport-content span {
+.discipline span {
+  display:inline-block;
   color:#2875bd;
-  font-size:11px;
   font-weight:900;
-  display:block;
-  margin-top:12px;
+  font-size:10px;
+  margin-top:10px;
+}
+
+/* AGENDA */
+
+.agenda-section {
+  background:var(--bg);
+  padding:45px 0;
 }
 
 .agenda-box {
   background:var(--navy);
   color:white;
-  border-radius:10px;
-  padding:30px;
+  padding:32px;
+  border-left:5px solid var(--lightblue);
 }
 
 .agenda-box h2 {
-  color:var(--lightblue);
-  margin-bottom:10px;
+  font-size:25px;
+  margin-bottom:8px;
 }
 
 .agenda-box p {
@@ -307,197 +457,360 @@ section {padding:70px 0}
   font-size:14px;
 }
 
+/* PIE */
+
 footer {
   background:var(--navy);
   color:white;
+  padding:38px 5%;
   text-align:center;
-  padding:35px 5%;
+}
+
+footer .logo {
+  justify-content:center;
+  margin-bottom:12px;
 }
 
 footer p {
   color:#c4d5ea;
   font-size:12px;
-  margin-top:8px;
+  margin-top:7px;
 }
+
+footer a:hover {
+  color:var(--lightblue);
+}
+
+/* MÓVILES */
 
 @media(max-width:850px) {
-  .sports-grid {grid-template-columns:repeat(2,1fr)}
-  .news-grid {grid-template-columns:repeat(2,1fr)}
+  .lead-grid {
+    grid-template-columns:1fr;
+  }
+
+  .side-news {
+    border-left:0;
+    border-top:1px solid var(--border);
+    padding:20px 0 0;
+  }
+
+  .latest-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .disciplines-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
 }
 
-@media(max-width:550px) {
-  header {justify-content:center}
-  nav {justify-content:center;gap:12px}
-  .quick,.news-grid,.sports-grid {grid-template-columns:1fr}
-  .hero {padding:65px 0 80px}
-  section {padding:50px 0}
+@media(max-width:600px) {
+  .header-inner {
+    justify-content:center;
+    padding:12px 0;
+  }
+
+  nav {
+    justify-content:center;
+    gap:13px;
+  }
+
+  .masthead {
+    padding:28px 0 20px;
+  }
+
+  .masthead h1 {
+    letter-spacing:-1px;
+  }
+
+  .lead-image {
+    height:240px;
+  }
+
+  .latest-grid {
+    grid-template-columns:1fr;
+  }
+
+  .disciplines-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .discipline img {
+    height:115px;
+  }
+
+  .agenda-box {
+    padding:23px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <a class="logo" href="/">
-    <img src="../logo.jpg" alt="D Deportes Dani">
-    <span>DDEPORTES <strong>DANI</strong></span>
-  </a>
+<!-- CABECERA -->
 
-  <nav>
-    <a href="/">Inicio</a>
-    <a href="../">Actualidad deportiva</a>
-    <a href="#noticias">Noticias</a>
-    <a href="#deportes">Deportes olímpicos</a>
-    <a href="#agenda">Agenda</a>
-  </nav>
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="/">
+      <img src="../logo.jpg" alt="D Deportes Dani">
+      <span>DDEPORTES <strong>DANI</strong></span>
+    </a>
+
+    <nav>
+      <a href="/">INICIO</a>
+      <a href="../">ACTUALIDAD</a>
+      <a href="#noticias">NOTICIAS</a>
+      <a href="#deportes">DEPORTES</a>
+      <a href="#agenda">AGENDA</a>
+    </nav>
+
+  </div>
 </header>
 
-<main>
+<!-- FRANJA -->
 
-<!-- PORTADA -->
-
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">D DEPORTES DANI · ACTUALIDAD OLÍMPICA</span>
-
-    <h1>SEGUIMIENTO<br><span>DIARIO</span></h1>
-
-    <p>
-      Toda la actualidad de los deportes olímpicos.
-      Noticias propias, crónicas, resultados, competiciones
-      y seguimiento de los deportistas españoles.
-    </p>
-
-    <a class="btn btn-primary" href="#noticias">
-      ÚLTIMAS NOTICIAS →
-    </a>
+<div class="topline">
+  <div class="container topline-inner">
+    <span>PERIÓDICO DEPORTIVO DIGITAL</span>
+    <span>DEPORTE · COMPETICIÓN · ACTUALIDAD</span>
   </div>
-</section>
+</div>
 
-<!-- ACCESOS -->
+<!-- CABECERA EDITORIAL -->
 
-<div class="container quick">
+<div class="container">
 
-  <a href="#noticias">
-    <small>01 / ACTUALIDAD</small>
-    <h3>Últimas noticias</h3>
-    <p>Las publicaciones de D Deportes Dani.</p>
-  </a>
+  <div class="masthead">
+    <div class="brand">DDEPORTES DANI PRESENTA</div>
 
-  <a href="#deportes">
-    <small>02 / DISCIPLINAS</small>
-    <h3>Deportes olímpicos</h3>
-    <p>Acceso a las diferentes modalidades.</p>
-  </a>
+    <h1>SEGUIMIENTO <span>DIARIO</span></h1>
 
-  <a href="#agenda">
-    <small>03 / CALENDARIO</small>
-    <h3>Agenda deportiva</h3>
-    <p>Próximas competiciones y campeonatos.</p>
-  </a>
+    <p>La actualidad de los deportes olímpicos</p>
+
+    <div class="masthead-line"></div>
+  </div>
 
 </div>
 
-<!-- NOTICIAS -->
+<!-- MENÚ DE DEPORTES -->
 
-<section class="news-section" id="noticias">
+<div class="sports-nav">
+  <div class="container">
+    <a href="seguimiento/atletismo.html">ATLETISMO</a>
+    <a href="seguimiento/natacion.html">NATACIÓN</a>
+    <a href="seguimiento/baloncesto.html">BALONCESTO</a>
+    <a href="seguimiento/futbol.html">FÚTBOL</a>
+    <a href="seguimiento/ciclismo.html">CICLISMO</a>
+    <a href="seguimiento/tenis.html">TENIS</a>
+    <a href="seguimiento/gimnasia.html">GIMNASIA</a>
+    <a href="seguimiento/otros-deportes.html">OTROS DEPORTES</a>
+  </div>
+</div>
+
+<main>
+
+<!-- NOTICIA PRINCIPAL -->
+
+<section class="lead-section">
   <div class="container">
 
-    <div class="section-heading">
-      <span class="eyebrow">ACTUALIDAD D DEPORTES DANI</span>
-      <h2>Últimas noticias</h2>
-      <p>Noticias, reportajes y crónicas propias.</p>
+    <div class="section-label">
+      <span>PORTADA</span>
     </div>
 
-    <div class="news-grid" id="news-grid">
+    <div class="lead-grid">
+
+      <article class="lead-story">
+
+        <img
+          class="lead-image"
+          src="deporte-espanol.jpg"
+          alt="Actualidad de los deportes olímpicos">
+
+        <div class="lead-content">
+
+          <span class="category">NOTICIA DESTACADA</span>
+
+          <h2>El deporte olímpico español, protagonista en D Deportes Dani</h2>
+
+          <p>
+            Descubre las últimas noticias, crónicas, resultados
+            y actuaciones de los deportistas españoles en las
+            diferentes disciplinas olímpicas.
+          </p>
+
+          <div class="meta">
+            D DEPORTES DANI · PORTADA
+          </div>
+
+          <a class="read-more" href="#noticias">
+            DESCUBRIR ACTUALIDAD →
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- COLUMNA LATERAL -->
+
+      <aside class="side-news">
+
+        <h3>EN PRIMER PLANO</h3>
+
+        <article class="side-story">
+          <img
+            src="atletismo.jpg"
+            alt="Atletismo">
+
+          <span class="category">ATLETISMO</span>
+
+          <h4>El atletismo y sus grandes protagonistas</h4>
+
+          <p>Seguimiento de marcas, competiciones y resultados.</p>
+
+          <a class="read-more"
+             href="seguimiento/atletismo.html">
+             MÁS INFORMACIÓN →
+          </a>
+        </article>
+
+        <article class="side-story">
+          <img
+            src="natacion.jpg"
+            alt="Natación">
+
+          <span class="category">NATACIÓN</span>
+
+          <h4>La actualidad de la natación española</h4>
+
+          <p>Campeonatos, marcas y deportistas destacados.</p>
+
+          <a class="read-more"
+             href="seguimiento/natacion.html">
+             MÁS INFORMACIÓN →
+          </a>
+        </article>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ÚLTIMAS NOTICIAS -->
+
+<section class="latest-section" id="noticias">
+  <div class="container">
+
+    <div class="section-label">
+      <span>ÚLTIMA HORA Y ACTUALIDAD</span>
+    </div>
+
+    <div class="latest-grid" id="news-grid">
+
       <div class="empty">
-        <h3>Próximamente, nuestras primeras noticias</h3>
-        <p>Estamos preparando los contenidos de Seguimiento diario.</p>
+        <h3>Próximamente, nuestras noticias</h3>
+        <p>
+          D Deportes Dani está preparando sus primeras
+          publicaciones de Seguimiento diario.
+        </p>
       </div>
+
     </div>
 
   </div>
 </section>
 
-<!-- DEPORTES -->
+<!-- DEPORTES OLÍMPICOS -->
 
-<section class="sports-section" id="deportes">
+<section class="disciplines-section" id="deportes">
+
   <div class="container">
 
-    <div class="section-heading">
-      <span class="eyebrow">TODAS LAS DISCIPLINAS</span>
-      <h2>Deportes olímpicos</h2>
-      <p>Entra en cada deporte y descubre sus noticias y protagonistas.</p>
+    <div class="section-label">
+      <span>SECCIONES DEPORTIVAS</span>
     </div>
 
-    <div class="sports-grid">
+    <div style="margin-bottom:25px">
+      <h2 style="font-size:30px;color:#071b38">
+        Explora los deportes olímpicos
+      </h2>
 
-      <a class="sport-card" href="seguimiento/atletismo.html">
-        <img src="https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=700&q=80" alt="Atletismo">
-        <div class="sport-content">
+      <p style="color:#687b91;font-size:14px">
+        Entra en cada sección y consulta sus noticias,
+        crónicas, resultados y protagonistas.
+      </p>
+    </div>
+
+    <div class="disciplines-grid">
+
+      <a class="discipline" href="seguimiento/atletismo.html">
+        <img src="atletismo.jpg" alt="Atletismo">
+        <div class="discipline-content">
           <h3>Atletismo</h3>
-          <p>Marcas, resultados y competiciones.</p>
+          <p>Marcas y competiciones.</p>
           <span>ENTRAR →</span>
         </div>
       </a>
 
-      <a class="sport-card" href="seguimiento/natacion.html">
-        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=700&q=80" alt="Natación">
-        <div class="sport-content">
+      <a class="discipline" href="seguimiento/natacion.html">
+        <img src="natacion.jpg" alt="Natación">
+        <div class="discipline-content">
           <h3>Natación</h3>
-          <p>Campeonatos y resultados.</p>
+          <p>Resultados y campeonatos.</p>
           <span>ENTRAR →</span>
         </div>
       </a>
 
-      <a class="sport-card" href="seguimiento/baloncesto.html">
-        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80" alt="Baloncesto">
-        <div class="sport-content">
+      <a class="discipline" href="seguimiento/baloncesto.html">
+        <img src="baloncesto.jpg" alt="Baloncesto">
+        <div class="discipline-content">
           <h3>Baloncesto</h3>
-          <p>Competiciones y selecciones.</p>
+          <p>Clubes y selecciones.</p>
           <span>ENTRAR →</span>
         </div>
       </a>
 
-      <a class="sport-card" href="seguimiento/futbol.html">
-        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80" alt="Fútbol">
-        <div class="sport-content">
+      <a class="discipline" href="seguimiento/futbol.html">
+        <img src="futbol.jpg" alt="Fútbol">
+        <div class="discipline-content">
           <h3>Fútbol</h3>
           <p>Actualidad y competiciones.</p>
           <span>ENTRAR →</span>
         </div>
       </a>
 
-      <a class="sport-card" href="seguimiento/ciclismo.html">
-        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80" alt="Ciclismo">
-        <div class="sport-content">
+      <a class="discipline" href="seguimiento/ciclismo.html">
+        <img src="ciclismo.jpg" alt="Ciclismo">
+        <div class="discipline-content">
           <h3>Ciclismo</h3>
-          <p>Carretera, pista y montaña.</p>
+          <p>Carretera y pista.</p>
           <span>ENTRAR →</span>
         </div>
       </a>
 
-      <a class="sport-card" href="seguimiento/tenis.html">
-        <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=700&q=80" alt="Tenis">
-        <div class="sport-content">
+      <a class="discipline" href="seguimiento/tenis.html">
+        <img src="tenis.jpg" alt="Tenis">
+        <div class="discipline-content">
           <h3>Tenis</h3>
           <p>Torneos y protagonistas.</p>
           <span>ENTRAR →</span>
         </div>
       </a>
 
-      <a class="sport-card" href="seguimiento/gimnasia.html">
-        <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=700&q=80" alt="Gimnasia">
-        <div class="sport-content">
+      <a class="discipline" href="seguimiento/gimnasia.html">
+        <img src="gimnasia.jpg" alt="Gimnasia">
+        <div class="discipline-content">
           <h3>Gimnasia</h3>
-          <p>Artística, rítmica y trampolín.</p>
+          <p>Artística y rítmica.</p>
           <span>ENTRAR →</span>
         </div>
       </a>
 
-      <a class="sport-card" href="seguimiento/otros-deportes.html">
-        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=80" alt="Otros deportes olímpicos">
-        <div class="sport-content">
+      <a class="discipline" href="seguimiento/otros-deportes.html">
+        <img src="otros-deportes.jpg" alt="Otros deportes olímpicos">
+        <div class="discipline-content">
           <h3>Otros deportes</h3>
           <p>Más disciplinas olímpicas.</p>
           <span>ENTRAR →</span>
@@ -505,37 +818,51 @@ footer p {
       </a>
 
     </div>
+
   </div>
 </section>
 
 <!-- AGENDA -->
 
-<section id="agenda">
+<section class="agenda-section" id="agenda">
   <div class="container">
+
     <div class="agenda-box">
+
       <h2>Agenda deportiva</h2>
+
       <p>
-        Próximamente incorporaremos el calendario de competiciones,
+        Próximamente encontrarás aquí las fechas,
         campeonatos y grandes citas de los deportes olímpicos.
       </p>
+
     </div>
+
   </div>
 </section>
 
 </main>
 
+<!-- PIE DE PÁGINA -->
+
 <footer>
-  <a class="logo" href="/" style="justify-content:center">
+
+  <a class="logo" href="/">
     <img src="../logo.jpg" alt="">
     <span>DDEPORTES <strong>DANI</strong></span>
   </a>
 
-  <p>Seguimiento diario · Deportes olímpicos</p>
+  <p>SEGUIMIENTO DIARIO · DEPORTES OLÍMPICOS</p>
+
   <p>Noticias y contenidos propios de D Deportes Dani.</p>
-  <p><a href="../">Volver a Actualidad Deportiva</a></p>
-  <p><a href="/">Volver al inicio</a></p>
+
+  <p>
+    <a href="../">Volver a Actualidad Deportiva</a>
+    &nbsp; | &nbsp;
+    <a href="/">Página principal</a>
+  </p>
+
 </footer>
 
 </body>
 </html>
-
