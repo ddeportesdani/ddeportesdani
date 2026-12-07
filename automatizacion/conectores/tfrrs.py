@@ -1,15 +1,12 @@
 
 """
 Conector TFRRS para DDeportes Dani.
-Descarga páginas y prepara resultados sin escribir en Supabase.
 """
 
 from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
-
-from conectores.atletismo import normalizar_lote
 
 
 DOMINIOS_TFRRS = {"tfrrs.org", "www.tfrrs.org"}
@@ -32,17 +29,33 @@ def validar_url_tfrrs(url):
 
 
 def descargar_pagina_tfrrs(url):
-    """Descarga una página pública de TFRRS."""
+    """Intenta descargar una página pública de TFRRS."""
 
     validar_url_tfrrs(url)
 
     respuesta = requests.get(
         url,
         headers={
-            "User-Agent": "DDeportesDani/1.0 (sports statistics)"
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Accept": (
+                "text/html,application/xhtml+xml,"
+                "application/xml;q=0.9,*/*;q=0.8"
+            ),
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": "https://www.tfrrs.org/",
         },
         timeout=TIMEOUT,
     )
+
+    if respuesta.status_code == 403:
+        raise RuntimeError(
+            "TFRRS sigue bloqueando la petición automática (403). "
+            "Necesitamos utilizar otra vía de acceso autorizada."
+        )
 
     respuesta.raise_for_status()
 
@@ -50,9 +63,7 @@ def descargar_pagina_tfrrs(url):
         raise ValueError("La página TFRRS está vacía")
 
     soup = BeautifulSoup(respuesta.text, "html.parser")
-
     titulo = soup.title.get_text(" ", strip=True) if soup.title else ""
-
     texto = soup.get_text(" ", strip=True)
 
     if not texto:
@@ -84,4 +95,5 @@ def preparar_resultados_tfrrs(resultados, url):
         datos["url_fuente"] = url
         preparados.append(datos)
 
+    from conectores.atletismo import normalizar_lote
     return normalizar_lote(preparados)
