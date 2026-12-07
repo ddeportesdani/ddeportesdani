@@ -28,7 +28,8 @@ class SupabaseREST:
                 params={"select": select, **({"order": "id.asc"} if table == "deportistas" else {"order": "deportista_id.asc"} if table == "deportista_deportes" else {})},
                 timeout=45,
             )
-            response.raise_for_status()
+           if not response.ok:
+    raise RuntimeError(f"Supabase {response.status_code}: {response.text}")
             batch = response.json()
             all_rows.extend(batch)
             if len(batch) < PAGE_SIZE:
