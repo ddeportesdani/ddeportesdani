@@ -1,7 +1,7 @@
 from unittest.mock import Mock, patch
 from registrar_fuentes import ejecutar
-from conectores.supabase import (
-    obtener_fuentes,
+from automatizacion.conectores.supabase import (
+obtener_fuentes,
     guardar_fuente,
     crear_cabeceras,
 )
