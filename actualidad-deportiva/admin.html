@@ -1023,10 +1023,11 @@ newsForm.addEventListener("submit",async function(e) {
       imagenUrl = await uploadImage(file);
     }
 
-    const fechaPublicacion =
-      fechaInput
-        ? new Date(fechaInput).toISOString()
-        : new Date().toISOString();
+    const fechaPublicacion = fechaInput
+  ? new Date(fechaInput).toISOString()
+  : estado === "publicado"
+    ? new Date().toISOString()
+    : null;
 
     const noticia = {
 
