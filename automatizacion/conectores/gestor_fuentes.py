@@ -1,31 +1,25 @@
 
 """
-Gestor de fuentes de Wagner College.
+Gestor general de fuentes deportivas.
 
-Consulta las fuentes registradas en Supabase
-y permite seleccionar las que están activas.
-
-No descarga páginas ni modifica datos deportivos.
+Permite consultar, filtrar y organizar fuentes
+de cualquier universidad y deporte.
 """
 
 from automatizacion.conectores.supabase import obtener_fuentes
 
 
-NOMBRE_FUENTE = "Wagner"
-
-
-def filtrar_fuentes_wagner(fuentes, solo_activas=True):
-    """
-    Selecciona las fuentes correspondientes a Wagner.
-    """
+def filtrar_fuentes(fuentes, universidad=None, solo_activas=True):
+    """Filtra fuentes por universidad y estado."""
 
     resultado = []
 
     for fuente in fuentes:
         nombre = fuente.get("nombre", "")
 
-        if not nombre.startswith(NOMBRE_FUENTE):
-            continue
+        if universidad:
+            if not nombre.lower().startswith(universidad.lower()):
+                continue
 
         if solo_activas and not fuente.get("activa", False):
             continue
@@ -35,23 +29,24 @@ def filtrar_fuentes_wagner(fuentes, solo_activas=True):
     return resultado
 
 
-def obtener_fuentes_wagner(solo_activas=True):
-    """
-    Consulta Supabase y devuelve las fuentes de Wagner.
-    """
+def obtener_fuentes_universidad(
+    universidad,
+    deporte_clave="atletismo",
+    solo_activas=True,
+):
+    """Obtiene fuentes de cualquier universidad."""
 
-    fuentes = obtener_fuentes("atletismo")
+    fuentes = obtener_fuentes(deporte_clave)
 
-    return filtrar_fuentes_wagner(
+    return filtrar_fuentes(
         fuentes,
+        universidad=universidad,
         solo_activas=solo_activas,
     )
 
 
 def separar_fuentes_por_tipo(fuentes):
-    """
-    Organiza las fuentes por tipo.
-    """
+    """Organiza las fuentes por tipo."""
 
     resultado = {
         "universidad": [],
@@ -67,3 +62,21 @@ def separar_fuentes_por_tipo(fuentes):
             resultado[tipo].append(fuente)
 
     return resultado
+
+
+# Compatibilidad con el conector anterior de Wagner.
+
+def filtrar_fuentes_wagner(fuentes, solo_activas=True):
+    return filtrar_fuentes(
+        fuentes,
+        universidad="Wagner",
+        solo_activas=solo_activas,
+    )
+
+
+def obtener_fuentes_wagner(solo_activas=True):
+    return obtener_fuentes_universidad(
+        universidad="Wagner",
+        deporte_clave="atletismo",
+        solo_activas=solo_activas,
+    )
