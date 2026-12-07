@@ -54,7 +54,7 @@ class TestConectorAtletismo(unittest.TestCase):
         "SUPABASE_URL": "https://ejemplo.supabase.co",
         "SUPABASE_SERVICE_ROLE_KEY": "clave-prueba",
     })
-    @patch("conectores.supabase.requests.get")
+    @patch("automatizacion.conectores.supabase.requests.get")
     def test_consultar_fuentes(self, peticion):
         respuesta = Mock()
         respuesta.json.return_value = []
@@ -69,7 +69,7 @@ class TestConectorAtletismo(unittest.TestCase):
         "SUPABASE_URL": "https://ejemplo.supabase.co",
         "SUPABASE_SERVICE_ROLE_KEY": "clave-prueba",
     })
-    @patch("conectores.supabase.requests.post")
+    @patch("automatizacion.conectores.supabase.requests.post")
     def test_guardar_fuente(self, peticion):
         respuesta = Mock()
         respuesta.json.return_value = [{
