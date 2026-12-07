@@ -10,7 +10,7 @@ import unittest
 from automatizacion.conectores.atletismo import (
 identificar_modalidad,
     normalizar_resultado,
-from conectores.fuentes import normalizar_fuente
+from automatizacion.conectores.fuentes import normalizar_fuente
 )
 
 
