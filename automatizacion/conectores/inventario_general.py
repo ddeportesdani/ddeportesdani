@@ -161,9 +161,12 @@ def construir_inventario(registros):
 def generar_inventario_supabase():
     """Obtiene los registros reales de Supabase y crea el inventario."""
 
-    from automatizacion.conectores.supabase import (
-        obtener_registros_inventario,
-    )
+    try:
+        from conectores.supabase import obtener_registros_inventario
+    except ImportError:
+        from automatizacion.conectores.supabase import (
+            obtener_registros_inventario,
+        )
 
     registros = obtener_registros_inventario()
 
