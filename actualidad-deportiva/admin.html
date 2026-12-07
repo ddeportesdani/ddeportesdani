@@ -1,4 +1,1415 @@
 
-const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Redacción | DDeportes Dani</title>
 
-const SUPABASE_ANON_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --navy:#071b38;
+  --blue:#164878;
+  --lightblue:#80bcff;
+  --bg:#f1f5fa;
+  --text:#26364a;
+  --muted:#687b91;
+  --border:#e1e8f0;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.brand {
+  font-size:21px;
+  font-weight:900;
+}
+
+.brand strong {
+  color:var(--lightblue);
+}
+
+.header-subtitle {
+  font-size:11px;
+  color:#c7d9ed;
+}
+
+.container {
+  width:min(1100px,94%);
+  margin:35px auto;
+}
+
+h1,h2,h3 {
+  color:var(--navy);
+  line-height:1.3;
+}
+
+h1 {
+  font-size:clamp(28px,5vw,39px);
+}
+
+h2 {
+  font-size:22px;
+  margin-bottom:18px;
+}
+
+p {
+  color:var(--muted);
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:25px;
+  margin-bottom:23px;
+  box-shadow:0 5px 20px #071b3808;
+}
+
+.login-card {
+  max-width:440px;
+  margin:70px auto;
+}
+
+.login-card p {
+  margin:12px 0 25px;
+}
+
+.field {
+  margin-bottom:19px;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--navy);
+  margin-bottom:7px;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  width:100%;
+  border:1px solid #d5deea;
+  border-radius:5px;
+  padding:13px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:#3986cb;
+}
+
+textarea {
+  min-height:230px;
+  resize:vertical;
+}
+
+input[type="file"] {
+  padding:12px;
+}
+
+input[type="checkbox"] {
+  width:17px;
+  height:17px;
+  accent-color:var(--blue);
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 19px;
+  border:0;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.btn:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.primary {
+  background:var(--navy);
+  color:white;
+}
+
+.secondary {
+  background:#e4effb;
+  color:var(--navy);
+}
+
+.danger {
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+.full {
+  width:100%;
+}
+
+.message {
+  display:none;
+  padding:13px;
+  border-radius:5px;
+  margin-bottom:17px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.message.success {
+  display:block;
+  background:#dcfce7;
+  color:#166534;
+}
+
+.message.error {
+  display:block;
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin:25px 0;
+}
+
+.stat {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:20px;
+}
+
+.stat strong {
+  display:block;
+  font-size:32px;
+  color:var(--navy);
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.editor-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.image-preview {
+  display:none;
+  width:100%;
+  max-width:380px;
+  max-height:240px;
+  object-fit:cover;
+  border-radius:7px;
+  margin-top:12px;
+}
+
+.checkbox-label {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.checkbox-label label {
+  margin:0;
+}
+
+.actions {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.news-list {
+  margin-top:15px;
+}
+
+.news-item {
+  display:flex;
+  gap:17px;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding:18px 0;
+}
+
+.news-item img {
+  width:110px;
+  height:85px;
+  object-fit:cover;
+  border-radius:6px;
+  background:var(--bg);
+}
+
+.news-info {
+  flex:1;
+  min-width:0;
+}
+
+.news-info h3 {
+  font-size:16px;
+  overflow-wrap:anywhere;
+}
+
+.news-info p {
+  font-size:12px;
+}
+
+.status {
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:4px;
+  background:#e2e8f0;
+  font-size:10px;
+  font-weight:bold;
+  margin-top:7px;
+}
+
+.status.publicado {
+  background:#dcfce7;
+  color:#166534;
+}
+
+.status.borrador {
+  background:#fef3c7;
+  color:#92400e;
+}
+
+.status.archivado {
+  background:#e2e8f0;
+  color:#475569;
+}
+
+.featured {
+  color:#9a6700;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.empty {
+  padding:25px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.hidden {
+  display:none !important;
+}
+
+footer {
+  background:var(--navy);
+  color:#c7d9ed;
+  text-align:center;
+  padding:30px 15px;
+  font-size:12px;
+}
+
+@media(max-width:650px) {
+  .stats {
+    grid-template-columns:1fr;
+  }
+
+  .news-item img {
+    width:75px;
+    height:70px;
+  }
+
+  .card {
+    padding:18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">DDEPORTES <strong>DANI</strong></div>
+    <div class="header-subtitle">PANEL DE REDACCIÓN DEPORTIVA</div>
+  </div>
+
+  <button id="logout" class="btn secondary hidden" type="button">
+    CERRAR SESIÓN
+  </button>
+</header>
+
+<section id="login-section" class="container">
+  <div class="card login-card">
+    <h1>Acceso editorial</h1>
+    <p>Panel privado de redacción de DDeportes Dani.</p>
+
+    <div id="login-message" class="message"></div>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" required>
+      </div>
+
+      <button type="submit" class="btn primary full" id="login-button">
+        ENTRAR AL PANEL
+      </button>
+    </form>
+  </div>
+</section>
+
+<main id="admin-section" class="container hidden">
+
+  <h1>Redacción deportiva</h1>
+  <p style="margin-top:7px">
+    Gestiona las noticias propias de DDeportes Dani.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="published-count">0</strong>
+      <span>Noticias publicadas</span>
+    </div>
+
+    <div class="stat">
+      <strong id="draft-count">0</strong>
+      <span>Borradores</span>
+    </div>
+
+    <div class="stat">
+      <strong id="total-count">0</strong>
+      <span>Total de noticias</span>
+    </div>
+  </div>
+
+  <section class="card" id="editor">
+
+    <div class="editor-heading">
+      <h2 id="form-title">Nueva noticia</h2>
+
+      <button type="button" class="btn secondary" id="new-button">
+        + NUEVA NOTICIA
+      </button>
+    </div>
+
+    <div id="form-message" class="message"></div>
+
+    <form id="news-form">
+
+      <input type="hidden" id="news-id">
+
+      <div class="field">
+        <label for="titulo">Titular principal *</label>
+        <input type="text" id="titulo" maxlength="250"
+          placeholder="Titular de la noticia" required>
+      </div>
+
+      <div class="field">
+        <label for="titular">Titular alternativo</label>
+        <input type="text" id="titular">
+      </div>
+
+      <div class="field">
+        <label for="resumen">Resumen</label>
+        <textarea id="resumen" style="min-height:90px"
+          placeholder="Breve resumen de la noticia"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="subtitulo">Subtítulo</label>
+        <input type="text" id="subtitulo">
+      </div>
+
+      <div class="field">
+        <label for="deporte">Deporte olímpico *</label>
+        <select id="deporte" required>
+          <option value="">Seleccionar deporte</option>
+          <option value="atletismo">Atletismo</option>
+          <option value="natacion">Natación</option>
+          <option value="baloncesto">Baloncesto</option>
+          <option value="futbol">Fútbol</option>
+          <option value="ciclismo">Ciclismo</option>
+          <option value="tenis">Tenis</option>
+          <option value="gimnasia">Gimnasia</option>
+          <option value="piraguismo">Piragüismo</option>
+          <option value="remo">Remo</option>
+          <option value="judo">Judo</option>
+          <option value="boxeo">Boxeo</option>
+          <option value="esgrima">Esgrima</option>
+          <option value="hockey">Hockey</option>
+          <option value="voleibol">Voleibol</option>
+          <option value="balonmano">Balonmano</option>
+          <option value="rugby">Rugby</option>
+          <option value="escalada">Escalada deportiva</option>
+          <option value="surf">Surf</option>
+          <option value="triatlon">Triatlón</option>
+          <option value="halterofilia">Halterofilia</option>
+          <option value="tiro">Tiro</option>
+          <option value="vela">Vela</option>
+          <option value="hipica">Hípica</option>
+          <option value="otros-deportes">Otros deportes</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="categoria">Categoría editorial</label>
+        <select id="categoria">
+          <option value="Actualidad">Actualidad</option>
+          <option value="Competición">Competición</option>
+          <option value="Resultados">Resultados</option>
+          <option value="Entrevista">Entrevista</option>
+          <option value="Análisis">Análisis</option>
+          <option value="Clasificación">Clasificación</option>
+          <option value="Camino a Los Ángeles 2028">Camino a Los Ángeles 2028</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="contenido">Contenido completo *</label>
+        <textarea id="contenido"
+          placeholder="Redacta aquí tu noticia, crónica, entrevista o análisis..."
+          required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="imagen">Fotografía principal</label>
+        <input type="file" id="imagen"
+          accept="image/jpeg,image/png,image/webp">
+
+        <img id="image-preview" class="image-preview"
+          alt="Vista previa de la fotografía">
+
+        <p style="font-size:11px;margin-top:8px">
+          JPG, PNG o WebP. Máximo 5 MB.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="fecha">Fecha de publicación</label>
+        <input type="datetime-local" id="fecha">
+      </div>
+
+      <div class="field">
+        <label for="estado">Estado</label>
+        <select id="estado">
+          <option value="borrador">Borrador</option>
+          <option value="publicado">Publicado</option>
+          <option value="archivado">Archivado</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-label">
+          <input type="checkbox" id="destacado">
+          <span>Destacar esta noticia</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary" id="save-button">
+          GUARDAR NOTICIA
+        </button>
+
+        <button type="button" class="btn secondary" id="cancel-button">
+          CANCELAR
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Mis publicaciones</h2>
+
+    <div class="field">
+      <label for="filter">Filtrar publicaciones</label>
+      <select id="filter">
+        <option value="">Todas las noticias</option>
+        <option value="publicado">Publicadas</option>
+        <option value="borrador">Borradores</option>
+        <option value="archivado">Archivadas</option>
+      </select>
+    </div>
+
+    <div id="news-list" class="news-list">
+      <div class="empty">Cargando noticias...</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  DDEPORTES DANI · REDACCIÓN DEPORTIVA
+</footer>
+
+<script>
+
+// ==========================================
+// CONFIGURACIÓN SUPABASE
+// ==========================================
+
+const SUPABASE_URL =
+"https://qizogdfgjkgzjhdzhnmc.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
+
+const ADMIN_ID =
+"1abed4f0-995f-4b0e-a5ac-a5bb34c8264e";
+
+const BUCKET = "noticias";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+// ==========================================
+// VARIABLES
+// ==========================================
+
+const loginSection =
+document.getElementById("login-section");
+
+const adminSection =
+document.getElementById("admin-section");
+
+const loginForm =
+document.getElementById("login-form");
+
+const newsForm =
+document.getElementById("news-form");
+
+const logoutButton =
+document.getElementById("logout");
+
+let allNews = [];
+let currentImageUrl = "";
+let busy = false;
+
+// ==========================================
+// MENSAJES
+// ==========================================
+
+function showMessage(id,text,type="error") {
+  const element = document.getElementById(id);
+  element.textContent = text;
+  element.className = "message " + type;
+}
+
+function hideMessage(id) {
+  const element = document.getElementById(id);
+  element.textContent = "";
+  element.className = "message";
+}
+
+// ==========================================
+// CONTROL DE ACCESO
+// ==========================================
+
+function showLogin() {
+  loginSection.classList.remove("hidden");
+  adminSection.classList.add("hidden");
+  logoutButton.classList.add("hidden");
+}
+
+async function requireAdmin() {
+
+  const {data,error} =
+    await supabaseClient.auth.getUser();
+
+  if (
+    error ||
+    !data.user ||
+    data.user.id !== ADMIN_ID
+  ) {
+    await supabaseClient.auth.signOut();
+    showLogin();
+
+    throw new Error(
+      "Cuenta no autorizada para administrar DDeportes Dani."
+    );
+  }
+
+  return data.user;
+}
+
+async function verifyAdmin() {
+
+  try {
+    await requireAdmin();
+
+    loginSection.classList.add("hidden");
+    adminSection.classList.remove("hidden");
+    logoutButton.classList.remove("hidden");
+
+    await loadNews();
+
+    return true;
+
+  } catch(error) {
+
+    showLogin();
+    showMessage("login-message",error.message);
+
+    return false;
+  }
+}
+
+async function checkSession() {
+
+  const {data,error} =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    showLogin();
+    showMessage("login-message",error.message);
+    return;
+  }
+
+  if (data.session) {
+    await verifyAdmin();
+  } else {
+    showLogin();
+  }
+}
+
+// ==========================================
+// INICIAR SESIÓN
+// ==========================================
+
+loginForm.addEventListener("submit",async function(e) {
+
+  e.preventDefault();
+
+  if (busy) return;
+
+  hideMessage("login-message");
+
+  const button =
+    document.getElementById("login-button");
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  busy = true;
+  button.disabled = true;
+  button.textContent = "COMPROBANDO...";
+
+  try {
+
+    const {error} =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    await verifyAdmin();
+
+  } catch(error) {
+
+    showMessage(
+      "login-message",
+      "Error de acceso: " + error.message
+    );
+
+  } finally {
+
+    busy = false;
+    button.disabled = false;
+    button.textContent = "ENTRAR AL PANEL";
+
+  }
+
+});
+
+// ==========================================
+// CERRAR SESIÓN
+// ==========================================
+
+logoutButton.addEventListener("click",async function() {
+
+  const {error} =
+    await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  showLogin();
+
+});
+
+</script>
+
+// ==========================================
+// GENERAR SLUG
+// ==========================================
+
+function makeSlug(text) {
+
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"")
+    .substring(0,120)
+    + "-" + Date.now();
+
+}
+
+// ==========================================
+// SUBIR FOTOGRAFÍA A SUPABASE
+// ==========================================
+
+async function uploadImage(file) {
+
+  if (!file) return currentImageUrl;
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Formato de imagen no permitido.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("La imagen supera los 5 MB.");
+  }
+
+  const extension = {
+    "image/jpeg":"jpg",
+    "image/png":"png",
+    "image/webp":"webp"
+  }[file.type];
+
+  const filename =
+    ADMIN_ID + "/" +
+    crypto.randomUUID() + "." + extension;
+
+  const {error} = await supabaseClient.storage
+    .from(BUCKET)
+    .upload(filename,file,{
+      contentType:file.type,
+      upsert:false
+    });
+
+  if (error) throw error;
+
+  const {data} = supabaseClient.storage
+    .from(BUCKET)
+    .getPublicUrl(filename);
+
+  return data.publicUrl;
+
+}
+
+// ==========================================
+// VISTA PREVIA DE FOTOGRAFÍA
+// ==========================================
+
+document.getElementById("imagen")
+.addEventListener("change",function() {
+
+  const file = this.files[0];
+
+  const preview =
+    document.getElementById("image-preview");
+
+  if (!file) {
+
+    if (currentImageUrl) {
+      preview.src = currentImageUrl;
+      preview.style.display = "block";
+    } else {
+      preview.style.display = "none";
+    }
+
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Selecciona una imagen válida.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("La imagen supera los 5 MB.");
+    this.value = "";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+});
+
+// ==========================================
+// REINICIAR FORMULARIO
+// ==========================================
+
+function resetForm() {
+
+  newsForm.reset();
+
+  document.getElementById("news-id").value = "";
+
+  document.getElementById("form-title").textContent =
+    "Nueva noticia";
+
+  document.getElementById("save-button").textContent =
+    "GUARDAR NOTICIA";
+
+  document.getElementById("estado").value =
+    "borrador";
+
+  currentImageUrl = "";
+
+  const preview =
+    document.getElementById("image-preview");
+
+  preview.src = "";
+  preview.style.display = "none";
+
+  hideMessage("form-message");
+
+}
+
+// ==========================================
+// NUEVA NOTICIA
+// ==========================================
+
+document.getElementById("new-button")
+.addEventListener("click",function() {
+
+  resetForm();
+
+  document.getElementById("editor")
+    .scrollIntoView({behavior:"smooth"});
+
+});
+
+// ==========================================
+// CANCELAR EDICIÓN
+// ==========================================
+
+document.getElementById("cancel-button")
+.addEventListener("click",function() {
+
+  resetForm();
+
+});
+
+// ==========================================
+// GUARDAR NOTICIA
+// ==========================================
+
+newsForm.addEventListener("submit",async function(e) {
+
+  e.preventDefault();
+
+  if (busy) return;
+
+  hideMessage("form-message");
+
+  const button =
+    document.getElementById("save-button");
+
+  busy = true;
+  button.disabled = true;
+  button.textContent = "GUARDANDO...";
+
+  try {
+
+    await requireAdmin();
+
+    const id =
+      document.getElementById("news-id").value;
+
+    const titulo =
+      document.getElementById("titulo").value.trim();
+
+    const titular =
+      document.getElementById("titular").value.trim();
+
+    const resumen =
+      document.getElementById("resumen").value.trim();
+
+    const subtitulo =
+      document.getElementById("subtitulo").value.trim();
+
+    const deporte =
+      document.getElementById("deporte").value;
+
+    const categoria =
+      document.getElementById("categoria").value;
+
+    const contenido =
+      document.getElementById("contenido").value.trim();
+
+    const estado =
+      document.getElementById("estado").value;
+
+    const destacado =
+      document.getElementById("destacado").checked;
+
+    const fechaInput =
+      document.getElementById("fecha").value;
+
+    if (!titulo || !contenido || !deporte) {
+      throw new Error(
+        "Completa el titular, el deporte y el contenido."
+      );
+    }
+
+    const file =
+      document.getElementById("imagen").files[0];
+
+    let imagenUrl = currentImageUrl;
+
+    if (file) {
+      imagenUrl = await uploadImage(file);
+    }
+
+    const fechaPublicacion =
+      fechaInput
+        ? new Date(fechaInput).toISOString()
+        : new Date().toISOString();
+
+    const noticia = {
+
+      titulo: titulo,
+      titular: titular || titulo,
+      resumen: resumen,
+      subtitulo: subtitulo,
+      contenido: contenido,
+      imagen_url: imagenUrl || null,
+      categoria: categoria,
+      deporte: deporte,
+      estado: estado,
+      publicada: estado === "publicado",
+      destacado: destacado,
+      autor: "DDeportes Dani",
+      fecha_publicacion: fechaPublicacion
+
+    };
+
+    if (!id) {
+      noticia.slug = makeSlug(titulo);
+    }
+
+    let result;
+
+    if (id) {
+
+      result = await supabaseClient
+        .from("noticias")
+        .update(noticia)
+        .eq("id",id);
+
+    } else {
+
+      result = await supabaseClient
+        .from("noticias")
+        .insert(noticia);
+
+    }
+
+    if (result.error) {
+      throw result.error;
+    }
+
+    showMessage(
+      "form-message",
+      id
+        ? "Noticia actualizada correctamente."
+        : "Noticia guardada correctamente.",
+      "success"
+    );
+
+    resetForm();
+
+    await loadNews();
+
+  } catch(error) {
+
+    showMessage(
+      "form-message",
+      "No se pudo guardar: " + error.message
+    );
+
+  } finally {
+
+    busy = false;
+    button.disabled = false;
+    button.textContent = "GUARDAR NOTICIA";
+
+  }
+
+});
+
+// ==========================================
+// CARGA INICIAL
+// ==========================================
+
+// ==========================================
+// CARGAR NOTICIAS DESDE SUPABASE
+// ==========================================
+
+async function loadNews() {
+
+  const list = document.getElementById("news-list");
+
+  list.innerHTML =
+    '<div class="empty">Cargando noticias...</div>';
+
+  try {
+
+    await requireAdmin();
+
+    const {data,error} = await supabaseClient
+      .from("noticias")
+      .select("*")
+      .order("created_at",{ascending:false});
+
+    if (error) throw error;
+
+    allNews = data || [];
+
+    updateStats();
+    renderNews();
+
+  } catch(error) {
+
+    list.innerHTML =
+      '<div class="empty">Error al cargar: ' +
+      escapeHTML(error.message) +
+      '</div>';
+
+  }
+
+}
+
+// ==========================================
+// ACTUALIZAR ESTADÍSTICAS
+// ==========================================
+
+function updateStats() {
+
+  const published = allNews.filter(
+    n => n.estado === "publicado"
+  ).length;
+
+  const drafts = allNews.filter(
+    n => n.estado === "borrador"
+  ).length;
+
+  document.getElementById("published-count")
+    .textContent = published;
+
+  document.getElementById("draft-count")
+    .textContent = drafts;
+
+  document.getElementById("total-count")
+    .textContent = allNews.length;
+
+}
+
+// ==========================================
+// PROTEGER TEXTO HTML
+// ==========================================
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    })[char]
+  );
+
+}
+
+// ==========================================
+// MOSTRAR NOTICIAS
+// ==========================================
+
+function renderNews() {
+
+  const list = document.getElementById("news-list");
+
+  const filter =
+    document.getElementById("filter").value;
+
+  const filtered = allNews.filter(n => {
+
+    return !filter || n.estado === filter;
+
+  });
+
+  if (!filtered.length) {
+
+    list.innerHTML =
+      '<div class="empty">No hay noticias en esta categoría.</div>';
+
+    return;
+
+  }
+
+  list.innerHTML = filtered.map(n => {
+
+    const title = escapeHTML(n.titulo || n.titular);
+
+    const summary = escapeHTML(n.resumen || "");
+
+    const sport = escapeHTML(n.deporte || "");
+
+    const image = n.imagen_url
+      ? '<img src="' + escapeHTML(n.imagen_url) +
+        '" alt="" loading="lazy">'
+      : '<div style="width:110px;height:85px;background:#eaf0f7;border-radius:6px;display:grid;place-items:center">📰</div>';
+
+    const status = escapeHTML(n.estado || "borrador");
+
+    const featured = n.destacado
+      ? '<span class="featured">★ DESTACADA</span>'
+      : "";
+
+    return `
+      <article class="news-item">
+
+        ${image}
+
+        <div class="news-info">
+
+          <h3>${title}</h3>
+
+          <p>${sport} · ${summary}</p>
+
+          <span class="status ${status}">
+            ${status.toUpperCase()}
+          </span>
+
+          ${featured}
+
+          <div class="actions">
+
+            <button
+              class="btn secondary"
+              type="button"
+              onclick="editNews('${n.id}')">
+              EDITAR
+            </button>
+
+            <button
+              class="btn danger"
+              type="button"
+              onclick="deleteNews('${n.id}')">
+              ELIMINAR
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+    `;
+
+  }).join("");
+
+}
+
+// ==========================================
+// FILTRAR NOTICIAS
+// ==========================================
+
+document.getElementById("filter")
+.addEventListener("change",renderNews);
+
+// ==========================================
+// EDITAR NOTICIA
+// ==========================================
+
+async function editNews(id) {
+
+  try {
+
+    await requireAdmin();
+
+    const noticia = allNews.find(
+      n => String(n.id) === String(id)
+    );
+
+    if (!noticia) {
+      throw new Error("No se encuentra la noticia.");
+    }
+
+    resetForm();
+
+    document.getElementById("news-id").value =
+      noticia.id;
+
+    document.getElementById("titulo").value =
+      noticia.titulo || "";
+
+    document.getElementById("titular").value =
+      noticia.titular || "";
+
+    document.getElementById("resumen").value =
+      noticia.resumen || "";
+
+    document.getElementById("subtitulo").value =
+      noticia.subtitulo || "";
+
+    document.getElementById("contenido").value =
+      noticia.contenido || "";
+
+    document.getElementById("deporte").value =
+      noticia.deporte || "";
+
+    document.getElementById("categoria").value =
+      noticia.categoria || "Actualidad";
+
+    document.getElementById("estado").value =
+      noticia.estado || "borrador";
+
+    document.getElementById("destacado").checked =
+      noticia.destacado === true;
+
+    document.getElementById("fecha").value =
+      noticia.fecha_publicacion
+        ? new Date(noticia.fecha_publicacion)
+            .toISOString().slice(0,16)
+        : "";
+
+    currentImageUrl =
+      noticia.imagen_url || "";
+
+    if (currentImageUrl) {
+
+      const preview =
+        document.getElementById("image-preview");
+
+      preview.src = currentImageUrl;
+      preview.style.display = "block";
+
+    }
+
+    document.getElementById("form-title").textContent =
+      "Editar noticia";
+
+    document.getElementById("save-button").textContent =
+      "ACTUALIZAR NOTICIA";
+
+    document.getElementById("editor")
+      .scrollIntoView({behavior:"smooth"});
+
+  } catch(error) {
+
+    alert("Error: " + error.message);
+
+  }
+
+}
+
+// ==========================================
+// ELIMINAR NOTICIA
+// ==========================================
+
+async function deleteNews(id) {
+
+  if (!confirm(
+    "¿Seguro que quieres eliminar esta noticia? Esta acción no se puede deshacer."
+  )) return;
+
+  try {
+
+    await requireAdmin();
+
+    const {error} = await supabaseClient
+      .from("noticias")
+      .delete()
+      .eq("id",id);
+
+    if (error) throw error;
+
+    alert("Noticia eliminada correctamente.");
+
+    await loadNews();
+
+  } catch(error) {
+
+    alert("No se pudo eliminar: " + error.message);
+
+  }
+
+}
+
+// ==========================================
+// INICIAR PANEL
+// ==========================================
+
+checkSession();
+
+</script>
+
+</body>
+</html>
+
