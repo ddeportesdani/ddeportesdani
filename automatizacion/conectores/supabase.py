@@ -1,17 +1,9 @@
 
-
 """
-Conexión con Supabase para gestionar fuentes deportivas.
-
-Utiliza las variables de entorno:
-- SUPABASE_URL
-- SUPABASE_SERVICE_ROLE_KEY
-
-No realiza operaciones al importar el módulo.
+Conexión general con Supabase para fuentes y estadísticas deportivas.
 """
 
 import os
-
 import requests
 
 
@@ -19,8 +11,6 @@ TIMEOUT = 20
 
 
 def obtener_configuracion():
-    """Obtiene y valida las credenciales de Supabase."""
-
     url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
     clave = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 
@@ -28,16 +18,12 @@ def obtener_configuracion():
         raise RuntimeError("Falta la variable SUPABASE_URL")
 
     if not clave:
-        raise RuntimeError(
-            "Falta la variable SUPABASE_SERVICE_ROLE_KEY"
-        )
+        raise RuntimeError("Falta SUPABASE_SERVICE_ROLE_KEY")
 
     return url, clave
 
 
 def crear_cabeceras(clave):
-    """Construye las cabeceras de autenticación."""
-
     return {
         "apikey": clave,
         "Authorization": f"Bearer {clave}",
@@ -46,87 +32,75 @@ def crear_cabeceras(clave):
 
 
 def obtener_fuentes(deporte_clave="atletismo"):
-    """Consulta las fuentes registradas para un deporte."""
-
     url, clave = obtener_configuracion()
 
-    endpoint = f"{url}/rest/v1/fuentes_deportivas"
-
-    parametros = {
-        "select": (
-            "id,deporte_clave,nombre,tipo,url_base,"
-            "activa,prioridad,configuracion"
-        ),
-        "deporte_clave": f"eq.{deporte_clave}",
-        "order": "prioridad.asc,nombre.asc",
-    }
-
     respuesta = requests.get(
-        endpoint,
+        f"{url}/rest/v1/fuentes_deportivas",
         headers=crear_cabeceras(clave),
-        params=parametros,
+        params={
+            "select": (
+                "id,deporte_clave,nombre,tipo,url_base,"
+                "activa,prioridad,configuracion"
+            ),
+            "deporte_clave": f"eq.{deporte_clave}",
+            "order": "prioridad.asc,nombre.asc",
+        },
         timeout=TIMEOUT,
     )
 
     respuesta.raise_for_status()
-
     datos = respuesta.json()
 
     if not isinstance(datos, list):
-        raise ValueError("Supabase devolvió un formato inesperado")
+        raise ValueError("Formato inesperado de fuentes")
 
     return datos
 
 
 def guardar_fuente(fuente):
-    """
-    Inserta o actualiza una fuente.
-
-    La combinación deporte_clave + nombre evita duplicados.
-    """
-
     url, clave = obtener_configuracion()
-
-    endpoint = f"{url}/rest/v1/fuentes_deportivas"
 
     cabeceras = crear_cabeceras(clave)
     cabeceras["Prefer"] = (
         "resolution=merge-duplicates,return=representation"
     )
 
-    parametros = {
-        "on_conflict": "deporte_clave,nombre",
-    }
-
     respuesta = requests.post(
-        endpoint,
+        f"{url}/rest/v1/fuentes_deportivas",
         headers=cabeceras,
-        params=parametros,
+        params={"on_conflict": "deporte_clave,nombre"},
         json=fuente,
         timeout=TIMEOUT,
     )
 
     respuesta.raise_for_status()
-
     datos = respuesta.json()
 
     if not isinstance(datos, list) or not datos:
-        raise ValueError("Supabase no confirmó el registro de la fuente")
+        raise ValueError("Supabase no confirmó el registro")
 
     return datos[0]
 
 
+def obtener_deportistas(universidad=None, deporte=None):
+    """Consulta deportistas filtrando por universidad o deporte."""
 
-def obtener_deportistas_wagner():
-    """Consulta deportistas de Wagner en Supabase sin modificar datos."""
+    if not universidad and not deporte:
+        raise ValueError("Indica una universidad o un deporte")
 
     url, clave = obtener_configuracion()
 
     parametros = {
         "select": "id,nombre,apellido,universidad,deporte,temporada",
-        "universidad": "ilike.*wagner*",
         "order": "id.asc",
+        "limit": "1000",
     }
+
+    if universidad:
+        parametros["universidad"] = f"ilike.*{universidad}*"
+
+    if deporte:
+        parametros["deporte"] = f"ilike.*{deporte}*"
 
     respuesta = requests.get(
         f"{url}/rest/v1/deportistas",
@@ -136,15 +110,52 @@ def obtener_deportistas_wagner():
     )
 
     respuesta.raise_for_status()
-
     datos = respuesta.json()
 
     if not isinstance(datos, list):
-        raise ValueError(
-            "Supabase devolvió un formato inesperado"
-        )
+        raise ValueError("Formato inesperado de deportistas")
 
     return datos
 
 
-    return respuesta.json()
+def obtener_deportistas_wagner():
+    """Compatibilidad con el conector anterior de Wagner."""
+    return obtener_deportistas(universidad="wagner")
+
+
+def guardar_estadisticas_historial(resultados):
+    """
+    Guarda estadísticas históricas sin duplicar fingerprints.
+    No modifica la tabla principal de deportistas.
+    """
+
+    if not isinstance(resultados, list):
+        raise ValueError("Los resultados deben estar en una lista")
+
+    if not resultados:
+        return []
+
+    url, clave = obtener_configuracion()
+
+    cabeceras = crear_cabeceras(clave)
+    cabeceras["Prefer"] = (
+        "resolution=merge-duplicates,return=representation"
+    )
+
+    respuesta = requests.post(
+        f"{url}/rest/v1/estadisticas_historial",
+        headers=cabeceras,
+        params={
+            "on_conflict": "deportista_id,fingerprint",
+        },
+        json=resultados,
+        timeout=TIMEOUT,
+    )
+
+    respuesta.raise_for_status()
+    datos = respuesta.json()
+
+    if not isinstance(datos, list):
+        raise ValueError("Supabase devolvió un formato inesperado")
+
+    return datos
