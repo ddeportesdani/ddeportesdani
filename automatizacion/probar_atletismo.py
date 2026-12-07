@@ -1,4 +1,10 @@
+from unittest.mock import Mock, patch
 
+from conectores.supabase import (
+    obtener_fuentes,
+    guardar_fuente,
+    crear_cabeceras,
+)
 import unittest
 
 from conectores.atletismo import (
@@ -17,6 +23,58 @@ class TestConectorAtletismo(unittest.TestCase):
             "url_base": "https://example.com",
             "prioridad": 1,
         })
+
+    def test_cabeceras_supabase(self):
+        cabeceras = crear_cabeceras("clave-prueba")
+
+        self.assertEqual(cabeceras["apikey"], "clave-prueba")
+        self.assertEqual(
+            cabeceras["Authorization"],
+            "Bearer clave-prueba"
+        )
+
+    @patch.dict("os.environ", {
+        "SUPABASE_URL": "https://ejemplo.supabase.co",
+        "SUPABASE_SERVICE_ROLE_KEY": "clave-prueba",
+    })
+    @patch("conectores.supabase.requests.get")
+    def test_consultar_fuentes(self, peticion):
+        respuesta = Mock()
+        respuesta.json.return_value = []
+        peticion.return_value = respuesta
+
+        fuentes = obtener_fuentes()
+
+        self.assertEqual(fuentes, [])
+        peticion.assert_called_once()
+
+    @patch.dict("os.environ", {
+        "SUPABASE_URL": "https://ejemplo.supabase.co",
+        "SUPABASE_SERVICE_ROLE_KEY": "clave-prueba",
+    })
+    @patch("conectores.supabase.requests.post")
+    def test_guardar_fuente(self, peticion):
+        respuesta = Mock()
+        respuesta.json.return_value = [{
+            "id": 1,
+            "nombre": "Universidad de prueba",
+        }]
+        peticion.return_value = respuesta
+
+        fuente = {
+            "deporte_clave": "atletismo",
+            "nombre": "Universidad de prueba",
+            "tipo": "universidad",
+            "url_base": "https://example.com",
+            "activa": True,
+            "prioridad": 1,
+            "configuracion": {},
+        }
+
+        resultado = guardar_fuente(fuente)
+
+        self.assertEqual(resultado["id"], 1)
+        peticion.assert_called_once()
 
         self.assertEqual(fuente["deporte_clave"], "atletismo")
         self.assertTrue(fuente["activa"])
