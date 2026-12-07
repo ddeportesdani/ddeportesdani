@@ -1285,7 +1285,18 @@ document.getElementById("filter")
 // ==========================================
 // EDITAR NOTICIA
 // ==========================================
+function toLocalDateTimeInput(value) {
+  if (!value) return "";
 
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return new Date(
+    date.getTime() - date.getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 16);
+}
+  
 async function editNews(id) {
 
   try {
@@ -1333,10 +1344,7 @@ async function editNews(id) {
       noticia.destacado === true;
 
     document.getElementById("fecha").value =
-      noticia.fecha_publicacion
-        ? new Date(noticia.fecha_publicacion)
-            .toISOString().slice(0,16)
-        : "";
+  toLocalDateTimeInput(noticia.fecha_publicacion);
 
     currentImageUrl =
       noticia.imagen_url || "";
