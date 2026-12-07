@@ -1,5 +1,6 @@
 
 from conectores.tfrrs import descargar_pagina_tfrrs
+from conectores.extraer_resultados_tfrrs import extraer_resultados_pagina
 
 URL = (
     "https://www.tfrrs.org/athletes/8935128/"
@@ -9,21 +10,19 @@ URL = (
 
 def main():
     pagina = descargar_pagina_tfrrs(URL)
-    soup = pagina["soup"]
 
-    print("TITULO:", pagina["titulo"])
-    print("TABLAS ENCONTRADAS:", len(soup.find_all("table")))
+    resultados = extraer_resultados_pagina(
+        pagina["soup"],
+        temporada="2026-27",
+        url=URL,
+    )
 
-    for numero, tabla in enumerate(soup.find_all("table"), start=1):
-        print(f"\n--- TABLA {numero} ---")
+    print("ATLETA: Naiara Garcia Moreno")
+    print("TABLAS:", len(pagina["soup"].find_all("table")))
+    print("RESULTADOS EXTRAÍDOS:", len(resultados))
 
-        for fila in tabla.find_all("tr")[:8]:
-            celdas = fila.find_all(["th", "td"])
-            valores = [
-                celda.get_text(" ", strip=True)
-                for celda in celdas
-            ]
-            print(" | ".join(valores))
+    for resultado in resultados[:15]:
+        print(resultado)
 
 
 if __name__ == "__main__":
