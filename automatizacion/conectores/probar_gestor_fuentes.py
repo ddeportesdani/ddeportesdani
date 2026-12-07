@@ -78,12 +78,20 @@ class PruebasGestorFuentes(unittest.TestCase):
     @patch(
         "automatizacion.conectores.gestor_fuentes.obtener_fuentes"
     )
-    def test_sin_fuentes_activas(self, obtener_mock):
-        obtener_mock.return_value = FUENTES_PRUEBA
+    def test_sin_fuentes_activas(self):
+    fuentes_desactivadas = [
+        {
+            **fuente,
+            "activa": False,
+        }
+        for fuente in FUENTES_PRUEBA
+    ]
 
-        resultado = obtener_fuentes_wagner()
+    obtener_mock.return_value = fuentes_desactivadas
 
-        self.assertEqual(resultado, [])
+    resultado = obtener_fuentes_wagner()
+
+    self.assertEqual(resultado, [])
 
 
 if __name__ == "__main__":
