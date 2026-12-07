@@ -190,7 +190,7 @@ class TestConectorAtletismo(unittest.TestCase):
         resultado = normalizar_fuente(fuente)
 
         self.assertEqual(resultado["deporte_clave"], "baloncesto")
-        }
+        
 
         with self.assertRaises(ValueError):
             normalizar_resultado(datos)
