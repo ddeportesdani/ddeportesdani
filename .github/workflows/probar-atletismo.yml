@@ -21,6 +21,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r automatizacion/requirements.txt
+          pip install supabase
 
       - name: Ejecutar pruebas automáticas
         run: |
@@ -50,13 +51,13 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/cruzar_rosters_tfrrs.py
 
-      - name: Descargar resultados TFRRS (simulación)
+      - name: Descargar resultados TFRRS
         run: python automatizacion/descargar_resultados_tfrrs.py
 
       - name: Validar resultados TFRRS
         run: python automatizacion/validar_resultados_tfrrs.py
 
-      - name: Simular carga de resultados TFRRS 
+      - name: Simular carga de resultados TFRRS
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
