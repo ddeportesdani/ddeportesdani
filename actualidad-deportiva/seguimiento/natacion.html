@@ -1155,13 +1155,12 @@
 
         const { data, error } = await supabaseClient
           .from("noticias")
-          .select("id, titular, resumen, imagen_url, noticia_url, categoria, fecha_publicacion, titulo, subtitulo, slug, deporte, estado, destacada:destacado")
-          .eq("estado", "publicado")
-          .or("deporte.ilike.%natacion%,deporte.ilike.%natación%,categoria.ilike.%natacion%,categoria.ilike.%natación%")
-          .not("fecha_publicacion", "is", null)
-          .lte("fecha_publicacion", now)
-          .order("fecha_publicacion", { ascending: false })
-          .limit(9);
+.select("id, titular, resumen, imagen_url, noticia_url, categoria, fecha_publicacion, titulo, subtitulo, slug, deporte, estado, destacada:destacado")
+.eq("estado", "publicado")
+.eq("publicada", true)
+.ilike("deporte", "Natación")
+.order("fecha_publicacion", { ascending: false })
+.limit(9);
 
         if (error) {
           throw error;
