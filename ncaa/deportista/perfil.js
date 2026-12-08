@@ -1,3 +1,4 @@
+
 const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
 
@@ -27,6 +28,7 @@ function validImage(url) {
 // FECHAS
 function formatSpanishDate(value) {
   if (!value) return "";
+
   const text = String(value).trim();
   const match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
 
@@ -310,7 +312,8 @@ function renderStats(section, stats, athlete) {
 
       showMarks(title, combined);
     });
-        const otherMarkKeys = [
+
+    const otherMarkKeys = [
       ["Marcas registradas", "pruebas"],
       ["Mejores marcas personales", "mejores_marcas_personales"],
       ["Mejores marcas", "mejores_marcas"],
@@ -406,6 +409,82 @@ function renderStats(section, stats, athlete) {
   }
 }
 
+// RESULTADOS HISTÓRICOS DE ATLETISMO
+function renderAthleticsHistory(card, results) {
+  if (!Array.isArray(results) || !results.length) return;
+
+  const section = el(card, "section", "profile-section");
+  el(section, "h2", "", "Resultados de atletismo");
+
+  const competitions = new Map();
+
+  results.forEach(result => {
+    const competition = result.competicion || "Competición";
+    const date = result.fecha || "";
+    const key = `${date}|${competition}`;
+
+    if (!competitions.has(key)) {
+      competitions.set(key, {
+        competicion: competition,
+        fecha: date,
+        temporada: result.temporada,
+        resultados: []
+      });
+    }
+
+    competitions.get(key).resultados.push(result);
+  });
+
+  const ordered = [...competitions.values()].sort((a, b) =>
+    String(b.fecha).localeCompare(String(a.fecha))
+  );
+
+  ordered.forEach(meet => {
+    const item = el(section, "div", "profile-calendar-item");
+
+    el(item, "strong", "", meet.competicion);
+
+    const metadata = [
+      meet.fecha ? formatSpanishDate(meet.fecha) : "",
+      meet.temporada || ""
+    ].filter(Boolean).join(" · ");
+
+    if (metadata) {
+      el(item, "span", "profile-season", metadata);
+    }
+
+    const grid = el(item, "div", "profile-stat-grid");
+
+    meet.resultados.forEach(result => {
+      const stat = el(grid, "div", "profile-stat");
+
+      el(stat, "strong", "", result.marca || "Sin marca");
+
+      const details = [
+        result.prueba || "",
+        result.puesto ? `Puesto ${result.puesto}` : "",
+        result.datos_extra?.ronda
+          ? `Ronda ${result.datos_extra.ronda}`
+          : ""
+      ].filter(Boolean).join(" · ");
+
+      el(stat, "span", "", details);
+    });
+
+    const sourceUrl = meet.resultados.find(result =>
+      result.url_fuente &&
+      /^https:\/\/www\.tfrrs\.org\//i.test(result.url_fuente)
+    )?.url_fuente;
+
+    if (sourceUrl) {
+      const link = el(item, "a", "", "Ver resultados en TFRRS");
+      link.href = sourceUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+  });
+}
+
 // ERRORES
 function showError(title, message) {
   if (!container) return;
@@ -419,33 +498,33 @@ function showError(title, message) {
 }
 
 // CONSTRUIR PERFIL
-function renderProfile(athlete) {
+function renderProfile(athlete, athleticsResults = []) {
   container.replaceChildren();
 
   const card = el(container, "article", "profile-card");
   const cover = el(card, "section", "profile-cover");
 
- if (validImage(athlete.foto_url)) {
-  const image = document.createElement("img");
+  if (validImage(athlete.foto_url)) {
+    const image = document.createElement("img");
 
-  image.className = "profile-main-photo";
-  image.alt = `Fotografía de ${athlete.nombre || ""} ${athlete.apellido || ""}`;
-  image.referrerPolicy = "no-referrer";
-  image.loading = "eager";
+    image.className = "profile-main-photo";
+    image.alt = `Fotografía de ${athlete.nombre || ""} ${athlete.apellido || ""}`;
+    image.referrerPolicy = "no-referrer";
+    image.loading = "eager";
 
-  image.onload = () => {
-    console.log("Foto cargada correctamente:", athlete.foto_url);
-  };
+    image.onload = () => {
+      console.log("Foto cargada correctamente:", athlete.foto_url);
+    };
 
-  image.onerror = () => {
-    console.error("No se pudo cargar la fotografía:", athlete.foto_url);
-    image.alt = "No se pudo cargar la fotografía";
-    image.style.border = "3px solid red";
-  };
+    image.onerror = () => {
+      console.error("No se pudo cargar la fotografía:", athlete.foto_url);
+      image.alt = "No se pudo cargar la fotografía";
+      image.style.border = "3px solid red";
+    };
 
-  image.src = athlete.foto_url;
-  cover.appendChild(image);
-}
+    image.src = athlete.foto_url;
+    cover.appendChild(image);
+  }
 
   const heading = el(cover, "div", "profile-heading");
 
@@ -505,7 +584,18 @@ function renderProfile(athlete) {
 
   const stats = normalizeStats(athlete.estadisticas);
   const statsSection = el(card, "section", "profile-section");
+
   renderStats(statsSection, stats, athlete);
+
+  const sport = String(athlete.deporte || "").toLowerCase();
+
+  if (
+    sport.includes("atlet") ||
+    sport.includes("track") ||
+    sport.includes("field")
+  ) {
+    renderAthleticsHistory(card, athleticsResults);
+  }
 
   // GALERÍA
   const photos = [
@@ -523,18 +613,22 @@ function renderProfile(athlete) {
 
     photos.forEach((url, index) => {
       const image = document.createElement("img");
+
       image.src = url;
       image.alt = index === 0
         ? "Fotografía del deportista"
         : "Fotografía de competición";
-      image.loading = "lazy";
-image.referrerPolicy = "no-referrer";
 
-image.onerror = () => {
-  console.error("Error cargando imagen de galería:", url);
-  image.alt = "Imagen no disponible";
-  image.style.border = "2px solid red";
-};      gallery.appendChild(image);
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+
+      image.onerror = () => {
+        console.error("Error cargando imagen de galería:", url);
+        image.alt = "Imagen no disponible";
+        image.style.border = "2px solid red";
+      };
+
+      gallery.appendChild(image);
     });
   }
 
@@ -625,6 +719,7 @@ image.onerror = () => {
           ) return;
 
           const resultItem = el(resultGrid, "div", "profile-stat");
+
           el(resultItem, "strong", "", String(value));
 
           el(
@@ -645,7 +740,8 @@ image.onerror = () => {
         link.rel = "noopener noreferrer";
       }
     }
-        if (upcomingEvents.length) {
+
+    if (upcomingEvents.length) {
       const section = el(card, "section", "profile-section");
       el(section, "h2", "", "Próximas competiciones");
 
@@ -747,7 +843,7 @@ async function loadProfile() {
 
     if (!data) {
       showError(
-        "Deportista no encontrado",
+        "Perfil no encontrado",
         "No hemos encontrado este perfil en nuestra base de datos."
       );
       return;
@@ -768,7 +864,49 @@ async function loadProfile() {
         `Biografía, trayectoria y estadísticas de ${fullName}, deportista español en la NCAA.`;
     }
 
-    renderProfile(data);
+    let athleticsResults = [];
+
+    const sport = String(data.deporte || "").toLowerCase();
+
+    if (
+      sport.includes("atlet") ||
+      sport.includes("track") ||
+      sport.includes("field")
+    ) {
+      const { data: history, error: historyError } = await db
+        .from("estadisticas_historial")
+        .select(`
+          deportista_id,
+          temporada,
+          fecha,
+          competicion,
+          prueba,
+          marca,
+          puesto,
+          fuente,
+          url_fuente,
+          datos_extra
+        `)
+        .eq("deportista_id", data.id)
+        .eq("deporte_clave", "atletismo")
+        .order("fecha", { ascending: false });
+
+      if (historyError) {
+        console.error(
+          "Error cargando historial de atletismo:",
+          historyError
+        );
+      } else {
+        athleticsResults = history || [];
+
+        console.log(
+          "Resultados TFRRS cargados:",
+          athleticsResults.length
+        );
+      }
+    }
+
+    renderProfile(data, athleticsResults);
 
   } catch (error) {
     console.error("Error cargando perfil:", error);
