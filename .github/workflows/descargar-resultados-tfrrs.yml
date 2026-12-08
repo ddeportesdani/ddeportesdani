@@ -22,7 +22,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r automatizacion/requirements.txt
 
-      - name: Descargar resultados
+      - name: Cruzar atletas con TFRRS
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/cruzar_rosters_tfrrs.py
+
+      - name: Descargar resultados TFRRS
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
