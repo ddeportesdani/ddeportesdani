@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Actualidad de la natación española: noticias, mínimas nacionales e internacionales, récords y resultados.">
-  <title>Natación | Seguimiento Diario - DDeportes Dani</title>
+  <title>Natación | Seguimiento Diario - D Deportes Dani</title>
+
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:Arial,Helvetica,sans-serif;background:#f2f5f9;color:#172338;line-height:1.6}
@@ -26,6 +27,24 @@
     .intro h2{color:#102b4c;margin-bottom:8px}.intro p{color:#596a7e}
     .news-placeholder{background:#fff;border-radius:10px;padding:35px 20px;text-align:center;color:#64748b;border:1px dashed #b8c9da}
     .news-placeholder strong{display:block;color:#173c65;font-size:18px;margin-bottom:7px}
+
+    /* NOTICIAS DINÁMICAS */
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .news-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 15px rgba(15,40,70,.07);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+    .news-card:hover{transform:translateY(-4px);box-shadow:0 9px 22px rgba(15,40,70,.12)}
+    .news-image{width:100%;height:205px;object-fit:cover;background:#dce7f2;display:block}
+    .news-image-placeholder{height:205px;background:linear-gradient(135deg,#0c2d55,#1684d5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:42px;font-weight:bold}
+    .news-content{padding:20px;display:flex;flex-direction:column;flex:1}
+    .news-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .news-category{background:#e5f2ff;color:#0876ce;border-radius:4px;padding:4px 8px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}
+    .news-date{font-size:11px;color:#8290a1}
+    .news-card h3{font-size:18px;line-height:1.35;color:#102b4c;margin-bottom:10px}
+    .news-card p{font-size:13px;color:#64748b;line-height:1.6;margin-bottom:16px}
+    .news-read{margin-top:auto;color:#0876ce;font-size:13px;font-weight:bold}
+    .news-read:hover{color:#0c2d55}
+    .news-status{background:#fff;border-radius:10px;padding:30px;text-align:center;color:#64748b;border:1px dashed #b8c9da;grid-column:1/-1}
+    .news-status strong{display:block;color:#173c65;font-size:17px;margin-bottom:6px}
+    .news-featured{border-top:4px solid #1684d5}
     .sections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .section-card{background:#fff;padding:24px;border-radius:10px;box-shadow:0 4px 15px rgba(15,40,70,.05);border-top:4px solid #1684d5;transition:transform .2s,box-shadow .2s}
     .section-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(15,40,70,.1)}
@@ -75,13 +94,14 @@
     .records-block .minima-table{min-width:850px}
     footer{background:#071b38;color:#cbd8e8;padding:28px 20px;text-align:center;margin-top:55px;font-size:13px}
     footer strong{color:#fff}
+
     @media(max-width:800px){
-      .sections-grid{grid-template-columns:repeat(2,1fr)}
+      .sections-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
       .topbar{justify-content:center}
       .topbar nav{justify-content:center}
     }
     @media(max-width:520px){
-      .sections-grid{grid-template-columns:1fr}
+      .sections-grid,.news-grid{grid-template-columns:1fr}
       .sport-menu{position:relative}
       .section-heading h2{font-size:20px}
       .minima-document{padding:14px}
@@ -89,6 +109,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <header class="topbar">
@@ -125,11 +146,14 @@
     <section id="actualidad">
       <div class="section-heading">
         <h2>Actualidad</h2>
-        <span>NATACIÓN ESPAÑOLA</span>
+        <span>ÚLTIMAS NOTICIAS · NATACIÓN</span>
       </div>
-      <div class="news-placeholder">
-        <strong>Noticias de natación</strong>
-        Próximamente encontrarás aquí las últimas noticias, entrevistas, crónicas y reportajes.
+
+      <div id="news-grid" class="news-grid">
+        <div class="news-status">
+          <strong>Cargando noticias de natación...</strong>
+          Estamos consultando las últimas publicaciones.
+        </div>
       </div>
     </section>
 
@@ -203,7 +227,7 @@
         <p><strong>Periodo de acreditación:</strong> 5 de enero de 2026 al 14 de febrero de 2027.</p>
         <p><strong>Categorías Junior:</strong> nacidos en 2009, 2010 y 2011.</p>
         <p><strong>Organismo:</strong> Real Federación Española de Natación (RFEN).</p>
-        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf" target="_blank" rel="noopener">Consultar normativa completa Absoluto OPEN y Junior →</a>
+        <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf" target="_blank" rel="noopener">Consultar normativa completa Absoluto OPEN y Junior →</a>
       </div>
 
       <div class="minima-documents">
@@ -212,32 +236,32 @@
           <span class="document-label">ABSOLUTO OPEN · MÍNIMAS A · P50</span>
           <h3>Marcas de clasificación en piscina de 50 metros</h3>
           <p>Tablas masculinas y femeninas para categoría absoluta y Sub20 y menores que no pertenezcan a Junior. Incluye las pruebas individuales y los relevos.</p>
-          <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=4" target="_blank" rel="noopener">Abrir mínimas A · Piscina de 50 m →</a>
-          <iframe class="minima-pdf" src="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=4" title="Mínimas A Absoluto OPEN P50" loading="lazy"></iframe>
+          <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=4" target="_blank" rel="noopener">Abrir mínimas A · Piscina de 50 m →</a>
+          <iframe class="minima-pdf" src="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=4" title="Mínimas A Absoluto OPEN P50" loading="lazy"></iframe>
         </article>
 
         <article class="minima-document">
           <span class="document-label">ABSOLUTO OPEN · MÍNIMAS B · P25</span>
           <h3>Marcas alternativas en piscina de 25 metros</h3>
           <p>Tablas masculinas y femeninas para categoría absoluta y Sub20 y menores que no pertenezcan a Junior. Incluye las pruebas individuales y los relevos.</p>
-          <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=5" target="_blank" rel="noopener">Abrir mínimas B · Piscina de 25 m →</a>
-          <iframe class="minima-pdf" src="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=5" title="Mínimas B Absoluto OPEN P25" loading="lazy"></iframe>
+          <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=5" target="_blank" rel="noopener">Abrir mínimas B · Piscina de 25 m →</a>
+          <iframe class="minima-pdf" src="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=5" title="Mínimas B Absoluto OPEN P25" loading="lazy"></iframe>
         </article>
 
         <article class="minima-document">
           <span class="document-label">JUNIOR · MÍNIMAS A · P50</span>
           <h3>Campeonato de España Junior · Piscina de 50 metros</h3>
-          <p>Tablas diferenciadas por sexo y año de nacimiento: 2009 (18 años), 2010 (17 años) y 2011 (16 años).</p>
-          <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=6" target="_blank" rel="noopener">Abrir mínimas A Junior · P50 →</a>
-          <iframe class="minima-pdf" src="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=6" title="Mínimas A Junior P50" loading="lazy"></iframe>
+          <p>Tablas diferenciadas por sexo y año de nacimiento: 2009, 2010 y 2011.</p>
+          <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=6" target="_blank" rel="noopener">Abrir mínimas A Junior · P50 →</a>
+          <iframe class="minima-pdf" src="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=6" title="Mínimas A Junior P50" loading="lazy"></iframe>
         </article>
 
         <article class="minima-document">
           <span class="document-label">JUNIOR · MÍNIMAS B · P25</span>
           <h3>Marcas alternativas en piscina de 25 metros</h3>
-          <p>Tablas masculinas y femeninas para los años 2009, 2010 y 2011, con las marcas acreditadas en piscina de 25 metros.</p>
-          <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=7" target="_blank" rel="noopener">Abrir mínimas B Junior · P25 →</a>
-          <iframe class="minima-pdf" src="https://cdn.rfen.es/sectionFiles/1793875256_1723.pdf#page=7" title="Mínimas B Junior P25" loading="lazy"></iframe>
+          <p>Tablas masculinas y femeninas para los años 2009, 2010 y 2011.</p>
+          <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=7" target="_blank" rel="noopener">Abrir mínimas B Junior · P25 →</a>
+          <iframe class="minima-pdf" src="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf#page=7" title="Mínimas B Junior P25" loading="lazy"></iframe>
         </article>
 
       </div>
@@ -248,7 +272,7 @@
         <p><strong>Fechas:</strong> 12 al 14 de marzo de 2027</p>
         <p><strong>Sede:</strong> Cádiz · Complejo Deportivo Ciudad de Cádiz</p>
         <p><strong>Piscina del campeonato:</strong> 50 metros</p>
-        <p><strong>Categorías:</strong> nacidos en 2012 (15 años) y 2013 (14 años).</p>
+        <p><strong>Categorías:</strong> nacidos en 2012 y 2013.</p>
         <p><strong>Periodo de acreditación:</strong> 12 de enero de 2026 al 21 de febrero de 2027.</p>
         <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1794312221_8153.pdf" target="_blank" rel="noopener">Consultar normativa completa Infantil →</a>
       </div>
@@ -258,7 +282,7 @@
         <article class="minima-document">
           <span class="document-label">INFANTIL · MÍNIMAS A · P50</span>
           <h3>Marcas de clasificación en piscina de 50 metros</h3>
-          <p>Tablas masculinas y femeninas, diferenciadas por año de nacimiento: 2012 (15 años) y 2013 (14 años).</p>
+          <p>Tablas masculinas y femeninas, diferenciadas por año de nacimiento: 2012 y 2013.</p>
           <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1794312221_8153.pdf#page=3" target="_blank" rel="noopener">Abrir mínimas A Infantil · P50 →</a>
           <iframe class="minima-pdf" src="https://intranet.rfen.es/upload/sectionFiles/1794312221_8153.pdf#page=3" title="Mínimas A Infantil P50" loading="lazy"></iframe>
         </article>
@@ -266,7 +290,7 @@
         <article class="minima-document">
           <span class="document-label">INFANTIL · MÍNIMAS B · P25</span>
           <h3>Marcas alternativas en piscina de 25 metros</h3>
-          <p>Tablas masculinas y femeninas, diferenciadas por año de nacimiento: 2012 (15 años) y 2013 (14 años).</p>
+          <p>Tablas masculinas y femeninas, diferenciadas por año de nacimiento: 2012 y 2013.</p>
           <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1794312221_8153.pdf#page=4" target="_blank" rel="noopener">Abrir mínimas B Infantil · P25 →</a>
           <iframe class="minima-pdf" src="https://intranet.rfen.es/upload/sectionFiles/1794312221_8153.pdf#page=4" title="Mínimas B Infantil P25" loading="lazy"></iframe>
         </article>
@@ -310,9 +334,7 @@
           <summary>Récords masculinos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr><th>Prueba</th><th>Nadador</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Nadador</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr></thead>
               <tbody>
                 <tr><td>50 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td>21.93</td><td>Sabadell</td><td>12/03/2026</td></tr>
                 <tr><td>100 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td>47.26</td><td>París</td><td>11/08/2026</td></tr>
@@ -340,9 +362,7 @@
           <summary>Récords femeninos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr><th>Prueba</th><th>Nadadora</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Nadadora</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr></thead>
               <tbody>
                 <tr><td>50 libre</td><td>Lidón Muñoz del Campo</td><td>C.N. Sant Andreu</td><td>24.79</td><td>Terrassa</td><td>26/07/2024</td></tr>
                 <tr><td>100 libre</td><td>María Daza García</td><td>Real Canoe N.C.</td><td>53.97</td><td>París</td><td>10/08/2026</td></tr>
@@ -377,9 +397,7 @@
           <summary>Récords masculinos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr><th>Prueba</th><th>Nadador</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Nadador</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
               <tbody>
                 <tr><td>50 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td><strong>20.51</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
                 <tr><td>100 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td><strong>45.70</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
@@ -408,9 +426,7 @@
           <summary>Récords femeninos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr><th>Prueba</th><th>Nadadora</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Nadadora</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
               <tbody>
                 <tr><td>50 libre</td><td>Irene Ciércoles Galve</td><td>C.N. Sant Andreu</td><td><strong>24.11</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
                 <tr><td>100 libre</td><td>María Daza García</td><td>Real Canoe N.C.</td><td>52.17</td><td>Sabadell</td><td>20/12/2025</td></tr>
@@ -439,9 +455,7 @@
           <summary>Récords absolutos de relevos masculinos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
               <tbody>
                 <tr><td>4×50 libre</td><td>Selección Española</td><td>1:23.94</td><td>Lublin (POL)</td><td>02/12/2025</td></tr>
                 <tr><td>4×100 libre</td><td>Selección Española</td><td>3:05.57</td><td>Budapest (HUN)</td><td>10/12/2024</td></tr>
@@ -457,9 +471,7 @@
           <summary>Récords absolutos de relevos femeninos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
               <tbody>
                 <tr><td>4×50 libre</td><td>Real Canoe N.C.</td><td>1:38.50</td><td>Sabadell</td><td>20/12/2025</td></tr>
                 <tr><td>4×100 libre</td><td>Selección Española</td><td><strong>3:30.74</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
@@ -475,9 +487,7 @@
           <summary>Récords absolutos de relevos mixtos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr></thead>
               <tbody>
                 <tr><td>4×50 libre</td><td>Selección Española</td><td>1:30.52</td><td>Lublin (POL)</td><td>04/12/2025</td></tr>
                 <tr><td>4×50 estilos</td><td>Selección Española</td><td>1:39.11</td><td>Budapest (HUN)</td><td>11/12/2024</td></tr>
@@ -535,9 +545,137 @@
   </main>
 
   <footer>
-    <strong>D Deportes Dani</strong><br>
+    <strong>DDEPORTES DANI</strong><br>
     Seguimiento Diario · Toda la actualidad del deporte español
   </footer>
+
+  <!-- SUPABASE Y NOTICIAS DE NATACIÓN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const newsGrid = document.getElementById("news-grid");
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    }
+
+    function formatNewsDate(value) {
+      if (!value) return "";
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) return "";
+
+      return date.toLocaleDateString("es-ES", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function getNewsLink(news) {
+      if (news.noticia_url) {
+        return news.noticia_url;
+      }
+
+      if (news.slug) {
+        return "../noticia.html?slug=" + encodeURIComponent(news.slug);
+      }
+
+      return "../noticia.html?id=" + encodeURIComponent(news.id);
+    }
+
+    function renderNews(newsList) {
+      if (!newsList || newsList.length === 0) {
+        newsGrid.innerHTML = `
+          <div class="news-status">
+            <strong>Próximamente, noticias de natación</strong>
+            Cuando publiques una noticia de natación desde el panel de redacción, aparecerá automáticamente en este apartado.
+          </div>
+        `;
+        return;
+      }
+
+      newsGrid.innerHTML = newsList.map(function(news) {
+        const title = news.titular || news.titulo || "Noticia de natación";
+        const summary = news.resumen || news.subtitulo || "";
+        const image = news.imagen_url || "";
+        const category = news.deporte || news.categoria || "Natación";
+        const date = formatNewsDate(news.fecha_publicacion);
+        const link = getNewsLink(news);
+        const featuredClass = news.destacada ? " news-featured" : "";
+
+        const imageHTML = image
+          ? `<img class="news-image" src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+             <div class="news-image-placeholder" style="display:none;">N</div>`
+          : `<div class="news-image-placeholder">N</div>`;
+
+        return `
+          <article class="news-card${featuredClass}">
+            ${imageHTML}
+            <div class="news-content">
+              <div class="news-meta">
+                <span class="news-category">${escapeHTML(category)}</span>
+                <span class="news-date">${escapeHTML(date)}</span>
+              </div>
+              <h3>${escapeHTML(title)}</h3>
+              ${summary ? `<p>${escapeHTML(summary)}</p>` : ""}
+              <a class="news-read" href="${escapeHTML(link)}">Leer noticia →</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadSwimmingNews() {
+      try {
+        const now = new Date().toISOString();
+
+        const { data, error } = await supabaseClient
+          .from("noticias")
+          .select("id, titular, resumen, imagen_url, noticia_url, categoria, fecha_publicacion, titulo, subtitulo, slug, deporte, estado, destacada:destacado")
+          .eq("estado", "publicado")
+          .ilike("deporte", "natación")
+          .not("fecha_publicacion", "is", null)
+          .lte("fecha_publicacion", now)
+          .order("fecha_publicacion", { ascending: false })
+          .limit(9);
+
+        if (error) {
+          throw error;
+        }
+
+        renderNews(data);
+
+      } catch (error) {
+        console.error("Error cargando noticias de natación:", error);
+
+        newsGrid.innerHTML = `
+          <div class="news-status">
+            <strong>No se han podido cargar las noticias</strong>
+            Ha ocurrido un problema al conectar con el servicio de noticias. Inténtalo de nuevo más tarde.
+          </div>
+        `;
+      }
+    }
+
+    loadSwimmingNews();
+  </script>
 
 </body>
 </html>
