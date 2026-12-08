@@ -8,6 +8,7 @@
 <title>Redacción | DDeportes Dani</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
 <style>
 :root {
@@ -135,68 +136,7 @@ textarea {
   min-height:230px;
   resize:vertical;
 }
-.editor-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px;
-  background: #eaf1f8;
-  border: 1px solid #d5deea;
-  border-bottom: 0;
-  border-radius: 5px 5px 0 0;
-}
 
-.editor-toolbar button {
-  background: white;
-  color: #071b38;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  padding: 7px 11px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-.editor-toolbar button:hover {
-  background: #dcecff;
-}
-
-.rich-editor {
-  width: 100%;
-  min-height: 300px;
-  padding: 15px;
-  background: white;
-  border: 1px solid #d5deea;
-  border-radius: 0 0 5px 5px;
-  outline: none;
-  color: var(--text);
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.rich-editor:focus {
-  border-color: #3986cb;
-}
-
-.rich-editor:empty::before {
-  content: attr(data-placeholder);
-  color: #94a3b8;
-}
-
-.rich-editor h2,
-.rich-editor h3 {
-  margin: 15px 0 8px;
-}
-
-.rich-editor p {
-  margin-bottom: 12px;
-}
-
-.rich-editor ul,
-.rich-editor ol {
-  padding-left: 25px;
-  margin-bottom: 15px;
-}
-  
 input[type="file"] {
   padding:12px;
 }
@@ -294,6 +234,87 @@ input[type="checkbox"] {
   gap:12px;
   flex-wrap:wrap;
   margin-bottom:22px;
+}
+
+/* EDITOR DE TEXTO */
+
+.editor-toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:10px;
+  background:#eaf1f8;
+  border:1px solid #d5deea;
+  border-bottom:0;
+  border-radius:5px 5px 0 0;
+}
+
+.editor-toolbar button {
+  background:white;
+  color:#071b38;
+  border:1px solid #cbd5e1;
+  border-radius:4px;
+  padding:7px 11px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.editor-toolbar button:hover {
+  background:#dcecff;
+}
+
+.editor-toolbar button:focus-visible {
+  outline:2px solid #3986cb;
+  outline-offset:2px;
+}
+
+.rich-editor {
+  width:100%;
+  min-height:300px;
+  padding:15px;
+  background:white;
+  border:1px solid #d5deea;
+  border-radius:0 0 5px 5px;
+  outline:none;
+  color:var(--text);
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.rich-editor:focus {
+  border-color:#3986cb;
+}
+
+.rich-editor:empty::before {
+  content:attr(data-placeholder);
+  color:#94a3b8;
+  pointer-events:none;
+}
+
+.rich-editor h2,
+.rich-editor h3 {
+  margin:15px 0 8px;
+}
+
+.rich-editor p {
+  margin-bottom:12px;
+}
+
+.rich-editor ul,
+.rich-editor ol {
+  padding-left:25px;
+  margin-bottom:15px;
+}
+
+.rich-editor a {
+  color:#164878;
+  text-decoration:underline;
+}
+
+.editor-help {
+  font-size:11px;
+  margin-top:7px;
 }
 
 .image-preview {
@@ -420,9 +441,14 @@ footer {
   .card {
     padding:18px;
   }
+
+  .editor-toolbar button {
+    padding:8px 10px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -568,25 +594,62 @@ footer {
       </div>
 
       <div class="field">
-  <label>Contenido completo *</label>
+        <label>Contenido completo *</label>
 
-  <div class="editor-toolbar">
-    <button type="button" data-command="bold"><b>B</b></button>
-    <button type="button" data-command="italic"><i>I</i></button>
-    <button type="button" data-command="underline"><u>U</u></button>
-    <button type="button" data-command="formatBlock" data-value="h2">H2</button>
-    <button type="button" data-command="formatBlock" data-value="h3">H3</button>
-    <button type="button" data-command="insertUnorderedList">• Lista</button>
-    <button type="button" data-command="insertOrderedList">1. Lista</button>
-    <button type="button" id="link-button">🔗 Enlace</button>
-    <button type="button" data-command="removeFormat">Limpiar formato</button>
-  </div>
+        <div class="editor-toolbar" role="toolbar" aria-label="Formato del texto">
 
-  <div id="contenido"
-       class="rich-editor"
-       contenteditable="true"
-       data-placeholder="Redacta aquí tu noticia, crónica, entrevista o análisis..."></div>
-</div>
+          <button type="button" data-command="bold" title="Negrita">
+            <b>B</b>
+          </button>
+
+          <button type="button" data-command="italic" title="Cursiva">
+            <i>I</i>
+          </button>
+
+          <button type="button" data-command="underline" title="Subrayado">
+            <u>U</u>
+          </button>
+
+          <button type="button" data-command="formatBlock"
+            data-value="h2" title="Título H2">
+            H2
+          </button>
+
+          <button type="button" data-command="formatBlock"
+            data-value="h3" title="Título H3">
+            H3
+          </button>
+
+          <button type="button" data-command="insertUnorderedList">
+            • Lista
+          </button>
+
+          <button type="button" data-command="insertOrderedList">
+            1. Lista
+          </button>
+
+          <button type="button" id="link-button">
+            🔗 Enlace
+          </button>
+
+          <button type="button" data-command="removeFormat">
+            Limpiar formato
+          </button>
+
+        </div>
+
+        <div id="contenido"
+          class="rich-editor"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Contenido completo de la noticia"
+          data-placeholder="Redacta aquí tu noticia, crónica, entrevista o análisis..."></div>
+
+        <p class="editor-help">
+          Selecciona una parte del texto y utiliza los botones para darle formato.
+        </p>
+      </div>
 
       <div class="field">
         <label for="imagen">Fotografía principal</label>
@@ -700,9 +763,48 @@ document.getElementById("news-form");
 const logoutButton =
 document.getElementById("logout");
 
+const contenidoEditor =
+document.getElementById("contenido");
+
 let allNews = [];
 let currentImageUrl = "";
 let busy = false;
+
+// ==========================================
+// CONFIGURACIÓN DE HTML PERMITIDO
+// ==========================================
+
+const SANITIZE_CONFIG = {
+  ALLOWED_TAGS: [
+    "p",
+    "br",
+    "strong",
+    "b",
+    "em",
+    "i",
+    "u",
+    "h2",
+    "h3",
+    "ul",
+    "ol",
+    "li",
+    "a",
+    "blockquote"
+  ],
+  ALLOWED_ATTR: [
+    "href",
+    "target",
+    "rel"
+  ],
+  ALLOW_DATA_ATTR: false
+};
+
+function sanitizeContent(html) {
+  return DOMPurify.sanitize(
+    String(html || ""),
+    SANITIZE_CONFIG
+  );
+}
 
 // ==========================================
 // MENSAJES
@@ -863,7 +965,6 @@ logoutButton.addEventListener("click",async function() {
 
 });
 
-
 // ==========================================
 // GENERAR SLUG
 // ==========================================
@@ -880,6 +981,76 @@ function makeSlug(text) {
     + "-" + Date.now();
 
 }
+
+// ==========================================
+// EDITOR DE TEXTO ENRIQUECIDO
+// ==========================================
+
+document.querySelectorAll(
+  ".editor-toolbar [data-command]"
+).forEach(button => {
+
+  button.addEventListener("mousedown",function(e) {
+    e.preventDefault();
+  });
+
+  button.addEventListener("click",function() {
+
+    contenidoEditor.focus();
+
+    const command = this.dataset.command;
+    const value = this.dataset.value || null;
+
+    document.execCommand(command,false,value);
+
+  });
+
+});
+
+// INSERTAR ENLACES
+
+document.getElementById("link-button")
+.addEventListener("mousedown",function(e) {
+  e.preventDefault();
+});
+
+document.getElementById("link-button")
+.addEventListener("click",function() {
+
+  contenidoEditor.focus();
+
+  const url = prompt(
+    "Introduce la dirección del enlace (https://...):"
+  );
+
+  if (!url) return;
+
+  try {
+
+    const parsed = new URL(url);
+
+    if (
+      parsed.protocol !== "https:" &&
+      parsed.protocol !== "http:"
+    ) {
+      throw new Error("Dirección no válida");
+    }
+
+    document.execCommand(
+      "createLink",
+      false,
+      parsed.href
+    );
+
+  } catch(error) {
+
+    alert(
+      "Introduce una dirección web válida que comience por https://"
+    );
+
+  }
+
+});
 
 // ==========================================
 // SUBIR FOTOGRAFÍA A SUPABASE
@@ -981,6 +1152,8 @@ function resetForm() {
 
   document.getElementById("news-id").value = "";
 
+  contenidoEditor.innerHTML = "";
+
   document.getElementById("form-title").textContent =
     "Nueva noticia";
 
@@ -1072,7 +1245,10 @@ newsForm.addEventListener("submit",async function(e) {
       document.getElementById("categoria").value;
 
     const contenido =
-      document.getElementById("contenido").value.trim();
+      sanitizeContent(contenidoEditor.innerHTML).trim();
+
+    const textoContenido =
+      contenidoEditor.innerText.trim();
 
     const estado =
       document.getElementById("estado").value;
@@ -1083,7 +1259,7 @@ newsForm.addEventListener("submit",async function(e) {
     const fechaInput =
       document.getElementById("fecha").value;
 
-    if (!titulo || !contenido || !deporte) {
+    if (!titulo || !textoContenido || !deporte) {
       throw new Error(
         "Completa el titular, el deporte y el contenido."
       );
@@ -1099,10 +1275,10 @@ newsForm.addEventListener("submit",async function(e) {
     }
 
     const fechaPublicacion = fechaInput
-  ? new Date(fechaInput).toISOString()
-  : estado === "publicado"
-    ? new Date().toISOString()
-    : null;
+      ? new Date(fechaInput).toISOString()
+      : estado === "publicado"
+        ? new Date().toISOString()
+        : null;
 
     const noticia = {
 
@@ -1175,10 +1351,6 @@ newsForm.addEventListener("submit",async function(e) {
   }
 
 });
-
-// ==========================================
-// CARGA INICIAL
-// ==========================================
 
 // ==========================================
 // CARGAR NOTICIAS DESDE SUPABASE
@@ -1361,7 +1533,9 @@ document.getElementById("filter")
 // ==========================================
 // EDITAR NOTICIA
 // ==========================================
+
 function toLocalDateTimeInput(value) {
+
   if (!value) return "";
 
   const date = new Date(value);
@@ -1370,9 +1544,10 @@ function toLocalDateTimeInput(value) {
 
   return new Date(
     date.getTime() - date.getTimezoneOffset() * 60000
-  ).toISOString().slice(0, 16);
+  ).toISOString().slice(0,16);
+
 }
-  
+
 async function editNews(id) {
 
   try {
@@ -1404,8 +1579,8 @@ async function editNews(id) {
     document.getElementById("subtitulo").value =
       noticia.subtitulo || "";
 
-    document.getElementById("contenido").value =
-      noticia.contenido || "";
+    contenidoEditor.innerHTML =
+      sanitizeContent(noticia.contenido || "");
 
     document.getElementById("deporte").value =
       noticia.deporte || "";
@@ -1420,7 +1595,7 @@ async function editNews(id) {
       noticia.destacado === true;
 
     document.getElementById("fecha").value =
-  toLocalDateTimeInput(noticia.fecha_publicacion);
+      toLocalDateTimeInput(noticia.fecha_publicacion);
 
     currentImageUrl =
       noticia.imagen_url || "";
@@ -1495,4 +1670,3 @@ checkSession();
 
 </body>
 </html>
-
