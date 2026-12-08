@@ -32,7 +32,15 @@ class PruebasExtractorResultadosTFRRS(unittest.TestCase):
             <tr><td>(F)</td></tr>
         </table>
         """
+    def test_calcular_temporada(self):
+        self.assertEqual(calcular_temporada("2026-10-30"), "2026-27")
+        self.assertEqual(calcular_temporada("2026-04-03"), "2025-26")
+        self.assertEqual(calcular_temporada("2025-04-04"), "2024-25")
 
+    def test_extraer_ronda(self):
+        self.assertEqual(extraer_ronda("1st (F)"), "F")
+        self.assertEqual(extraer_ronda("6th (P)"), "P")
+        self.assertIsNone(extraer_ronda("42nd"))
         soup = BeautifulSoup(html, "html.parser")
 
         resultados = extraer_filas_tabla(
