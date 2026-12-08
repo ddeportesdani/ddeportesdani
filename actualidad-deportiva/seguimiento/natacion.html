@@ -1161,7 +1161,8 @@
 .ilike("deporte", "Natación")
 .order("fecha_publicacion", { ascending: false })
 .limit(9);
-
+console.log("NOTICIAS NATACIÓN:", data);
+console.log("ERROR NOTICIAS:", error);
         if (error) {
           throw error;
         }
