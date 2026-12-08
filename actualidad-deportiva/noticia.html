@@ -105,7 +105,8 @@ h1 {
   line-height: 1.8;
 }
 
-.content p {
+.content p,
+.content div {
   margin-bottom: 18px;
 }
 
@@ -265,6 +266,7 @@ function sanitizeContent(value) {
   return DOMPurify.sanitize(String(value ?? ""), {
     ALLOWED_TAGS: [
       "p",
+      "div",
       "br",
       "strong",
       "b",
@@ -293,7 +295,7 @@ function renderContent(value) {
   const contenidoOriginal = String(value ?? "");
 
   const tieneFormatoHTML =
-    /<\/?(p|br|strong|b|em|i|u|h2|h3|ul|ol|li|a|blockquote)\b[^>]*>/i
+    /<\/?(p|div|br|strong|b|em|i|u|h2|h3|ul|ol|li|a|blockquote)\b[^>]*>/i
       .test(contenidoOriginal);
 
   if (tieneFormatoHTML) {
