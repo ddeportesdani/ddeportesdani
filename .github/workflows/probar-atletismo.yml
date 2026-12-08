@@ -33,6 +33,12 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/inspeccionar_tfrrs.py
 
+      - name: Cruzar rosters TFRRS con deportistas
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/cruzar_rosters_tfrrs.py
+
       - name: Simular registro de fuentes
         run: python -m automatizacion.registrar_fuentes
 
@@ -42,8 +48,4 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python -m automatizacion.comprobar_wagner
 
-        - name: Cruzar rosters TFRRS con deportistas
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python automatizacion/cruzar_rosters_tfrrs.py
+       
