@@ -135,7 +135,68 @@ textarea {
   min-height:230px;
   resize:vertical;
 }
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px;
+  background: #eaf1f8;
+  border: 1px solid #d5deea;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+}
 
+.editor-toolbar button {
+  background: white;
+  color: #071b38;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 7px 11px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.editor-toolbar button:hover {
+  background: #dcecff;
+}
+
+.rich-editor {
+  width: 100%;
+  min-height: 300px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #d5deea;
+  border-radius: 0 0 5px 5px;
+  outline: none;
+  color: var(--text);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.rich-editor:focus {
+  border-color: #3986cb;
+}
+
+.rich-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+}
+
+.rich-editor h2,
+.rich-editor h3 {
+  margin: 15px 0 8px;
+}
+
+.rich-editor p {
+  margin-bottom: 12px;
+}
+
+.rich-editor ul,
+.rich-editor ol {
+  padding-left: 25px;
+  margin-bottom: 15px;
+}
+  
 input[type="file"] {
   padding:12px;
 }
