@@ -2,11 +2,12 @@
 """
 Cruza los deportistas de Supabase con los rosters de TFRRS.
 
-Solo lectura:
 - No modifica Supabase.
-- No guarda estadísticas.
-- No modifica perfiles.
-- Guarda las coincidencias en un JSON para el siguiente proceso.
+- Mantiene las coincidencias exactas para el descargador.
+- Busca también coincidencias exactas en otros equipos TFRRS.
+- Detecta posibles variantes de nombres.
+- No incorpora coincidencias dudosas automáticamente.
+- Guarda candidatos pendientes en otro JSON.
 """
 
 import json
@@ -14,10 +15,14 @@ import re
 import time
 import unicodedata
 from pathlib import Path
+from difflib import SequenceMatcher
 
 from conectores.supabase import obtener_deportistas
 from conectores.tfrrs import descargar_pagina_tfrrs
 from inspeccionar_tfrrs import EQUIVALENCIAS, obtener_equipos
+
+
+CARPETA = Path(__file__).resolve().parent
 
 
 def normalizar_nombre(nombre):
@@ -27,15 +32,66 @@ def normalizar_nombre(nombre):
     )
     texto = texto.lower()
     texto = re.sub(r"[^a-z0-9\s]", " ", texto)
+
+    # Eliminar espacios repetidos.
     return " ".join(texto.split())
 
 
 def clave_nombre(nombre):
     """
-    Compara los nombres sin depender del orden de las palabras.
-    Ejemplo: Angel Galan = Galan, Angel.
+    Ignora el orden de las palabras.
+    Ejemplo: Angel Galan = Galan Angel.
     """
     return tuple(sorted(normalizar_nombre(nombre).split()))
+
+
+def similitud_nombres(nombre_a, nombre_b):
+    """
+    Calcula similitud entre nombres normalizados.
+    """
+    a = " ".join(clave_nombre(nombre_a))
+    b = " ".join(clave_nombre(nombre_b))
+
+    if not a or not b:
+        return 0
+
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def nombres_equivalentes(nombre_a, nombre_b):
+    """
+    Coincidencia exacta o por palabras completas.
+    """
+    a = clave_nombre(nombre_a)
+    b = clave_nombre(nombre_b)
+
+    if not a or not b:
+        return False
+
+    if a == b:
+        return True
+
+    # Admite que uno de los nombres omita un segundo nombre,
+    # pero exige al menos dos palabras coincidentes.
+    comunes = set(a) & set(b)
+
+    if len(comunes) >= 2:
+        proporcion = len(comunes) / max(len(set(a)), len(set(b)))
+
+        if proporcion >= 0.80:
+            return True
+
+    return False
+
+
+def construir_nombre(deportista):
+    return " ".join(
+        parte for parte in (
+            deportista.get("nombre"),
+            deportista.get("apellido"),
+        )
+        if parte
+    ).strip()
 
 
 def extraer_deportistas_roster(url):
@@ -67,46 +123,38 @@ def extraer_deportistas_roster(url):
     return list(encontrados.values())
 
 
-def guardar_coincidencias(coincidencias):
-    """
-    Guarda las coincidencias en JSON.
-    Elimina duplicados por ID de Supabase y URL TFRRS.
-    """
-    archivo_salida = (
-        Path(__file__).resolve().parent
-        / "coincidencias_tfrrs.json"
-    )
+def guardar_json(nombre, datos):
+    archivo = CARPETA / nombre
 
-    unicos = {}
-
-    for resultados in coincidencias.values():
-        for resultado in resultados:
-            clave = (
-                resultado["id"],
-                resultado["url_perfil"],
-            )
-            unicos[clave] = resultado
-
-    datos = list(unicos.values())
-
-    with open(archivo_salida, "w", encoding="utf-8") as archivo:
+    with open(archivo, "w", encoding="utf-8") as salida:
         json.dump(
             datos,
-            archivo,
+            salida,
             ensure_ascii=False,
             indent=2,
         )
 
-    print(f"\nArchivo generado: {archivo_salida}")
-    print(f"Registros guardados: {len(datos)}")
-    print(
-        "Perfiles TFRRS únicos: "
-        f"{len({r['url_perfil'] for r in datos})}"
+    print(f"Archivo generado: {archivo}")
+    return archivo
+
+
+def nombre_equipo_equivalente(universidad, equipo):
+    esperado = EQUIVALENCIAS.get(universidad)
+
+    if not esperado:
+        return False
+
+    return (
+        normalizar_nombre(esperado)
+        == normalizar_nombre(equipo)
     )
 
 
 def main():
+    print("Consultando deportistas de atletismo en Supabase...")
     deportistas = obtener_deportistas(deporte="atletismo")
+
+    print("Consultando directorios TFRRS...")
     equipos = obtener_equipos()
 
     universidades = sorted({
@@ -115,154 +163,344 @@ def main():
         if d.get("universidad")
     })
 
-    # Índice de atletas de Supabase.
+    # Índice de deportistas.
     indice = {}
 
     for deportista in deportistas:
-        nombre = " ".join(
-            parte for parte in (
-                deportista.get("nombre"),
-                deportista.get("apellido"),
-            ) if parte
-        ).strip()
+        nombre = construir_nombre(deportista)
+
+        if not nombre:
+            continue
 
         clave = clave_nombre(nombre)
 
-        if clave:
-            indice.setdefault(clave, []).append({
-                "id": deportista["id"],
-                "nombre": nombre,
-                "universidad": deportista.get("universidad"),
-            })
+        indice.setdefault(clave, []).append({
+            "id": deportista["id"],
+            "nombre": nombre,
+            "universidad": deportista.get("universidad"),
+        })
 
-    coincidencias = {}
-    perfiles_consultados = set()
-    rosters_consultados = 0
-    errores = []
+    # Índice de equipos por universidad.
+    equipos_por_universidad = {}
 
     for universidad in universidades:
-        nombre_tfrrs = EQUIVALENCIAS.get(universidad)
+        equivalencia = EQUIVALENCIAS.get(universidad)
 
-        if not nombre_tfrrs:
+        if not equivalencia:
             continue
 
-        equipos_universidad = [
+        equipos_por_universidad[universidad] = [
             equipo for equipo in equipos
             if normalizar_nombre(equipo["nombre"])
-            == normalizar_nombre(nombre_tfrrs)
+            == normalizar_nombre(equivalencia)
         ]
 
-        for equipo in equipos_universidad:
-            url = equipo["url"]
+    coincidencias = {}
+    candidatos = []
 
-            if url in perfiles_consultados:
-                continue
+    rosters_consultados = set()
+    atletas_encontrados = set()
+    errores = []
 
-            perfiles_consultados.add(url)
-            rosters_consultados += 1
+    def registrar_coincidencia(deportista, atleta, equipo):
+        registro = {
+            **deportista,
+            "nombre_tfrrs": atleta["nombre"],
+            "url_perfil": atleta["url"],
+            "equipo_tfrrs": equipo["nombre"],
+            "division": equipo["division"],
+        }
 
-            try:
-                atletas_roster = extraer_deportistas_roster(url)
+        coincidencias.setdefault(
+            deportista["id"], []
+        ).append(registro)
 
-                for atleta in atletas_roster:
-                    clave = clave_nombre(atleta["nombre"])
+        atletas_encontrados.add(deportista["id"])
 
-                    if clave not in indice:
+    def consultar_roster(equipo, universidad_origen=None):
+        url = equipo["url"]
+
+        if url in rosters_consultados:
+            return
+
+        rosters_consultados.add(url)
+
+        try:
+            atletas_roster = extraer_deportistas_roster(url)
+
+            for atleta in atletas_roster:
+                nombre_tfrrs = atleta["nombre"]
+                clave = clave_nombre(nombre_tfrrs)
+
+                # Primera pasada: coincidencia exacta.
+                if clave in indice:
+                    for deportista in indice[clave]:
+                        universidad = deportista["universidad"]
+
+                        if nombre_equipo_equivalente(
+                            universidad,
+                            equipo["nombre"],
+                        ):
+                            registrar_coincidencia(
+                                deportista,
+                                atleta,
+                                equipo,
+                            )
+                        else:
+                            candidatos.append({
+                                **deportista,
+                                "nombre_tfrrs": nombre_tfrrs,
+                                "url_perfil": atleta["url"],
+                                "equipo_tfrrs": equipo["nombre"],
+                                "division": equipo["division"],
+                                "motivo": "Nombre exacto, universidad diferente",
+                                "similitud": 1.0,
+                            })
+
+                    continue
+
+                # Segunda pasada: posibles variantes de nombre.
+                for deportista in deportistas:
+                    nombre_supabase = construir_nombre(deportista)
+
+                    if not nombre_supabase:
                         continue
 
-                    for deportista in indice[clave]:
-                        registro = {
-                            **deportista,
-                            "nombre_tfrrs": atleta["nombre"],
+                    universidad = deportista.get("universidad")
+
+                    # Solo buscar variantes dentro del equipo esperado.
+                    if not nombre_equipo_equivalente(
+                        universidad,
+                        equipo["nombre"],
+                    ):
+                        continue
+
+                    puntuacion = similitud_nombres(
+                        nombre_supabase,
+                        nombre_tfrrs,
+                    )
+
+                    if puntuacion >= 0.82:
+                        candidatos.append({
+                            "id": deportista["id"],
+                            "nombre": nombre_supabase,
+                            "universidad": universidad,
+                            "nombre_tfrrs": nombre_tfrrs,
                             "url_perfil": atleta["url"],
                             "equipo_tfrrs": equipo["nombre"],
                             "division": equipo["division"],
-                        }
+                            "motivo": "Posible variante de nombre",
+                            "similitud": round(puntuacion, 3),
+                        })
 
-                        coincidencias.setdefault(
-                            deportista["id"], []
-                        ).append(registro)
+            return
 
-                time.sleep(0.25)
+        except Exception as error:
+            errores.append({
+                "equipo": equipo["nombre"],
+                "url": url,
+                "error": str(error),
+            })
 
-            except Exception as error:
-                errores.append({
-                    "universidad": universidad,
-                    "url": url,
-                    "error": str(error),
-                })
+    # =====================================================
+    # FASE 1: ROSTERS DE LAS UNIVERSIDADES CONOCIDAS
+    # =====================================================
 
-    # Guardar las coincidencias para el siguiente proceso.
-    guardar_coincidencias(coincidencias)
+    print("\n========== FASE 1: ROSTERS UNIVERSITARIOS ==========")
 
-    print("\n========== RESULTADO DEL CRUCE ==========")
-    print(f"ATLETAS EN SUPABASE: {len(deportistas)}")
-    print(f"UNIVERSIDADES: {len(universidades)}")
-    print(f"ROSTERS CONSULTADOS: {rosters_consultados}")
-    print(
-        "PERFILES TFRRS ENCONTRADOS: "
-        f"{sum(1 for _ in coincidencias)}"
+    equipos_prioritarios = []
+
+    for universidad in universidades:
+        equipos_prioritarios.extend(
+            equipos_por_universidad.get(universidad, [])
+        )
+
+    # Eliminar equipos repetidos.
+    equipos_prioritarios = list({
+        equipo["url"]: equipo
+        for equipo in equipos_prioritarios
+    }.values())
+
+    for numero, equipo in enumerate(equipos_prioritarios, 1):
+        if numero % 20 == 0 or numero == 1:
+            print(
+                f"Consultando roster {numero}/"
+                f"{len(equipos_prioritarios)}: "
+                f"{equipo['nombre']}"
+            )
+
+        consultar_roster(equipo)
+        time.sleep(0.15)
+
+    # =====================================================
+    # FASE 2: BÚSQUEDA GLOBAL DE LOS QUE SIGUEN SIN PERFIL
+    # =====================================================
+
+    pendientes = [
+        d for d in deportistas
+        if d["id"] not in atletas_encontrados
+    ]
+
+    print("\n========== FASE 2: BÚSQUEDA GLOBAL ==========")
+    print(f"Deportistas pendientes: {len(pendientes)}")
+    print(f"Equipos TFRRS disponibles: {len(equipos)}")
+
+    # Solo se buscan coincidencias exactas en otros equipos.
+    # No se asocian automáticamente a otra universidad.
+    nombres_pendientes = {}
+
+    for deportista in pendientes:
+        clave = clave_nombre(construir_nombre(deportista))
+
+        if clave:
+            nombres_pendientes.setdefault(
+                clave, []
+            ).append(deportista)
+
+    equipos_globales = [
+        equipo for equipo in equipos
+        if equipo["url"] not in rosters_consultados
+    ]
+
+    for numero, equipo in enumerate(equipos_globales, 1):
+        if numero % 50 == 0 or numero == 1:
+            print(
+                f"Búsqueda global {numero}/"
+                f"{len(equipos_globales)}: "
+                f"{equipo['nombre']}"
+            )
+
+        try:
+            atletas_roster = extraer_deportistas_roster(
+                equipo["url"]
+            )
+
+            rosters_consultados.add(equipo["url"])
+
+            for atleta in atletas_roster:
+                clave = clave_nombre(atleta["nombre"])
+
+                if clave not in nombres_pendientes:
+                    continue
+
+                for deportista in nombres_pendientes[clave]:
+                    candidatos.append({
+                        "id": deportista["id"],
+                        "nombre": construir_nombre(deportista),
+                        "universidad": deportista.get("universidad"),
+                        "nombre_tfrrs": atleta["nombre"],
+                        "url_perfil": atleta["url"],
+                        "equipo_tfrrs": equipo["nombre"],
+                        "division": equipo["division"],
+                        "motivo": "Coincidencia exacta en otro equipo TFRRS",
+                        "similitud": 1.0,
+                    })
+
+            time.sleep(0.10)
+
+        except Exception as error:
+            errores.append({
+                "equipo": equipo["nombre"],
+                "url": equipo["url"],
+                "error": str(error),
+            })
+
+    # =====================================================
+    # GUARDAR RESULTADOS
+    # =====================================================
+
+    registros = {}
+
+    for resultados in coincidencias.values():
+        for resultado in resultados:
+            clave = (
+                resultado["id"],
+                resultado["url_perfil"],
+            )
+            registros[clave] = resultado
+
+    datos_coincidencias = list(registros.values())
+
+    guardar_json(
+        "coincidencias_tfrrs.json",
+        datos_coincidencias,
     )
 
-    atletas_unicos = 0
-    atletas_repetidos = 0
+    # Eliminar candidatos duplicados.
+    candidatos_unicos = {}
 
-    print("\n========== COINCIDENCIAS ==========")
+    for candidato in candidatos:
+        clave = (
+            candidato["id"],
+            candidato["url_perfil"],
+        )
 
-    for deportista_id, resultados in sorted(coincidencias.items()):
-        urls = {r["url_perfil"] for r in resultados}
+        anterior = candidatos_unicos.get(clave)
 
-        if len(urls) == 1:
-            atletas_unicos += 1
-        else:
-            atletas_repetidos += 1
+        if (
+            anterior is None
+            or candidato["similitud"] > anterior["similitud"]
+        ):
+            candidatos_unicos[clave] = candidato
 
-        for resultado in resultados:
-            print(
-                f"\nID {resultado['id']} | "
-                f"{resultado['universidad']}"
-            )
-            print(
-                f"  Supabase: {resultado['nombre']} | "
-                f"TFRRS: {resultado['nombre_tfrrs']}"
-            )
-            print(
-                f"  {resultado['division']} | "
-                f"{resultado['url_perfil']}"
-            )
+    datos_candidatos = sorted(
+        candidatos_unicos.values(),
+        key=lambda x: (
+            -x["similitud"],
+            x["universidad"] or "",
+            x["nombre"],
+        ),
+    )
+
+    guardar_json(
+        "candidatos_revision_tfrrs.json",
+        datos_candidatos,
+    )
+
+    # =====================================================
+    # RESUMEN
+    # =====================================================
 
     encontrados = set(coincidencias)
 
-    print("\n========== ATLETAS SIN COINCIDENCIA ==========")
+    perfiles_unicos = {
+        registro["url_perfil"]
+        for registro in datos_coincidencias
+    }
 
-    for deportista in deportistas:
-        if deportista["id"] not in encontrados:
-            print(
-                f"ID {deportista['id']} | "
-                f"{deportista.get('universidad')} | "
-                f"{deportista.get('nombre')} "
-                f"{deportista.get('apellido')}"
-            )
-
-    print("\n========== RESUMEN ==========")
-    print(f"ATLETAS CON COINCIDENCIA: {atletas_unicos}")
+    print("\n========== RESUMEN FINAL ==========")
+    print(f"ATLETAS EN SUPABASE: {len(deportistas)}")
+    print(f"UNIVERSIDADES: {len(universidades)}")
+    print(f"EQUIPOS TFRRS CONSULTADOS: {len(rosters_consultados)}")
+    print(f"PERFILES TFRRS ASOCIADOS: {len(perfiles_unicos)}")
+    print(f"ATLETAS CON COINCIDENCIA: {len(encontrados)}")
     print(
-        "ATLETAS CON VARIAS COINCIDENCIAS: "
-        f"{atletas_repetidos}"
-    )
-    print(
-        "ATLETAS SIN COINCIDENCIA: "
+        "ATLETAS SIN COINCIDENCIA CONFIRMADA: "
         f"{len(deportistas) - len(encontrados)}"
     )
+    print(f"CANDIDATOS PARA REVISAR: {len(datos_candidatos)}")
     print(f"ROSTERS CON ERROR: {len(errores)}")
+
+    print("\n========== CANDIDATOS MÁS PROMETEDORES ==========")
+
+    for candidato in datos_candidatos[:30]:
+        print(
+            f"ID {candidato['id']} | "
+            f"{candidato['nombre']} -> "
+            f"{candidato['nombre_tfrrs']} | "
+            f"{candidato['universidad']} | "
+            f"{candidato['equipo_tfrrs']} | "
+            f"{candidato['similitud']}"
+        )
 
     if errores:
         print("\n========== ERRORES ==========")
 
         for error in errores:
             print(
-                f"{error['universidad']} | "
-                f"{error['url']} | {error['error']}"
+                f"{error['equipo']} | "
+                f"{error['url']} | "
+                f"{error['error']}"
             )
 
     print("\nProceso terminado. No se ha escrito nada en Supabase.")
