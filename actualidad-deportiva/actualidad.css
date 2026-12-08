@@ -661,3 +661,21 @@ th {
   color: var(--muted);
   font-size: 13px;
 }
+
+
+.news-card .coming-soon {
+  display: inline-block !important;
+  margin-top: 15px !important;
+  padding: 9px 15px !important;
+  background: #f4c542 !important;
+  color: #101c2a !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+  border-radius: 4px !important;
+  text-transform: uppercase !important;
+}
+
+.news-card .news-content {
+  padding: 20px !important;
+}
