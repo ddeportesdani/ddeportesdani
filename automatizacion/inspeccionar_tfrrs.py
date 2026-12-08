@@ -21,7 +21,7 @@ DIRECTORIOS = {
 }
 
 
-# Equivalencias confirmadas por los resultados del directorio.
+# Equivalencias entre universidades de Supabase y equipos TFRRS.
 EQUIVALENCIAS = {
     "Albany Great Danes": "UAlbany",
     "Anderson Trojans": "Anderson (S.C.)",
@@ -119,16 +119,22 @@ EQUIVALENCIAS = {
 }
 
 
-# Equivalencias añadidas tras revisar las universidades pendientes.
+# Equivalencias añadidas tras revisar universidades pendientes.
 EQUIVALENCIAS.update({
     "Emporia State Hornets & Lady Hornets": "Emporia St.",
     "FAU Owls": "Florida Atlantic",
     "Louisiana Ragin' Cajuns": "Louisiana",
     "Maryville Saints": "Maryville (Mo.)",
     "Regis Rangers": "Regis (Colo.)",
-    "Southeast Missouri State Redhawks": "Southeast Missouri",
     "St. Joseph's Bears": "St. Joseph's (Bklyn)",
     "Westminster Griffins": "Westminster (Utah)",
+
+    # Últimas cinco universidades pendientes
+    "Cal State Northridge Matadors": "Cal St. Northridge",
+    "Lesley University": "Lesley",
+    "Southeast Missouri State Redhawks": "SE Missouri",
+    "University of Mississippi": "Mississippi",
+    "Virginia Cavaliers": "Virginia",
 })
 
 
@@ -147,6 +153,7 @@ def obtener_equipos():
 
     for division, url in DIRECTORIOS.items():
         print(f"Consultando directorio {division}...", flush=True)
+
         pagina = descargar_pagina_tfrrs(url)
 
         for enlace in pagina["soup"].select('a[href*="/teams/tf/"]'):
@@ -166,6 +173,7 @@ def obtener_equipos():
             })
 
     unicos = {}
+
     for equipo in equipos:
         unicos[equipo["url"]] = equipo
 
@@ -178,8 +186,11 @@ def buscar_equipo(nombre, equipos):
 
     for equipo in equipos:
         nombre_equipo = normalizar(equipo["nombre"])
+
         puntuacion = SequenceMatcher(
-            None, objetivo, nombre_equipo
+            None,
+            objetivo,
+            nombre_equipo
         ).ratio()
 
         if objetivo == nombre_equipo:
@@ -188,6 +199,7 @@ def buscar_equipo(nombre, equipos):
         candidatos.append((puntuacion, equipo))
 
     candidatos.sort(key=lambda x: x[0], reverse=True)
+
     return candidatos[:5]
 
 
@@ -219,7 +231,8 @@ def main():
             continue
 
         coincidencias = [
-            equipo for equipo in equipos
+            equipo
+            for equipo in equipos
             if normalizar(equipo["nombre"]) == normalizar(nombre_tfrrs)
         ]
 
@@ -257,13 +270,16 @@ def main():
         if mostrados == 0:
             print("  Sin candidatos suficientemente similares")
 
+    confirmadas = len(universidades) - len(pendientes)
+
     print("\n========== RESUMEN ==========")
-    print(
-        f"UNIVERSIDADES CONFIRMADAS: "
-        f"{len(universidades) - len(pendientes)}"
-    )
+    print(f"UNIVERSIDADES CONFIRMADAS: {confirmadas}")
     print(f"UNIVERSIDADES PENDIENTES: {len(pendientes)}")
-    print("\nProceso terminado. No se ha escrito nada en Supabase.")
+
+    print(
+        "\nProceso terminado. "
+        "No se ha escrito nada en Supabase."
+    )
 
 
 if __name__ == "__main__":
