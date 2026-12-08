@@ -115,7 +115,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             for celda in celdas
         ]
 
-        if not valores:
+            if not valores:
             continue
 
         texto_fila = " ".join(valores)
@@ -124,7 +124,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
         if fecha_detectada:
             fecha = fecha_detectada
             competicion = re.sub(
-                r"\b[A-Za-z]{3}\s+\d{1,2},?\s+\d{4}\b",
+                r"\b[A-Za-z]{3}\s+\d{1,2}(?:\s*-\s*\d{1,2})?,?\s+\d{4}\b",
                 "",
                 texto_fila
             ).strip(" -|")
