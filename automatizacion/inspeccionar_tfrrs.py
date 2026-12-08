@@ -1,13 +1,19 @@
 
 """
-Comprueba los rosters TFRRS contra los 188 atletas de Supabase.
-Solo lectura: no guarda ni modifica datos.
+Inspección y validación de rosters TFRRS contra Supabase.
+
+- Consulta los 188 deportistas de atletismo.
+- Busca equipos en los directorios DI, DII y DIII.
+- Compara los nombres con los rosters.
+- Reutiliza los rosters descargados mediante una caché.
+- Evita duplicar coincidencias.
+- No escribe ni modifica datos en Supabase.
 """
 
+import re
+import unicodedata
 from difflib import SequenceMatcher
 from urllib.parse import urljoin
-
-from bs4 import BeautifulSoup
 
 from conectores.supabase import obtener_deportistas
 from conectores.tfrrs import descargar_pagina_tfrrs
@@ -19,7 +25,6 @@ DIRECTORIOS = {
     "DIII": "https://www.tfrrs.org/leagues/51.html",
 }
 
-# Página de Albany que ya comprobamos que contiene su roster.
 ALBANY_URL = (
     "https://www.tfrrs.org/teams/"
     "NY_college_f_Albany.html?path=wtrack"
@@ -27,38 +32,43 @@ ALBANY_URL = (
 
 
 def normalizar(texto):
-    import unicodedata
-    import re
-
-    texto = unicodedata.normalize("NFKD", str(texto or ""))
-    texto = "".join(
-        c for c in texto if not unicodedata.combining(c)
+    texto = unicodedata.normalize(
+        "NFKD",
+        str(texto or ""),
     )
+
+    texto = "".join(
+        caracter
+        for caracter in texto
+        if not unicodedata.combining(caracter)
+    )
+
     texto = texto.lower()
     texto = re.sub(r"[^a-z0-9,\s]", " ", texto)
+
     return " ".join(texto.split())
 
 
+def preparar_nombre(nombre):
+    texto = normalizar(nombre)
+
+    if "," in texto:
+        apellido, nombre_propio = texto.split(",", 1)
+        texto = nombre_propio + " " + apellido
+
+    return " ".join(sorted(texto.split()))
+
+
 def nombre_equivalente(nombre_a, nombre_b):
-    a = normalizar(nombre_a)
-    b = normalizar(nombre_b)
+    a = preparar_nombre(nombre_a)
+    b = preparar_nombre(nombre_b)
 
-    # TFRRS suele presentar "Apellido, Nombre".
-    if "," in a:
-        partes = a.split(",", 1)
-        a = partes[1] + " " + partes[0]
+    if not a or not b:
+        return False
 
-    if "," in b:
-        partes = b.split(",", 1)
-        b = partes[1] + " " + partes[0]
-
-    palabras_a = sorted(a.split())
-    palabras_b = sorted(b.split())
-
-    if palabras_a == palabras_b:
+    if a == b:
         return True
 
-    # Solo aceptamos similitudes prácticamente exactas.
     return SequenceMatcher(None, a, b).ratio() >= 0.94
 
 
@@ -80,7 +90,7 @@ def obtener_equipos():
         for enlace in pagina["soup"].find_all("a", href=True):
             href = enlace["href"]
 
-            if "/teams/" not in href:
+            if "/teams/tf/" not in href:
                 continue
 
             nombre = enlace.get_text(" ", strip=True)
@@ -113,14 +123,18 @@ def extraer_roster(url):
         nombre = enlace.get_text(" ", strip=True)
 
         if nombre:
-            atletas[urljoin(url, href)] = nombre
+            url_perfil = urljoin(url, href)
+            atletas[url_perfil] = nombre
 
     return atletas
 
 
 def main():
-    deportistas = obtener_deportistas(deporte="atletismo")
-    equipos = obtener_equipos()
+    print("Consultando deportistas de Supabase...")
+
+    deportistas = obtener_deportistas(
+        deporte="atletismo"
+    )
 
     universidades = {}
 
@@ -132,22 +146,38 @@ def main():
         if not universidad:
             continue
 
-        universidades.setdefault(universidad, []).append({
+        nombre = " ".join(
+            parte
+            for parte in (
+                deportista.get("nombre"),
+                deportista.get("apellido"),
+            )
+            if parte
+        ).strip()
+
+        if not nombre:
+            continue
+
+        universidades.setdefault(
+            universidad,
+            [],
+        ).append({
             "id": deportista["id"],
-            "nombre": " ".join(
-                p for p in (
-                    deportista.get("nombre"),
-                    deportista.get("apellido"),
-                ) if p
-            ).strip(),
+            "nombre": nombre,
         })
 
-    resultados = []
+    equipos = obtener_equipos()
+
+    # Cada URL se descarga una sola vez.
     rosters_cache = {}
-    urls_revisadas = set()
     urls_fallidas = []
 
-    for universidad, atletas in sorted(universidades.items()):
+    # Una coincidencia por deportista y perfil TFRRS.
+    resultados = {}
+
+    for universidad, atletas in sorted(
+        universidades.items()
+    ):
         candidatos = []
 
         for url, equipo in equipos.items():
@@ -155,103 +185,150 @@ def main():
                 universidad,
                 equipo["nombre"],
             )
-            candidatos.append((score, url, equipo))
 
-        candidatos.sort(reverse=True)
+            candidatos.append((
+                score,
+                url,
+                equipo,
+            ))
 
-        # Revisamos los cinco candidatos más cercanos.
+        candidatos.sort(
+            key=lambda elemento: elemento[0],
+            reverse=True,
+        )
+
         seleccionados = candidatos[:5]
 
-        # Añadimos la página de Albany ya verificada.
+        # Añadimos el roster conocido de Albany.
         if universidad == "Albany Great Danes":
             seleccionados.append((
                 1.0,
                 ALBANY_URL,
-                {"nombre": "Albany", "division": "DI"},
+                {
+                    "nombre": "Albany",
+                    "division": "DI",
+                },
             ))
 
-        
         for _, url, equipo in seleccionados:
+
             if url not in rosters_cache:
                 try:
                     rosters_cache[url] = extraer_roster(url)
-                    urls_revisadas.add(url)
                 except Exception as error:
-                    urls_fallidas.append((url, str(error)))
-                    continue
+                    urls_fallidas.append((
+                        url,
+                        str(error),
+                    ))
+                    rosters_cache[url] = None
 
             roster = rosters_cache[url]
 
+            if not roster:
+                continue
+
             for atleta in atletas:
                 for url_perfil, nombre_tfrrs in roster.items():
-                    if nombre_equivalente(
+
+                    if not nombre_equivalente(
                         atleta["nombre"],
                         nombre_tfrrs,
                     ):
-                        resultados.append({
-                            "universidad": universidad,
-                            "deportista_id": atleta["id"],
-                            "nombre_supabase": atleta["nombre"],
-                            "nombre_tfrrs": nombre_tfrrs,
-                            "equipo_tfrrs": equipo["nombre"],
-                            "division": equipo["division"],
-                            "url_equipo": url,
-                            "url_perfil": url_perfil,
-                        })
+                        continue
 
-                        resultados.append({
-                            "universidad": universidad,
-                            "deportista_id": atleta["id"],
-                            "nombre_supabase": atleta["nombre"],
-                            "nombre_tfrrs": nombre_tfrrs,
-                            "equipo_tfrrs": equipo["nombre"],
-                            "division": equipo["division"],
-                            "url_equipo": url,
-                            "url_perfil": url_perfil,
-                        })
+                    clave = (
+                        atleta["id"],
+                        url_perfil,
+                    )
+
+                    resultados[clave] = {
+                        "universidad": universidad,
+                        "deportista_id": atleta["id"],
+                        "nombre_supabase": atleta["nombre"],
+                        "nombre_tfrrs": nombre_tfrrs,
+                        "equipo_tfrrs": equipo["nombre"],
+                        "division": equipo["division"],
+                        "url_equipo": url,
+                        "url_perfil": url_perfil,
+                    }
+
+    # Resultados sin duplicar la misma pareja atleta/perfil.
+    coincidencias = list(resultados.values())
+
+    ids_encontrados = {
+        resultado["deportista_id"]
+        for resultado in coincidencias
+    }
+
+    # Total de registros de Supabase con coincidencia.
+    total_atletas_unicos = len(ids_encontrados)
+
+    # Puede haber más de un perfil/equipo asociado a un atleta.
+    coincidencias_repetidas = (
+        len(coincidencias) - total_atletas_unicos
+    )
 
     print("\n========== RESULTADO DEL CRUCE ==========")
-    print("ATLETAS EN SUPABASE:", len(deportistas))
-    print("UNIVERSIDADES:", len(universidades))
-    print("ROSTERS CONSULTADOS:", len(urls_revisadas))
-    print("COINCIDENCIAS:", len(resultados))
 
-        ids_encontrados = set(
-        r["deportista_id"] for r in resultados
+    print(
+        "ATLETAS EN SUPABASE:",
+        len(deportistas),
+    )
+
+    print(
+        "UNIVERSIDADES:",
+        len(universidades),
+    )
+
+    print(
+        "ROSTERS CONSULTADOS:",
+        len(rosters_cache),
+    )
+
+    print(
+        "COINCIDENCIAS TOTALES:",
+        len(coincidencias),
     )
 
     print(
         "ATLETAS CON COINCIDENCIA ÚNICOS:",
-        len(ids_encontrados),
+        total_atletas_unicos,
     )
 
     print(
         "COINCIDENCIAS REPETIDAS:",
-        len(resultados) - len(ids_encontrados),
+        coincidencias_repetidas,
     )
 
     print(
         "ATLETAS SIN COINCIDENCIA:",
-        len(deportistas) - len(ids_encontrados),
+        len(deportistas) - total_atletas_unicos,
     )
 
     print("\n--- COINCIDENCIAS ---")
 
-    for r in resultados:
+    for resultado in coincidencias:
         print(
-            f"ID {r['deportista_id']} | "
-            f"{r['universidad']} | "
-            f"{r['nombre_supabase']} = "
-            f"{r['nombre_tfrrs']}"
+            f"ID {resultado['deportista_id']} | "
+            f"{resultado['universidad']} | "
+            f"{resultado['nombre_supabase']} = "
+            f"{resultado['nombre_tfrrs']}"
         )
-        print("EQUIPO:", r["equipo_tfrrs"], r["division"])
-        print("ROSTER:", r["url_equipo"])
-        print("PERFIL:", r["url_perfil"])
+
+        print(
+            "EQUIPO:",
+            resultado["equipo_tfrrs"],
+            resultado["division"],
+        )
+
+        print("ROSTER:", resultado["url_equipo"])
+        print("PERFIL:", resultado["url_perfil"])
 
     print("\n--- UNIVERSIDADES SIN COINCIDENCIAS ---")
 
     universidades_encontradas = {
-        r["universidad"] for r in resultados
+        resultado["universidad"]
+        for resultado in coincidencias
     }
 
     for universidad in sorted(universidades):
@@ -259,6 +336,7 @@ def main():
             print(universidad)
 
     print("\n--- ERRORES DE DESCARGA ---")
+
     print("TOTAL:", len(urls_fallidas))
 
     for url, error in urls_fallidas:
