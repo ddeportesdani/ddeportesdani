@@ -4,30 +4,41 @@ name: Pruebas completas DDeportes Dani
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
 
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Preparar Python
+      - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Instalar dependencias
-        run: python -m pip install -r automatizacion/requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r automatizacion/requirements.txt
 
-      - name: Ejecutar todas las pruebas
-        run: python -m unittest discover -s automatizacion -p "probar_*.py" -v
+      - name: Ejecutar pruebas automáticas
+        run: |
+          python -m unittest discover -s automatizacion -p "probar_*.py" -v
 
-      - name: Inspeccionar perfiles TFRRS
+      - name: Registrar fuentes deportivas
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -m automatizacion.registrar_fuentes
+
+      - name: Comprobar conexión con Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -m automatizacion.comprobar_wagner
+
+      - name: Inspeccionar equipos TFRRS
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -42,13 +53,5 @@ jobs:
       - name: Descargar resultados TFRRS (simulación)
         run: python automatizacion/descargar_resultados_tfrrs.py
 
-      - name: Simular registro de fuentes
-        run: python -m automatizacion.registrar_fuentes
-
-      - name: Comprobar fuentes en Supabase y direcciones oficiales
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python -m automatizacion.comprobar_wagner
-
-       
+      - name: Validar resultados TFRRS
+        run: python automatizacion/validar_resultados_tfrrs.py
