@@ -51,7 +51,30 @@ def convertir_puesto(texto):
     )
 
     return int(coincidencia.group(1)) if coincidencia else None
+def calcular_temporada(fecha):
+    """Calcula la temporada NCAA a partir de la fecha."""
 
+    anio = int(fecha[:4])
+    mes = int(fecha[5:7])
+
+    if mes >= 8:
+        return f"{anio}-{str(anio + 1)[-2:]}"
+
+    return f"{anio - 1}-{str(anio)[-2:]}"
+
+
+def extraer_ronda(texto):
+    """Extrae la ronda de un resultado TFRRS."""
+
+    if not texto:
+        return None
+
+    coincidencia = re.search(
+        r"\((P|F|SF|Q)\)",
+        texto.upper()
+    )
+
+    return coincidencia.group(1) if coincidencia else None
 
 def identificar_modalidad(competicion, prueba):
     texto = f"{competicion or ''} {prueba or ''}".lower()
