@@ -216,8 +216,10 @@ def main():
     print("ROSTERS CONSULTADOS:", len(urls_revisadas))
     print("COINCIDENCIAS:", len(resultados))
 
-    ids_encontrados = {
+        ids_encontrados = set(
         r["deportista_id"] for r in resultados
+    )
+
     print(
         "ATLETAS CON COINCIDENCIA ÚNICOS:",
         len(ids_encontrados),
@@ -226,8 +228,7 @@ def main():
     print(
         "COINCIDENCIAS REPETIDAS:",
         len(resultados) - len(ids_encontrados),
-    )    
-    }
+    )
 
     print(
         "ATLETAS SIN COINCIDENCIA:",
