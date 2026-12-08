@@ -61,29 +61,52 @@ function createElement(tag, className, content) {
    CLASIFICADOS
 ========================================== */
 
+
 async function loadClassifieds() {
   const tbody = $("athletes");
 
   if (!tbody) return;
 
   try {
-    const { data: classifications, error: classificationError } =
-      await supabaseClient
-        .from("clasificados")
-        .select("*")
-        .order("id", { ascending: true });
+    console.log("INICIANDO CARGA DE CLASIFICADOS...");
+
+    // PRUEBA 1: tabla clasificados
+    const {
+      data: classifications,
+      error: classificationError
+    } = await supabaseClient
+      .from("clasificados")
+      .select("*")
+      .order("id", { ascending: true });
+
+    console.log(
+      "PRUEBA CLASIFICADOS:",
+      classificationError || classifications
+    );
 
     if (classificationError) throw classificationError;
 
-    const { data: athletes, error: athleteError } =
-      await supabaseClient
-        .from("deportistas_actualidad")
-        .select("*");
+    // PRUEBA 2: tabla deportistas_actualidad
+    const {
+      data: athletes,
+      error: athleteError
+    } = await supabaseClient
+      .from("deportistas_actualidad")
+      .select("*");
+
+    console.log(
+      "PRUEBA DEPORTISTAS:",
+      athleteError || athletes
+    );
 
     if (athleteError) throw athleteError;
 
+    // Relacionar clasificaciones con deportistas
     const athleteMap = new Map(
-      athletes.map(athlete => [String(athlete.id), athlete])
+      athletes.map(athlete => [
+        String(athlete.id),
+        athlete
+      ])
     );
 
     classifiedData = classifications.map(item => ({
@@ -91,18 +114,15 @@ async function loadClassifieds() {
       athlete: athleteMap.get(String(item.deportista_id)) || null
     }));
 
-    console.log("CLASIFICADOS:", classifications);
-    console.log("DEPORTISTAS:", athletes);
-
     console.log("RESULTADO DE LA UNIÓN:", classifiedData);
-console.log("TOTAL CLASIFICACIONES:", classifications.length);
-console.log("TOTAL DEPORTISTAS:", athletes.length);
-     
+    console.log("TOTAL CLASIFICACIONES:", classifications.length);
+    console.log("TOTAL DEPORTISTAS:", athletes.length);
+
     populateSportFilter();
     renderClassifieds();
 
   } catch (error) {
-    console.error("Error cargando clasificados:", error);
+    console.error("ERROR CARGANDO CLASIFICADOS:", error);
 
     tbody.replaceChildren();
 
@@ -116,6 +136,7 @@ console.log("TOTAL DEPORTISTAS:", athletes.length);
     tbody.appendChild(row);
   }
 }
+
 
 function renderClassifieds() {
   const tbody = $("athletes");
