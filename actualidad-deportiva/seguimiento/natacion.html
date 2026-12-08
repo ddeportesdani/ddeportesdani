@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -56,9 +57,15 @@
     .best-marks-block{margin-top:30px}
     .best-marks-block h3{color:#102b4c;font-size:21px;margin-bottom:12px}
     .best-marks-note{font-size:12px;color:#64748b;margin:15px 0}
+    .mmn-viewer{background:#fff;padding:22px;border-radius:10px;box-shadow:0 4px 15px rgba(15,40,70,.05);margin-bottom:30px}
+    .mmn-viewer h3{color:#102b4c;font-size:21px;margin-bottom:8px}
+    .mmn-viewer p{color:#64748b;font-size:14px;margin-bottom:15px}
+    .mmn-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+    .mmn-pdf{display:block;width:100%;height:850px;border:1px solid #dce5ef;border-radius:7px;background:#f2f5f9}
+    .mmn-date{display:inline-block;color:#0876ce;font-size:12px;font-weight:bold;margin-bottom:10px}
     footer{background:#071b38;color:#cbd8e8;padding:28px 20px;text-align:center;margin-top:55px;font-size:13px}footer strong{color:#fff}
     @media(max-width:800px){.sections-grid{grid-template-columns:repeat(2,1fr)}.topbar{justify-content:center}.topbar nav{justify-content:center}}
-    @media(max-width:520px){.sections-grid{grid-template-columns:1fr}.sport-menu{position:relative}.section-heading h2{font-size:20px}}
+    @media(max-width:520px){.sections-grid{grid-template-columns:1fr}.sport-menu{position:relative}.section-heading h2{font-size:20px}.mmn-viewer{padding:14px}.mmn-pdf{height:600px}}
   </style>
 </head>
 <body>
@@ -346,7 +353,6 @@
       </div>
     </section>
 
-    <!-- NUEVA SECCIÓN: MEJORES MARCAS NACIONALES -->
     <section id="mejores-marcas" class="best-marks-section">
       <div class="section-heading">
         <h2>Mejores marcas nacionales</h2>
@@ -354,85 +360,38 @@
       </div>
 
       <div class="best-marks-box">
-        <h3>¿Qué son las mejores marcas nacionales?</h3>
-        <p>Las mejores marcas nacionales (MMN) recogen los mejores registros conseguidos por nadadores españoles en las distintas categorías de edad. Se presentan diferenciadas de los récords absolutos de España, que cuentan con su propio apartado.</p>
-        <p style="margin-top:10px">Las tablas oficiales de la RFEN distinguen las marcas por categoría de edad y por piscina. En este apartado se irán incorporando las actualizaciones de piscina corta y piscina larga.</p>
-      </div>
-
-      <div class="best-marks-block">
-        <h3>MMN individuales · Mundial de piscina corta de Pekín 2026</h3>
-        <p class="records-intro">Los dos nadadores españoles que destacaron con nuevas mejores marcas nacionales individuales durante el campeonato fueron Luca Hoek e Irene Ciércoles.</p>
-
-        <div class="table-responsive">
-          <table class="minima-table">
-            <thead>
-              <tr>
-                <th>Nadador/a</th>
-                <th>Prueba</th>
-                <th>Marca</th>
-                <th>Competición</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Luca Hoek</td>
-                <td>50 m libre</td>
-                <td><strong>20.51</strong></td>
-                <td>Mundial de Pekín 2026</td>
-              </tr>
-              <tr>
-                <td>Luca Hoek</td>
-                <td>100 m libre</td>
-                <td><strong>45.70</strong></td>
-                <td>Mundial de Pekín 2026</td>
-              </tr>
-              <tr>
-                <td>Luca Hoek</td>
-                <td>200 m libre*</td>
-                <td><strong>1:41.09</strong></td>
-                <td>Mundial de Pekín 2026</td>
-              </tr>
-              <tr>
-                <td>Irene Ciércoles</td>
-                <td>50 m libre</td>
-                <td><strong>24.11</strong></td>
-                <td>Mundial de Pekín 2026</td>
-              </tr>
-              <tr>
-                <td>Irene Ciércoles</td>
-                <td>50 m espalda</td>
-                <td><strong>26.02</strong></td>
-                <td>Mundial de Pekín 2026</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="best-marks-note">* La marca de 1:41.09 de Luca Hoek corresponde al parcial de 200 m libre realizado en el relevo 4×200 m libre. Se señala expresamente para diferenciarla de una prueba individual.</p>
+        <h3>Las mejores marcas de la natación española</h3>
+        <p>Consulta las mejores marcas nacionales de natación recogidas por la Real Federación Española de Natación (RFEN). Los documentos incluyen los récords nacionales y las mejores marcas correspondientes a las categorías de 14, 15, 16, 17 y 18 años.</p>
+        <p style="margin-top:10px">Las tablas están organizadas por piscina, prueba y categoría masculina o femenina. Se muestran los documentos oficiales completos para conservar todos los datos publicados por la RFEN.</p>
       </div>
 
       <div class="best-marks-block">
         <h3>Mejores marcas nacionales · Piscina de 25 metros</h3>
-        <p class="records-intro">Consulta las tablas oficiales de la RFEN, organizadas por prueba y categoría de edad.</p>
-        <div class="minima-category">
-          <h4>Masculino</h4>
-          <p>Tabla oficial de récords nacionales y mejores marcas por edad: 14, 15, 16, 17 y 18 años.</p>
+        <div class="mmn-viewer">
+          <span class="mmn-date">DOCUMENTO RFEN · 30 DE NOVIEMBRE DE 2026</span>
+          <h3>MMN en piscina corta (P25)</h3>
+          <p>Consulta las tablas masculinas y femeninas, con los récords nacionales y las mejores marcas de 14 a 18 años.</p>
+          <div class="mmn-actions">
+            <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1796040885_8894.pdf" target="_blank" rel="noopener">Abrir documento completo P25 →</a>
+          </div>
+          <iframe class="mmn-pdf" src="https://cdn.rfen.es/sectionFiles/1796040885_8894.pdf" title="Mejores marcas nacionales de natación en piscina de 25 metros"></iframe>
         </div>
-        <div class="minima-category">
-          <h4>Femenino</h4>
-          <p>Tabla oficial de récords nacionales y mejores marcas por edad: 14, 15, 16, 17 y 18 años.</p>
-        </div>
-        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1792567827_6009.pdf" target="_blank" rel="noopener">Consultar documento oficial RFEN · MMN piscina de 25 metros →</a>
       </div>
 
       <div class="best-marks-block">
         <h3>Mejores marcas nacionales · Piscina de 50 metros</h3>
-        <p class="records-intro">Este espacio reunirá las tablas de mejores marcas nacionales de piscina larga, diferenciadas por categoría y sexo.</p>
-        <div class="news-placeholder">
-          <strong>Tablas de MMN en piscina de 50 metros</strong>
-          Próximamente se incorporarán las tablas oficiales de la RFEN.
+        <div class="mmn-viewer">
+          <span class="mmn-date">DOCUMENTO RFEN · 20 DE OCTUBRE DE 2026</span>
+          <h3>MMN en piscina larga (P50)</h3>
+          <p>Consulta las tablas masculinas y femeninas, con los récords nacionales y las mejores marcas de 14 a 18 años.</p>
+          <div class="mmn-actions">
+            <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1794909527_3999.pdf" target="_blank" rel="noopener">Abrir documento completo P50 →</a>
+          </div>
+          <iframe class="mmn-pdf" src="https://cdn.rfen.es/sectionFiles/1794909527_3999.pdf" title="Mejores marcas nacionales de natación en piscina de 50 metros"></iframe>
         </div>
       </div>
+
+      <p class="best-marks-note">Fuente: Real Federación Española de Natación (RFEN). Las fechas indicadas corresponden a la actualización de cada documento.</p>
     </section>
 
     <section id="resultados" style="margin-top:45px">
