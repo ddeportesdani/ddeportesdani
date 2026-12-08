@@ -1,0 +1,36 @@
+
+name: Descargar resultados TFRRS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r automatizacion/requirements.txt
+
+      - name: Descargar resultados
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/descargar_resultados_tfrrs.py
+
+      - name: Guardar informe
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-tfrrs
+          path: automatizacion/resultados_tfrrs_simulacion.json
+          if-no-files-found: error
