@@ -102,9 +102,11 @@ def extraer_filas_tabla(tabla, url, temporada=None):
     filas = tabla.find_all("tr")
     resultados = []
 
-    competicion = None
-    fecha = None
-    ronda_pendiente = None
+    competicion = re.sub(
+    r"\b[A-Za-z]{3}\s+\d{1,2}(?:\s*-\s*\d{1,2})?,?\s+\d{4}\b",
+    "",
+    texto_fila
+).strip(" -|")
 
     for fila in filas:
         celdas = fila.find_all(["th", "td"])
