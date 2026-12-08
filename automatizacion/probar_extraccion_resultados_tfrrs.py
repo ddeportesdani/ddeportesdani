@@ -6,6 +6,8 @@ from conectores.extraer_resultados_tfrrs import (
     extraer_filas_tabla,
     convertir_fecha,
     convertir_puesto,
+    calcular_temporada,
+    extraer_ronda,
 )
 
 
