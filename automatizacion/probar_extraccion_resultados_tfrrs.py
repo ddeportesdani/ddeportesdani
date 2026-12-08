@@ -18,7 +18,15 @@ class PruebasExtractorResultadosTFRRS(unittest.TestCase):
             convertir_fecha("Oct 30, 2026"),
             "2026-10-30"
         )
-
+    def test_convertir_fecha_intervalo(self):
+        self.assertEqual(
+            convertir_fecha("May 27-30, 2026"),
+            "2026-05-27"
+        )
+        self.assertEqual(
+            convertir_fecha("May 14-16, 2026"),
+            "2026-05-14"
+        )
     def test_convertir_puesto(self):
         self.assertEqual(convertir_puesto("42nd"), 42)
         self.assertEqual(convertir_puesto("1st"), 1)
