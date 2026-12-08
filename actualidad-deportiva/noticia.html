@@ -101,12 +101,55 @@ h1 {
 .content {
   color: #26364a;
   font-size: 17px;
-  white-space: pre-line;
   overflow-wrap: anywhere;
+  line-height: 1.8;
 }
 
 .content p {
   margin-bottom: 18px;
+}
+
+.content h2 {
+  margin: 28px 0 14px;
+  color: #071b38;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.content h3 {
+  margin: 22px 0 12px;
+  color: #164878;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.content ul,
+.content ol {
+  margin: 15px 0 20px;
+  padding-left: 28px;
+  line-height: 1.8;
+}
+
+.content li {
+  margin-bottom: 6px;
+}
+
+.content a {
+  color: #164878;
+  text-decoration: underline;
+}
+
+.content blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid #164878;
+  background: #f1f5fa;
+  color: #52657b;
+}
+
+.content strong,
+.content b {
+  color: #071b38;
 }
 
 .error {
@@ -130,6 +173,18 @@ footer {
 @media(max-width:600px) {
   .article {
     padding: 22px;
+  }
+
+  .content {
+    font-size: 16px;
+  }
+
+  .header-inner {
+    gap: 15px;
+  }
+
+  .back {
+    text-align: right;
   }
 }
 </style>
@@ -162,6 +217,7 @@ footer {
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
 <script>
 const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
@@ -185,6 +241,7 @@ function escapeHTML(value) {
 function safeURL(value) {
   try {
     const url = new URL(value);
+
     return ["https:", "http:"].includes(url.protocol)
       ? url.href
       : "";
@@ -201,6 +258,56 @@ function formatDate(value) {
     month: "long",
     year: "numeric"
   });
+}
+
+/* Sanitización del contenido enriquecido */
+function sanitizeContent(value) {
+  return DOMPurify.sanitize(String(value ?? ""), {
+    ALLOWED_TAGS: [
+      "p",
+      "br",
+      "strong",
+      "b",
+      "em",
+      "i",
+      "u",
+      "h2",
+      "h3",
+      "ul",
+      "ol",
+      "li",
+      "a",
+      "blockquote"
+    ],
+    ALLOWED_ATTR: [
+      "href",
+      "target",
+      "rel"
+    ],
+    ALLOW_DATA_ATTR: false
+  });
+}
+
+/* Compatibilidad con noticias antiguas en texto plano */
+function renderContent(value) {
+  const contenidoOriginal = String(value ?? "");
+
+  const tieneFormatoHTML =
+    /<\/?(p|br|strong|b|em|i|u|h2|h3|ul|ol|li|a|blockquote)\b[^>]*>/i
+      .test(contenidoOriginal);
+
+  if (tieneFormatoHTML) {
+    return sanitizeContent(contenidoOriginal);
+  }
+
+  const textoSeguro = escapeHTML(contenidoOriginal)
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+
+  return textoSeguro
+    .split(/\n{2,}/)
+    .map(parrafo => `<p>${parrafo.replace(/\n/g, "<br>")}</p>`)
+    .join("");
 }
 
 async function cargarNoticia() {
@@ -262,10 +369,7 @@ async function cargarNoticia() {
   const fecha = escapeHTML(formatDate(data.fecha_publicacion));
   const imagen = safeURL(data.imagen_url);
 
-  const contenido = escapeHTML(data.contenido || "")
-    .replace(/\r\n/g, "\n")
-    .replace(/\n{2,}/g, "</p><p>")
-    .replace(/\n/g, "<br>");
+  const contenido = renderContent(data.contenido);
 
   document.title = titulo + " | DDeportes Dani";
 
@@ -285,7 +389,7 @@ async function cargarNoticia() {
     ` : ""}
 
     <div class="content">
-      <p>${contenido}</p>
+      ${contenido}
     </div>
   `;
 }
