@@ -470,12 +470,7 @@ function renderAthleticsHistory(card, results) {
 
       el(stat, "span", "", details);
     });
-
-    const sourceUrl = meet.resultados.find(result =>
-      result.url_fuente &&
-      /^https:\/\/www\.tfrrs\.org\//i.test(result.url_fuente)
-    )?.url_fuente;
-
+  });
 }
 
 // ERRORES
@@ -876,8 +871,6 @@ async function loadProfile() {
           prueba,
           marca,
           puesto,
-          fuente,
-          url_fuente,
           datos_extra
         `)
         .eq("deportista_id", data.id)
