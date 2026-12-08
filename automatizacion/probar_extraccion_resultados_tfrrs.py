@@ -24,14 +24,6 @@ class PruebasExtractorResultadosTFRRS(unittest.TestCase):
         self.assertEqual(convertir_puesto("1st"), 1)
         self.assertIsNone(convertir_puesto(""))
 
-    def test_extraer_resultado_outdoor(self):
-        html = """
-        <table>
-            <tr><td>2026 BIG EAST Outdoor Track & Field Championships May 14, 2026</td></tr>
-            <tr><td>800</td><td>2:03.81</td><td>3rd</td></tr>
-            <tr><td>(F)</td></tr>
-        </table>
-        """
     def test_calcular_temporada(self):
         self.assertEqual(calcular_temporada("2026-10-30"), "2026-27")
         self.assertEqual(calcular_temporada("2026-04-03"), "2025-26")
@@ -40,7 +32,18 @@ class PruebasExtractorResultadosTFRRS(unittest.TestCase):
     def test_extraer_ronda(self):
         self.assertEqual(extraer_ronda("1st (F)"), "F")
         self.assertEqual(extraer_ronda("6th (P)"), "P")
-        self.assertEqual(extraer_ronda("42nd"), None)
+        self.assertIsNone(extraer_ronda("42nd"))
+
+    def test_extraer_resultado_outdoor(self):
+        html = """
+        <table>
+            <tr><td>2026 BIG EAST Outdoor Track & Field Championships May 14, 2026</td></tr>
+            <tr><td>800</td><td>2:03.81</td><td>3rd</td></tr>
+            <tr><td>(F)</td></tr>
+        </table>
+        """
+
+        soup = BeautifulSoup(html, "html.parser")
 
         resultados = extraer_filas_tabla(
             soup.find("table"),
