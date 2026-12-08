@@ -16,7 +16,6 @@ MESES = {
 }
 
 
-
 def convertir_fecha(texto):
     texto = re.sub(r"\s+", " ", texto.strip())
 
@@ -41,15 +40,11 @@ def convertir_puesto(texto):
     if not texto:
         return None
 
-    coincidencia = re.search(
-        r"\b(\d+)(?:st|nd|rd|th)\b",
-        texto.lower()
-    )
-
+    coincidencia = re.search(r"\b(\d+)(?:st|nd|rd|th)\b", texto.lower())
     return int(coincidencia.group(1)) if coincidencia else None
-def calcular_temporada(fecha):
-    """Calcula la temporada NCAA a partir de la fecha."""
 
+
+def calcular_temporada(fecha):
     anio = int(fecha[:4])
     mes = int(fecha[5:7])
 
@@ -60,17 +55,12 @@ def calcular_temporada(fecha):
 
 
 def extraer_ronda(texto):
-    """Extrae la ronda de un resultado TFRRS."""
-
     if not texto:
         return None
 
-    coincidencia = re.search(
-        r"\((P|F|SF|Q)\)",
-        texto.upper()
-    )
-
+    coincidencia = re.search(r"\((P|F|SF|Q)\)", texto.upper())
     return coincidencia.group(1) if coincidencia else None
+
 
 def identificar_modalidad(competicion, prueba):
     texto = f"{competicion or ''} {prueba or ''}".lower()
@@ -102,11 +92,9 @@ def extraer_filas_tabla(tabla, url, temporada=None):
     filas = tabla.find_all("tr")
     resultados = []
 
-    competicion = re.sub(
-    r"\b[A-Za-z]{3}\s+\d{1,2}(?:\s*-\s*\d{1,2})?,?\s+\d{4}\b",
-    "",
-    texto_fila
-).strip(" -|")
+    competicion = None
+    fecha = None
+    ronda_pendiente = None
 
     for fila in filas:
         celdas = fila.find_all(["th", "td"])
@@ -115,7 +103,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             for celda in celdas
         ]
 
-            if not valores:
+        if not valores:
             continue
 
         texto_fila = " ".join(valores)
@@ -137,9 +125,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
                 ronda_detectada = ronda.strip("()")
 
                 if resultados:
-                    resultados[-1]["datos_extra"]["ronda"] = (
-                        ronda_detectada
-                    )
+                    resultados[-1]["datos_extra"]["ronda"] = ronda_detectada
                 else:
                     ronda_pendiente = ronda_detectada
 
@@ -177,7 +163,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             "fuente": "TFRRS",
             "url_fuente": url,
             "datos_extra": {
-               "ronda": ronda_pendiente or extraer_ronda(puesto_texto),
+                "ronda": ronda_pendiente or extraer_ronda(puesto_texto),
                 "puesto_original": puesto_texto or None,
             },
         })
