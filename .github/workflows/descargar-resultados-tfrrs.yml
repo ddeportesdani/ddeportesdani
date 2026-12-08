@@ -1,5 +1,5 @@
 
-name: Descargar resultados TFRRS
+name: Descargar y validar resultados TFRRS
 
 on:
   workflow_dispatch:
@@ -34,9 +34,21 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/descargar_resultados_tfrrs.py
 
-      - name: Guardar informe
+      - name: Validar resultados
+        run: python automatizacion/validar_resultados_tfrrs.py
+
+      - name: Simular carga en Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/simular_carga_tfrrs.py
+
+      - name: Guardar informe de resultados
         uses: actions/upload-artifact@v4
         with:
           name: resultados-tfrrs
-          path: automatizacion/resultados_tfrrs_simulacion.json
-          if-no-files-found: error
+          path: |
+            automatizacion/resultados_tfrrs_simulacion.json
+            automatizacion/resultado_validacion_tfrrs.json
+            automatizacion/resultado_simulacion_carga.json
+          if-no-files-found: warn
