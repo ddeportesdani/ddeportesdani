@@ -1,32 +1,50 @@
 
 """
 Extractor de resultados de perfiles TFRRS.
+
 Agrupa resultados por competición, elimina duplicados
-y permite seleccionar las cinco competiciones más recientes.
+y selecciona las cinco competiciones más recientes.
+
 No escribe en Supabase.
 """
 
 import re
 import unicodedata
+
 from bs4 import BeautifulSoup
 
 
 MESES = {
-    "jan": 1, "feb": 2, "mar": 3, "apr": 4,
-    "may": 5, "jun": 6, "jul": 7, "aug": 8,
-    "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+    "jan": 1,
+    "feb": 2,
+    "mar": 3,
+    "apr": 4,
+    "may": 5,
+    "jun": 6,
+    "jul": 7,
+    "aug": 8,
+    "sep": 9,
+    "oct": 10,
+    "nov": 11,
+    "dec": 12,
 }
 
 
 def convertir_fecha(texto):
     texto = re.sub(r"\s+", " ", texto.strip())
-    patron = r"([A-Za-z]{3})\s+(\d{1,2})(?:\s*-\s*\d{1,2})?,?\s+(\d{4})"
+
+    patron = (
+        r"([A-Za-z]{3})\s+(\d{1,2})"
+        r"(?:\s*-\s*\d{1,2})?,?\s+(\d{4})"
+    )
+
     coincidencia = re.search(patron, texto)
 
     if not coincidencia:
         return None
 
     mes = MESES.get(coincidencia.group(1).lower())
+
     if not mes:
         return None
 
@@ -34,14 +52,6 @@ def convertir_fecha(texto):
     anio = int(coincidencia.group(3))
 
     return f"{anio:04d}-{mes:02d}-{dia:02d}"
-
-
-def convertir_puesto(texto):
-    if not texto:
-        return None
-
-    coincidencia = re.search(r"\b(\d+)(?:st|nd|rd|th)\b", texto.lower())
-    return int(coincidencia.group(1)) if coincidencia else None
 
 
 def calcular_temporada(fecha):
@@ -54,11 +64,27 @@ def calcular_temporada(fecha):
     return f"{anio - 1}-{str(anio)[-2:]}"
 
 
+def convertir_puesto(texto):
+    if not texto:
+        return None
+
+    coincidencia = re.search(
+        r"\b(\d+)(?:st|nd|rd|th)\b",
+        texto.lower(),
+    )
+
+    return int(coincidencia.group(1)) if coincidencia else None
+
+
 def extraer_ronda(texto):
     if not texto:
         return None
 
-    coincidencia = re.search(r"\((P|F|SF|Q)\)", texto.upper())
+    coincidencia = re.search(
+        r"\((P|F|SF|Q)\)",
+        texto.upper(),
+    )
+
     return coincidencia.group(1) if coincidencia else None
 
 
@@ -83,21 +109,36 @@ def parece_marca(texto):
     return bool(
         re.fullmatch(
             r"\d{1,2}:\d{2}(?:\.\d+)?|\d+(?:\.\d+)?",
-            texto
+            texto,
         )
     )
 
 
 def normalizar_nombre_competicion(nombre):
     nombre = unicodedata.normalize("NFKD", nombre or "")
+
     nombre = "".join(
-        caracter for caracter in nombre
+        caracter
+        for caracter in nombre
         if not unicodedata.combining(caracter)
     )
+
     nombre = nombre.lower()
-    nombre = re.sub(r"\b(inv|invitational)\b", "invitational", nombre)
-    nombre = re.sub(r"\bchampionships?\b", "championship", nombre)
+
+    nombre = re.sub(
+        r"\b(inv|invitational)\b",
+        "invitational",
+        nombre,
+    )
+
+    nombre = re.sub(
+        r"\bchampionships?\b",
+        "championship",
+        nombre,
+    )
+
     nombre = re.sub(r"[^a-z0-9]+", " ", nombre)
+
     return re.sub(r"\s+", " ", nombre).strip()
 
 
@@ -105,6 +146,7 @@ def generar_clave_competicion(resultado):
     nombre = normalizar_nombre_competicion(
         resultado.get("competicion")
     )
+
     fecha = resultado.get("fecha") or ""
 
     return fecha, nombre
@@ -112,12 +154,14 @@ def generar_clave_competicion(resultado):
 
 def extraer_filas_tabla(tabla, url, temporada=None):
     resultados = []
+
     competicion = None
     fecha = None
     ronda_pendiente = None
 
     for fila in tabla.find_all("tr"):
         celdas = fila.find_all(["th", "td"])
+
         valores = [
             celda.get_text(" ", strip=True)
             for celda in celdas
@@ -127,15 +171,19 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             continue
 
         texto_fila = " ".join(valores)
+
         fecha_detectada = convertir_fecha(texto_fila)
 
         if fecha_detectada:
             fecha = fecha_detectada
+
             competicion = re.sub(
-                r"\b[A-Za-z]{3}\s+\d{1,2}(?:\s*-\s*\d{1,2})?,?\s+\d{4}\b",
+                r"\b[A-Za-z]{3}\s+\d{1,2}"
+                r"(?:\s*-\s*\d{1,2})?,?\s+\d{4}\b",
                 "",
-                texto_fila
+                texto_fila,
             ).strip(" -|")
+
             continue
 
         if len(valores) == 1:
@@ -143,7 +191,9 @@ def extraer_filas_tabla(tabla, url, temporada=None):
 
             if ronda in ("(P)", "(F)", "(SF)", "(Q)"):
                 if resultados:
-                    resultados[-1]["datos_extra"]["ronda"] = ronda.strip("()")
+                    resultados[-1]["datos_extra"]["ronda"] = (
+                        ronda.strip("()")
+                    )
                 else:
                     ronda_pendiente = ronda.strip("()")
 
@@ -163,7 +213,10 @@ def extraer_filas_tabla(tabla, url, temporada=None):
         if not fecha:
             continue
 
-                modalidad = identificar_modalidad(competicion, prueba)
+        modalidad = identificar_modalidad(
+            competicion,
+            prueba,
+        )
 
         resultados.append({
             "temporada": calcular_temporada(fecha),
@@ -176,7 +229,10 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             "fuente": "TFRRS",
             "url_fuente": url,
             "datos_extra": {
-                "ronda": ronda_pendiente or extraer_ronda(puesto_texto),
+                "ronda": (
+                    ronda_pendiente
+                    or extraer_ronda(puesto_texto)
+                ),
                 "puesto_original": puesto_texto or None,
             },
         })
@@ -188,6 +244,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
 
 def eliminar_duplicados(resultados):
     unicos = {}
+
     for resultado in resultados:
         clave = (
             generar_clave_competicion(resultado),
@@ -227,6 +284,7 @@ def agrupar_competiciones(resultados):
 
 def seleccionar_competiciones_recientes(resultados, limite=5):
     grupos = agrupar_competiciones(resultados)
+
     seleccionados = grupos[:limite]
 
     return [
@@ -237,11 +295,10 @@ def seleccionar_competiciones_recientes(resultados, limite=5):
 
 
 def extraer_resultados_pagina(pagina, temporada=None, url=""):
-    soup = (
-        BeautifulSoup(pagina, "html.parser")
-        if isinstance(pagina, str)
-        else pagina
-    )
+    if isinstance(pagina, str):
+        soup = BeautifulSoup(pagina, "html.parser")
+    else:
+        soup = pagina
 
     resultados = []
 
@@ -254,4 +311,7 @@ def extraer_resultados_pagina(pagina, temporada=None, url=""):
             )
         )
 
-    return seleccionar_competiciones_recientes(resultados, limite=5)
+    return seleccionar_competiciones_recientes(
+        resultados,
+        limite=5,
+    )
