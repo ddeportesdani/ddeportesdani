@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Actualidad de la natación española: noticias, mínimas nacionales e internacionales, récords y resultados.">
+  <meta name="description" content="Actualidad de la natación española: noticias, mínimas nacionales e internacionales, récords y calendario de piscina y aguas abiertas.">
   <title>Natación | Seguimiento Diario - D Deportes Dani</title>
 
   <style>
@@ -17,7 +17,7 @@
     .sport-banner{background:#0c2d55;color:#fff;text-align:center;padding:55px 20px}
     .eyebrow{color:#75c4ff;font-size:12px;font-weight:bold;letter-spacing:3px;margin-bottom:12px}
     .sport-banner h1{font-size:clamp(36px,6vw,58px);margin-bottom:10px;letter-spacing:2px}
-    .sport-banner p{max-width:650px;margin:auto;color:#d7e8f8}
+    .sport-banner p{max-width:700px;margin:auto;color:#d7e8f8}
     .sport-menu{background:#fff;padding:15px 5%;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;box-shadow:0 3px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
     .sport-menu a{padding:8px 14px;border-radius:5px;font-size:13px;font-weight:bold;color:#18395f}.sport-menu a:hover{background:#e5f2ff;color:#0876ce}
     .container{max-width:1150px;margin:35px auto;padding:0 20px}
@@ -45,6 +45,7 @@
     .news-status{background:#fff;border-radius:10px;padding:30px;text-align:center;color:#64748b;border:1px dashed #b8c9da;grid-column:1/-1}
     .news-status strong{display:block;color:#173c65;font-size:17px;margin-bottom:6px}
     .news-featured{border-top:4px solid #1684d5}
+
     .sections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .section-card{background:#fff;padding:24px;border-radius:10px;box-shadow:0 4px 15px rgba(15,40,70,.05);border-top:4px solid #1684d5;transition:transform .2s,box-shadow .2s}
     .section-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(15,40,70,.1)}
@@ -52,8 +53,10 @@
     .section-card h3{color:#102b4c;font-size:19px;margin:8px 0}
     .section-card p{color:#64748b;font-size:14px}
     .section-card a{display:inline-block;margin-top:15px;color:#0876ce;font-size:13px;font-weight:bold}
+
     .agenda-box{background:#0c2d55;color:#fff;border-radius:10px;padding:28px;margin-top:35px}
     .agenda-box p{color:#d7e8f8}
+
     .national-minimas{margin-top:50px}
     .minima-info{background:#fff;padding:25px;border-radius:10px;border-left:5px solid #1684d5;box-shadow:0 4px 15px rgba(15,40,70,.05);margin-bottom:30px}
     .minima-label{color:#1684d5;font-size:11px;font-weight:bold;letter-spacing:1.5px}
@@ -71,9 +74,20 @@
     .minima-note{font-size:12px;color:#64748b;margin:15px 0}
     .official-document{display:inline-block;background:#0c2d55;color:#fff;padding:12px 20px;border-radius:6px;font-size:13px;font-weight:bold;margin-top:5px}
     .official-document:hover{background:#1684d5}
-    .international-minimas{margin-top:35px}
-    .international-box{background:#eaf3fc;border:1px solid #c9def1;border-radius:10px;padding:22px;color:#234363}
+
+    .international-minimas{margin-top:45px}
+    .international-box{background:#eaf3fc;border:1px solid #c9def1;border-radius:10px;padding:22px;color:#234363;margin-bottom:25px}
     .international-box h3{margin-bottom:8px;color:#102b4c}
+    .international-box p{font-size:14px;margin:7px 0}
+    .international-table-wrap{overflow-x:auto;background:#fff;border-radius:9px;box-shadow:0 4px 15px rgba(15,40,70,.05);margin:18px 0}
+    .international-table{width:100%;min-width:1050px;border-collapse:collapse;font-size:12px;text-align:center}
+    .international-table th{background:#0c2d55;color:#fff;padding:12px 9px}
+    .international-table td{padding:11px 9px;border-bottom:1px solid #e5ebf2;color:#334155}
+    .international-table tbody tr:nth-child(even){background:#f2f6fb}
+    .international-table td:first-child{font-weight:bold;color:#102b4c}
+    .international-note{font-size:12px;color:#64748b;margin:12px 0 18px}
+    .international-subtitle{color:#102b4c;font-size:19px;margin:25px 0 10px}
+
     .records-section{margin-top:45px}
     .records-intro{color:#64748b;margin-bottom:20px}
     .records-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
@@ -92,6 +106,24 @@
     .minima-table tbody tr:nth-child(even){background:#f2f6fb}
     .records-block .table-responsive{border-radius:0;box-shadow:none}
     .records-block .minima-table{min-width:850px}
+
+    /* CALENDARIO */
+    .calendar-section{margin-top:50px}
+    .calendar-intro{background:#eaf3fc;border:1px solid #c9def1;border-radius:10px;padding:22px;color:#234363;margin-bottom:25px}
+    .calendar-intro p{font-size:14px;margin-bottom:12px}
+    .calendar-group{margin:30px 0}
+    .calendar-group h3{color:#102b4c;font-size:21px;margin-bottom:15px}
+    .calendar-item{display:grid;grid-template-columns:155px 1fr;gap:18px;background:#fff;border-radius:9px;padding:18px 20px;margin-bottom:12px;box-shadow:0 3px 12px rgba(15,40,70,.05);border-left:4px solid #1684d5}
+    .calendar-date{font-weight:bold;color:#0876ce;font-size:14px}
+    .calendar-item h4{color:#102b4c;font-size:16px;margin-bottom:4px}
+    .calendar-item p{color:#64748b;font-size:13px}
+    .calendar-tag{display:inline-block;font-size:10px;font-weight:bold;padding:3px 7px;border-radius:4px;background:#e5f2ff;color:#0876ce;margin-top:7px}
+    .calendar-tag.open-water{background:#e0f5f3;color:#087d70}
+    .calendar-tag.international{background:#f0eaff;color:#6942a5}
+    .calendar-tag.pending{background:#fff3d8;color:#936200}
+    .calendar-tag.national{background:#e5f2ff;color:#0876ce}
+    .calendar-disclaimer{font-size:12px;color:#64748b;margin-top:18px}
+
     footer{background:#071b38;color:#cbd8e8;padding:28px 20px;text-align:center;margin-top:55px;font-size:13px}
     footer strong{color:#fff}
 
@@ -106,6 +138,7 @@
       .section-heading h2{font-size:20px}
       .minima-document{padding:14px}
       .minima-pdf{height:500px}
+      .calendar-item{grid-template-columns:1fr;gap:5px}
     }
   </style>
 </head>
@@ -124,23 +157,22 @@
   <section class="sport-banner">
     <div class="eyebrow">SEGUIMIENTO DIARIO · DEPORTES OLÍMPICOS</div>
     <h1>NATACIÓN</h1>
-    <p>Noticias, resultados, mínimas nacionales e internacionales, récords y protagonistas de la natación española.</p>
+    <p>Noticias, mínimas nacionales e internacionales, récords y calendario de natación en piscina y aguas abiertas.</p>
   </section>
 
   <nav class="sport-menu">
     <a href="#actualidad">Actualidad</a>
-    <a href="#minimas-tablas">Mínimas</a>
+    <a href="#minimas-tablas">Mínimas nacionales</a>
+    <a href="#minimas-internacionales">Mínimas internacionales</a>
     <a href="#records">Récords</a>
-    <a href="#resultados">Resultados</a>
     <a href="#calendario">Calendario</a>
-    <a href="#protagonistas">Deportistas</a>
   </nav>
 
   <main class="container">
 
     <section class="intro">
       <h2>La natación española, al detalle</h2>
-      <p>Sigue toda la actualidad de los nadadores españoles, las grandes competiciones nacionales e internacionales, las marcas de clasificación y la evolución de los récords de España.</p>
+      <p>Sigue toda la actualidad de los nadadores españoles, las grandes competiciones nacionales e internacionales, las marcas de clasificación y la evolución de los récords de España, tanto en piscina como en aguas abiertas.</p>
     </section>
 
     <section id="actualidad">
@@ -167,37 +199,30 @@
 
         <article class="section-card">
           <span class="number">01 · CLASIFICACIÓN</span>
-          <h3>Mínimas</h3>
-          <p>Marcas exigidas para acceder a campeonatos nacionales e internacionales.</p>
+          <h3>Mínimas nacionales</h3>
+          <p>Marcas exigidas para acceder a los campeonatos de España de natación.</p>
           <a href="#minimas-tablas">Consultar mínimas →</a>
         </article>
 
         <article class="section-card">
-          <span class="number">02 · HISTORIA</span>
+          <span class="number">02 · INTERNACIONAL</span>
+          <h3>Mínimas internacionales</h3>
+          <p>Criterios de selección y marcas de referencia para las grandes competiciones internacionales.</p>
+          <a href="#minimas-internacionales">Consultar criterios →</a>
+        </article>
+
+        <article class="section-card">
+          <span class="number">03 · HISTORIA</span>
           <h3>Récords de España</h3>
           <p>Los mejores registros nacionales en piscina de 25 y 50 metros.</p>
           <a href="#records">Consultar récords →</a>
         </article>
 
         <article class="section-card">
-          <span class="number">03 · COMPETICIÓN</span>
-          <h3>Resultados</h3>
-          <p>Clasificaciones y marcas de las principales competiciones de natación.</p>
-          <a href="#resultados">Ver resultados →</a>
-        </article>
-
-        <article class="section-card">
           <span class="number">04 · AGENDA</span>
-          <h3>Calendario</h3>
-          <p>Próximos campeonatos, fechas importantes y citas internacionales.</p>
+          <h3>Calendario de temporada</h3>
+          <p>Competiciones nacionales e internacionales de piscina y aguas abiertas.</p>
           <a href="#calendario">Ver calendario →</a>
-        </article>
-
-        <article class="section-card">
-          <span class="number">05 · NADADORES</span>
-          <h3>Deportistas</h3>
-          <p>Conoce a los nadadores españoles y sigue sus trayectorias.</p>
-          <a href="../../ncaa/index.html">Conocer deportistas →</a>
         </article>
 
       </div>
@@ -301,18 +326,137 @@
 
     </section>
 
-    <section class="international-minimas">
+    <!-- MÍNIMAS INTERNACIONALES -->
+    <section id="minimas-internacionales" class="international-minimas">
       <div class="section-heading">
         <h2>Mínimas internacionales</h2>
-        <span>SELECCIÓN ESPAÑOLA</span>
+        <span>BUDAPEST 2027</span>
       </div>
+
       <div class="international-box">
-        <h3>Competiciones internacionales</h3>
-        <p>Este apartado reunirá los criterios y marcas de clasificación para Juegos Olímpicos, Campeonatos del Mundo, Campeonatos de Europa y competiciones internacionales de categorías inferiores.</p>
-        <p style="margin-top:12px">Cada competición tendrá su propia tabla, diferenciando las mínimas oficiales de los criterios de selección de la RFEN.</p>
+        <h3>Campeonato del Mundo de Natación · Budapest 2027</h3>
+        <p><strong>Natación en piscina:</strong> 10 al 18 de julio de 2027.</p>
+        <p><strong>Aguas abiertas:</strong> 3 al 8 de julio de 2027.</p>
+        <p>La RFEN ha publicado los criterios de selección para ambas especialidades. En piscina se establecen marcas de referencia para la selección española y estándares de inscripción de World Aquatics. En aguas abiertas se establece un requisito de preclasificación mediante marcas de piscina y resultados en las etapas de la Copa del Mundo.</p>
+        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793017283_3458.pdf" target="_blank" rel="noopener">Criterios RFEN · Natación P50 →</a>
+        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793017769_2749.pdf" target="_blank" rel="noopener">Criterios RFEN · Aguas abiertas →</a>
+        <a class="official-document" href="https://rfen.es/noticia/publicados-los-criterios-de-seleccion-para-budapest-2027-y-la-competicion-internacional-de-promocion-359317/" target="_blank" rel="noopener">Noticia oficial RFEN →</a>
+      </div>
+
+      <div class="minima-document">
+        <span class="document-label">NATACIÓN · PISCINA DE 50 METROS</span>
+        <h3>Marcas de referencia para Budapest 2027</h3>
+        <p>Las marcas de referencia RFEN sirven para establecer los criterios de selección del equipo español. Los estándares WA regulan la inscripción en el campeonato. También se incluyen las referencias Sub-20 para deportistas nacidos en 2007 y menores.</p>
+
+        <h4 class="international-subtitle">Categoría masculina</h4>
+        <div class="international-table-wrap">
+          <table class="international-table">
+            <thead>
+              <tr>
+                <th>Prueba</th>
+                <th>RFEN absoluta</th>
+                <th>RFEN Sub-20</th>
+                <th>World Aquatics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>50 libre</td><td>21.91</td><td>22.02</td><td>21.91</td></tr>
+              <tr><td>100 libre</td><td>48.34</td><td>48.58</td><td>48.33</td></tr>
+              <tr><td>200 libre</td><td>1:46.89</td><td>1:47.42</td><td>1:46.67</td></tr>
+              <tr><td>400 libre</td><td>3:47.71</td><td>3:48.84</td><td>3:47.57</td></tr>
+              <tr><td>800 libre</td><td>7:51.71</td><td>7:54.05</td><td>7:48.66</td></tr>
+              <tr><td>1500 libre</td><td>15:00.54</td><td>15:04.99</td><td>15:01.89</td></tr>
+              <tr><td>50 espalda</td><td>24.80</td><td>24.93</td><td>24.89</td></tr>
+              <tr><td>100 espalda</td><td>53.53</td><td>53.79</td><td>53.78</td></tr>
+              <tr><td>200 espalda</td><td>1:57.21</td><td>1:57.79</td><td>1:57.10</td></tr>
+              <tr><td>50 braza</td><td>27.07</td><td>27.21</td><td>27.20</td></tr>
+              <tr><td>100 braza</td><td>59.86</td><td>1:00.16</td><td>59.75</td></tr>
+              <tr><td>200 braza</td><td>2:10.64</td><td>2:11.29</td><td>2:10.32</td></tr>
+              <tr><td>50 mariposa</td><td>23.18</td><td>23.29</td><td>23.28</td></tr>
+              <tr><td>100 mariposa</td><td>51.57</td><td>51.83</td><td>51.58</td></tr>
+              <tr><td>200 mariposa</td><td>1:55.84</td><td>1:56.41</td><td>1:56.35</td></tr>
+              <tr><td>200 estilos</td><td>1:58.72</td><td>1:59.30</td><td>1:59.05</td></tr>
+              <tr><td>400 estilos</td><td>4:14.04</td><td>4:15.29</td><td>4:16.91</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="international-subtitle">Categoría femenina</h4>
+        <div class="international-table-wrap">
+          <table class="international-table">
+            <thead>
+              <tr>
+                <th>Prueba</th>
+                <th>RFEN absoluta</th>
+                <th>RFEN Sub-20</th>
+                <th>World Aquatics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>50 libre</td><td>24.81</td><td>24.93</td><td>24.86</td></tr>
+              <tr><td>100 libre</td><td>54.14</td><td>54.40</td><td>54.25</td></tr>
+              <tr><td>200 libre</td><td>1:57.59</td><td>1:58.18</td><td>1:58.23</td></tr>
+              <tr><td>400 libre</td><td>4:08.73</td><td>4:09.96</td><td>4:10.23</td></tr>
+              <tr><td>800 libre</td><td>8:31.78</td><td>8:34.31</td><td>8:34.62</td></tr>
+              <tr><td>1500 libre</td><td>16:18.34</td><td>16:23.18</td><td>16:24.56</td></tr>
+              <tr><td>50 espalda</td><td>27.85</td><td>27.99</td><td>27.97</td></tr>
+              <tr><td>100 espalda</td><td>1:00.08</td><td>1:00.38</td><td>1:00.46</td></tr>
+              <tr><td>200 espalda</td><td>2:10.24</td><td>2:10.88</td><td>2:10.35</td></tr>
+              <tr><td>50 braza</td><td>30.71</td><td>30.87</td><td>30.75</td></tr>
+              <tr><td>100 braza</td><td>1:06.76</td><td>1:07.09</td><td>1:06.87</td></tr>
+              <tr><td>200 braza</td><td>2:24.92</td><td>2:25.64</td><td>2:25.91</td></tr>
+              <tr><td>50 mariposa</td><td>25.92</td><td>26.05</td><td>25.97</td></tr>
+              <tr><td>100 mariposa</td><td>57.95</td><td>58.24</td><td>58.31</td></tr>
+              <tr><td>200 mariposa</td><td>2:09.43</td><td>2:10.07</td><td>2:09.21</td></tr>
+              <tr><td>200 estilos</td><td>2:11.20</td><td>2:11.85</td><td>2:12.29</td></tr>
+              <tr><td>400 estilos</td><td>4:40.10</td><td>4:41.49</td><td>4:43.06</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="international-note">Las marcas RFEN son referencias para la selección española, no una clasificación automática. Las marcas WA regulan la inscripción de uno o dos deportistas por prueba según la normativa. En las pruebas de 50 metros se aplican los criterios específicos indicados en el documento oficial.</p>
+        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793017283_3458.pdf" target="_blank" rel="noopener">Consultar criterios completos y normativa →</a>
+      </div>
+
+      <div class="minima-document">
+        <span class="document-label">AGUAS ABIERTAS · BUDAPEST 2027</span>
+        <h3>Marcas de preclasificación en piscina</h3>
+        <p>Para poder ser seleccionado para el Mundial de Budapest 2027, la RFEN establece como requisito acreditar al menos una de estas marcas en piscina de 50 metros y con cronometraje electrónico.</p>
+        <p><strong>Periodo de acreditación:</strong> del 1 de septiembre de 2026 al 4 de abril de 2027.</p>
+
+        <div class="international-table-wrap">
+          <table class="international-table">
+            <thead>
+              <tr>
+                <th>Prueba</th>
+                <th>Mujeres absolutas</th>
+                <th>Mujeres 2007 y menores</th>
+                <th>Hombres absolutos</th>
+                <th>Hombres 2007 y menores</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>400 libre</td><td>4:12.43</td><td>4:14.09</td><td>3:51.10</td><td>3:53.20</td></tr>
+              <tr><td>800 libre</td><td>8:39.38</td><td>8:44.10</td><td>7:58.72</td><td>8:02.11</td></tr>
+              <tr><td>1500 libre</td><td>16:32.87</td><td>16:40.37</td><td>15:13.91</td><td>15:21.95</td></tr>
+              <tr><td>5000 libre</td><td>58:04.55</td><td>58:23.28</td><td>54:06.37</td><td>54:25.68</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="international-note">Además de la preclasificación, para la prueba de 10 km se exige un TOP-10 en alguna de las etapas Q1, con un máximo de dos deportistas por país. La selección para 5 km, Knockout Sprint y relevo mixto sigue los criterios específicos de la RFEN.</p>
+        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1793017769_2749.pdf" target="_blank" rel="noopener">Consultar criterios completos de aguas abiertas →</a>
+      </div>
+
+      <div class="minima-document">
+        <span class="document-label">OTRAS COMPETICIONES INTERNACIONALES</span>
+        <h3>Competición internacional de promoción 2027</h3>
+        <p>La RFEN también ha publicado criterios específicos para una competición internacional de promoción de natación y aguas abiertas. Se trata de un proceso distinto al de selección para el Mundial absoluto.</p>
+        <a class="official-document" href="https://rfen.es/noticia/publicados-los-criterios-de-seleccion-para-budapest-2027-y-la-competicion-internacional-de-promocion-359317/" target="_blank" rel="noopener">Consultar publicación y documentos RFEN →</a>
       </div>
     </section>
 
+    <!-- RÉCORDS: SE CONSERVAN LAS TABLAS ORIGINALES -->
     <section id="records" class="records-section">
       <div class="section-heading">
         <h2>Récords de España</h2>
@@ -504,42 +648,169 @@
       </div>
     </section>
 
-    <section id="resultados" style="margin-top:45px">
+    <!-- CALENDARIO DE TEMPORADA -->
+    <section id="calendario" class="calendar-section">
       <div class="section-heading">
-        <h2>Resultados</h2>
-        <span>COMPETICIONES</span>
+        <h2>Calendario de la temporada</h2>
+        <span>2026-2027 · PISCINA Y AGUAS ABIERTAS</span>
       </div>
-      <div class="news-placeholder">
-        <strong>Resultados de natación</strong>
-        Próximamente: resultados de campeonatos nacionales e internacionales.
-      </div>
-    </section>
 
-    <section id="calendario" style="margin-top:45px">
-      <div class="section-heading">
-        <h2>Calendario</h2>
-        <span>AGENDA DEPORTIVA</span>
+      <div class="calendar-intro">
+        <p>Principales competiciones de la temporada nacional e internacional. El calendario se divide entre natación en piscina y aguas abiertas para facilitar el seguimiento de ambas especialidades.</p>
+        <a class="official-document" href="https://rfen.es/especialidades/natacion/calendario/" target="_blank" rel="noopener">Calendario RFEN · Natación →</a>
+        <a class="official-document" href="https://rfen.es/especialidades/aguas-abiertas/calendario/" target="_blank" rel="noopener">Calendario RFEN · Aguas abiertas →</a>
+        <a class="official-document" href="https://rfen.es/calendario/" target="_blank" rel="noopener">Calendario general RFEN →</a>
       </div>
-      <div class="news-placeholder">
-        <strong>Próximas competiciones</strong>
-        Próximamente: calendario de competiciones nacionales e internacionales.
-      </div>
-    </section>
 
-    <section id="protagonistas" style="margin-top:45px">
-      <div class="section-heading">
-        <h2>Deportistas</h2>
-        <span>NATACIÓN ESPAÑOLA</span>
+      <div class="calendar-group">
+        <h3>Natación en piscina</h3>
+
+        <article class="calendar-item">
+          <div class="calendar-date">18-20 diciembre 2026</div>
+          <div>
+            <h4>XXXVI Copa de España de Clubes · División de Honor</h4>
+            <p>Sabadell. Competición nacional por clubes.</p>
+            <span class="calendar-tag national">NACIONAL · PISCINA</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">18-20 diciembre 2026</div>
+          <div>
+            <h4>XXXVI Copa de España de Clubes · Primera División</h4>
+            <p>Pontevedra. Competición nacional por clubes.</p>
+            <span class="calendar-tag national">NACIONAL · PISCINA</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">12-14 febrero 2027</div>
+          <div>
+            <h4>XV Campeonato de España de Natación por Federaciones Autonómicas · Junior e Infantil</h4>
+            <p>Pontevedra.</p>
+            <span class="calendar-tag national">NACIONAL · PISCINA</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">19-21 febrero 2027</div>
+          <div>
+            <h4>XIII Campeonato de España de Natación por Federaciones Autonómicas · Natación Inclusiva y Edad Escolar</h4>
+            <p>Málaga. Competición vinculada al programa del Consejo Superior de Deportes.</p>
+            <span class="calendar-tag national">NACIONAL · PISCINA</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">5-9 marzo 2027</div>
+          <div>
+            <h4>XXVII Campeonato de España Absoluto OPEN P50 y XLIII Campeonato de España Junior P50</h4>
+            <p>Sabadell. Una de las principales citas nacionales de piscina larga.</p>
+            <span class="calendar-tag national">NACIONAL · P50</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">12-14 marzo 2027</div>
+          <div>
+            <h4>XLVI Campeonato de España de Natación Infantil de Invierno</h4>
+            <p>Cádiz. Piscina de 50 metros.</p>
+            <span class="calendar-tag national">NACIONAL · P50</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">27-30 mayo 2027</div>
+          <div>
+            <h4>CXIV Campeonato de España Absoluto Trials P50</h4>
+            <p>Palma de Mallorca. Competición principal de selección para el Mundial de Budapest 2027.</p>
+            <span class="calendar-tag national">NACIONAL · P50</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">8 julio 2027</div>
+          <div>
+            <h4>XIV Campeonato de España de Natación Alevín P50</h4>
+            <p>Sede pendiente de determinar en el calendario consultado.</p>
+            <span class="calendar-tag pending">SEDE POR DETERMINAR</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">10-18 julio 2027</div>
+          <div>
+            <h4>Campeonato del Mundo Absoluto de Natación</h4>
+            <p>Budapest, Hungría. Competición internacional en piscina de 50 metros.</p>
+            <span class="calendar-tag international">INTERNACIONAL · P50</span>
+          </div>
+        </article>
       </div>
-      <div class="news-placeholder">
-        <strong>Los protagonistas de la natación</strong>
-        Próximamente: perfiles de nadadores españoles y seguimiento de sus carreras.
+
+      <div class="calendar-group">
+        <h3>Aguas abiertas</h3>
+
+        <article class="calendar-item">
+          <div class="calendar-date">30 enero 2027</div>
+          <div>
+            <h4>XVIII Campeonato de España de Larga Distancia OPEN P50</h4>
+            <p>Torremolinos. Prueba nacional de larga distancia en piscina.</p>
+            <span class="calendar-tag open-water">AGUAS ABIERTAS · LARGA DISTANCIA</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">19-20 marzo 2027</div>
+          <div>
+            <h4>World Aquatics Open Water Swimming World Cup · Etapa 2</h4>
+            <p>Soma Bay, Egipto. Prueba incluida entre las competiciones Q1 de los criterios RFEN para Budapest 2027.</p>
+            <span class="calendar-tag international">INTERNACIONAL · COPA DEL MUNDO</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">23 abril 2027</div>
+          <div>
+            <h4>XXIX Campeonato de España de Aguas Abiertas OPEN</h4>
+            <p>Ibiza. Competición nacional de aguas abiertas.</p>
+            <span class="calendar-tag open-water">NACIONAL · AGUAS ABIERTAS</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">23-24 abril 2027</div>
+          <div>
+            <h4>World Aquatics Open Water Swimming World Cup · Etapa 3</h4>
+            <p>Ibiza, España. Figura en los criterios RFEN para Budapest 2027, pendiente de confirmación en el documento de selección.</p>
+            <span class="calendar-tag pending">PENDIENTE DE CONFIRMACIÓN</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">30 abril-1 mayo 2027</div>
+          <div>
+            <h4>World Aquatics Open Water Swimming World Cup · Etapa 4</h4>
+            <p>Golfo Aranci, Italia. Prueba incluida entre las competiciones Q1 de los criterios RFEN para Budapest 2027.</p>
+            <span class="calendar-tag international">INTERNACIONAL · COPA DEL MUNDO</span>
+          </div>
+        </article>
+
+        <article class="calendar-item">
+          <div class="calendar-date">3-8 julio 2027</div>
+          <div>
+            <h4>Campeonato del Mundo Absoluto de Aguas Abiertas</h4>
+            <p>Budapest, Hungría. Programa previsto: 10 km, 5 km, 3 km Knockout Sprint y relevo mixto.</p>
+            <span class="calendar-tag international">INTERNACIONAL · AGUAS ABIERTAS</span>
+          </div>
+        </article>
       </div>
+
+      <p class="calendar-disclaimer">Calendario elaborado a partir de las publicaciones de la RFEN consultadas. Las fechas, sedes y pruebas pendientes de confirmación pueden sufrir modificaciones. Se recomienda consultar los enlaces oficiales antes de cada competición.</p>
     </section>
 
     <section class="agenda-box">
       <h2>La natación española, siempre en seguimiento</h2>
-      <p>Un espacio para seguir las competiciones, descubrir nuevos talentos y conocer los resultados de nuestros nadadores.</p>
+      <p>Un espacio para seguir las competiciones, descubrir las marcas de clasificación y conocer la evolución de nuestros nadadores tanto en piscina como en aguas abiertas.</p>
     </section>
 
   </main>
