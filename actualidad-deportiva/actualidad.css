@@ -623,3 +623,25 @@ th {
     grid-template-columns: 1fr;
   }
 }
+
+/* ETIQUETA PRÓXIMAMENTE */
+
+.coming-soon {
+  display: inline-block !important;
+  background-color: #f4c542 !important;
+  color: #101c2a !important;
+  padding: 9px 16px !important;
+  margin-top: 15px !important;
+  margin-bottom: 5px !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+}
+
+.coming-soon-text {
+  color: #718096 !important;
+  font-size: 12px !important;
+  margin-top: 10px !important;
+}
