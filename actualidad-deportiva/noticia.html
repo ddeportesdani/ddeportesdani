@@ -355,7 +355,9 @@ if (id && /^\d+$/.test(id)) {
 
 const { data, error } = await query.maybeSingle();
   
-
+console.log("Slug recibido:", slug);
+console.log("Resultado Supabase:", { data, error });
+  
   if (error || !data) {
     console.error("Error cargando noticia:", error);
 
