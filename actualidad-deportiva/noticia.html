@@ -344,9 +344,6 @@ async function cargarNoticia() {
       estado
     `)
     .eq("id", Number(id))
-    .eq("estado", "publicado")
-    .not("fecha_publicacion", "is", null)
-    .lte("fecha_publicacion", new Date().toISOString())
     .maybeSingle();
 
   if (error || !data) {
