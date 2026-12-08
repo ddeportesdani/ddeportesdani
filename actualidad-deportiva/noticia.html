@@ -290,7 +290,7 @@ function sanitizeContent(value) {
   });
 }
 
-/* Compatibilidad con noticias antiguas en texto plano */
+/* Compatibilidad con noticias antiguas */
 function renderContent(value) {
   const contenidoOriginal = String(value ?? "");
 
@@ -312,97 +312,131 @@ function renderContent(value) {
     .join("");
 }
 
+/* Cargar noticia por ID o SLUG */
 async function cargarNoticia() {
   const article = document.getElementById("article");
   const params = new URLSearchParams(window.location.search);
-  const id = params.get("id");
-const slug = params.get("slug");
 
-console.log("ID:", id);
-console.log("SLUG:", slug);
+  const id = params.get("id");
+  const slug = params.get("slug");
+
+  if ((!id || !/^\d+$/.test(id)) && !slug) {
     article.innerHTML = `
       <div class="error">
         <h2>Noticia no encontrada</h2>
-        <p>El identificador de la noticia no es válido.</p>
+        <p>No se ha recibido un identificador válido.</p>
       </div>
     `;
     return;
   }
 
-  let query = supabaseClient
-  .from("noticias")
-  .select(`
-    id,
-    titulo,
-    titular,
-    subtitulo,
-    resumen,
-    contenido,
-    imagen_url,
-    categoria,
-    deporte,
-    autor,
-    fecha_publicacion,
-    estado,
-    slug
-  `);
+  try {
+    let query = supabaseClient
+      .from("noticias")
+      .select(`
+        id,
+        titulo,
+        titular,
+        subtitulo,
+        resumen,
+        contenido,
+        imagen_url,
+        categoria,
+        deporte,
+        autor,
+        fecha_publicacion,
+        estado,
+        slug
+      `);
 
-if (id && /^\d+$/.test(id)) {
-  query = query.eq("id", Number(id));
-} else {
-  query = query.eq("slug", slug);
-}
+    if (id && /^\d+$/.test(id)) {
+      query = query.eq("id", Number(id));
+    } else {
+      query = query.eq("slug", slug);
+    }
 
-const { data, error } = await query.maybeSingle();
-  
-console.log("Slug recibido:", slug);
-console.log("Resultado Supabase:", { data, error });
-  
-  if (error || !data) {
-    console.error("Error cargando noticia:", error);
+    const { data, error } = await query.maybeSingle();
+
+    console.log("Noticia recibida:", data);
+    console.log("Error Supabase:", error);
+
+    if (error || !data) {
+      console.error("Error cargando noticia:", error);
+
+      article.innerHTML = `
+        <div class="error">
+          <h2>Noticia no disponible</h2>
+          <p>Esta noticia no existe o no se ha podido cargar.</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (data.estado !== "publicado") {
+      article.innerHTML = `
+        <div class="error">
+          <h2>Noticia no disponible</h2>
+          <p>Esta noticia todavía no está publicada.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const titulo = escapeHTML(
+      data.titulo || data.titular || "Actualidad deportiva"
+    );
+
+    const subtitulo = escapeHTML(
+      data.subtitulo || data.resumen || ""
+    );
+
+    const categoria = escapeHTML(
+      data.categoria || data.deporte || "Actualidad"
+    );
+
+    const autor = escapeHTML(
+      data.autor || "DDeportes Dani"
+    );
+
+    const fecha = escapeHTML(
+      formatDate(data.fecha_publicacion)
+    );
+
+    const imagen = safeURL(data.imagen_url);
+    const contenido = renderContent(data.contenido);
+
+    document.title = titulo + " | DDeportes Dani";
+
+    article.innerHTML = `
+      <span class="category">${categoria}</span>
+
+      <h1>${titulo}</h1>
+
+      ${subtitulo ? `<p class="subtitle">${subtitulo}</p>` : ""}
+
+      <div class="meta">
+        ${autor} · ${fecha}
+      </div>
+
+      ${imagen ? `
+        <img class="cover" src="${escapeHTML(imagen)}" alt="${titulo}">
+      ` : ""}
+
+      <div class="content">
+        ${contenido}
+      </div>
+    `;
+
+  } catch (error) {
+    console.error("Error inesperado:", error);
 
     article.innerHTML = `
       <div class="error">
-        <h2>Noticia no disponible</h2>
-        <p>Esta noticia no existe o todavía no está publicada.</p>
+        <h2>Error al cargar la noticia</h2>
+        <p>Se ha producido un problema al conectar con el servicio.</p>
       </div>
     `;
-    return;
   }
-
-  const titulo = escapeHTML(
-    data.titulo || data.titular || "Actualidad deportiva"
-  );
-
-  const subtitulo = escapeHTML(data.subtitulo || data.resumen || "");
-  const categoria = escapeHTML(data.categoria || data.deporte || "Actualidad");
-  const autor = escapeHTML(data.autor || "DDeportes Dani");
-  const fecha = escapeHTML(formatDate(data.fecha_publicacion));
-  const imagen = safeURL(data.imagen_url);
-
-  const contenido = renderContent(data.contenido);
-
-  document.title = titulo + " | DDeportes Dani";
-
-  article.innerHTML = `
-    <span class="category">${categoria}</span>
-
-    <h1>${titulo}</h1>
-
-    ${subtitulo ? `<p class="subtitle">${subtitulo}</p>` : ""}
-
-    <div class="meta">
-      ${autor} · ${fecha}
-    </div>
-
-    ${imagen ? `
-      <img class="cover" src="${escapeHTML(imagen)}" alt="${titulo}">
-    ` : ""}
-
-    <div class="content">
-      ${contenido}
-    </div>
-  `;
 }
 
 document.addEventListener("DOMContentLoaded", cargarNoticia);
