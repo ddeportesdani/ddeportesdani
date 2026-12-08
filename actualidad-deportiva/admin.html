@@ -507,11 +507,25 @@ footer {
       </div>
 
       <div class="field">
-        <label for="contenido">Contenido completo *</label>
-        <textarea id="contenido"
-          placeholder="Redacta aquí tu noticia, crónica, entrevista o análisis..."
-          required></textarea>
-      </div>
+  <label>Contenido completo *</label>
+
+  <div class="editor-toolbar">
+    <button type="button" data-command="bold"><b>B</b></button>
+    <button type="button" data-command="italic"><i>I</i></button>
+    <button type="button" data-command="underline"><u>U</u></button>
+    <button type="button" data-command="formatBlock" data-value="h2">H2</button>
+    <button type="button" data-command="formatBlock" data-value="h3">H3</button>
+    <button type="button" data-command="insertUnorderedList">• Lista</button>
+    <button type="button" data-command="insertOrderedList">1. Lista</button>
+    <button type="button" id="link-button">🔗 Enlace</button>
+    <button type="button" data-command="removeFormat">Limpiar formato</button>
+  </div>
+
+  <div id="contenido"
+       class="rich-editor"
+       contenteditable="true"
+       data-placeholder="Redacta aquí tu noticia, crónica, entrevista o análisis..."></div>
+</div>
 
       <div class="field">
         <label for="imagen">Fotografía principal</label>
