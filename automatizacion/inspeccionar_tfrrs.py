@@ -22,7 +22,6 @@ DIRECTORIOS = {
 
 
 # Equivalencias confirmadas por los resultados del directorio.
-# Se utiliza el nombre de equipo, no la mascota.
 EQUIVALENCIAS = {
     "Albany Great Danes": "UAlbany",
     "Anderson Trojans": "Anderson (S.C.)",
@@ -117,7 +116,10 @@ EQUIVALENCIAS = {
     "Wofford Terriers": "Wofford",
     "Wyoming Cowboys and Cowgirls": "Wyoming",
     "Youngstown State Penguins": "Youngstown St.",
-    
+}
+
+
+# Equivalencias añadidas tras revisar las universidades pendientes.
 EQUIVALENCIAS.update({
     "Emporia State Hornets & Lady Hornets": "Emporia St.",
     "FAU Owls": "Florida Atlantic",
@@ -172,7 +174,6 @@ def obtener_equipos():
 
 def buscar_equipo(nombre, equipos):
     objetivo = normalizar(nombre)
-
     candidatos = []
 
     for equipo in equipos:
@@ -188,7 +189,6 @@ def buscar_equipo(nombre, equipos):
 
     candidatos.sort(key=lambda x: x[0], reverse=True)
     return candidatos[:5]
-
 
 
 def main():
@@ -239,7 +239,6 @@ def main():
         print(f"\n{universidad}")
 
         candidatos = buscar_equipo(universidad, equipos)
-
         mostrados = 0
 
         for puntuacion, equipo in candidatos:
@@ -259,11 +258,13 @@ def main():
             print("  Sin candidatos suficientemente similares")
 
     print("\n========== RESUMEN ==========")
-    print(f"UNIVERSIDADES CONFIRMADAS: {len(universidades) - len(pendientes)}")
+    print(
+        f"UNIVERSIDADES CONFIRMADAS: "
+        f"{len(universidades) - len(pendientes)}"
+    )
     print(f"UNIVERSIDADES PENDIENTES: {len(pendientes)}")
     print("\nProceso terminado. No se ha escrito nada en Supabase.")
 
 
 if __name__ == "__main__":
     main()
-
