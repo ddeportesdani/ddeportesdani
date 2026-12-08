@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Noticia | DDeportes Dani</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #26364a;
+  background: #f1f5fa;
+  line-height: 1.7;
+}
+
+header {
+  background: #071b38;
+  color: white;
+  padding: 20px;
+}
+
+.header-inner {
+  width: min(1000px, 92%);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-weight: 900;
+  text-decoration: none;
+  font-size: 19px;
+}
+
+.logo strong {
+  color: #80bcff;
+}
+
+.back {
+  color: #80bcff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+main {
+  width: min(850px, 92%);
+  margin: 45px auto;
+}
+
+.article {
+  background: white;
+  padding: 35px;
+  border-radius: 5px;
+}
+
+.category {
+  color: #2875bd;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: #071b38;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #687b91;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.meta {
+  color: #687b91;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.cover {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 28px;
+}
+
+.content {
+  color: #26364a;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.content p,
+.content div {
+  margin-bottom: 18px;
+}
+
+.content h2 {
+  margin: 28px 0 14px;
+  color: #071b38;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.content h3 {
+  margin: 22px 0 12px;
+  color: #164878;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.content ul,
+.content ol {
+  margin: 15px 0 20px;
+  padding-left: 28px;
+  line-height: 1.8;
+}
+
+.content li {
+  margin-bottom: 6px;
+}
+
+.content a {
+  color: #164878;
+  text-decoration: underline;
+}
+
+.content blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid #164878;
+  background: #f1f5fa;
+  color: #52657b;
+}
+
+.content strong,
+.content b {
+  color: #071b38;
+}
+
+.error {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.error h2 {
+  color: #071b38;
+  margin-bottom: 12px;
+}
+
+footer {
+  background: #071b38;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .article {
+    padding: 22px;
+  }
+
+  .content {
+    font-size: 16px;
+  }
+
+  .header-inner {
+    gap: 15px;
+  }
+
+  .back {
+    text-align: right;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="/">
+      DDEPORTES <strong>DANI</strong>
+    </a>
+
+    <a class="back" href="seguimiento-diario.html">
+      ← VOLVER A ACTUALIDAD
+    </a>
+  </div>
+</header>
+
+<main>
+  <article class="article" id="article">
+    <div class="error">
+      <h2>Cargando noticia...</h2>
+    </div>
+  </article>
+</main>
+
+<footer>
+  DDEPORTES DANI · NOTICIAS Y ACTUALIDAD DEPORTIVA
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script>
+const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+}
+
+function formatDate(value) {
+  if (!value) return "";
+
+  return new Date(value).toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+/* Sanitización del contenido enriquecido */
+function sanitizeContent(value) {
+  return DOMPurify.sanitize(String(value ?? ""), {
+    ALLOWED_TAGS: [
+      "p",
+      "div",
+      "br",
+      "strong",
+      "b",
+      "em",
+      "i",
+      "u",
+      "h2",
+      "h3",
+      "ul",
+      "ol",
+      "li",
+      "a",
+      "blockquote"
+    ],
+    ALLOWED_ATTR: [
+      "href",
+      "target",
+      "rel"
+    ],
+    ALLOW_DATA_ATTR: false
+  });
+}
+
+/* Compatibilidad con noticias antiguas */
+function renderContent(value) {
+  const contenidoOriginal = String(value ?? "");
+
+  const tieneFormatoHTML =
+    /<\/?(p|div|br|strong|b|em|i|u|h2|h3|ul|ol|li|a|blockquote)\b[^>]*>/i
+      .test(contenidoOriginal);
+
+  if (tieneFormatoHTML) {
+    return sanitizeContent(contenidoOriginal);
+  }
+
+  const textoSeguro = escapeHTML(contenidoOriginal)
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
+
+  return textoSeguro
+    .split(/\n{2,}/)
+    .map(parrafo => `<p>${parrafo.replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+/* Cargar noticia por ID o SLUG */
+async function cargarNoticia() {
+  const article = document.getElementById("article");
+  const params = new URLSearchParams(window.location.search);
+
+  const id = params.get("id");
+  const slug = params.get("slug");
+
+  if ((!id || !/^\d+$/.test(id)) && !slug) {
+    article.innerHTML = `
+      <div class="error">
+        <h2>Noticia no encontrada</h2>
+        <p>No se ha recibido un identificador válido.</p>
+      </div>
+    `;
+    return;
+  }
+
+  try {
+    let query = supabaseClient
+      .from("noticias")
+      .select(`
+        id,
+        titulo,
+        titular,
+        subtitulo,
+        resumen,
+        contenido,
+        imagen_url,
+        categoria,
+        deporte,
+        autor,
+        fecha_publicacion,
+        estado,
+        slug
+      `);
+
+    if (id && /^\d+$/.test(id)) {
+      query = query.eq("id", Number(id));
+    } else {
+      query = query.eq("slug", slug);
+    }
+
+    const { data, error } = await query.maybeSingle();
+
+    console.log("RESULTADO:", data);
+    console.log("ERROR:", error);
+
+    if (error || !data) {
+      console.error("Error cargando noticia:", error);
+
+      article.innerHTML = `
+        <div class="error">
+          <h2>Noticia no disponible</h2>
+          <p>Esta noticia no existe o no se ha podido cargar.</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (data.estado !== "publicado") {
+      article.innerHTML = `
+        <div class="error">
+          <h2>Noticia no disponible</h2>
+          <p>Esta noticia todavía no está publicada.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const titulo = escapeHTML(
+      data.titulo || data.titular || "Actualidad deportiva"
+    );
+
+    const subtitulo = escapeHTML(
+      data.subtitulo || data.resumen || ""
+    );
+
+    const categoria = escapeHTML(
+      data.categoria || data.deporte || "Actualidad"
+    );
+
+    const autor = escapeHTML(
+      data.autor || "DDeportes Dani"
+    );
+
+    const fecha = escapeHTML(
+      formatDate(data.fecha_publicacion)
+    );
+
+    const imagen = safeURL(data.imagen_url);
+    const contenido = renderContent(data.contenido);
+
+    document.title = titulo + " | DDeportes Dani";
+
+    article.innerHTML = `
+      <span class="category">${categoria}</span>
+
+      <h1>${titulo}</h1>
+
+      ${subtitulo ? `<p class="subtitle">${subtitulo}</p>` : ""}
+
+      <div class="meta">
+        ${autor} · ${fecha}
+      </div>
+
+      ${imagen ? `
+        <img class="cover" src="${escapeHTML(imagen)}" alt="${titulo}">
+      ` : ""}
+
+      <div class="content">
+        ${contenido}
+      </div>
+    `;
+
+  } catch (error) {
+    console.error("Error inesperado:", error);
+
+    article.innerHTML = `
+      <div class="error">
+        <h2>Error al cargar la noticia</h2>
+        <p>Se ha producido un problema al conectar con el servicio.</p>
+      </div>
+    `;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", cargarNoticia);
+</script>
+
+</body>
+</html>
