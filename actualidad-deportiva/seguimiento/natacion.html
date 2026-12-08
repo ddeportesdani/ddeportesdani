@@ -1,1 +1,421 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Toda la actualidad de la natación española: noticias, mínimas, récords, resultados y calendario.">
+  <title>Natación | Seguimiento Diario - D Deportes Dani</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f2f5f9;
+      color: #172338;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background: #071b38;
+      color: white;
+      padding: 13px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .brand span {
+      color: #55b5ff;
+    }
+
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .topbar nav a:hover {
+      color: #55b5ff;
+    }
+
+    .sport-banner {
+      background: #0c2d55;
+      color: white;
+      text-align: center;
+      padding: 55px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sport-banner::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border: 35px solid rgba(255,255,255,.05);
+      border-radius: 50%;
+      right: -100px;
+      top: -150px;
+    }
+
+    .eyebrow {
+      color: #75c4ff;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .sport-banner h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .sport-banner p {
+      max-width: 650px;
+      margin: auto;
+      color: #d7e8f8;
+      font-size: 16px;
+    }
+
+    .sport-menu {
+      background: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .sport-menu a {
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #18395f;
+    }
+
+    .sport-menu a:hover {
+      background: #e5f2ff;
+      color: #0876ce;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #dce5ef;
+      padding-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 24px;
+      color: #102b4c;
+    }
+
+    .section-heading span {
+      color: #1684d5;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .intro {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 15px rgba(15,40,70,.05);
+    }
+
+    .intro h2 {
+      color: #102b4c;
+      margin-bottom: 8px;
+    }
+
+    .intro p {
+      color: #596a7e;
+    }
+
+    .news-placeholder {
+      background: white;
+      border-radius: 10px;
+      padding: 35px 20px;
+      text-align: center;
+      color: #64748b;
+      border: 1px dashed #b8c9da;
+    }
+
+    .news-placeholder strong {
+      display: block;
+      color: #173c65;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .section-card {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(15,40,70,.05);
+      border-top: 4px solid #1684d5;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(15,40,70,.1);
+    }
+
+    .section-card .number {
+      color: #1684d5;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .section-card h3 {
+      color: #102b4c;
+      font-size: 19px;
+      margin: 8px 0;
+    }
+
+    .section-card p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .section-card a {
+      display: inline-block;
+      margin-top: 15px;
+      color: #0876ce;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .section-card a:hover {
+      text-decoration: underline;
+    }
+
+    .agenda-box {
+      background: #0c2d55;
+      color: white;
+      border-radius: 10px;
+      padding: 28px;
+      margin-top: 35px;
+    }
+
+    .agenda-box h2 {
+      margin-bottom: 8px;
+    }
+
+    .agenda-box p {
+      color: #d7e8f8;
+    }
+
+    footer {
+      background: #071b38;
+      color: #cbd8e8;
+      padding: 28px 20px;
+      text-align: center;
+      margin-top: 55px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 800px) {
+      .sections-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .topbar {
+        justify-content: center;
+      }
+
+      .topbar nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sport-menu {
+        position: relative;
+      }
+
+      .section-heading h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="../../index.html" class="brand">D DEPORTES <span>DANI</span></a>
+
+    <nav>
+      <a href="../../index.html">INICIO</a>
+      <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
+      <a href="../index.html">ACTUALIDAD</a>
+    </nav>
+  </header>
+
+  <section class="sport-banner">
+    <div class="eyebrow">SEGUIMIENTO DIARIO · DEPORTES OLÍMPICOS</div>
+    <h1>NATACIÓN</h1>
+    <p>Noticias, resultados, mínimas, récords y protagonistas de la natación española.</p>
+  </section>
+
+  <nav class="sport-menu">
+    <a href="#actualidad">Actualidad</a>
+    <a href="#minimas">Mínimas</a>
+    <a href="#records">Récords</a>
+    <a href="#rankings">Rankings</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#calendario">Calendario</a>
+    <a href="#protagonistas">Deportistas</a>
+  </nav>
+
+  <main class="container">
+
+    <section class="intro">
+      <h2>La natación española, al detalle</h2>
+      <p>
+        Sigue toda la actualidad de los nadadores españoles, las grandes
+        competiciones nacionales e internacionales, las marcas de clasificación
+        y la evolución de los récords de España.
+      </p>
+    </section>
+
+    <section id="actualidad">
+      <div class="section-heading">
+        <h2>Actualidad</h2>
+        <span>NATACIÓN ESPAÑOLA</span>
+      </div>
+
+      <div class="news-placeholder">
+        <strong>Noticias de natación</strong>
+        Próximamente encontrarás aquí las últimas noticias, entrevistas,
+        crónicas y reportajes.
+      </div>
+    </section>
+
+    <section style="margin-top:40px;">
+      <div class="section-heading">
+        <h2>Información y seguimiento</h2>
+        <span>CONSULTA LOS DATOS</span>
+      </div>
+
+      <div class="sections-grid">
+
+        <article class="section-card" id="minimas">
+          <span class="number">01 · CLASIFICACIÓN</span>
+          <h3>Mínimas</h3>
+          <p>Marcas exigidas para acceder a campeonatos nacionales e internacionales.</p>
+          <a href="#minimas">Consultar mínimas →</a>
+        </article>
+
+        <article class="section-card" id="records">
+          <span class="number">02 · HISTORIA</span>
+          <h3>Récords de España</h3>
+          <p>Los mejores registros nacionales en piscina de 25 y 50 metros.</p>
+          <a href="#records">Consultar récords →</a>
+        </article>
+
+        <article class="section-card" id="rankings">
+          <span class="number">03 · CLASIFICACIONES</span>
+          <h3>Rankings</h3>
+          <p>Las mejores marcas de los nadadores españoles por prueba y categoría.</p>
+          <a href="#rankings">Consultar rankings →</a>
+        </article>
+
+        <article class="section-card" id="resultados">
+          <span class="number">04 · COMPETICIÓN</span>
+          <h3>Resultados</h3>
+          <p>Clasificaciones y marcas de las principales competiciones de natación.</p>
+          <a href="#resultados">Ver resultados →</a>
+        </article>
+
+        <article class="section-card" id="calendario">
+          <span class="number">05 · AGENDA</span>
+          <h3>Calendario</h3>
+          <p>Próximos campeonatos, fechas importantes y citas internacionales.</p>
+          <a href="#calendario">Ver calendario →</a>
+        </article>
+
+        <article class="section-card" id="protagonistas">
+          <span class="number">06 · NADADORES</span>
+          <h3>Deportistas</h3>
+          <p>Conoce a los nadadores españoles y sigue sus trayectorias.</p>
+          <a href="../../ncaa/index.html">Conocer deportistas →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="agenda-box">
+      <h2>La natación española, siempre en seguimiento</h2>
+      <p>
+        Un espacio para seguir las competiciones, descubrir nuevos talentos
+        y conocer los resultados de nuestros nadadores.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>D Deportes Dani</strong><br>
+    Seguimiento Diario · Toda la actualidad del deporte español
+  </footer>
+
+</body>
+</html>
+
