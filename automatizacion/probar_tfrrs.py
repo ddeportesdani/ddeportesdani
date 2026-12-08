@@ -49,7 +49,10 @@ class PruebasTFRRS(unittest.TestCase):
         resultado = respuesta["validos"][0]
 
         self.assertEqual(resultado["fuente"], "TFRRS")
-        self.assertEqual(resultado["modalidad"], "outdoor")
+        self.assertEqual(
+            resultado["modalidad"],
+            "track_and_field"
+        )
         self.assertEqual(resultado["marca"], "1:52.30")
         self.assertTrue(resultado["fingerprint"])
 
