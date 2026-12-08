@@ -163,10 +163,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
         if not fecha:
             continue
 
-        modalidad = identificar_modalidad(competicion, prueba)
-
-        if modalidad is None:
-            continue
+                modalidad = identificar_modalidad(competicion, prueba)
 
         resultados.append({
             "temporada": calcular_temporada(fecha),
