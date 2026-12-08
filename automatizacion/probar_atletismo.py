@@ -120,13 +120,24 @@ class TestConectorAtletismo(unittest.TestCase):
         resultado = normalizar_fuente(fuente)
         self.assertEqual(resultado["deporte_clave"], "baloncesto")
 
-    def test_modalidades(self):
-        self.assertEqual(identificar_modalidad("Indoor Track"), "indoor")
-        self.assertEqual(identificar_modalidad("Outdoor Track"), "outdoor")
-        self.assertEqual(
-            identificar_modalidad("Cross Country"),
-            "cross_country"
-        )
+    def test_modalidad_unica(self):
+        valores = [
+            "Indoor Track",
+            "Outdoor Track",
+            "Cross Country",
+            "indoor",
+            "outdoor",
+            "cross_country",
+            None,
+            "desconocida",
+        ]
+
+        for valor in valores:
+            with self.subTest(valor=valor):
+                self.assertEqual(
+                    identificar_modalidad(valor),
+                    "track_and_field"
+                )
 
     def test_resultado_valido(self):
         datos = {
@@ -144,7 +155,7 @@ class TestConectorAtletismo(unittest.TestCase):
         resultado = normalizar_resultado(datos)
 
         self.assertEqual(resultado["deporte_clave"], "atletismo")
-        self.assertEqual(resultado["modalidad"], "indoor")
+        self.assertEqual(resultado["modalidad"], "track_and_field")
         self.assertTrue(resultado["fingerprint"])
 
     def test_mismo_resultado_mismo_fingerprint(self):
@@ -164,17 +175,21 @@ class TestConectorAtletismo(unittest.TestCase):
             segundo["fingerprint"]
         )
 
-    def test_rechazar_modalidad_desconocida(self):
-        with self.assertRaises(ValueError):
-            normalizar_resultado({
-                "modalidad": "desconocida",
-                "temporada": "2026-2027",
-                "prueba": "Mile",
-                "marca": "4:12",
-                "fuente": "Universidad",
-            })
+    def test_aceptar_modalidad_desconocida(self):
+        resultado = normalizar_resultado({
+            "modalidad": "desconocida",
+            "temporada": "2026-2027",
+            "prueba": "Mile",
+            "marca": "4:12",
+            "fuente": "Universidad",
+        })
 
-    def test_modalidades_distintas_fingerprint_distinto(self):
+        self.assertEqual(
+            resultado["modalidad"],
+            "track_and_field"
+        )
+
+    def test_modalidades_misma_huella(self):
         base = {
             "temporada": "2026-2027",
             "fecha": "2026-12-05",
@@ -195,9 +210,19 @@ class TestConectorAtletismo(unittest.TestCase):
             "modalidad": "outdoor",
         })
 
-        self.assertNotEqual(
+        cross_country = normalizar_resultado({
+            **base,
+            "modalidad": "cross_country",
+        })
+
+        self.assertEqual(
             indoor["fingerprint"],
             outdoor["fingerprint"]
+        )
+
+        self.assertEqual(
+            indoor["fingerprint"],
+            cross_country["fingerprint"]
         )
 
 
