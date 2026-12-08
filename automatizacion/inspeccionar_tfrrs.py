@@ -20,7 +20,8 @@ def main():
     print("ATLETA: Naiara Garcia Moreno")
     print("TABLAS:", len(pagina["soup"].find_all("table")))
     print("RESULTADOS EXTRAÍDOS:", len(resultados))
-
+for resultado in resultados:
+    print(resultado)
     for resultado in resultados:
         print(resultado)
 
