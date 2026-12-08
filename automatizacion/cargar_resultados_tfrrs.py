@@ -7,6 +7,7 @@ Carga real de resultados TFRRS en Supabase.
 - Inserta por lotes de 100.
 - Evita duplicados mediante deportista_id + fingerprint.
 - No borra ni sobrescribe resultados históricos.
+- Si no hay registros nuevos, termina correctamente.
 """
 
 import json
@@ -45,6 +46,11 @@ def conectar():
     return url, sesion
 
 
+def guardar_informe(resumen):
+    with open(SALIDA, "w", encoding="utf-8") as archivo:
+        json.dump(resumen, archivo, ensure_ascii=False, indent=2)
+
+
 def cargar_simulacion():
     if not ENTRADA.exists():
         raise FileNotFoundError(f"No existe {ENTRADA}")
@@ -53,22 +59,36 @@ def cargar_simulacion():
         datos = json.load(archivo)
 
     if datos.get("modo") != "simulacion_sin_escritura":
-        raise ValueError("El informe no corresponde a una simulación válida")
+        raise ValueError(
+            "El informe no corresponde a una simulación válida"
+        )
 
     if datos.get("registros_rechazados", 0) != 0:
-        raise ValueError("Hay registros rechazados. Se cancela la carga.")
+        raise ValueError(
+            "Hay registros rechazados. Se cancela la carga."
+        )
 
     if datos.get("duplicados_en_lote", 0) != 0:
-        raise ValueError("Hay duplicados en el lote. Se cancela la carga.")
+        raise ValueError(
+            "Hay duplicados en el lote. Se cancela la carga."
+        )
 
     nuevos = datos.get("nuevos", [])
 
+    if not isinstance(nuevos, list):
+        raise ValueError("'nuevos' debe ser una lista")
+
     if not nuevos:
-        print("No hay registros nuevos. Todos los resultados ya están cargados.")
-return []
+        print(
+            "No hay registros nuevos. "
+            "Todos los resultados están ya cargados."
+        )
+        return []
 
     if len(nuevos) != datos.get("registros_nuevos"):
-        raise ValueError("El número de registros no coincide con el resumen")
+        raise ValueError(
+            "El número de registros no coincide con el resumen"
+        )
 
     return nuevos
 
@@ -113,8 +133,6 @@ def comprobar_deportistas(url, sesion, registros):
 def preparar_payload(registro):
     datos_extra = dict(registro.get("datos_extra") or {})
 
-    # La tabla no tiene columna modalidad: la conservamos
-    # dentro de datos_extra.
     datos_extra.setdefault(
         "modalidad",
         registro.get("modalidad", "track_and_field"),
@@ -163,6 +181,26 @@ def main():
     print("========== CARGA REAL TFRRS ==========")
 
     registros = cargar_simulacion()
+
+    if not registros:
+        resumen = {
+            "registros_preparados": 0,
+            "registros_insertados": 0,
+            "duplicados_ignorados": 0,
+            "deportistas": 0,
+            "tabla": TABLA,
+            "sin_borrado_historico": True,
+            "estado": "sin_registros_nuevos",
+        }
+
+        guardar_informe(resumen)
+
+        print("\n========== RESUMEN FINAL ==========")
+        print("No había registros nuevos para insertar.")
+        print(f"Informe: {SALIDA}")
+        print("Proceso terminado correctamente.")
+        return
+
     url, sesion = conectar()
 
     print(f"Registros preparados: {len(registros)}")
@@ -197,17 +235,17 @@ def main():
         }),
         "tabla": TABLA,
         "sin_borrado_historico": True,
+        "estado": "completado",
     }
 
-    with open(SALIDA, "w", encoding="utf-8") as archivo:
-        json.dump(resumen, archivo, ensure_ascii=False, indent=2)
+    guardar_informe(resumen)
 
     print("\n========== RESUMEN FINAL ==========")
     print(f"Preparados: {len(payload)}")
     print(f"Insertados: {insertados}")
     print(f"Duplicados ignorados: {len(payload) - insertados}")
     print(f"Informe: {SALIDA}")
-    print("Carga terminada.")
+    print("Carga terminada correctamente.")
 
 
 if __name__ == "__main__":
