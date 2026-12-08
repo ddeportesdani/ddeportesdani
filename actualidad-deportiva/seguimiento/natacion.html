@@ -1115,27 +1115,8 @@
     }
 
     function getNewsLink(news) {
-      if (news.noticia_url) {
-        return news.noticia_url;
-      }
-
-      if (news.slug) {
-        return "../noticia.html?slug=" + encodeURIComponent(news.slug);
-      }
-
-      return "../noticia.html?id=" + encodeURIComponent(news.id);
-    }
-
-    function renderNews(newsList) {
-      if (!newsList || newsList.length === 0) {
-        newsGrid.innerHTML = `
-          <div class="news-status">
-            <strong>Próximamente, noticias de natación</strong>
-            Cuando publiques una noticia de natación desde el panel de redacción, aparecerá automáticamente en este apartado.
-          </div>
-        `;
-        return;
-      }
+  return "../noticia.html?id=" + encodeURIComponent(news.id);
+}
 
       newsGrid.innerHTML = newsList.map(function(news) {
         const title = news.titular || news.titulo || "Noticia de natación";
