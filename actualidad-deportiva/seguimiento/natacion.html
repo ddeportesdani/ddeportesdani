@@ -3,480 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Actualidad de la natación española: noticias, mínimas, récords, rankings y resultados.">
+  <meta name="description" content="Actualidad de la natación española: noticias, mínimas, récords, mejores marcas nacionales y resultados.">
   <title>Natación | Seguimiento Diario - D Deportes Dani</title>
-
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f2f5f9;
-      color: #172338;
-      line-height: 1.6;
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    .topbar {
-      background: #071b38;
-      color: white;
-      padding: 13px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand { font-size: 21px; font-weight: 800; }
-    .brand span { color: #55b5ff; }
-
-    .topbar nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .topbar nav a:hover { color: #55b5ff; }
-
-    .sport-banner {
-      background: #0c2d55;
-      color: white;
-      text-align: center;
-      padding: 55px 20px;
-    }
-
-    .eyebrow {
-      color: #75c4ff;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-    }
-
-    .sport-banner h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      margin-bottom: 10px;
-      letter-spacing: 2px;
-    }
-
-    .sport-banner p {
-      max-width: 650px;
-      margin: auto;
-      color: #d7e8f8;
-    }
-
-    .sport-menu {
-      background: white;
-      padding: 15px 5%;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 3px 12px rgba(0,0,0,.06);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .sport-menu a {
-      padding: 8px 14px;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: bold;
-      color: #18395f;
-    }
-
-    .sport-menu a:hover {
-      background: #e5f2ff;
-      color: #0876ce;
-    }
-
-    .container {
-      max-width: 1150px;
-      margin: 35px auto;
-      padding: 0 20px;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 20px;
-      border-bottom: 2px solid #dce5ef;
-      padding-bottom: 12px;
-    }
-
-    .section-heading h2 {
-      font-size: 24px;
-      color: #102b4c;
-    }
-
-    .section-heading span {
-      color: #1684d5;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .intro {
-      background: white;
-      border-radius: 10px;
-      padding: 25px;
-      margin-bottom: 35px;
-      box-shadow: 0 4px 15px rgba(15,40,70,.05);
-    }
-
-    .intro h2 {
-      color: #102b4c;
-      margin-bottom: 8px;
-    }
-
-    .intro p { color: #596a7e; }
-
-    .news-placeholder {
-      background: white;
-      border-radius: 10px;
-      padding: 35px 20px;
-      text-align: center;
-      color: #64748b;
-      border: 1px dashed #b8c9da;
-    }
-
-    .news-placeholder strong {
-      display: block;
-      color: #173c65;
-      font-size: 18px;
-      margin-bottom: 7px;
-    }
-
-    .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .section-card {
-      background: white;
-      padding: 24px;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(15,40,70,.05);
-      border-top: 4px solid #1684d5;
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .section-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 22px rgba(15,40,70,.1);
-    }
-
-    .section-card .number {
-      color: #1684d5;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .section-card h3 {
-      color: #102b4c;
-      font-size: 19px;
-      margin: 8px 0;
-    }
-
-    .section-card p {
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    .section-card a {
-      display: inline-block;
-      margin-top: 15px;
-      color: #0876ce;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .agenda-box {
-      background: #0c2d55;
-      color: white;
-      border-radius: 10px;
-      padding: 28px;
-      margin-top: 35px;
-    }
-
-    .agenda-box p { color: #d7e8f8; }
-
-    /* MINIMAS */
-
-    .national-minimas { margin-top: 50px; }
-
-    .minima-info {
-      background: white;
-      padding: 25px;
-      border-radius: 10px;
-      border-left: 5px solid #1684d5;
-      box-shadow: 0 4px 15px rgba(15,40,70,.05);
-      margin-bottom: 30px;
-    }
-
-    .minima-label {
-      color: #1684d5;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-    }
-
-    .minima-info h3 {
-      color: #102b4c;
-      font-size: 21px;
-      margin: 8px 0 15px;
-    }
-
-    .minima-info p {
-      color: #596a7e;
-      font-size: 14px;
-      margin: 5px 0;
-    }
-
-    .minima-category {
-      background: white;
-      padding: 20px;
-      border-radius: 9px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 15px rgba(15,40,70,.05);
-    }
-
-    .minima-category h4 {
-      color: #0c2d55;
-      margin-bottom: 8px;
-      font-size: 17px;
-    }
-
-    .minima-category p {
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    .table-responsive {
-      overflow-x: auto;
-      background: white;
-      border-radius: 9px;
-      box-shadow: 0 4px 15px rgba(15,40,70,.05);
-    }
-
-    .minima-table {
-      width: 100%;
-      min-width: 780px;
-      border-collapse: collapse;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .minima-table th {
-      background: #0c2d55;
-      color: white;
-      padding: 14px 10px;
-    }
-
-    .minima-table td {
-      padding: 12px 10px;
-      border-bottom: 1px solid #e5ebf2;
-      color: #334155;
-    }
-
-    .minima-table tbody tr:nth-child(even) {
-      background: #f2f6fb;
-    }
-
-    .minima-note {
-      font-size: 12px;
-      color: #64748b;
-      margin: 15px 0;
-    }
-
-    .official-document {
-      display: inline-block;
-      background: #0c2d55;
-      color: white;
-      padding: 12px 20px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      margin-top: 5px;
-    }
-
-    .official-document:hover { background: #1684d5; }
-
-    .international-minimas { margin-top: 35px; }
-
-    .international-box {
-      background: #eaf3fc;
-      border: 1px solid #c9def1;
-      border-radius: 10px;
-      padding: 22px;
-      color: #234363;
-    }
-
-    .international-box h3 {
-      margin-bottom: 8px;
-      color: #102b4c;
-    }
-
-    /* RECORDS */
-
-    .records-section { margin-top: 45px; }
-
-    .records-intro {
-      color: #64748b;
-      margin-bottom: 20px;
-    }
-
-    .records-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 25px;
-    }
-
-    .records-tabs a {
-      background: #0c2d55;
-      color: white;
-      padding: 11px 17px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .records-tabs a:hover { background: #1684d5; }
-
-    .records-block {
-      margin-top: 30px;
-      scroll-margin-top: 85px;
-    }
-
-    .records-block h3 {
-      color: #102b4c;
-      font-size: 23px;
-      margin-bottom: 5px;
-    }
-
-    .records-update,
-    .records-note {
-      color: #64748b;
-      font-size: 12px;
-      margin: 10px 0 18px;
-    }
-
-    .records-block details {
-      background: white;
-      border-radius: 9px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 15px rgba(15,40,70,.05);
-      overflow: hidden;
-    }
-
-    .records-block summary {
-      background: #0c2d55;
-      color: white;
-      padding: 15px 20px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .records-block summary:hover { background: #1684d5; }
-
-    .records-block .table-responsive {
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    .records-block .minima-table { min-width: 850px; }
-
-    footer {
-      background: #071b38;
-      color: #cbd8e8;
-      padding: 28px 20px;
-      text-align: center;
-      margin-top: 55px;
-      font-size: 13px;
-    }
-
-    footer strong { color: white; }
-
-    @media (max-width: 800px) {
-      .sections-grid { grid-template-columns: repeat(2, 1fr); }
-      .topbar { justify-content: center; }
-      .topbar nav { justify-content: center; }
-    }
-
-    @media (max-width: 520px) {
-      .sections-grid { grid-template-columns: 1fr; }
-      .sport-menu { position: relative; }
-      .section-heading h2 { font-size: 20px; }
-    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f2f5f9;color:#172338;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .topbar{background:#071b38;color:#fff;padding:13px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .brand{font-size:21px;font-weight:800}.brand span{color:#55b5ff}
+    .topbar nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:bold}.topbar nav a:hover{color:#55b5ff}
+    .sport-banner{background:#0c2d55;color:#fff;text-align:center;padding:55px 20px}
+    .eyebrow{color:#75c4ff;font-size:12px;font-weight:bold;letter-spacing:3px;margin-bottom:12px}
+    .sport-banner h1{font-size:clamp(36px,6vw,58px);margin-bottom:10px;letter-spacing:2px}
+    .sport-banner p{max-width:650px;margin:auto;color:#d7e8f8}
+    .sport-menu{background:#fff;padding:15px 5%;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;box-shadow:0 3px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
+    .sport-menu a{padding:8px 14px;border-radius:5px;font-size:13px;font-weight:bold;color:#18395f}.sport-menu a:hover{background:#e5f2ff;color:#0876ce}
+    .container{max-width:1150px;margin:35px auto;padding:0 20px}
+    .section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px;border-bottom:2px solid #dce5ef;padding-bottom:12px}
+    .section-heading h2{font-size:24px;color:#102b4c}.section-heading span{color:#1684d5;font-size:12px;font-weight:bold;letter-spacing:1px}
+    .intro{background:#fff;border-radius:10px;padding:25px;margin-bottom:35px;box-shadow:0 4px 15px rgba(15,40,70,.05)}
+    .intro h2{color:#102b4c;margin-bottom:8px}.intro p{color:#596a7e}
+    .news-placeholder{background:#fff;border-radius:10px;padding:35px 20px;text-align:center;color:#64748b;border:1px dashed #b8c9da}
+    .news-placeholder strong{display:block;color:#173c65;font-size:18px;margin-bottom:7px}
+    .sections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .section-card{background:#fff;padding:24px;border-radius:10px;box-shadow:0 4px 15px rgba(15,40,70,.05);border-top:4px solid #1684d5;transition:transform .2s,box-shadow .2s}
+    .section-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(15,40,70,.1)}
+    .section-card .number{color:#1684d5;font-size:12px;font-weight:bold;letter-spacing:1px}.section-card h3{color:#102b4c;font-size:19px;margin:8px 0}
+    .section-card p{color:#64748b;font-size:14px}.section-card a{display:inline-block;margin-top:15px;color:#0876ce;font-size:13px;font-weight:bold}
+    .agenda-box{background:#0c2d55;color:#fff;border-radius:10px;padding:28px;margin-top:35px}.agenda-box p{color:#d7e8f8}
+    .national-minimas{margin-top:50px}.minima-info{background:#fff;padding:25px;border-radius:10px;border-left:5px solid #1684d5;box-shadow:0 4px 15px rgba(15,40,70,.05);margin-bottom:30px}
+    .minima-label{color:#1684d5;font-size:11px;font-weight:bold;letter-spacing:1.5px}.minima-info h3{color:#102b4c;font-size:21px;margin:8px 0 15px}
+    .minima-info p{color:#596a7e;font-size:14px;margin:5px 0}.minima-category{background:#fff;padding:20px;border-radius:9px;margin-bottom:20px;box-shadow:0 4px 15px rgba(15,40,70,.05)}
+    .minima-category h4{color:#0c2d55;margin-bottom:8px;font-size:17px}.minima-category p{color:#64748b;font-size:14px}
+    .table-responsive{overflow-x:auto;background:#fff;border-radius:9px;box-shadow:0 4px 15px rgba(15,40,70,.05)}
+    .minima-table{width:100%;min-width:780px;border-collapse:collapse;font-size:13px;text-align:center}
+    .minima-table th{background:#0c2d55;color:#fff;padding:14px 10px}.minima-table td{padding:12px 10px;border-bottom:1px solid #e5ebf2;color:#334155}
+    .minima-table tbody tr:nth-child(even){background:#f2f6fb}.minima-note{font-size:12px;color:#64748b;margin:15px 0}
+    .official-document{display:inline-block;background:#0c2d55;color:#fff;padding:12px 20px;border-radius:6px;font-size:13px;font-weight:bold;margin-top:5px}
+    .official-document:hover{background:#1684d5}.international-minimas{margin-top:35px}
+    .international-box{background:#eaf3fc;border:1px solid #c9def1;border-radius:10px;padding:22px;color:#234363}.international-box h3{margin-bottom:8px;color:#102b4c}
+    .records-section{margin-top:45px}.records-intro{color:#64748b;margin-bottom:20px}.records-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+    .records-tabs a{background:#0c2d55;color:#fff;padding:11px 17px;border-radius:6px;font-size:13px;font-weight:bold}.records-tabs a:hover{background:#1684d5}
+    .records-block{margin-top:30px;scroll-margin-top:85px}.records-block h3{color:#102b4c;font-size:23px;margin-bottom:5px}.records-update,.records-note{color:#64748b;font-size:12px;margin:10px 0 18px}
+    .records-block details{background:#fff;border-radius:9px;margin-bottom:16px;box-shadow:0 4px 15px rgba(15,40,70,.05);overflow:hidden}
+    .records-block summary{background:#0c2d55;color:#fff;padding:15px 20px;cursor:pointer;font-weight:bold}.records-block summary:hover{background:#1684d5}
+    .records-block .table-responsive{border-radius:0;box-shadow:none}.records-block .minima-table{min-width:850px}
+    .best-marks-section{margin-top:45px;scroll-margin-top:85px}
+    .best-marks-intro{color:#64748b;margin-bottom:20px}
+    .best-marks-box{background:#fff;padding:25px;border-radius:10px;border-left:5px solid #1684d5;box-shadow:0 4px 15px rgba(15,40,70,.05);margin-bottom:25px}
+    .best-marks-box h3{color:#102b4c;font-size:20px;margin-bottom:10px}
+    .best-marks-box p{color:#596a7e;font-size:14px}
+    .best-marks-block{margin-top:30px}
+    .best-marks-block h3{color:#102b4c;font-size:21px;margin-bottom:12px}
+    .best-marks-note{font-size:12px;color:#64748b;margin:15px 0}
+    footer{background:#071b38;color:#cbd8e8;padding:28px 20px;text-align:center;margin-top:55px;font-size:13px}footer strong{color:#fff}
+    @media(max-width:800px){.sections-grid{grid-template-columns:repeat(2,1fr)}.topbar{justify-content:center}.topbar nav{justify-content:center}}
+    @media(max-width:520px){.sections-grid{grid-template-columns:1fr}.sport-menu{position:relative}.section-heading h2{font-size:20px}}
   </style>
 </head>
-
 <body>
-
   <header class="topbar">
     <a href="../../index.html" class="brand">D DEPORTES <span>DANI</span></a>
-    <nav>
-      <a href="../../index.html">INICIO</a>
-      <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
-      <a href="../index.html">ACTUALIDAD</a>
-    </nav>
+    <nav><a href="../../index.html">INICIO</a><a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a><a href="../index.html">ACTUALIDAD</a></nav>
   </header>
 
   <section class="sport-banner">
     <div class="eyebrow">SEGUIMIENTO DIARIO · DEPORTES OLÍMPICOS</div>
     <h1>NATACIÓN</h1>
-    <p>Noticias, resultados, mínimas, récords y protagonistas de la natación española.</p>
+    <p>Noticias, resultados, mínimas, récords, mejores marcas nacionales y protagonistas de la natación española.</p>
   </section>
 
   <nav class="sport-menu">
     <a href="#actualidad">Actualidad</a>
     <a href="#minimas-tablas">Mínimas</a>
     <a href="#records">Récords</a>
-    <a href="#rankings">Rankings</a>
+    <a href="#mejores-marcas">Mejores marcas</a>
     <a href="#resultados">Resultados</a>
     <a href="#calendario">Calendario</a>
     <a href="#protagonistas">Deportistas</a>
   </nav>
 
   <main class="container">
-
     <section class="intro">
       <h2>La natación española, al detalle</h2>
-      <p>
-        Sigue toda la actualidad de los nadadores españoles, las grandes
-        competiciones nacionales e internacionales, las marcas de clasificación
-        y la evolución de los récords de España.
-      </p>
+      <p>Sigue toda la actualidad de los nadadores españoles, las grandes competiciones nacionales e internacionales, las marcas de clasificación, las mejores marcas nacionales y la evolución de los récords de España.</p>
     </section>
 
     <section id="actualidad">
-      <div class="section-heading">
-        <h2>Actualidad</h2>
-        <span>NATACIÓN ESPAÑOLA</span>
-      </div>
-      <div class="news-placeholder">
-        <strong>Noticias de natación</strong>
-        Próximamente encontrarás aquí las últimas noticias, entrevistas,
-        crónicas y reportajes.
-      </div>
+      <div class="section-heading"><h2>Actualidad</h2><span>NATACIÓN ESPAÑOLA</span></div>
+      <div class="news-placeholder"><strong>Noticias de natación</strong>Próximamente encontrarás aquí las últimas noticias, entrevistas, crónicas y reportajes.</div>
     </section>
 
-    <section style="margin-top:40px;">
-      <div class="section-heading">
-        <h2>Información y seguimiento</h2>
-        <span>CONSULTA LOS DATOS</span>
-      </div>
-
+    <section style="margin-top:40px">
+      <div class="section-heading"><h2>Información y seguimiento</h2><span>CONSULTA LOS DATOS</span></div>
       <div class="sections-grid">
         <article class="section-card">
           <span class="number">01 · CLASIFICACIÓN</span>
@@ -484,35 +103,30 @@
           <p>Marcas exigidas para acceder a campeonatos nacionales e internacionales.</p>
           <a href="#minimas-tablas">Consultar mínimas →</a>
         </article>
-
         <article class="section-card">
           <span class="number">02 · HISTORIA</span>
           <h3>Récords de España</h3>
           <p>Los mejores registros nacionales en piscina de 25 y 50 metros.</p>
           <a href="#records">Consultar récords →</a>
         </article>
-
         <article class="section-card">
-          <span class="number">03 · CLASIFICACIONES</span>
-          <h3>Rankings</h3>
-          <p>Las mejores marcas de los nadadores españoles por prueba y categoría.</p>
-          <a href="#rankings">Consultar rankings →</a>
+          <span class="number">03 · CATEGORÍAS</span>
+          <h3>Mejores marcas nacionales</h3>
+          <p>Las mejores marcas nacionales por edad y categoría.</p>
+          <a href="#mejores-marcas">Consultar mejores marcas →</a>
         </article>
-
         <article class="section-card">
           <span class="number">04 · COMPETICIÓN</span>
           <h3>Resultados</h3>
           <p>Clasificaciones y marcas de las principales competiciones de natación.</p>
           <a href="#resultados">Ver resultados →</a>
         </article>
-
         <article class="section-card">
           <span class="number">05 · AGENDA</span>
           <h3>Calendario</h3>
           <p>Próximos campeonatos, fechas importantes y citas internacionales.</p>
           <a href="#calendario">Ver calendario →</a>
         </article>
-
         <article class="section-card">
           <span class="number">06 · NADADORES</span>
           <h3>Deportistas</h3>
@@ -522,15 +136,8 @@
       </div>
     </section>
 
-    <!-- MINIMAS NACIONALES -->
-
     <section id="minimas-tablas" class="national-minimas">
-
-      <div class="section-heading">
-        <h2>Mínimas nacionales</h2>
-        <span>TEMPORADA 2026-2027</span>
-      </div>
-
+      <div class="section-heading"><h2>Mínimas nacionales</h2><span>TEMPORADA 2026-2027</span></div>
       <div class="minima-info">
         <span class="minima-label">CAMPEONATO NACIONAL</span>
         <h3>Campeonato de España Absoluto OPEN de Primavera P50</h3>
@@ -539,104 +146,39 @@
         <p><strong>Piscina:</strong> 50 metros</p>
         <p><strong>Organismo:</strong> Real Federación Española de Natación (RFEN)</p>
       </div>
-
-      <div class="minima-category">
-        <h4>Absoluto OPEN · Piscina de 50 metros</h4>
-        <p>Las tablas de mínimas oficiales se incorporarán en una próxima actualización.</p>
-      </div>
-
-      <div class="minima-category">
-        <h4>Campeonato de España Junior</h4>
-        <p>Tabla de mínimas por prueba y categoría pendiente de incorporar.</p>
-      </div>
-
-      <div class="minima-category">
-        <h4>Campeonato de España Infantil</h4>
-        <p>Tabla de mínimas por prueba y categoría pendiente de incorporar.</p>
-      </div>
-
-      <div class="minima-category">
-        <h4>Campeonatos de España de invierno P25</h4>
-        <p>Espacio reservado para las marcas de clasificación en piscina corta.</p>
-      </div>
-
-      <p class="minima-note">
-        Las mínimas pueden variar según la competición, categoría, piscina
-        y normativa de cada temporada.
-      </p>
-
-      <a class="official-document"
-         href="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf"
-         target="_blank" rel="noopener">
-        Normativa oficial RFEN · Absoluto OPEN y Junior 2027 →
-      </a>
-
+      <div class="minima-category"><h4>Absoluto OPEN · Piscina de 50 metros</h4><p>Las tablas de mínimas oficiales se incorporarán en una próxima actualización.</p></div>
+      <div class="minima-category"><h4>Campeonato de España Junior</h4><p>Tabla de mínimas por prueba y categoría pendiente de incorporar.</p></div>
+      <div class="minima-category"><h4>Campeonato de España Infantil</h4><p>Tabla de mínimas por prueba y categoría pendiente de incorporar.</p></div>
+      <div class="minima-category"><h4>Campeonatos de España de invierno P25</h4><p>Espacio reservado para las marcas de clasificación en piscina corta.</p></div>
+      <p class="minima-note">Las mínimas pueden variar según la competición, categoría, piscina y normativa de cada temporada.</p>
+      <a class="official-document" href="https://intranet.rfen.es/upload/sectionFiles/1793875256_1723.pdf" target="_blank" rel="noopener">Normativa oficial RFEN · Absoluto OPEN y Junior 2027 →</a>
     </section>
-
-    <!-- MINIMAS INTERNACIONALES -->
 
     <section class="international-minimas">
-      <div class="section-heading">
-        <h2>Mínimas internacionales</h2>
-        <span>SELECCIÓN ESPAÑOLA</span>
-      </div>
-
+      <div class="section-heading"><h2>Mínimas internacionales</h2><span>SELECCIÓN ESPAÑOLA</span></div>
       <div class="international-box">
         <h3>Competiciones internacionales</h3>
-        <p>
-          Este apartado reunirá los criterios y marcas de clasificación
-          para Juegos Olímpicos, Campeonatos del Mundo, Campeonatos de Europa
-          y competiciones internacionales de categorías inferiores.
-        </p>
-        <p style="margin-top:12px;">
-          Cada competición tendrá su propia tabla, diferenciando las mínimas
-          oficiales de los criterios de selección de la RFEN.
-        </p>
+        <p>Este apartado reunirá los criterios y marcas de clasificación para Juegos Olímpicos, Campeonatos del Mundo, Campeonatos de Europa y competiciones internacionales de categorías inferiores.</p>
+        <p style="margin-top:12px">Cada competición tendrá su propia tabla, diferenciando las mínimas oficiales de los criterios de selección de la RFEN.</p>
       </div>
     </section>
 
-    <!-- RÉCORDS DE ESPAÑA -->
-
     <section id="records" class="records-section">
-
-      <div class="section-heading">
-        <h2>Récords de España</h2>
-        <span>DATOS OFICIALES RFEN</span>
-      </div>
-
-      <p class="records-intro">
-        Consulta los récords nacionales absolutos de natación en piscina
-        de 50 y 25 metros, tanto en categoría masculina como femenina.
-      </p>
-
+      <div class="section-heading"><h2>Récords de España</h2><span>DATOS OFICIALES RFEN</span></div>
+      <p class="records-intro">Consulta los récords nacionales absolutos de natación en piscina de 50 y 25 metros, tanto en categoría masculina como femenina.</p>
       <div class="records-tabs">
         <a href="#records-p50">Piscina de 50 metros</a>
         <a href="#records-p25">Piscina de 25 metros</a>
       </div>
 
-      <!-- PISCINA DE 50 METROS -->
-
       <div id="records-p50" class="records-block">
-
         <h3>Piscina de 50 metros</h3>
-        <p class="records-update">
-          Documento RFEN consultado: 20 de octubre de 2026.
-        </p>
-
+        <p class="records-update">Documento RFEN consultado: 20 de octubre de 2026. Se mantienen los datos de la tabla anterior.</p>
         <details open>
           <summary>Récords masculinos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr>
-                  <th>Prueba</th>
-                  <th>Nadador</th>
-                  <th>Club</th>
-                  <th>Marca</th>
-                  <th>Lugar</th>
-                  <th>Fecha</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Nadador</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr></thead>
               <tbody>
                 <tr><td>50 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td>21.93</td><td>Sabadell</td><td>12/03/2026</td></tr>
                 <tr><td>100 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td>47.26</td><td>París</td><td>11/08/2026</td></tr>
@@ -664,16 +206,7 @@
           <summary>Récords femeninos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr>
-                  <th>Prueba</th>
-                  <th>Nadadora</th>
-                  <th>Club</th>
-                  <th>Marca</th>
-                  <th>Lugar</th>
-                  <th>Fecha</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Nadadora</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr></thead>
               <tbody>
                 <tr><td>50 libre</td><td>Lidón Muñoz del Campo</td><td>C.N. Sant Andreu</td><td>24.79</td><td>Terrassa</td><td>26/07/2024</td></tr>
                 <tr><td>100 libre</td><td>María Daza García</td><td>Real Canoe N.C.</td><td>53.97</td><td>París</td><td>10/08/2026</td></tr>
@@ -696,289 +229,76 @@
             </table>
           </div>
         </details>
-
-        <a class="official-document"
-           href="https://cdn.rfen.es/sectionFiles/1794909527_3999.pdf"
-           target="_blank" rel="noopener">
-          Documento oficial RFEN · Piscina de 50 metros →
-        </a>
+        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1794909527_3999.pdf" target="_blank" rel="noopener">Documento oficial RFEN · Piscina de 50 metros →</a>
       </div>
 
-      <!-- PISCINA DE 25 METROS -->
+      <div id="records-p25" class="records-block">
+        <h3>Piscina de 25 metros</h3>
+        <p class="records-update">Actualizados tras el Campeonato del Mundo de piscina corta de Pekín 2026. Marcas finales de récord; no se contabilizan por separado las mejoras intermedias de una misma prueba.</p>
 
-      <!-- RÉCORDS DE ESPAÑA - PISCINA CORTA P25 -->
+        <details open>
+          <summary>Récords masculinos</summary>
+          <div class="table-responsive">
+            <table class="minima-table">
+              <thead><tr><th>Prueba</th><th>Nadador</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
+              <tbody>
+                <tr><td>50 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td><strong>20.51</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
+                <tr><td>100 libre</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td><strong>45.70</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
+                <tr><td>200 libre*</td><td>Luca Hoek Le Guenedal</td><td>C.N. Terrassa</td><td><strong>1:41.09</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
+                <tr><td>400 libre</td><td>Marco Rivera Miranda</td><td>Santa Olaya</td><td>3:40.52</td><td>Estambul (TUR)</td><td>10/12/2009</td></tr>
+                <tr><td>800 libre</td><td>Carlos Garach Benito</td><td>Mairena Aljarafe</td><td>7:35.35</td><td>Madrid</td><td>15/11/2026</td></tr>
+                <tr><td>1500 libre</td><td>Marc Sánchez Torrens</td><td>Sabadell</td><td>14:30.79</td><td>Palma de Mallorca</td><td>20/12/2014</td></tr>
+                <tr><td>50 mariposa</td><td>Rafael Muñoz Pérez</td><td>Navial</td><td>22.33</td><td>Rijeka (CRO)</td><td>14/12/2008</td></tr>
+                <tr><td>100 mariposa</td><td>Rafael Muñoz Pérez</td><td>Navial</td><td>49.74</td><td>Rijeka (CRO)</td><td>12/12/2008</td></tr>
+                <tr><td>200 mariposa</td><td>Arbidel González Álvarez</td><td>C.N. Barcelona</td><td>1:51.92</td><td>Budapest (HUN)</td><td>12/12/2024</td></tr>
+                <tr><td>50 espalda</td><td>Iván Martínez Sota</td><td>C.N. Barcelona</td><td>23.04</td><td>Madrid</td><td>15/11/2026</td></tr>
+                <tr><td>100 espalda</td><td>Aschwin Wildeboer Faber</td><td>Sabadell</td><td>49.05</td><td>Estambul (TUR)</td><td>13/12/2009</td></tr>
+                <tr><td>200 espalda</td><td>Hugo González de Oliveira</td><td>C.N. Terrassa</td><td>1:47.84</td><td>Madrid</td><td>14/11/2026</td></tr>
+                <tr><td>50 braza</td><td>Carles Coll Martí</td><td>Sabadell</td><td>26.03</td><td>Lublin (POL)</td><td>06/12/2025</td></tr>
+                <tr><td>100 braza</td><td>Carles Coll Martí</td><td>Sabadell</td><td>56.28</td><td>Lublin (POL)</td><td>02/12/2025</td></tr>
+                <tr><td>200 braza</td><td>Carles Coll Martí</td><td>Sabadell</td><td>2:00.86</td><td>Lublin (POL)</td><td>05/12/2025</td></tr>
+                <tr><td>100 estilos</td><td>Hugo González de Oliveira</td><td>C.N. Terrassa</td><td>51.46</td><td>São Paulo (BRA)</td><td>04/09/2026</td></tr>
+                <tr><td>200 estilos</td><td>Hugo González de Oliveira</td><td>C.N. Terrassa</td><td>1:51.39</td><td>Lublin (POL)</td><td>06/12/2025</td></tr>
+                <tr><td>400 estilos</td><td>Hugo González de Oliveira</td><td>C.N. Terrassa</td><td>4:01.58</td><td>Sabadell</td><td>20/12/2025</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
 
-<div id="records-p25" class="records-block">
-
-  <h3>Piscina de 25 metros</h3>
-  <p class="records-update">
-    Base: documento oficial RFEN a 30 de noviembre de 2026.
-    Actualizado con los récords del Mundial de Pekín 2026.
-  </p>
-
-  <!-- MASCULINO -->
-
-  <details open>
-    <summary>Récords individuales masculinos</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Nadador</th>
-            <th>Club</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>50 libres</td><td>Luca Hoek Le Guenedal</td><td>Terrassa</td><td><strong>20.51</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>100 libres</td><td>Luca Hoek Le Guenedal</td><td>Terrassa</td><td><strong>45.70</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>200 libres*</td><td>Luca Hoek Le Guenedal</td><td>Terrassa</td><td><strong>1:41.09</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>400 libres</td><td>Marco Rivera Miranda</td><td>Santa Olaya</td><td>3:40.52</td><td>Estambul (TUR)</td><td>10/12/2009</td></tr>
-          <tr><td>800 libres</td><td>Carlos Garach Benito</td><td>Mairena del Aljarafe</td><td>7:35.35</td><td>Madrid</td><td>15/11/2026</td></tr>
-          <tr><td>1500 libres</td><td>Marc Sánchez Torrens</td><td>Sabadell</td><td>14:30.79</td><td>Palma de Mallorca</td><td>20/12/2014</td></tr>
-          <tr><td>50 mariposa</td><td>Rafael Muñoz Pérez</td><td>Navial</td><td>22.33</td><td>Rijeka (CRO)</td><td>14/12/2008</td></tr>
-          <tr><td>100 mariposa</td><td>Rafael Muñoz Pérez</td><td>Navial</td><td>49.74</td><td>Rijeka (CRO)</td><td>12/12/2008</td></tr>
-          <tr><td>200 mariposa</td><td>Arbidel González Álvarez</td><td>Barcelona</td><td>1:51.92</td><td>Budapest (HUN)</td><td>12/12/2024</td></tr>
-          <tr><td>50 espalda</td><td>Iván Martínez Sota</td><td>Barcelona</td><td>23.04</td><td>Madrid</td><td>15/11/2026</td></tr>
-          <tr><td>100 espalda</td><td>Aschwin Wildeboer Faber</td><td>Sabadell</td><td>49.05</td><td>Estambul (TUR)</td><td>13/12/2009</td></tr>
-          <tr><td>200 espalda</td><td>Hugo González de Oliveira</td><td>Terrassa</td><td>1:47.84</td><td>Madrid</td><td>14/11/2026</td></tr>
-          <tr><td>50 braza</td><td>Carles Coll Martí</td><td>Sabadell</td><td>26.03</td><td>Lublin (POL)</td><td>06/12/2025</td></tr>
-          <tr><td>100 braza</td><td>Carles Coll Martí</td><td>Sabadell</td><td>56.28</td><td>Lublin (POL)</td><td>02/12/2025</td></tr>
-          <tr><td>200 braza</td><td>Carles Coll Martí</td><td>Sabadell</td><td>2:00.86</td><td>Lublin (POL)</td><td>05/12/2025</td></tr>
-          <tr><td>100 estilos</td><td>Hugo González de Oliveira</td><td>Terrassa</td><td>51.46</td><td>São Paulo (BRA)</td><td>04/09/2026</td></tr>
-          <tr><td>200 estilos</td><td>Hugo González de Oliveira</td><td>Terrassa</td><td>1:51.39</td><td>Lublin (POL)</td><td>06/12/2025</td></tr>
-          <tr><td>400 estilos</td><td>Hugo González de Oliveira</td><td>Terrassa</td><td>4:01.58</td><td>Sabadell</td><td>20/12/2025</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <!-- FEMENINO -->
-
-  <details open>
-    <summary>Récords individuales femeninos</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Nadadora</th>
-            <th>Club</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>50 libres</td><td>Irene Ciércoles Galve</td><td>Sant Andreu</td><td><strong>24.11</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>100 libres</td><td>María Daza García</td><td>Real Canoe N.C.</td><td>52.17</td><td>Sabadell</td><td>20/12/2025</td></tr>
-          <tr><td>200 libres</td><td>Melanie Costa Schmid</td><td>La Salle Palma</td><td>1:52.52</td><td>Berlín (GER)</td><td>10/08/2013</td></tr>
-          <tr><td>400 libres</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>3:54.52</td><td>Berlín (GER)</td><td>11/08/2013</td></tr>
-          <tr><td>800 libres</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>7:59.34</td><td>Berlín (GER)</td><td>10/08/2013</td></tr>
-          <tr><td>1500 libres</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>15:19.71</td><td>Sabadell</td><td>12/12/2014</td></tr>
-          <tr><td>50 mariposa</td><td>Lidón Muñoz del Campo / Aina Hierro Pujol</td><td>Sant Andreu / Voltor Balear</td><td>25.96</td><td>Kazán / Palma</td><td>06/11/2021 / 28/11/2026</td></tr>
-          <tr><td>100 mariposa</td><td>Irene Ciércoles Galve</td><td>Sant Andreu</td><td>57.77</td><td>Sabadell</td><td>30/07/2026</td></tr>
-          <tr><td>200 mariposa</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>1:59.61</td><td>Doha (QAT)</td><td>03/12/2014</td></tr>
-          <tr><td>50 espalda</td><td>Irene Ciércoles Galve</td><td>Sant Andreu</td><td><strong>26.02</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>100 espalda</td><td>Carmen Weiler Sastre</td><td>Real Canoe N.C.</td><td>56.09</td><td>Budapest (HUN)</td><td>10/12/2024</td></tr>
-          <tr><td>200 espalda</td><td>Carmen Weiler Sastre</td><td>Real Canoe N.C.</td><td>2:01.66</td><td>Lublin (POL)</td><td>03/12/2025</td></tr>
-          <tr><td>50 braza</td><td>María Ramos Najji</td><td>Gredos San Diego</td><td>29.73</td><td>Sabadell</td><td>16/12/2022</td></tr>
-          <tr><td>100 braza</td><td>Jéssica Vall Montero</td><td>Sant Andreu</td><td>1:04.80</td><td>Copenhague (DIN)</td><td>16/12/2017</td></tr>
-          <tr><td>200 braza</td><td>Jéssica Vall Montero</td><td>Sant Andreu</td><td>2:18.41</td><td>Copenhague (DIN)</td><td>17/12/2017</td></tr>
-          <tr><td>100 estilos</td><td>Emma Carrasco Cadens</td><td>Sant Andreu</td><td>59.26</td><td>Barcelona</td><td>21/12/2023</td></tr>
-          <tr><td>200 estilos</td><td>Mireia Belmonte García</td><td>Sabadell</td><td>2:05.73</td><td>Dubai (UAE)</td><td>18/12/2010</td></tr>
-          <tr><td>400 estilos</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>4:18.94</td><td>Eindhoven (NED)</td><td>12/08/2017</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <!-- RELEVOS MASCULINOS -->
-
-  <details open>
-    <summary>Relevos masculinos · Récords absolutos</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Equipo</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>4×50 libres</td><td>Selección Española</td><td>1:23.94</td><td>Lublin (POL)</td><td>02/12/2025</td></tr>
-          <tr><td>4×100 libres</td><td>Selección Española</td><td>3:05.57</td><td>Budapest (HUN)</td><td>10/12/2024</td></tr>
-          <tr><td>4×200 libres</td><td>Selección Española</td><td><strong>6:49.80</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>4×50 estilos</td><td>Selección Española</td><td>1:31.84</td><td>Lublin (POL)</td><td>07/12/2025</td></tr>
-          <tr><td>4×100 estilos</td><td>Selección Española</td><td>3:24.39</td><td>Budapest (HUN)</td><td>15/12/2024</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <details>
-    <summary>Relevos masculinos · Récords de club</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Club</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>4×50 libres</td><td>C.N. Sabadell</td><td>1:24.98</td><td>Sabadell</td><td>20/12/2025</td></tr>
-          <tr><td>4×100 libres</td><td>C.N. Terrassa</td><td>3:07.00</td><td>Sabadell</td><td>19/12/2025</td></tr>
-          <tr><td>4×200 libres</td><td>C.N. Terrassa</td><td>6:55.82</td><td>Sabadell</td><td>20/12/2025</td></tr>
-          <tr><td>4×50 estilos</td><td>C.N. Sabadell</td><td>1:33.96</td><td>Sabadell</td><td>20/12/2025</td></tr>
-          <tr><td>4×100 estilos</td><td>C.N. Sabadell</td><td>3:26.52</td><td>Castellón</td><td>29/11/2009</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <!-- RELEVOS FEMENINOS -->
-
-  <details open>
-    <summary>Relevos femeninos · Récords absolutos</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Equipo</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>4×50 libres</td><td>Real Canoe N.C.</td><td>1:38.50</td><td>Sabadell</td><td>20/12/2025</td></tr>
-          <tr><td>4×100 libres</td><td>Selección Española</td><td><strong>3:30.74</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>4×200 libres</td><td>Selección Española</td><td><strong>7:41.81</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-          <tr><td>4×50 estilos</td><td>C.N. Sant Andreu</td><td>1:48.06</td><td>Barcelona</td><td>21/12/2023</td></tr>
-          <tr><td>4×100 estilos</td><td>Selección Española</td><td><strong>3:53.15</strong></td><td>Pekín (CHN)</td><td>Mundial 2026</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <details>
-    <summary>Relevos femeninos · Récords de club</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Club</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>4×50 libres</td><td>Real Canoe N.C.</td><td>1:38.50</td><td>Sabadell</td><td>20/12/2025</td></tr>
-          <tr><td>4×100 libres</td><td>Real Canoe N.C.</td><td>3:35.27</td><td>Sabadell</td><td>20/12/2025</td></tr>
-          <tr><td>4×200 libres</td><td>C.N. Sant Andreu</td><td>7:48.16</td><td>Sabadell</td><td>19/12/2025</td></tr>
-          <tr><td>4×50 estilos</td><td>C.N. Sant Andreu</td><td>1:48.06</td><td>Barcelona</td><td>21/12/2023</td></tr>
-          <tr><td>4×100 estilos</td><td>C.N. Sant Andreu</td><td>3:56.33</td><td>Barcelona</td><td>22/12/2023</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <!-- RELEVOS MIXTOS -->
-
-  <details open>
-    <summary>Relevos mixtos · Récords absolutos</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Equipo</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>4×50 libres</td><td>Selección Española</td><td>1:30.52</td><td>Lublin (POL)</td><td>04/12/2025</td></tr>
-          <tr><td>4×50 estilos</td><td>Selección Española</td><td>1:39.11</td><td>Budapest (HUN)</td><td>11/12/2024</td></tr>
-          <tr><td>4×100 estilos</td><td>Selección Española</td><td>3:35.52</td><td>Budapest (HUN)</td><td>14/12/2024</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <details>
-    <summary>Relevos mixtos · Récords de club</summary>
-    <div class="table-responsive">
-      <table class="minima-table">
-        <thead>
-          <tr>
-            <th>Prueba</th>
-            <th>Club</th>
-            <th>Marca</th>
-            <th>Lugar</th>
-            <th>Fecha</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>4×50 libres</td><td>C.N. Sant Andreu</td><td>1:32.76</td><td>Madrid</td><td>14/11/2026</td></tr>
-          <tr><td>4×50 estilos</td><td>C.N. Sant Andreu</td><td>1:40.14</td><td>Madrid</td><td>12/11/2026</td></tr>
-          <tr><td>4×100 estilos</td><td>Real Canoe N.C.</td><td>3:41.14</td><td>Barcelona</td><td>16/11/2025</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <p class="records-note">
-    * El registro de 200 metros libres de Luca Hoek (1:41.09) se consiguió
-    como parcial del relevo 4×200 libres masculino en el Mundial de Pekín 2026.
-    Las marcas en negrita corresponden a récords actualizados durante el Mundial.
-    Los récords de club se mantienen diferenciados de los récords absolutos.
-  </p>
-
-  <a class="official-document"
-     href="https://cdn.rfen.es/sectionFiles/1796040885_8894.pdf"
-     target="_blank" rel="noopener">
-    Documento RFEN · Récords P25 a 30/11/2026 →
-  </a>
-
-  <a class="official-document"
-     href="https://cdn.rfen.es/publicationsFiles/1796596649_2515.pdf"
-     target="_blank" rel="noopener">
-    Resumen RFEN · Mundial de Pekín 2026 →
-  </a>
-
-</div>
-
-        
-        <!-- RELEVOS MASCULINOS -->
+        <details open>
+          <summary>Récords femeninos</summary>
+          <div class="table-responsive">
+            <table class="minima-table">
+              <thead><tr><th>Prueba</th><th>Nadadora</th><th>Club</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
+              <tbody>
+                <tr><td>50 libre</td><td>Irene Ciércoles Galve</td><td>C.N. Sant Andreu</td><td><strong>24.11</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
+                <tr><td>100 libre</td><td>María Daza García</td><td>Real Canoe N.C.</td><td>52.17</td><td>Sabadell</td><td>20/12/2025</td></tr>
+                <tr><td>200 libre</td><td>Melanie Costa Schmid</td><td>La Salle Palma</td><td>1:52.52</td><td>Berlín (GER)</td><td>10/08/2013</td></tr>
+                <tr><td>400 libre</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>3:54.52</td><td>Berlín (GER)</td><td>11/08/2013</td></tr>
+                <tr><td>800 libre</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>7:59.34</td><td>Berlín (GER)</td><td>10/08/2013</td></tr>
+                <tr><td>1500 libre</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>15:19.71</td><td>Sabadell</td><td>12/12/2014</td></tr>
+                <tr><td>50 mariposa</td><td>Lidón Muñoz del Campo / Aina Hierro Pujol</td><td>Sant Andreu / C.N. Voltor Balear</td><td>25.96</td><td>Kazán / Palma</td><td>06/11/2021 / 28/11/2026</td></tr>
+                <tr><td>100 mariposa</td><td>Irene Ciércoles Galve</td><td>C.N. Sant Andreu</td><td>57.77</td><td>Sabadell</td><td>30/07/2026</td></tr>
+                <tr><td>200 mariposa</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>1:59.61</td><td>Doha (QAT)</td><td>03/12/2014</td></tr>
+                <tr><td>50 espalda</td><td>Irene Ciércoles Galve</td><td>Sant Andreu</td><td><strong>26.02</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
+                <tr><td>100 espalda</td><td>Carmen Weiler Sastre</td><td>Real Canoe N.C.</td><td>56.09</td><td>Budapest (HUN)</td><td>10/12/2024</td></tr>
+                <tr><td>200 espalda</td><td>Carmen Weiler Sastre</td><td>Real Canoe N.C.</td><td>2:01.66</td><td>Lublin (POL)</td><td>03/12/2025</td></tr>
+                <tr><td>50 braza</td><td>María Ramos Najji</td><td>Gredos San Diego</td><td>29.73</td><td>Sabadell</td><td>16/12/2022</td></tr>
+                <tr><td>100 braza</td><td>Jéssica Vall Montero</td><td>Sant Andreu</td><td>1:04.80</td><td>Copenhague (DIN)</td><td>16/12/2017</td></tr>
+                <tr><td>200 braza</td><td>Jéssica Vall Montero</td><td>Sant Andreu</td><td>2:18.41</td><td>Copenhague (DIN)</td><td>17/12/2017</td></tr>
+                <tr><td>100 estilos</td><td>Emma Carrasco Cadens</td><td>Sant Andreu</td><td>59.26</td><td>Barcelona</td><td>21/12/2023</td></tr>
+                <tr><td>200 estilos</td><td>Mireia Belmonte García</td><td>Sabadell</td><td>2:05.73</td><td>Dubai (UAE)</td><td>18/12/2010</td></tr>
+                <tr><td>400 estilos</td><td>Mireia Belmonte García</td><td>UCAM Fuensanta</td><td>4:18.94</td><td>Eindhoven (NED)</td><td>12/08/2017</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
 
         <details open>
           <summary>Récords absolutos de relevos masculinos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr>
-                  <th>Prueba</th>
-                  <th>Equipo</th>
-                  <th>Marca</th>
-                  <th>Lugar</th>
-                  <th>Fecha / competición</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
               <tbody>
                 <tr><td>4×50 libre</td><td>Selección Española</td><td>1:23.94</td><td>Lublin (POL)</td><td>02/12/2025</td></tr>
                 <tr><td>4×100 libre</td><td>Selección Española</td><td>3:05.57</td><td>Budapest (HUN)</td><td>10/12/2024</td></tr>
@@ -990,21 +310,11 @@
           </div>
         </details>
 
-        <!-- RELEVOS FEMENINOS -->
-
         <details open>
           <summary>Récords absolutos de relevos femeninos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr>
-                  <th>Prueba</th>
-                  <th>Equipo</th>
-                  <th>Marca</th>
-                  <th>Lugar</th>
-                  <th>Fecha / competición</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha / competición</th></tr></thead>
               <tbody>
                 <tr><td>4×50 libre</td><td>Real Canoe N.C.</td><td>1:38.50</td><td>Sabadell</td><td>20/12/2025</td></tr>
                 <tr><td>4×100 libre</td><td>Selección Española</td><td><strong>3:30.74</strong></td><td>Pekín</td><td>Mundial 2026</td></tr>
@@ -1016,21 +326,11 @@
           </div>
         </details>
 
-        <!-- RELEVOS MIXTOS -->
-
         <details>
           <summary>Récords absolutos de relevos mixtos</summary>
           <div class="table-responsive">
             <table class="minima-table">
-              <thead>
-                <tr>
-                  <th>Prueba</th>
-                  <th>Equipo</th>
-                  <th>Marca</th>
-                  <th>Lugar</th>
-                  <th>Fecha</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Prueba</th><th>Equipo</th><th>Marca</th><th>Lugar</th><th>Fecha</th></tr></thead>
               <tbody>
                 <tr><td>4×50 libre</td><td>Selección Española</td><td>1:30.52</td><td>Lublin (POL)</td><td>04/12/2025</td></tr>
                 <tr><td>4×50 estilos</td><td>Selección Española</td><td>1:39.11</td><td>Budapest (HUN)</td><td>11/12/2024</td></tr>
@@ -1040,93 +340,125 @@
           </div>
         </details>
 
-        <p class="records-note">
-          * La marca de 200 m libre de Luca Hoek (1:41.09) se registró como
-          parcial del relevo 4×200 m libre masculino, no en una prueba individual.
-          Las marcas destacadas en negrita son las actualizadas en Pekín 2026.
-        </p>
-
-        <a class="official-document"
-           href="https://cdn.rfen.es/publicationsFiles/1796596649_2515.pdf"
-           target="_blank" rel="noopener">
-          Resumen oficial RFEN · Mundial de Pekín 2026 →
-        </a>
-
-        <a class="official-document"
-           href="https://cdn.rfen.es/sectionFiles/1796040885_8894.pdf"
-           target="_blank" rel="noopener">
-          Documento RFEN previo · Récords P25 a 30/11/2026 →
-        </a>
-
+        <p class="records-note">* La marca de 200 m libre de Luca Hoek (1:41.09) se registró como parcial del relevo 4×200 m libre masculino, no en una prueba individual. Las marcas destacadas en negrita son las actualizadas en el Mundial de Pekín 2026.</p>
+        <a class="official-document" href="https://cdn.rfen.es/publicationsFiles/1796596649_2515.pdf" target="_blank" rel="noopener">Resumen oficial RFEN · Mundial de Pekín 2026 →</a>
+        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1796040885_8894.pdf" target="_blank" rel="noopener">Documento RFEN previo · Récords P25 a 30/11/2026 →</a>
       </div>
     </section>
 
-    <!-- RANKINGS -->
-
-    <section id="rankings" style="margin-top:45px;">
+    <!-- NUEVA SECCIÓN: MEJORES MARCAS NACIONALES -->
+    <section id="mejores-marcas" class="best-marks-section">
       <div class="section-heading">
-        <h2>Rankings nacionales</h2>
-        <span>CLASIFICACIONES</span>
+        <h2>Mejores marcas nacionales</h2>
+        <span>MMN · CATEGORÍAS DE EDAD</span>
       </div>
-      <div class="news-placeholder">
-        <strong>Rankings de natación</strong>
-        Próximamente: mejores marcas españolas por prueba, categoría y temporada.
+
+      <div class="best-marks-box">
+        <h3>¿Qué son las mejores marcas nacionales?</h3>
+        <p>Las mejores marcas nacionales (MMN) recogen los mejores registros conseguidos por nadadores españoles en las distintas categorías de edad. Se presentan diferenciadas de los récords absolutos de España, que cuentan con su propio apartado.</p>
+        <p style="margin-top:10px">Las tablas oficiales de la RFEN distinguen las marcas por categoría de edad y por piscina. En este apartado se irán incorporando las actualizaciones de piscina corta y piscina larga.</p>
+      </div>
+
+      <div class="best-marks-block">
+        <h3>MMN individuales · Mundial de piscina corta de Pekín 2026</h3>
+        <p class="records-intro">Los dos nadadores españoles que destacaron con nuevas mejores marcas nacionales individuales durante el campeonato fueron Luca Hoek e Irene Ciércoles.</p>
+
+        <div class="table-responsive">
+          <table class="minima-table">
+            <thead>
+              <tr>
+                <th>Nadador/a</th>
+                <th>Prueba</th>
+                <th>Marca</th>
+                <th>Competición</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Luca Hoek</td>
+                <td>50 m libre</td>
+                <td><strong>20.51</strong></td>
+                <td>Mundial de Pekín 2026</td>
+              </tr>
+              <tr>
+                <td>Luca Hoek</td>
+                <td>100 m libre</td>
+                <td><strong>45.70</strong></td>
+                <td>Mundial de Pekín 2026</td>
+              </tr>
+              <tr>
+                <td>Luca Hoek</td>
+                <td>200 m libre*</td>
+                <td><strong>1:41.09</strong></td>
+                <td>Mundial de Pekín 2026</td>
+              </tr>
+              <tr>
+                <td>Irene Ciércoles</td>
+                <td>50 m libre</td>
+                <td><strong>24.11</strong></td>
+                <td>Mundial de Pekín 2026</td>
+              </tr>
+              <tr>
+                <td>Irene Ciércoles</td>
+                <td>50 m espalda</td>
+                <td><strong>26.02</strong></td>
+                <td>Mundial de Pekín 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="best-marks-note">* La marca de 1:41.09 de Luca Hoek corresponde al parcial de 200 m libre realizado en el relevo 4×200 m libre. Se señala expresamente para diferenciarla de una prueba individual.</p>
+      </div>
+
+      <div class="best-marks-block">
+        <h3>Mejores marcas nacionales · Piscina de 25 metros</h3>
+        <p class="records-intro">Consulta las tablas oficiales de la RFEN, organizadas por prueba y categoría de edad.</p>
+        <div class="minima-category">
+          <h4>Masculino</h4>
+          <p>Tabla oficial de récords nacionales y mejores marcas por edad: 14, 15, 16, 17 y 18 años.</p>
+        </div>
+        <div class="minima-category">
+          <h4>Femenino</h4>
+          <p>Tabla oficial de récords nacionales y mejores marcas por edad: 14, 15, 16, 17 y 18 años.</p>
+        </div>
+        <a class="official-document" href="https://cdn.rfen.es/sectionFiles/1792567827_6009.pdf" target="_blank" rel="noopener">Consultar documento oficial RFEN · MMN piscina de 25 metros →</a>
+      </div>
+
+      <div class="best-marks-block">
+        <h3>Mejores marcas nacionales · Piscina de 50 metros</h3>
+        <p class="records-intro">Este espacio reunirá las tablas de mejores marcas nacionales de piscina larga, diferenciadas por categoría y sexo.</p>
+        <div class="news-placeholder">
+          <strong>Tablas de MMN en piscina de 50 metros</strong>
+          Próximamente se incorporarán las tablas oficiales de la RFEN.
+        </div>
       </div>
     </section>
 
-    <!-- RESULTADOS -->
-
-    <section id="resultados" style="margin-top:45px;">
-      <div class="section-heading">
-        <h2>Resultados</h2>
-        <span>COMPETICIONES</span>
-      </div>
-      <div class="news-placeholder">
-        <strong>Resultados de natación</strong>
-        Próximamente: resultados de campeonatos nacionales e internacionales.
-      </div>
+    <section id="resultados" style="margin-top:45px">
+      <div class="section-heading"><h2>Resultados</h2><span>COMPETICIONES</span></div>
+      <div class="news-placeholder"><strong>Resultados de natación</strong>Próximamente: resultados de campeonatos nacionales e internacionales.</div>
     </section>
 
-    <!-- CALENDARIO -->
-
-    <section id="calendario" style="margin-top:45px;">
-      <div class="section-heading">
-        <h2>Calendario</h2>
-        <span>AGENDA DEPORTIVA</span>
-      </div>
-      <div class="news-placeholder">
-        <strong>Próximas competiciones</strong>
-        Próximamente: calendario de competiciones nacionales e internacionales.
-      </div>
+    <section id="calendario" style="margin-top:45px">
+      <div class="section-heading"><h2>Calendario</h2><span>AGENDA DEPORTIVA</span></div>
+      <div class="news-placeholder"><strong>Próximas competiciones</strong>Próximamente: calendario de competiciones nacionales e internacionales.</div>
     </section>
 
-    <!-- DEPORTISTAS -->
-
-    <section id="protagonistas" style="margin-top:45px;">
-      <div class="section-heading">
-        <h2>Deportistas</h2>
-        <span>NATACIÓN ESPAÑOLA</span>
-      </div>
-      <div class="news-placeholder">
-        <strong>Los protagonistas de la natación</strong>
-        Próximamente: perfiles de nadadores españoles y seguimiento de sus carreras.
-      </div>
+    <section id="protagonistas" style="margin-top:45px">
+      <div class="section-heading"><h2>Deportistas</h2><span>NATACIÓN ESPAÑOLA</span></div>
+      <div class="news-placeholder"><strong>Los protagonistas de la natación</strong>Próximamente: perfiles de nadadores españoles y seguimiento de sus carreras.</div>
     </section>
 
     <section class="agenda-box">
       <h2>La natación española, siempre en seguimiento</h2>
-      <p>
-        Un espacio para seguir las competiciones, descubrir nuevos talentos
-        y conocer los resultados de nuestros nadadores.
-      </p>
+      <p>Un espacio para seguir las competiciones, descubrir nuevos talentos y conocer los resultados de nuestros nadadores.</p>
     </section>
-
   </main>
 
   <footer>
     <strong>D Deportes Dani</strong><br>
     Seguimiento Diario · Toda la actualidad del deporte español
   </footer>
-
 </body>
 </html>
