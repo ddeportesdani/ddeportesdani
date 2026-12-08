@@ -94,6 +94,10 @@ async function loadClassifieds() {
     console.log("CLASIFICADOS:", classifications);
     console.log("DEPORTISTAS:", athletes);
 
+    console.log("RESULTADO DE LA UNIÓN:", classifiedData);
+console.log("TOTAL CLASIFICACIONES:", classifications.length);
+console.log("TOTAL DEPORTISTAS:", athletes.length);
+     
     populateSportFilter();
     renderClassifieds();
 
