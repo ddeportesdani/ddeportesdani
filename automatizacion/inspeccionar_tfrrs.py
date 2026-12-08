@@ -218,6 +218,15 @@ def main():
 
     ids_encontrados = {
         r["deportista_id"] for r in resultados
+    print(
+        "ATLETAS CON COINCIDENCIA ÚNICOS:",
+        len(ids_encontrados),
+    )
+
+    print(
+        "COINCIDENCIAS REPETIDAS:",
+        len(resultados) - len(ids_encontrados),
+    )    
     }
 
     print(
