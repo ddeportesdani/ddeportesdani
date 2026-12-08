@@ -16,27 +16,23 @@ MESES = {
 }
 
 
+
 def convertir_fecha(texto):
     texto = re.sub(r"\s+", " ", texto.strip())
 
-    patron = r"([A-Za-z]{3})\s+\d{1,2},?\s+\d{4}"
+    patron = r"([A-Za-z]{3})\s+(\d{1,2})(?:\s*-\s*\d{1,2})?,?\s+(\d{4})"
     coincidencia = re.search(patron, texto)
 
     if not coincidencia:
         return None
 
-    partes = re.search(
-        r"([A-Za-z]{3})\s+(\d{1,2}),?\s+(\d{4})",
-        texto
-    )
-
-    mes = MESES.get(partes.group(1).lower())
+    mes = MESES.get(coincidencia.group(1).lower())
 
     if not mes:
         return None
 
-    dia = int(partes.group(2))
-    anio = int(partes.group(3))
+    dia = int(coincidencia.group(2))
+    anio = int(coincidencia.group(3))
 
     return f"{anio:04d}-{mes:02d}-{dia:02d}"
 
