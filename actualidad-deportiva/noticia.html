@@ -357,8 +357,8 @@ async function cargarNoticia() {
 
     const { data, error } = await query.maybeSingle();
 
-    console.log("Noticia recibida:", data);
-    console.log("Error Supabase:", error);
+    console.log("RESULTADO:", data);
+    console.log("ERROR:", error);
 
     if (error || !data) {
       console.error("Error cargando noticia:", error);
