@@ -983,16 +983,18 @@ async function cargarNoticias() {
     return;
   }
 
-  grid.innerHTML = data.map(noticia => {
+  
+grid.innerHTML = data.map(noticia => {
     const titulo = escapeHTML(noticia.titular || noticia.titulo || "Actualidad deportiva");
     const resumen = escapeHTML(noticia.resumen || noticia.subtitulo || "");
     const categoria = escapeHTML(noticia.categoria || noticia.deporte || "Actualidad");
     const fecha = escapeHTML(formatDate(noticia.fecha_publicacion));
     const imagen = safeURL(noticia.imagen_url);
-    const enlace = safeURL(noticia.noticia_url);
+
+    const urlNoticia = `noticia.html?id=${encodeURIComponent(noticia.id)}`;
 
     return `
-      <article class="news-card">
+      <a class="news-card" href="${urlNoticia}" style="display:block; text-decoration:none; color:inherit; cursor:pointer;">
         ${imagen ? `
           <img
             src="${escapeHTML(imagen)}"
@@ -1011,6 +1013,15 @@ async function cargarNoticias() {
           <div class="news-date">
             DDEPORTES DANI · ${fecha}
           </div>
+
+          <span class="news-link">LEER NOTICIA →</span>
+        </div>
+      </a>
+    `;
+  }).join("");
+}
+
+document.addEventListener("DOMContentLoaded", cargarNoticias);
 
           ${enlace ? `
             <a class="news-link"
