@@ -21,7 +21,7 @@ def main():
     print("TABLAS:", len(pagina["soup"].find_all("table")))
     print("RESULTADOS EXTRAÍDOS:", len(resultados))
 
-    for resultado in resultados[:15]:
+    for resultado in resultados:
         print(resultado)
 
 
