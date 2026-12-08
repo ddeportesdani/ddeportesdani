@@ -328,7 +328,31 @@ if ((!id || !/^\d+$/.test(id)) && !slug) {
     return;
   }
 
-  const { data, error } = await supabaseClient
+  let query = supabaseClient
+  .from("noticias")
+  .select(`
+    id,
+    titulo,
+    titular,
+    subtitulo,
+    resumen,
+    contenido,
+    imagen_url,
+    categoria,
+    deporte,
+    autor,
+    fecha_publicacion,
+    estado,
+    slug
+  `);
+
+if (id && /^\d+$/.test(id)) {
+  query = query.eq("id", Number(id));
+} else {
+  query = query.eq("slug", slug);
+}
+
+const { data, error } = await query.maybeSingle();
     .from("noticias")
     .select(`
       id,
