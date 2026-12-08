@@ -64,7 +64,8 @@ def cargar_simulacion():
     nuevos = datos.get("nuevos", [])
 
     if not nuevos:
-        raise ValueError("No hay registros nuevos para cargar")
+        print("No hay registros nuevos. Todos los resultados ya están cargados.")
+return []
 
     if len(nuevos) != datos.get("registros_nuevos"):
         raise ValueError("El número de registros no coincide con el resumen")
