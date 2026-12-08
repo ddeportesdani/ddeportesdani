@@ -5,7 +5,7 @@ Conector de atletismo NCAA.
 Fase inicial:
 - Normalización de resultados.
 - Validación de campos.
-- Identificación de modalidad.
+- Modalidad única: track_and_field.
 - Generación de fingerprint.
 - Sin conexiones externas ni escrituras en Supabase.
 """
@@ -17,28 +17,19 @@ from datetime import date
 
 
 MODALIDADES = {
-    "indoor": "Pista cubierta",
-    "outdoor": "Pista al aire libre",
-    "cross_country": "Campo a través",
+    "track_and_field": "Atletismo",
 }
 
 
-def identificar_modalidad(valor):
-    """Identifica la modalidad a partir del texto recibido."""
+def identificar_modalidad(valor=None):
+    """
+    Devuelve la modalidad general de atletismo.
 
-    texto = str(valor or "").lower().strip()
-    texto = texto.replace("-", "_").replace(" ", "_")
+    No diferencia entre indoor, outdoor y cross country.
+    Acepta también resultados sin modalidad identificada.
+    """
 
-    if any(x in texto for x in ("cross_country", "xc", "crosscountry")):
-        return "cross_country"
-
-    if any(x in texto for x in ("indoor", "pista_cubierta")):
-        return "indoor"
-
-    if any(x in texto for x in ("outdoor", "pista_aire_libre")):
-        return "outdoor"
-
-    return None
+    return "track_and_field"
 
 
 def limpiar_texto(valor):
@@ -49,7 +40,6 @@ def limpiar_texto(valor):
 
     texto = re.sub(r"\s+", " ", str(valor)).strip()
     return texto or None
-
 
 
 def generar_fingerprint(resultado):
@@ -77,21 +67,22 @@ def generar_fingerprint(resultado):
         separators=(",", ":"),
     )
 
-    return hashlib.sha256(contenido.encode("utf-8")).hexdigest()
+    return hashlib.sha256(
+        contenido.encode("utf-8")
+    ).hexdigest()
+
 
 def normalizar_resultado(datos):
     """
     Valida y normaliza un resultado individual.
 
-    No inventa campos ausentes y no realiza escrituras.
+    Todos los resultados se clasifican como track_and_field.
+    No inventa marcas ni realiza escrituras.
     """
 
     modalidad = identificar_modalidad(
         datos.get("modalidad") or datos.get("tipo")
     )
-
-    if modalidad is None:
-        raise ValueError("Modalidad desconocida")
 
     temporada = limpiar_texto(datos.get("temporada"))
     fuente = limpiar_texto(datos.get("fuente"))
@@ -116,6 +107,7 @@ def normalizar_resultado(datos):
 
     if puesto is not None:
         puesto = int(puesto)
+
         if puesto < 1:
             raise ValueError("El puesto debe ser positivo")
 
@@ -126,7 +118,7 @@ def normalizar_resultado(datos):
 
     resultado = {
         "deporte_clave": "atletismo",
-                "nombre_deportista": limpiar_texto(
+        "nombre_deportista": limpiar_texto(
             datos.get("nombre_deportista")
             or datos.get("nombre")
             or datos.get("atleta")
@@ -134,7 +126,9 @@ def normalizar_resultado(datos):
         "modalidad": modalidad,
         "temporada": temporada,
         "fecha": fecha,
-        "competicion": limpiar_texto(datos.get("competicion")),
+        "competicion": limpiar_texto(
+            datos.get("competicion")
+        ),
         "prueba": prueba,
         "marca": marca,
         "valor_numerico": valor_numerico,
@@ -175,4 +169,3 @@ def normalizar_lote(resultados):
         "total_validos": len(validos),
         "total_rechazados": len(errores),
     }
-
