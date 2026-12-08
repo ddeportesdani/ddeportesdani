@@ -318,7 +318,8 @@ async function cargarNoticia() {
   const id = params.get("id");
 const slug = params.get("slug");
 
-if ((!id || !/^\d+$/.test(id)) && !slug) {
+console.log("ID:", id);
+console.log("SLUG:", slug);
     article.innerHTML = `
       <div class="error">
         <h2>Noticia no encontrada</h2>
