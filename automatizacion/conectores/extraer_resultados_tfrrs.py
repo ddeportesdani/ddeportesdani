@@ -169,7 +169,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             continue
 
         resultados.append({
-            "temporada": temporada or anio,
+            "temporada": calcular_temporada(fecha) if fecha else temporada or anio,
             "modalidad": modalidad,
             "fecha": fecha,
             "competicion": competicion,
@@ -179,7 +179,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             "fuente": "TFRRS",
             "url_fuente": url,
             "datos_extra": {
-                "ronda": ronda_pendiente,
+               "ronda": ronda_pendiente or extraer_ronda(puesto_texto),
                 "puesto_original": puesto_texto or None,
             },
         })
