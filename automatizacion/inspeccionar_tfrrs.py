@@ -143,7 +143,8 @@ def main():
         })
 
     resultados = []
-    urls_revisadas = set()
+    rosters_cache = {}
+urls_revisadas = set()
     urls_fallidas = []
 
     for universidad, atletas in sorted(universidades.items()):
@@ -169,17 +170,17 @@ def main():
                 {"nombre": "Albany", "division": "DI"},
             ))
 
+        
         for _, url, equipo in seleccionados:
-            if url in urls_revisadas:
-                continue
+            if url not in rosters_cache:
+                try:
+                    rosters_cache[url] = extraer_roster(url)
+                    urls_revisadas.add(url)
+                except Exception as error:
+                    urls_fallidas.append((url, str(error)))
+                    continue
 
-            urls_revisadas.add(url)
-
-            try:
-                roster = extraer_roster(url)
-            except Exception as error:
-                urls_fallidas.append((url, str(error)))
-                continue
+            roster = rosters_cache[url]
 
             for atleta in atletas:
                 for url_perfil, nombre_tfrrs in roster.items():
@@ -187,6 +188,17 @@ def main():
                         atleta["nombre"],
                         nombre_tfrrs,
                     ):
+                        resultados.append({
+                            "universidad": universidad,
+                            "deportista_id": atleta["id"],
+                            "nombre_supabase": atleta["nombre"],
+                            "nombre_tfrrs": nombre_tfrrs,
+                            "equipo_tfrrs": equipo["nombre"],
+                            "division": equipo["division"],
+                            "url_equipo": url,
+                            "url_perfil": url_perfil,
+                        })
+
                         resultados.append({
                             "universidad": universidad,
                             "deportista_id": atleta["id"],
