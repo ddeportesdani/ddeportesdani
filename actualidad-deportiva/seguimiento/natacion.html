@@ -921,7 +921,7 @@
           .from("noticias")
           .select("id, titular, resumen, imagen_url, noticia_url, categoria, fecha_publicacion, titulo, subtitulo, slug, deporte, estado, destacada:destacado")
           .eq("estado", "publicado")
-          .ilike("deporte", "natación")
+          .ilike("deporte", "natacion")
           .not("fecha_publicacion", "is", null)
           .lte("fecha_publicacion", now)
           .order("fecha_publicacion", { ascending: false })
