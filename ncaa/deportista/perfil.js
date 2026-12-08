@@ -476,13 +476,6 @@ function renderAthleticsHistory(card, results) {
       /^https:\/\/www\.tfrrs\.org\//i.test(result.url_fuente)
     )?.url_fuente;
 
-    if (sourceUrl) {
-      const link = el(item, "a", "", "Ver resultados en TFRRS");
-      link.href = sourceUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
-  });
 }
 
 // ERRORES
