@@ -1,21 +1,17 @@
 
 """
-Simulación de carga masiva de resultados TFRRS en Supabase.
+Simulación de carga masiva TFRRS en Supabase.
 
-- Lee resultados_tfrrs_simulacion.json.
-- Asocia cada resultado con su deportista_id.
-- Reutiliza el normalizador y fingerprint de atletismo.py.
-- Consulta los fingerprints existentes en Supabase.
-- Clasifica registros nuevos, existentes y rechazados.
-- NO escribe ni modifica datos en Supabase.
+Consulta los fingerprints existentes mediante la API REST.
+NO inserta, actualiza ni elimina registros.
 """
 
 import json
 import os
 from pathlib import Path
-from collections import Counter
 
-from supabase import create_client
+import requests
+
 from conectores.atletismo import normalizar_resultado
 
 
@@ -26,6 +22,7 @@ ARCHIVO_SALIDA = DIRECTORIO / "simulacion_carga_tfrrs.json"
 
 TABLA = "estadisticas_historial"
 TAMANO_PAGINA = 1000
+TIMEOUT = 30
 
 
 def cargar_resultados():
@@ -38,8 +35,8 @@ def cargar_resultados():
         return json.load(archivo)
 
 
-def conectar_supabase():
-    url = os.environ.get("SUPABASE_URL")
+def crear_sesion():
+    url = os.environ.get("SUPABASE_URL", "").rstrip("/")
     clave = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
 
     if not url or not clave:
@@ -47,25 +44,34 @@ def conectar_supabase():
             "Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY"
         )
 
-    return create_client(url, clave)
+    sesion = requests.Session()
+    sesion.headers.update({
+        "apikey": clave,
+        "Authorization": f"Bearer {clave}",
+        "Accept": "application/json",
+    })
+
+    return url, sesion
 
 
-def obtener_fingerprints(supabase, deportista_id):
-    """Consulta todos los fingerprints históricos de un deportista."""
-
+def obtener_fingerprints(url, sesion, deportista_id):
     fingerprints = set()
     inicio = 0
 
     while True:
-        respuesta = (
-            supabase.table(TABLA)
-            .select("fingerprint")
-            .eq("deportista_id", deportista_id)
-            .range(inicio, inicio + TAMANO_PAGINA - 1)
-            .execute()
+        respuesta = sesion.get(
+            f"{url}/rest/v1/{TABLA}",
+            params={
+                "select": "fingerprint",
+                "deportista_id": f"eq.{deportista_id}",
+                "limit": TAMANO_PAGINA,
+                "offset": inicio,
+            },
+            timeout=TIMEOUT,
         )
 
-        filas = respuesta.data or []
+        respuesta.raise_for_status()
+        filas = respuesta.json()
 
         for fila in filas:
             if fila.get("fingerprint"):
@@ -80,13 +86,11 @@ def obtener_fingerprints(supabase, deportista_id):
 
 
 def preparar_registros(informe):
-    """Normaliza resultados y conserva la asociación con cada ID."""
-
     preparados = []
     errores = []
 
     for perfil in informe.get("perfiles", []):
-        url = perfil.get("url_perfil")
+        url_perfil = perfil.get("url_perfil")
 
         for deportista in perfil.get("deportistas", []):
             deportista_id = deportista.get("id")
@@ -94,7 +98,7 @@ def preparar_registros(informe):
             if deportista_id is None:
                 errores.append({
                     "tipo": "sin_deportista_id",
-                    "url": url,
+                    "url": url_perfil,
                     "deportista": deportista,
                 })
                 continue
@@ -104,7 +108,7 @@ def preparar_registros(informe):
 
                 datos["fuente"] = datos.get("fuente") or "TFRRS"
                 datos["url_fuente"] = (
-                    datos.get("url_fuente") or url
+                    datos.get("url_fuente") or url_perfil
                 )
                 datos["nombre_deportista"] = (
                     datos.get("nombre_deportista")
@@ -113,10 +117,7 @@ def preparar_registros(informe):
 
                 try:
                     normalizado = normalizar_resultado(datos)
-
-                    normalizado["deportista_id"] = int(
-                        deportista_id
-                    )
+                    normalizado["deportista_id"] = int(deportista_id)
 
                     preparados.append(normalizado)
 
@@ -133,9 +134,7 @@ def preparar_registros(informe):
     return preparados, errores
 
 
-def simular(supabase, preparados):
-    """Compara los resultados preparados con los fingerprints existentes."""
-
+def simular(url, sesion, preparados):
     ids = sorted({
         registro["deportista_id"]
         for registro in preparados
@@ -143,16 +142,21 @@ def simular(supabase, preparados):
 
     existentes_por_id = {}
 
-    for deportista_id in ids:
+    for numero, deportista_id in enumerate(ids, start=1):
+        print(
+            f"Consultando deportista {numero}/{len(ids)} "
+            f"(ID {deportista_id})"
+        )
+
         existentes_por_id[deportista_id] = obtener_fingerprints(
-            supabase,
+            url,
+            sesion,
             deportista_id,
         )
 
     nuevos = []
     existentes = []
-    duplicados_lote = []
-
+    duplicados = []
     vistos = set()
 
     for registro in preparados:
@@ -162,7 +166,7 @@ def simular(supabase, preparados):
         )
 
         if clave in vistos:
-            duplicados_lote.append(registro)
+            duplicados.append(registro)
             continue
 
         vistos.add(clave)
@@ -174,7 +178,7 @@ def simular(supabase, preparados):
         else:
             nuevos.append(registro)
 
-    return nuevos, existentes, duplicados_lote
+    return nuevos, existentes, duplicados
 
 
 def main():
@@ -182,18 +186,21 @@ def main():
 
     informe = cargar_resultados()
 
-    print("Conectando con Supabase...")
-    supabase = conectar_supabase()
+    url, sesion = crear_sesion()
 
-    print("Preparando resultados...")
+    print("Conexión REST preparada.")
+    print("Normalizando resultados...")
+
     preparados, errores = preparar_registros(informe)
 
-    print(f"Registros preparados: {len(preparados)}")
-    print(f"Registros rechazados: {len(errores)}")
+    print(f"Resultados preparados: {len(preparados)}")
+    print(f"Resultados rechazados: {len(errores)}")
 
-    print("Consultando fingerprints existentes...")
+    print("Consultando Supabase...")
+
     nuevos, existentes, duplicados = simular(
-        supabase,
+        url,
+        sesion,
         preparados,
     )
 
@@ -215,11 +222,7 @@ def main():
         "errores": errores,
     }
 
-    with open(
-        ARCHIVO_SALIDA,
-        "w",
-        encoding="utf-8",
-    ) as archivo:
+    with open(ARCHIVO_SALIDA, "w", encoding="utf-8") as archivo:
         json.dump(
             resumen,
             archivo,
@@ -231,13 +234,11 @@ def main():
     print(f"Resultados preparados: {len(preparados)}")
     print(f"Registros nuevos: {len(nuevos)}")
     print(f"Ya existentes: {len(existentes)}")
-    print(f"Duplicados en el lote: {len(duplicados)}")
+    print(f"Duplicados: {len(duplicados)}")
     print(f"Rechazados: {len(errores)}")
     print(f"Deportistas asociados: {resumen['deportistas']}")
     print(f"Informe: {ARCHIVO_SALIDA}")
-
-    print("\nSIMULACIÓN TERMINADA.")
-    print("No se ha escrito ni modificado nada en Supabase.")
+    print("\nSIMULACIÓN TERMINADA. NO SE HA ESCRITO EN SUPABASE.")
 
 
 if __name__ == "__main__":
