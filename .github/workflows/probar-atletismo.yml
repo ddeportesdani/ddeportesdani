@@ -1,11 +1,11 @@
 
-name: Pruebas completas DDeportes Dani
+name: Automatizacion NCAA DDeportes Dani
 
 on:
   workflow_dispatch:
 
 jobs:
-  test:
+  atletismo:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,7 +23,7 @@ jobs:
           pip install -r automatizacion/requirements.txt
           pip install supabase
 
-      - name: Ejecutar pruebas automáticas
+      - name: Ejecutar pruebas automaticas
         run: |
           python -m unittest discover -s automatizacion -p "probar_*.py" -v
 
@@ -33,7 +33,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python -m automatizacion.registrar_fuentes
 
-      - name: Comprobar conexión con Supabase
+      - name: Comprobar conexion con Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -62,3 +62,9 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/simular_carga_tfrrs.py
+
+      - name: Cargar resultados TFRRS en Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/cargar_resultados_tfrrs.py
