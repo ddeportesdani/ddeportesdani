@@ -619,3 +619,45 @@ th {
 .classified-section div {
   color: #202b38;
 }
+
+/* ==========================================
+   TARJETA DE DEPORTE PARALÍMPICO
+   AVISO PRÓXIMAMENTE
+========================================== */
+
+.coming-soon {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 13px;
+  background: var(--yellow);
+  color: var(--navy) !important;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  border-radius: 4px;
+}
+
+.news-card .news-content {
+  padding: 20px;
+}
+
+.news-card .news-content .category {
+  display: inline-block;
+  font-size: 10px;
+  color: #987300;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.news-card .news-content h3 {
+  color: var(--navy);
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 8px 0 10px;
+}
+
+.news-card .news-content p {
+  color: var(--muted);
+  font-size: 13px;
+}
