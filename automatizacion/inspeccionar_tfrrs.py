@@ -117,7 +117,17 @@ EQUIVALENCIAS = {
     "Wofford Terriers": "Wofford",
     "Wyoming Cowboys and Cowgirls": "Wyoming",
     "Youngstown State Penguins": "Youngstown St.",
-}
+    
+EQUIVALENCIAS.update({
+    "Emporia State Hornets & Lady Hornets": "Emporia St.",
+    "FAU Owls": "Florida Atlantic",
+    "Louisiana Ragin' Cajuns": "Louisiana",
+    "Maryville Saints": "Maryville (Mo.)",
+    "Regis Rangers": "Regis (Colo.)",
+    "Southeast Missouri State Redhawks": "Southeast Missouri",
+    "St. Joseph's Bears": "St. Joseph's (Bklyn)",
+    "Westminster Griffins": "Westminster (Utah)",
+})
 
 
 def normalizar(texto):
