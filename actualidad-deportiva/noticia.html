@@ -354,23 +354,7 @@ if (id && /^\d+$/.test(id)) {
 }
 
 const { data, error } = await query.maybeSingle();
-    .from("noticias")
-    .select(`
-      id,
-      titulo,
-      titular,
-      subtitulo,
-      resumen,
-      contenido,
-      imagen_url,
-      categoria,
-      deporte,
-      autor,
-      fecha_publicacion,
-      estado
-    `)
-    .eq("id", Number(id))
-    .maybeSingle();
+  
 
   if (error || !data) {
     console.error("Error cargando noticia:", error);
