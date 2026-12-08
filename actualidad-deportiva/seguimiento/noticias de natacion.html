@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Noticia | DDeportes Dani</title>
+<title>Noticia de Natación | DDeportes Dani</title>
 
 <style>
 * {
@@ -199,8 +199,8 @@ footer {
       DDEPORTES <strong>DANI</strong>
     </a>
 
-    <a class="back" href="seguimiento-diario.html">
-      ← VOLVER A ACTUALIDAD
+    <a class="back" href="index.html">
+      ← VOLVER A NATACIÓN
     </a>
   </div>
 </header>
@@ -214,7 +214,7 @@ footer {
 </main>
 
 <footer>
-  DDEPORTES DANI · NOTICIAS Y ACTUALIDAD DEPORTIVA
+  DDEPORTES DANI · NATACIÓN Y ACTUALIDAD DEPORTIVA
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -261,36 +261,18 @@ function formatDate(value) {
   });
 }
 
-/* Sanitización del contenido enriquecido */
 function sanitizeContent(value) {
   return DOMPurify.sanitize(String(value ?? ""), {
     ALLOWED_TAGS: [
-      "p",
-      "div",
-      "br",
-      "strong",
-      "b",
-      "em",
-      "i",
-      "u",
-      "h2",
-      "h3",
-      "ul",
-      "ol",
-      "li",
-      "a",
+      "p", "div", "br", "strong", "b", "em", "i",
+      "u", "h2", "h3", "ul", "ol", "li", "a",
       "blockquote"
     ],
-    ALLOWED_ATTR: [
-      "href",
-      "target",
-      "rel"
-    ],
+    ALLOWED_ATTR: ["href", "target", "rel"],
     ALLOW_DATA_ATTR: false
   });
 }
 
-/* Compatibilidad con noticias antiguas */
 function renderContent(value) {
   const contenidoOriginal = String(value ?? "");
 
@@ -312,7 +294,6 @@ function renderContent(value) {
     .join("");
 }
 
-/* Cargar noticia por ID o SLUG */
 async function cargarNoticia() {
   const article = document.getElementById("article");
   const params = new URLSearchParams(window.location.search);
@@ -357,12 +338,10 @@ async function cargarNoticia() {
 
     const { data, error } = await query.maybeSingle();
 
-    console.log("RESULTADO:", data);
-    console.log("ERROR:", error);
+    console.log("NOTICIA:", data);
+    console.log("ERROR SUPABASE:", error);
 
     if (error || !data) {
-      console.error("Error cargando noticia:", error);
-
       article.innerHTML = `
         <div class="error">
           <h2>Noticia no disponible</h2>
@@ -391,7 +370,7 @@ async function cargarNoticia() {
     );
 
     const categoria = escapeHTML(
-      data.categoria || data.deporte || "Actualidad"
+      data.categoria || data.deporte || "Natación"
     );
 
     const autor = escapeHTML(
@@ -428,7 +407,7 @@ async function cargarNoticia() {
     `;
 
   } catch (error) {
-    console.error("Error inesperado:", error);
+    console.error("ERROR:", error);
 
     article.innerHTML = `
       <div class="error">
@@ -439,7 +418,11 @@ async function cargarNoticia() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", cargarNoticia);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", cargarNoticia);
+} else {
+  cargarNoticia();
+}
 </script>
 
 </body>
