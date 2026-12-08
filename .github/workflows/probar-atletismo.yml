@@ -39,6 +39,9 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/cruzar_rosters_tfrrs.py
 
+      - name: Descargar resultados TFRRS (simulación)
+        run: python automatizacion/descargar_resultados_tfrrs.py
+
       - name: Simular registro de fuentes
         run: python -m automatizacion.registrar_fuentes
 
