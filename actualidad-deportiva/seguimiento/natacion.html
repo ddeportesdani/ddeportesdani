@@ -1115,39 +1115,38 @@
     }
 
     function getNewsLink(news) {
-  return "/noticia.html?id=" + encodeURIComponent(news.id);
+  return "/actualidad-deportiva/noticia.html?id=" + encodeURIComponent(news.id);
 }
 
-      newsGrid.innerHTML = newsList.map(function(news) {
-        const title = news.titular || news.titulo || "Noticia de natación";
-        const summary = news.resumen || news.subtitulo || "";
-        const image = news.imagen_url || "";
-        const category = news.deporte || news.categoria || "Natación";
-        const date = formatNewsDate(news.fecha_publicacion);
-        const link = getNewsLink(news);
-        const featuredClass = news.destacada ? " news-featured" : "";
+newsGrid.innerHTML = newsList.map(function(news) {
+  const title = news.titular || news.titulo || "Noticia de natación";
+  const summary = news.resumen || news.subtitulo || "";
+  const image = news.imagen_url || "";
+  const category = news.deporte || news.categoria || "Natación";
+  const date = formatNewsDate(news.fecha_publicacion);
+  const link = getNewsLink(news);
+  const featuredClass = news.destacada ? " news-featured" : "";
 
-        const imageHTML = image
-          ? `<img class="news-image" src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-             <div class="news-image-placeholder" style="display:none;">N</div>`
-          : `<div class="news-image-placeholder">N</div>`;
+  const imageHTML = image
+    ? `<img class="news-image" src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+       <div class="news-image-placeholder" style="display:none;">N</div>`
+    : `<div class="news-image-placeholder">N</div>`;
 
-        return `
-          <article class="news-card${featuredClass}">
-            ${imageHTML}
-            <div class="news-content">
-              <div class="news-meta">
-                <span class="news-category">${escapeHTML(category)}</span>
-                <span class="news-date">${escapeHTML(date)}</span>
-              </div>
-              <h3>${escapeHTML(title)}</h3>
-              ${summary ? `<p>${escapeHTML(summary)}</p>` : ""}
-              <a class="news-read" href="${escapeHTML(link)}">Leer noticia →</a>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+  return `
+    <article class="news-card${featuredClass}">
+      ${imageHTML}
+      <div class="news-content">
+        <div class="news-meta">
+          <span class="news-category">${escapeHTML(category)}</span>
+          <span class="news-date">${escapeHTML(date)}</span>
+        </div>
+        <h3>${escapeHTML(title)}</h3>
+        ${summary ? `<p>${escapeHTML(summary)}</p>` : ""}
+        <a class="news-read" href="${escapeHTML(link)}">Leer noticia →</a>
+      </div>
+    </article>
+  `;
+}).join("");
 
     async function loadSwimmingNews() {
       try {
