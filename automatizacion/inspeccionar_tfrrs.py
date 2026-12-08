@@ -1,13 +1,11 @@
 
 """
-Inspección y validación de rosters TFRRS contra Supabase.
+Identificación de universidades en los directorios TFRRS.
 
-- Consulta los 188 deportistas de atletismo.
-- Busca equipos en los directorios DI, DII y DIII.
-- Compara los nombres con los rosters.
-- Reutiliza los rosters descargados mediante una caché.
-- Evita duplicar coincidencias.
-- No escribe ni modifica datos en Supabase.
+Elimina las mascotas de los nombres de Supabase y compara
+las instituciones con los equipos de los directorios.
+
+Solo lectura. No descarga rosters ni modifica Supabase.
 """
 
 import re
@@ -25,10 +23,255 @@ DIRECTORIOS = {
     "DIII": "https://www.tfrrs.org/leagues/51.html",
 }
 
-ALBANY_URL = (
-    "https://www.tfrrs.org/teams/"
-    "NY_college_f_Albany.html?path=wtrack"
-)
+# Mascotas que aparecen al final de los nombres de Supabase.
+MASCOTAS = [
+    "hornets and lady hornets",
+    "mules and jennies",
+    "jaspers and lady jaspers",
+    "cowboys and cowgirls",
+    "presidents",
+    "red wolves",
+    "fighting camels",
+    "fighting scots",
+    "fighting knights",
+    "fighting illini",
+    "fighting hawks",
+    "fighting terriers",
+    "fighting owls",
+    "golden eagles",
+    "golden flashes",
+    "great danes",
+    "red hawks",
+    "redhawks",
+    "blue raiders",
+    "green wave",
+    "flying fleet",
+    "fighting griffins",
+    "lady jaspers",
+    "trailblazers",
+    "lumberjacks",
+    "ichabods",
+    "cardinals",
+    "seminoles",
+    "explorers",
+    "penguins",
+    "shockers",
+    "seahawks",
+    "raggincajuns",
+    "raiders",
+    "warriors",
+    "bulldogs",
+    "bruins",
+    "eagles",
+    "panthers",
+    "tigers",
+    "bears",
+    "hawks",
+    "knights",
+    "colonels",
+    "reddies",
+    "trojans",
+    "aggies",
+    "saints",
+    "greyhounds",
+    "mavericks",
+    "rams",
+    "viking",
+    "vikings",
+    "bengals",
+    "vandals",
+    "redbirds",
+    "cardinals",
+    "sharks",
+    "sailfish",
+    "pioneers",
+    "rangers",
+    "griffons",
+    "griffins",
+    "cowboys",
+    "terriers",
+    "bruins",
+    "owls",
+    "lions",
+    "phoenix",
+    "spartans",
+    "red storm",
+    "huskies",
+    "matadors",
+    "patriots",
+    "flames",
+    "blue jays",
+    "fighting camels",
+    "fighting knights",
+    "fighting hawks",
+    "fighting owls",
+    "fighting scots",
+    "fighting fleet",
+    "fighting irish",
+    "fighting illini",
+    "fighting penguins",
+    "fighting blue hens",
+    "fighting leathernecks",
+    "fighting muskies",
+    "fighting bees",
+    "fighting yankees",
+    "fighting saints",
+    "fighting falcons",
+    "fighting tigers",
+    "fighting eagles",
+    "fighting bears",
+    "fighting cardinals",
+    "fighting bulldogs",
+    "fighting panthers",
+    "fighting pirates",
+    "fighting mustangs",
+    "fighting colonials",
+    "fighting blue jays",
+    "fighting scots",
+    "fighting redhawks",
+    "fighting cougars",
+    "fighting ravens",
+    "fighting hornets",
+    "fighting dragons",
+    "fighting knights",
+    "fighting falcons",
+    "fighting wolves",
+    "fighting owls",
+    "fighting rams",
+    "fighting hawks",
+    "fighting warriors",
+    "fighting tigers",
+    "fighting bulldogs",
+    "fighting eagles",
+    "fighting lions",
+    "fighting bears",
+    "fighting spartans",
+    "fighting trojans",
+    "fighting panthers",
+    "fighting cardinals",
+    "fighting pioneers",
+    "fighting mustangs",
+    "fighting pirates",
+    "fighting dragons",
+    "fighting falcons",
+    "fighting cougars",
+    "fighting wolves",
+    "fighting knights",
+    "fighting saints",
+    "fighting griffins",
+    "fighting redhawks",
+    "fighting broncos",
+    "fighting blue devils",
+    "fighting yellow jackets",
+    "fighting gamecocks",
+    "fighting wahoos",
+    "fighting mountaineers",
+    "fighting buckeyes",
+    "fighting hoosiers",
+    "fighting gators",
+    "fighting seminoles",
+    "fighting hurricanes",
+    "fighting hurricanes",
+    "fighting red wolves",
+    "fighting trailblazers",
+    "fighting lumberjacks",
+    "fighting ichabods",
+    "fighting reddies",
+    "fighting sailfish",
+    "fighting sharks",
+    "fighting pioneers",
+    "fighting rangers",
+    "fighting griffons",
+    "fighting penguins",
+    "fighting shockers",
+    "fighting seahawks",
+    "fighting cardinals",
+    "fighting seminoles",
+    "fighting explorers",
+    "fighting patriots",
+    "fighting matadors",
+    "fighting huskies",
+    "fighting redbirds",
+    "fighting bengals",
+    "fighting vandals",
+    "fighting greyhounds",
+    "fighting saints",
+    "fighting phoenix",
+    "fighting spartans",
+    "fighting colonels",
+    "fighting blue raiders",
+    "fighting green wave",
+    "fighting flying fleet",
+    "fighting golden eagles",
+    "fighting golden flashes",
+    "fighting great danes",
+    "fighting red storm",
+    "fighting fighting scots",
+    "fighting fighting illini",
+    "fighting fighting camels",
+    "fighting fighting knights",
+    "fighting fighting hawks",
+    "fighting fighting owls",
+    "fighting fighting eagles",
+    "fighting fighting bulldogs",
+    "fighting fighting panthers",
+    "fighting fighting bears",
+    "fighting fighting tigers",
+    "fighting fighting lions",
+    "fighting fighting cardinals",
+    "fighting fighting spartans",
+    "fighting fighting trojans",
+    "fighting fighting pioneers",
+    "fighting fighting mustangs",
+    "fighting fighting pirates",
+    "fighting fighting dragons",
+    "fighting fighting falcons",
+    "fighting fighting cougars",
+    "fighting fighting wolves",
+    "fighting fighting saints",
+    "fighting fighting griffins",
+    "fighting fighting redhawks",
+    "fighting fighting broncos",
+    "fighting fighting blue devils",
+    "fighting fighting yellow jackets",
+    "fighting fighting gamecocks",
+    "fighting fighting wahoos",
+    "fighting fighting mountaineers",
+    "fighting fighting buckeyes",
+    "fighting fighting hoosiers",
+    "fighting fighting gators",
+    "fighting fighting seminoles",
+    "fighting fighting hurricanes",
+    "fighting fighting red wolves",
+    "fighting fighting trailblazers",
+    "fighting fighting lumberjacks",
+    "fighting fighting ichabods",
+    "fighting fighting reddies",
+    "fighting fighting sailfish",
+    "fighting fighting sharks",
+    "fighting fighting rangers",
+    "fighting fighting griffons",
+    "fighting fighting penguins",
+    "fighting fighting shockers",
+    "fighting fighting seahawks",
+    "fighting fighting explorers",
+    "fighting fighting patriots",
+    "fighting fighting matadors",
+    "fighting fighting huskies",
+    "fighting fighting redbirds",
+    "fighting fighting bengals",
+    "fighting fighting vandals",
+    "fighting fighting greyhounds",
+    "fighting fighting phoenix",
+    "fighting fighting colonels",
+    "fighting fighting blue raiders",
+    "fighting fighting green wave",
+    "fighting fighting flying fleet",
+    "fighting fighting golden eagles",
+    "fighting fighting golden flashes",
+    "fighting fighting great danes",
+    "fighting fighting red storm",
+]
 
 
 def normalizar(texto):
@@ -38,45 +281,59 @@ def normalizar(texto):
     )
 
     texto = "".join(
-        caracter
-        for caracter in texto
-        if not unicodedata.combining(caracter)
+        c for c in texto
+        if not unicodedata.combining(c)
     )
 
     texto = texto.lower()
-    texto = re.sub(r"[^a-z0-9,\s]", " ", texto)
+    texto = re.sub(r"[^a-z0-9\s]", " ", texto)
 
     return " ".join(texto.split())
 
 
-def preparar_nombre(nombre):
+def limpiar_universidad(nombre):
     texto = normalizar(nombre)
 
-    if "," in texto:
-        apellido, nombre_propio = texto.split(",", 1)
-        texto = nombre_propio + " " + apellido
+    for mascota in sorted(
+        set(MASCOTAS),
+        key=len,
+        reverse=True,
+    ):
+        sufijo = " " + normalizar(mascota)
 
-    return " ".join(sorted(texto.split()))
+        if texto.endswith(sufijo):
+            texto = texto[:-len(sufijo)].strip()
+            break
 
-
-def nombre_equivalente(nombre_a, nombre_b):
-    a = preparar_nombre(nombre_a)
-    b = preparar_nombre(nombre_b)
-
-    if not a or not b:
-        return False
-
-    if a == b:
-        return True
-
-    return SequenceMatcher(None, a, b).ratio() >= 0.94
+    return texto
 
 
 def puntuacion(universidad, equipo):
-    a = normalizar(universidad)
+    a = limpiar_universidad(universidad)
     b = normalizar(equipo)
 
-    return SequenceMatcher(None, a, b).ratio()
+    if not a or not b:
+        return 0
+
+    palabras_a = set(a.split())
+    palabras_b = set(b.split())
+
+    coincidencia = (
+        len(palabras_a & palabras_b)
+        / max(len(palabras_a), len(palabras_b))
+    )
+
+    similitud = SequenceMatcher(
+        None,
+        a,
+        b,
+    ).ratio()
+
+    # Prioriza palabras compartidas y usa similitud como apoyo.
+    return round(
+        0.65 * coincidencia + 0.35 * similitud,
+        3,
+    )
 
 
 def obtener_equipos():
@@ -87,13 +344,19 @@ def obtener_equipos():
 
         pagina = descargar_pagina_tfrrs(url)
 
-        for enlace in pagina["soup"].find_all("a", href=True):
+        for enlace in pagina["soup"].find_all(
+            "a",
+            href=True,
+        ):
             href = enlace["href"]
 
             if "/teams/tf/" not in href:
                 continue
 
-            nombre = enlace.get_text(" ", strip=True)
+            nombre = enlace.get_text(
+                " ",
+                strip=True,
+            )
 
             if not nombre:
                 continue
@@ -108,76 +371,24 @@ def obtener_equipos():
     return equipos
 
 
-def extraer_roster(url):
-    pagina = descargar_pagina_tfrrs(url)
-    soup = pagina["soup"]
-
-    atletas = {}
-
-    for enlace in soup.find_all("a", href=True):
-        href = enlace["href"]
-
-        if "/athletes/" not in href:
-            continue
-
-        nombre = enlace.get_text(" ", strip=True)
-
-        if nombre:
-            url_perfil = urljoin(url, href)
-            atletas[url_perfil] = nombre
-
-    return atletas
-
-
 def main():
-    print("Consultando deportistas de Supabase...")
-
     deportistas = obtener_deportistas(
         deporte="atletismo"
     )
 
-    universidades = {}
-
-    for deportista in deportistas:
-        universidad = (
-            deportista.get("universidad") or ""
-        ).strip()
-
-        if not universidad:
-            continue
-
-        nombre = " ".join(
-            parte
-            for parte in (
-                deportista.get("nombre"),
-                deportista.get("apellido"),
-            )
-            if parte
-        ).strip()
-
-        if not nombre:
-            continue
-
-        universidades.setdefault(
-            universidad,
-            [],
-        ).append({
-            "id": deportista["id"],
-            "nombre": nombre,
-        })
+    universidades = sorted({
+        (d.get("universidad") or "").strip()
+        for d in deportistas
+        if (d.get("universidad") or "").strip()
+    })
 
     equipos = obtener_equipos()
 
-    # Cada URL se descarga una sola vez.
-    rosters_cache = {}
-    urls_fallidas = []
+    print("\n========== CANDIDATOS POR UNIVERSIDAD ==========")
+    print("UNIVERSIDADES:", len(universidades))
+    print("EQUIPOS TFRRS:", len(equipos))
 
-    # Una coincidencia por deportista y perfil TFRRS.
-    resultados = {}
-
-    for universidad, atletas in sorted(
-        universidades.items()
-    ):
+    for universidad in universidades:
         candidatos = []
 
         for url, equipo in equipos.items():
@@ -188,159 +399,27 @@ def main():
 
             candidatos.append((
                 score,
+                equipo["nombre"],
+                equipo["division"],
                 url,
-                equipo,
             ))
 
         candidatos.sort(
-            key=lambda elemento: elemento[0],
+            key=lambda x: x[0],
             reverse=True,
         )
 
-        seleccionados = candidatos[:5]
-
-        # Añadimos el roster conocido de Albany.
-        if universidad == "Albany Great Danes":
-            seleccionados.append((
-                1.0,
-                ALBANY_URL,
-                {
-                    "nombre": "Albany",
-                    "division": "DI",
-                },
-            ))
-
-        for _, url, equipo in seleccionados:
-
-            if url not in rosters_cache:
-                try:
-                    rosters_cache[url] = extraer_roster(url)
-                except Exception as error:
-                    urls_fallidas.append((
-                        url,
-                        str(error),
-                    ))
-                    rosters_cache[url] = None
-
-            roster = rosters_cache[url]
-
-            if not roster:
-                continue
-
-            for atleta in atletas:
-                for url_perfil, nombre_tfrrs in roster.items():
-
-                    if not nombre_equivalente(
-                        atleta["nombre"],
-                        nombre_tfrrs,
-                    ):
-                        continue
-
-                    clave = (
-                        atleta["id"],
-                        url_perfil,
-                    )
-
-                    resultados[clave] = {
-                        "universidad": universidad,
-                        "deportista_id": atleta["id"],
-                        "nombre_supabase": atleta["nombre"],
-                        "nombre_tfrrs": nombre_tfrrs,
-                        "equipo_tfrrs": equipo["nombre"],
-                        "division": equipo["division"],
-                        "url_equipo": url,
-                        "url_perfil": url_perfil,
-                    }
-
-    # Resultados sin duplicar la misma pareja atleta/perfil.
-    coincidencias = list(resultados.values())
-
-    ids_encontrados = {
-        resultado["deportista_id"]
-        for resultado in coincidencias
-    }
-
-    # Total de registros de Supabase con coincidencia.
-    total_atletas_unicos = len(ids_encontrados)
-
-    # Puede haber más de un perfil/equipo asociado a un atleta.
-    coincidencias_repetidas = (
-        len(coincidencias) - total_atletas_unicos
-    )
-
-    print("\n========== RESULTADO DEL CRUCE ==========")
-
-    print(
-        "ATLETAS EN SUPABASE:",
-        len(deportistas),
-    )
-
-    print(
-        "UNIVERSIDADES:",
-        len(universidades),
-    )
-
-    print(
-        "ROSTERS CONSULTADOS:",
-        len(rosters_cache),
-    )
-
-    print(
-        "COINCIDENCIAS TOTALES:",
-        len(coincidencias),
-    )
-
-    print(
-        "ATLETAS CON COINCIDENCIA ÚNICOS:",
-        total_atletas_unicos,
-    )
-
-    print(
-        "COINCIDENCIAS REPETIDAS:",
-        coincidencias_repetidas,
-    )
-
-    print(
-        "ATLETAS SIN COINCIDENCIA:",
-        len(deportistas) - total_atletas_unicos,
-    )
-
-    print("\n--- COINCIDENCIAS ---")
-
-    for resultado in coincidencias:
+        print(f"\n{universidad}")
         print(
-            f"ID {resultado['deportista_id']} | "
-            f"{resultado['universidad']} | "
-            f"{resultado['nombre_supabase']} = "
-            f"{resultado['nombre_tfrrs']}"
+            "Nombre sin mascota:",
+            limpiar_universidad(universidad),
         )
 
-        print(
-            "EQUIPO:",
-            resultado["equipo_tfrrs"],
-            resultado["division"],
-        )
-
-        print("ROSTER:", resultado["url_equipo"])
-        print("PERFIL:", resultado["url_perfil"])
-
-    print("\n--- UNIVERSIDADES SIN COINCIDENCIAS ---")
-
-    universidades_encontradas = {
-        resultado["universidad"]
-        for resultado in coincidencias
-    }
-
-    for universidad in sorted(universidades):
-        if universidad not in universidades_encontradas:
-            print(universidad)
-
-    print("\n--- ERRORES DE DESCARGA ---")
-
-    print("TOTAL:", len(urls_fallidas))
-
-    for url, error in urls_fallidas:
-        print(url, "|", error)
+        for score, nombre, division, url in candidatos[:3]:
+            print(
+                f"  {score:.3f} | {division} | "
+                f"{nombre} | {url}"
+            )
 
 
 if __name__ == "__main__":
