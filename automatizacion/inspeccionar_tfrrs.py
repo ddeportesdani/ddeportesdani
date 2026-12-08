@@ -1,14 +1,41 @@
 
+"""
+Inspecciona los equipos TFRRS y cruza sus nombres
+con las universidades registradas en Supabase.
+
+No modifica Supabase ni carga resultados.
+"""
+
 import re
+import sys
 import unicodedata
+
+from pathlib import Path
 from difflib import SequenceMatcher
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
+
+# ============================================================
+# RUTA DEL PROYECTO
+# ============================================================
+
+RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ_PROYECTO))
+
+
+# ============================================================
+# IMPORTS DEL PROYECTO
+# ============================================================
+
 from automatizacion.conectores.supabase import obtener_deportistas
 from automatizacion.conectores.tfrrs import descargar_pagina_tfrrs
 
+
+# ============================================================
+# DIRECTORIOS TFRRS
+# ============================================================
 
 DIRECTORIOS = {
     "DI": "https://www.tfrrs.org/leagues/49.html",
@@ -16,6 +43,10 @@ DIRECTORIOS = {
     "DIII": "https://www.tfrrs.org/leagues/51.html",
 }
 
+
+# ============================================================
+# EQUIVALENCIAS DE UNIVERSIDADES
+# ============================================================
 
 EQUIVALENCIAS = {
     "Albany Great Danes": "UAlbany",
@@ -128,10 +159,15 @@ EQUIVALENCIAS = {
 }
 
 
+# ============================================================
+# NORMALIZACIÓN
+# ============================================================
+
 def normalizar(texto):
     texto = str(texto or "").strip().lower()
 
     texto = unicodedata.normalize("NFD", texto)
+
     texto = "".join(
         caracter
         for caracter in texto
@@ -142,6 +178,10 @@ def normalizar(texto):
 
     return " ".join(texto.split())
 
+
+# ============================================================
+# DESCARGA DE PÁGINAS
+# ============================================================
 
 def obtener_html(url):
     contenido = descargar_pagina_tfrrs(url)
@@ -158,11 +198,16 @@ def obtener_html(url):
     return str(contenido)
 
 
+# ============================================================
+# OBTENER EQUIPOS DE LOS TRES DIRECTORIOS
+# ============================================================
+
 def obtener_equipos():
     equipos = []
     urls_vistas = set()
 
     for division, url_directorio in DIRECTORIOS.items():
+
         print(f"Consultando directorio {division}...")
 
         html = obtener_html(url_directorio)
@@ -174,6 +219,7 @@ def obtener_equipos():
         soup = BeautifulSoup(html, "html.parser")
 
         for enlace in soup.select('a[href*="/teams/tf/"]'):
+
             nombre = enlace.get_text(" ", strip=True)
             href = enlace.get("href", "")
 
@@ -196,11 +242,18 @@ def obtener_equipos():
     return equipos
 
 
+# ============================================================
+# BUSCAR CANDIDATOS
+# ============================================================
+
 def buscar_equipo(nombre, equipos):
+
     nombre_normalizado = normalizar(nombre)
+
     resultados = []
 
     for equipo in equipos:
+
         similitud = SequenceMatcher(
             None,
             nombre_normalizado,
@@ -220,7 +273,12 @@ def buscar_equipo(nombre, equipos):
     return resultados[:5]
 
 
+# ============================================================
+# OBTENER UNIVERSIDAD DE CADA DEPORTISTA
+# ============================================================
+
 def obtener_nombre_universidad(deportista):
+
     posibles_campos = (
         "universidad",
         "university",
@@ -228,6 +286,7 @@ def obtener_nombre_universidad(deportista):
     )
 
     for campo in posibles_campos:
+
         valor = deportista.get(campo)
 
         if isinstance(valor, str) and valor.strip():
@@ -236,13 +295,20 @@ def obtener_nombre_universidad(deportista):
     return None
 
 
+# ============================================================
+# PROCESO PRINCIPAL
+# ============================================================
+
 def main():
+
     deportistas = obtener_deportistas()
 
     universidades = sorted({
         universidad
         for deportista in deportistas
-        if (universidad := obtener_nombre_universidad(deportista))
+        if (
+            universidad := obtener_nombre_universidad(deportista)
+        )
     })
 
     equipos = obtener_equipos()
@@ -253,47 +319,93 @@ def main():
     print(f"UNIVERSIDADES: {len(universidades)}")
     print(f"EQUIPOS TFRRS: {len(equipos)}")
 
-    confirmadas = []
-    pendientes = []
-
     equipos_por_nombre = {}
 
     for equipo in equipos:
+
         clave = normalizar(equipo["nombre"])
-        equipos_por_nombre.setdefault(clave, []).append(equipo)
+
+        equipos_por_nombre.setdefault(
+            clave,
+            [],
+        ).append(equipo)
+
+    confirmadas = []
+    pendientes = []
 
     for universidad in universidades:
-        alias = EQUIVALENCIAS.get(universidad, universidad)
+
+        alias = EQUIVALENCIAS.get(
+            universidad,
+            universidad,
+        )
+
         clave = normalizar(alias)
 
-        coincidencias = equipos_por_nombre.get(clave, [])
+        coincidencias = equipos_por_nombre.get(
+            clave,
+            [],
+        )
 
         if coincidencias:
-            confirmadas.append((universidad, coincidencias))
+
+            confirmadas.append((
+                universidad,
+                coincidencias,
+            ))
+
         else:
-            pendientes.append((universidad, buscar_equipo(alias, equipos)))
+
+            candidatos = buscar_equipo(
+                alias,
+                equipos,
+            )
+
+            pendientes.append((
+                universidad,
+                candidatos,
+            ))
+
+    # --------------------------------------------------------
+    # EQUIVALENCIAS CONFIRMADAS
+    # --------------------------------------------------------
 
     print()
     print("========== EQUIVALENCIAS CONFIRMADAS ==========")
 
     for universidad, coincidencias in confirmadas:
+
+        alias = EQUIVALENCIAS.get(
+            universidad,
+            universidad,
+        )
+
         print()
-        print(f"{universidad} -> {EQUIVALENCIAS.get(universidad, universidad)}")
+        print(f"{universidad} -> {alias}")
 
         for equipo in coincidencias:
+
             print(
                 f"  {equipo['division']} | {equipo['url']}"
             )
+
+    # --------------------------------------------------------
+    # UNIVERSIDADES PENDIENTES
+    # --------------------------------------------------------
 
     print()
     print("========== UNIVERSIDADES PENDIENTES ==========")
 
     for universidad, candidatos in pendientes:
+
         print()
         print(universidad)
 
         for equipo in candidatos:
-            porcentaje = round(equipo["similitud"] * 100)
+
+            porcentaje = round(
+                equipo["similitud"] * 100
+            )
 
             print(
                 f"  {porcentaje}% | "
@@ -302,13 +414,28 @@ def main():
                 f"{equipo['url']}"
             )
 
+    # --------------------------------------------------------
+    # RESUMEN
+    # --------------------------------------------------------
+
     print()
     print("========== RESUMEN ==========")
-    print(f"UNIVERSIDADES CONFIRMADAS: {len(confirmadas)}")
-    print(f"UNIVERSIDADES PENDIENTES: {len(pendientes)}")
+
+    print(
+        f"UNIVERSIDADES CONFIRMADAS: {len(confirmadas)}"
+    )
+
+    print(
+        f"UNIVERSIDADES PENDIENTES: {len(pendientes)}"
+    )
+
     print()
     print("Proceso terminado")
 
+
+# ============================================================
+# EJECUCIÓN
+# ============================================================
 
 if __name__ == "__main__":
     main()
