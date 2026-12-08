@@ -316,8 +316,9 @@ async function cargarNoticia() {
   const article = document.getElementById("article");
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
+const slug = params.get("slug");
 
-  if (!id || !/^\d+$/.test(id)) {
+if ((!id || !/^\d+$/.test(id)) && !slug) {
     article.innerHTML = `
       <div class="error">
         <h2>Noticia no encontrada</h2>
