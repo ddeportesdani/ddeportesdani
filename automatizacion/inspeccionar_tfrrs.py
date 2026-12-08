@@ -144,7 +144,7 @@ def main():
 
     resultados = []
     rosters_cache = {}
-urls_revisadas = set()
+    urls_revisadas = set()
     urls_fallidas = []
 
     for universidad, atletas in sorted(universidades.items()):
