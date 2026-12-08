@@ -180,6 +180,7 @@ def buscar_equipo(nombre, equipos):
     return candidatos[:5]
 
 
+
 def main():
     deportistas = obtener_deportistas(deporte="atletismo")
 
@@ -196,7 +197,7 @@ def main():
     print(f"UNIVERSIDADES: {len(universidades)}")
     print(f"EQUIPOS TFRRS: {len(equipos)}")
 
-    print("\n========== EQUIVALENCIAS ==========")
+    print("\n========== EQUIVALENCIAS CONFIRMADAS ==========")
 
     pendientes = []
 
@@ -217,20 +218,42 @@ def main():
 
             for equipo in coincidencias:
                 print(
-                    f"  {equipo['division']} | "
-                    f"{equipo['url']}"
+                    f"  {equipo['division']} | {equipo['url']}"
                 )
         else:
             pendientes.append(universidad)
 
-    print("\n========== PENDIENTES DE REVISIÓN ==========")
+    print("\n========== UNIVERSIDADES PENDIENTES ==========")
 
     for universidad in pendientes:
-        print(universidad)
+        print(f"\n{universidad}")
 
-    print(f"\nTOTAL PENDIENTES: {len(pendientes)}")
+        candidatos = buscar_equipo(universidad, equipos)
+
+        mostrados = 0
+
+        for puntuacion, equipo in candidatos:
+            if puntuacion < 0.35:
+                continue
+
+            print(
+                f"  {puntuacion:.0%} | "
+                f"{equipo['nombre']} | "
+                f"{equipo['division']} | "
+                f"{equipo['url']}"
+            )
+
+            mostrados += 1
+
+        if mostrados == 0:
+            print("  Sin candidatos suficientemente similares")
+
+    print("\n========== RESUMEN ==========")
+    print(f"UNIVERSIDADES CONFIRMADAS: {len(universidades) - len(pendientes)}")
+    print(f"UNIVERSIDADES PENDIENTES: {len(pendientes)}")
     print("\nProceso terminado. No se ha escrito nada en Supabase.")
 
 
 if __name__ == "__main__":
     main()
+
