@@ -1,11 +1,13 @@
 
 """
 Extractor de resultados de perfiles TFRRS.
-Extrae resultados individuales y conserva las rondas.
+Agrupa resultados por competición, elimina duplicados
+y permite seleccionar las cinco competiciones más recientes.
 No escribe en Supabase.
 """
 
 import re
+import unicodedata
 from bs4 import BeautifulSoup
 
 
@@ -18,7 +20,6 @@ MESES = {
 
 def convertir_fecha(texto):
     texto = re.sub(r"\s+", " ", texto.strip())
-
     patron = r"([A-Za-z]{3})\s+(\d{1,2})(?:\s*-\s*\d{1,2})?,?\s+(\d{4})"
     coincidencia = re.search(patron, texto)
 
@@ -26,7 +27,6 @@ def convertir_fecha(texto):
         return None
 
     mes = MESES.get(coincidencia.group(1).lower())
-
     if not mes:
         return None
 
@@ -88,15 +88,35 @@ def parece_marca(texto):
     )
 
 
-def extraer_filas_tabla(tabla, url, temporada=None):
-    filas = tabla.find_all("tr")
-    resultados = []
+def normalizar_nombre_competicion(nombre):
+    nombre = unicodedata.normalize("NFKD", nombre or "")
+    nombre = "".join(
+        caracter for caracter in nombre
+        if not unicodedata.combining(caracter)
+    )
+    nombre = nombre.lower()
+    nombre = re.sub(r"\b(inv|invitational)\b", "invitational", nombre)
+    nombre = re.sub(r"\bchampionships?\b", "championship", nombre)
+    nombre = re.sub(r"[^a-z0-9]+", " ", nombre)
+    return re.sub(r"\s+", " ", nombre).strip()
 
+
+def generar_clave_competicion(resultado):
+    nombre = normalizar_nombre_competicion(
+        resultado.get("competicion")
+    )
+    fecha = resultado.get("fecha") or ""
+
+    return fecha, nombre
+
+
+def extraer_filas_tabla(tabla, url, temporada=None):
+    resultados = []
     competicion = None
     fecha = None
     ronda_pendiente = None
 
-    for fila in filas:
+    for fila in tabla.find_all("tr"):
         celdas = fila.find_all(["th", "td"])
         valores = [
             celda.get_text(" ", strip=True)
@@ -122,12 +142,10 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             ronda = valores[0].strip().upper()
 
             if ronda in ("(P)", "(F)", "(SF)", "(Q)"):
-                ronda_detectada = ronda.strip("()")
-
                 if resultados:
-                    resultados[-1]["datos_extra"]["ronda"] = ronda_detectada
+                    resultados[-1]["datos_extra"]["ronda"] = ronda.strip("()")
                 else:
-                    ronda_pendiente = ronda_detectada
+                    ronda_pendiente = ronda.strip("()")
 
             continue
 
@@ -142,9 +160,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
         if not re.match(r"^[A-Za-z0-9xX() -]+$", prueba):
             continue
 
-        anio = fecha[:4] if fecha else str(temporada or "")[:4]
-
-        if not anio:
+        if not fecha:
             continue
 
         modalidad = identificar_modalidad(competicion, prueba)
@@ -153,7 +169,7 @@ def extraer_filas_tabla(tabla, url, temporada=None):
             continue
 
         resultados.append({
-            "temporada": calcular_temporada(fecha) if fecha else temporada or anio,
+            "temporada": calcular_temporada(fecha),
             "modalidad": modalidad,
             "fecha": fecha,
             "competicion": competicion,
@@ -173,11 +189,62 @@ def extraer_filas_tabla(tabla, url, temporada=None):
     return resultados
 
 
+def eliminar_duplicados(resultados):
+    unicos = {}
+    for resultado in resultados:
+        clave = (
+            generar_clave_competicion(resultado),
+            resultado.get("prueba"),
+            resultado.get("marca"),
+            resultado.get("puesto"),
+            (resultado.get("datos_extra") or {}).get("ronda"),
+        )
+
+        if clave not in unicos:
+            unicos[clave] = resultado
+
+    return list(unicos.values())
+
+
+def agrupar_competiciones(resultados):
+    grupos = {}
+
+    for resultado in eliminar_duplicados(resultados):
+        clave = generar_clave_competicion(resultado)
+
+        if clave not in grupos:
+            grupos[clave] = {
+                "fecha": resultado.get("fecha"),
+                "competicion": resultado.get("competicion"),
+                "resultados": [],
+            }
+
+        grupos[clave]["resultados"].append(resultado)
+
+    return sorted(
+        grupos.values(),
+        key=lambda grupo: grupo["fecha"] or "",
+        reverse=True,
+    )
+
+
+def seleccionar_competiciones_recientes(resultados, limite=5):
+    grupos = agrupar_competiciones(resultados)
+    seleccionados = grupos[:limite]
+
+    return [
+        resultado
+        for grupo in seleccionados
+        for resultado in grupo["resultados"]
+    ]
+
+
 def extraer_resultados_pagina(pagina, temporada=None, url=""):
-    if isinstance(pagina, str):
-        soup = BeautifulSoup(pagina, "html.parser")
-    else:
-        soup = pagina
+    soup = (
+        BeautifulSoup(pagina, "html.parser")
+        if isinstance(pagina, str)
+        else pagina
+    )
 
     resultados = []
 
@@ -190,4 +257,4 @@ def extraer_resultados_pagina(pagina, temporada=None, url=""):
             )
         )
 
-    return resultados
+    return seleccionar_competiciones_recientes(resultados, limite=5)
