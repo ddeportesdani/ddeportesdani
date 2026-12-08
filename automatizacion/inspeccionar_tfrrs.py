@@ -1,45 +1,46 @@
 
-from urllib.parse import urljoin
+from collections import defaultdict
 
-from conectores.tfrrs import descargar_pagina_tfrrs
-
-
-URL = (
-    "https://www.tfrrs.org/teams/"
-    "NY_college_f_Albany.html?path=wtrack"
-)
+from conectores.supabase import obtener_deportistas
 
 
 def main():
-    pagina = descargar_pagina_tfrrs(URL)
-    soup = pagina["soup"]
+    deportistas = obtener_deportistas(deporte="atletismo")
 
-    print("UNIVERSIDAD: UAlbany")
-    print("TÍTULO:", pagina["titulo"])
-    print("TABLAS:", len(soup.find_all("table")))
+    universidades = defaultdict(list)
 
-    perfiles = {}
+    for deportista in deportistas:
+        universidad = (
+            deportista.get("universidad") or "SIN UNIVERSIDAD"
+        ).strip()
 
-    for enlace in soup.find_all("a", href=True):
-        href = enlace["href"]
+        nombre = " ".join(
+            parte
+            for parte in (
+                deportista.get("nombre"),
+                deportista.get("apellido"),
+            )
+            if parte
+        ).strip()
 
-        if "/athletes/" not in href:
-            continue
+        universidades[universidad].append({
+            "id": deportista["id"],
+            "nombre": nombre,
+        })
 
-        url_perfil = urljoin(URL, href)
-        nombre = enlace.get_text(" ", strip=True)
+    print("\n--- INVENTARIO DE ATLETAS NCAA ---")
+    print("TOTAL DE ATLETAS:", len(deportistas))
+    print("TOTAL DE UNIVERSIDADES:", len(universidades))
 
-        if url_perfil not in perfiles:
-            perfiles[url_perfil] = nombre
+    for universidad in sorted(universidades):
+        atletas = universidades[universidad]
 
-    print("\n--- PERFILES INDIVIDUALES ---")
-    print("TOTAL ENCONTRADOS:", len(perfiles))
+        print(f"\n{universidad} | {len(atletas)} atletas")
 
-    for nombre, url in [
-        (nombre, url)
-        for url, nombre in perfiles.items()
-    ]:
-        print(f"{nombre} | {url}")
+        for atleta in atletas:
+            print(
+                f"  ID {atleta['id']} | {atleta['nombre']}"
+            )
 
 
 if __name__ == "__main__":
