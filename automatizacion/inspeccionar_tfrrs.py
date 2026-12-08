@@ -11,7 +11,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from conectores.supabase import obtener_deportistas
-
+from conectores.tfrrs import descargar_pagina_tfrrs
 
 DIRECTORIOS = {
     "DI": "https://www.tfrrs.org/leagues/49.html",
@@ -39,17 +39,9 @@ def normalizar(texto):
 
 
 def descargar_directorio(url):
-    respuesta = requests.get(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-        timeout=30,
-    )
-    respuesta.raise_for_status()
+    pagina = descargar_pagina_tfrrs(url)
+    soup = pagina["soup"]
 
-    soup = BeautifulSoup(respuesta.text, "html.parser")
     equipos = {}
 
     for enlace in soup.find_all("a", href=True):
