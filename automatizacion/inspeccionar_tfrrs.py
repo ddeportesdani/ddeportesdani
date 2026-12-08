@@ -1,17 +1,14 @@
 
 """
-Identificación de universidades en los directorios TFRRS.
+Inspección de equipos TFRRS para DDeportes Dani.
 
-Elimina las mascotas de los nombres de Supabase y compara
-las instituciones con los equipos de los directorios.
-
-Solo lectura. No descarga rosters ni modifica Supabase.
+Consulta Supabase y los directorios TFRRS.
+No modifica ningún dato de Supabase.
 """
 
+from difflib import SequenceMatcher
 import re
 import unicodedata
-from difflib import SequenceMatcher
-from urllib.parse import urljoin
 
 from conectores.supabase import obtener_deportistas
 from conectores.tfrrs import descargar_pagina_tfrrs
@@ -23,403 +20,216 @@ DIRECTORIOS = {
     "DIII": "https://www.tfrrs.org/leagues/51.html",
 }
 
-# Mascotas que aparecen al final de los nombres de Supabase.
-MASCOTAS = [
-    "hornets and lady hornets",
-    "mules and jennies",
-    "jaspers and lady jaspers",
-    "cowboys and cowgirls",
-    "presidents",
-    "red wolves",
-    "fighting camels",
-    "fighting scots",
-    "fighting knights",
-    "fighting illini",
-    "fighting hawks",
-    "fighting terriers",
-    "fighting owls",
-    "golden eagles",
-    "golden flashes",
-    "great danes",
-    "red hawks",
-    "redhawks",
-    "blue raiders",
-    "green wave",
-    "flying fleet",
-    "fighting griffins",
-    "lady jaspers",
-    "trailblazers",
-    "lumberjacks",
-    "ichabods",
-    "cardinals",
-    "seminoles",
-    "explorers",
-    "penguins",
-    "shockers",
-    "seahawks",
-    "raggincajuns",
-    "raiders",
-    "warriors",
-    "bulldogs",
-    "bruins",
-    "eagles",
-    "panthers",
-    "tigers",
-    "bears",
-    "hawks",
-    "knights",
-    "colonels",
-    "reddies",
-    "trojans",
-    "aggies",
-    "saints",
-    "greyhounds",
-    "mavericks",
-    "rams",
-    "viking",
-    "vikings",
-    "bengals",
-    "vandals",
-    "redbirds",
-    "cardinals",
-    "sharks",
-    "sailfish",
-    "pioneers",
-    "rangers",
-    "griffons",
-    "griffins",
-    "cowboys",
-    "terriers",
-    "bruins",
-    "owls",
-    "lions",
-    "phoenix",
-    "spartans",
-    "red storm",
-    "huskies",
-    "matadors",
-    "patriots",
-    "flames",
-    "blue jays",
-    "fighting camels",
-    "fighting knights",
-    "fighting hawks",
-    "fighting owls",
-    "fighting scots",
-    "fighting fleet",
-    "fighting irish",
-    "fighting illini",
-    "fighting penguins",
-    "fighting blue hens",
-    "fighting leathernecks",
-    "fighting muskies",
-    "fighting bees",
-    "fighting yankees",
-    "fighting saints",
-    "fighting falcons",
-    "fighting tigers",
-    "fighting eagles",
-    "fighting bears",
-    "fighting cardinals",
-    "fighting bulldogs",
-    "fighting panthers",
-    "fighting pirates",
-    "fighting mustangs",
-    "fighting colonials",
-    "fighting blue jays",
-    "fighting scots",
-    "fighting redhawks",
-    "fighting cougars",
-    "fighting ravens",
-    "fighting hornets",
-    "fighting dragons",
-    "fighting knights",
-    "fighting falcons",
-    "fighting wolves",
-    "fighting owls",
-    "fighting rams",
-    "fighting hawks",
-    "fighting warriors",
-    "fighting tigers",
-    "fighting bulldogs",
-    "fighting eagles",
-    "fighting lions",
-    "fighting bears",
-    "fighting spartans",
-    "fighting trojans",
-    "fighting panthers",
-    "fighting cardinals",
-    "fighting pioneers",
-    "fighting mustangs",
-    "fighting pirates",
-    "fighting dragons",
-    "fighting falcons",
-    "fighting cougars",
-    "fighting wolves",
-    "fighting knights",
-    "fighting saints",
-    "fighting griffins",
-    "fighting redhawks",
-    "fighting broncos",
-    "fighting blue devils",
-    "fighting yellow jackets",
-    "fighting gamecocks",
-    "fighting wahoos",
-    "fighting mountaineers",
-    "fighting buckeyes",
-    "fighting hoosiers",
-    "fighting gators",
-    "fighting seminoles",
-    "fighting hurricanes",
-    "fighting hurricanes",
-    "fighting red wolves",
-    "fighting trailblazers",
-    "fighting lumberjacks",
-    "fighting ichabods",
-    "fighting reddies",
-    "fighting sailfish",
-    "fighting sharks",
-    "fighting pioneers",
-    "fighting rangers",
-    "fighting griffons",
-    "fighting penguins",
-    "fighting shockers",
-    "fighting seahawks",
-    "fighting cardinals",
-    "fighting seminoles",
-    "fighting explorers",
-    "fighting patriots",
-    "fighting matadors",
-    "fighting huskies",
-    "fighting redbirds",
-    "fighting bengals",
-    "fighting vandals",
-    "fighting greyhounds",
-    "fighting saints",
-    "fighting phoenix",
-    "fighting spartans",
-    "fighting colonels",
-    "fighting blue raiders",
-    "fighting green wave",
-    "fighting flying fleet",
-    "fighting golden eagles",
-    "fighting golden flashes",
-    "fighting great danes",
-    "fighting red storm",
-    "fighting fighting scots",
-    "fighting fighting illini",
-    "fighting fighting camels",
-    "fighting fighting knights",
-    "fighting fighting hawks",
-    "fighting fighting owls",
-    "fighting fighting eagles",
-    "fighting fighting bulldogs",
-    "fighting fighting panthers",
-    "fighting fighting bears",
-    "fighting fighting tigers",
-    "fighting fighting lions",
-    "fighting fighting cardinals",
-    "fighting fighting spartans",
-    "fighting fighting trojans",
-    "fighting fighting pioneers",
-    "fighting fighting mustangs",
-    "fighting fighting pirates",
-    "fighting fighting dragons",
-    "fighting fighting falcons",
-    "fighting fighting cougars",
-    "fighting fighting wolves",
-    "fighting fighting saints",
-    "fighting fighting griffins",
-    "fighting fighting redhawks",
-    "fighting fighting broncos",
-    "fighting fighting blue devils",
-    "fighting fighting yellow jackets",
-    "fighting fighting gamecocks",
-    "fighting fighting wahoos",
-    "fighting fighting mountaineers",
-    "fighting fighting buckeyes",
-    "fighting fighting hoosiers",
-    "fighting fighting gators",
-    "fighting fighting seminoles",
-    "fighting fighting hurricanes",
-    "fighting fighting red wolves",
-    "fighting fighting trailblazers",
-    "fighting fighting lumberjacks",
-    "fighting fighting ichabods",
-    "fighting fighting reddies",
-    "fighting fighting sailfish",
-    "fighting fighting sharks",
-    "fighting fighting rangers",
-    "fighting fighting griffons",
-    "fighting fighting penguins",
-    "fighting fighting shockers",
-    "fighting fighting seahawks",
-    "fighting fighting explorers",
-    "fighting fighting patriots",
-    "fighting fighting matadors",
-    "fighting fighting huskies",
-    "fighting fighting redbirds",
-    "fighting fighting bengals",
-    "fighting fighting vandals",
-    "fighting fighting greyhounds",
-    "fighting fighting phoenix",
-    "fighting fighting colonels",
-    "fighting fighting blue raiders",
-    "fighting fighting green wave",
-    "fighting fighting flying fleet",
-    "fighting fighting golden eagles",
-    "fighting fighting golden flashes",
-    "fighting fighting great danes",
-    "fighting fighting red storm",
-]
+
+# Equivalencias confirmadas por los resultados del directorio.
+# Se utiliza el nombre de equipo, no la mascota.
+EQUIVALENCIAS = {
+    "Albany Great Danes": "UAlbany",
+    "Anderson Trojans": "Anderson (S.C.)",
+    "Arkansas State Red Wolves": "Arkansas State",
+    "Belmont Bruins": "Belmont",
+    "Biola Eagles": "Biola",
+    "Boston University": "Boston University",
+    "Bradley Braves": "Bradley",
+    "Bryant Bulldogs": "Bryant",
+    "Buffalo Bulls": "Buffalo",
+    "Cameron Aggies": "Cameron",
+    "Campbell Fighting Camels": "Campbell",
+    "Central Michigan University": "Central Michigan",
+    "Central Missouri Mules and Jennies": "Central Missouri",
+    "Charleston Golden Eagles": "Charleston (W.V.)",
+    "Charleston Southern Buccaneers": "Charleston Southern",
+    "Christian Brothers Buccaneers": "Christian Bros.",
+    "Coker Cobras": "Coker",
+    "Converse Valkyries": "Converse",
+    "DeSales Bulldogs": "DeSales",
+    "Drake Bulldogs": "Drake",
+    "Drury Panthers": "Drury",
+    "East Stroudsburg Warriors": "East Stroudsburg",
+    "Eastern Kentucky Colonels": "Eastern Kentucky",
+    "Eastern New Mexico Greyhounds": "Eastern New Mexico",
+    "Edinboro Fighting Scots": "Edinboro",
+    "Elon Phoenix": "Elon",
+    "Erskine Flying Fleet": "Erskine",
+    "FIU Panthers": "FIU",
+    "Flagler Saints": "Flagler",
+    "Florida State Seminoles": "Florida State",
+    "George Mason Patriots": "George Mason",
+    "Georgia State Panthers": "Georgia State",
+    "Gonzaga Bulldogs": "Gonzaga",
+    "Henderson State Reddies": "Henderson St.",
+    "Houston Christian Huskies": "Houston Christian",
+    "Idaho State Bengals": "Idaho State",
+    "Idaho Vandals": "Idaho",
+    "Illinois Fighting Illini": "Illinois",
+    "Illinois State Redbirds": "Illinois State",
+    "Incarnate Word Cardinals": "Incarnate Word",
+    "Indianapolis Greyhounds": "Indianapolis",
+    "Jacksonville State University": "Jacksonville St.",
+    "Kent State Golden Flashes": "Kent State",
+    "King Tornado": "King",
+    "La Salle Explorers": "La Salle",
+    "Lake Erie Storm": "Lake Erie",
+    "Lenoir-Rhyne Bears": "Lenoir-Rhyne",
+    "Louisville Cardinals": "Louisville",
+    "Lynn Fighting Knights": "Lynn",
+    "Manhattan Jaspers and Lady Jaspers": "Manhattan",
+    "McNeese Cowboys and Cowgirls": "McNeese State",
+    "Memphis Tigers": "Memphis",
+    "Mercer Bears": "Mercer",
+    "Miami RedHawks": "Miami (Ohio)",
+    "Middle Georgia State Knights": "Middle Georgia State",
+    "Middle Tennessee Blue Raiders": "Middle Tennessee",
+    "Missouri Southern Lions": "Missouri Southern",
+    "Missouri Western Griffons": "Missouri Western",
+    "Monmouth Hawks": "Monmouth",
+    "Mount Olive Trojans": "Mount Olive",
+    "Mount St. Mary's University": "Mount St. Mary's",
+    "Murray State Racers": "Murray State",
+    "NJIT Highlanders": "NJIT",
+    "Nicholls Colonels": "Nicholls State",
+    "Northern Arizona Lumberjacks": "Northern Arizona",
+    "Northern Illinois Huskies": "Northern Illinois",
+    "Nova Southeastern Sharks": "Nova Southeastern",
+    "Palm Beach Atlantic Sailfish": "Palm Beach Atlantic",
+    "Pittsburgh Panthers": "Pittsburgh",
+    "Point Park Pioneers": "Point Park",
+    "Portland State Vikings": "Portland State",
+    "Roberts Wesleyan Redhawks": "Roberts Wesleyan",
+    "South Florida Bulls": "South Florida",
+    "St. Cloud State University": "St. Cloud State",
+    "St. John's Red Storm": "St. John's",
+    "St. Thomas Aquinas Spartans": "St. Thomas Aquinas",
+    "Temple Owls": "Temple",
+    "Tulane Green Wave": "Tulane",
+    "UCF Knights": "UCF",
+    "ULM Warhawks": "ULM",
+    "Utah Tech Trailblazers": "Utah Tech",
+    "VCU Rams": "VCU",
+    "Wagner Seahawks": "Wagner",
+    "Washburn Ichabods": "Washburn",
+    "Washington Huskies": "Washington",
+    "Washington and Jefferson Presidents": "Washington & Jefferson",
+    "Western Michigan University": "Western Michigan",
+    "Wichita State Shockers": "Wichita State",
+    "Wingate Bulldogs": "Wingate",
+    "Wisconsin Lutheran Warriors": "Wisconsin Lutheran",
+    "Wofford Terriers": "Wofford",
+    "Wyoming Cowboys and Cowgirls": "Wyoming",
+    "Youngstown State Penguins": "Youngstown St.",
+}
 
 
 def normalizar(texto):
-    texto = unicodedata.normalize(
-        "NFKD",
-        str(texto or ""),
-    )
-
+    texto = unicodedata.normalize("NFKD", str(texto or ""))
     texto = "".join(
-        c for c in texto
-        if not unicodedata.combining(c)
+        c for c in texto if not unicodedata.combining(c)
     )
-
     texto = texto.lower()
-    texto = re.sub(r"[^a-z0-9\s]", " ", texto)
-
+    texto = re.sub(r"[^a-z0-9]+", " ", texto)
     return " ".join(texto.split())
 
 
-def limpiar_universidad(nombre):
-    texto = normalizar(nombre)
-
-    for mascota in sorted(
-        set(MASCOTAS),
-        key=len,
-        reverse=True,
-    ):
-        sufijo = " " + normalizar(mascota)
-
-        if texto.endswith(sufijo):
-            texto = texto[:-len(sufijo)].strip()
-            break
-
-    return texto
-
-
-def puntuacion(universidad, equipo):
-    a = limpiar_universidad(universidad)
-    b = normalizar(equipo)
-
-    if not a or not b:
-        return 0
-
-    palabras_a = set(a.split())
-    palabras_b = set(b.split())
-
-    coincidencia = (
-        len(palabras_a & palabras_b)
-        / max(len(palabras_a), len(palabras_b))
-    )
-
-    similitud = SequenceMatcher(
-        None,
-        a,
-        b,
-    ).ratio()
-
-    # Prioriza palabras compartidas y usa similitud como apoyo.
-    return round(
-        0.65 * coincidencia + 0.35 * similitud,
-        3,
-    )
-
-
 def obtener_equipos():
-    equipos = {}
+    equipos = []
 
     for division, url in DIRECTORIOS.items():
-        print(f"Consultando directorio {division}...")
-
+        print(f"Consultando directorio {division}...", flush=True)
         pagina = descargar_pagina_tfrrs(url)
 
-        for enlace in pagina["soup"].find_all(
-            "a",
-            href=True,
-        ):
-            href = enlace["href"]
+        for enlace in pagina["soup"].select('a[href*="/teams/tf/"]'):
+            href = enlace.get("href", "").strip()
+            nombre = enlace.get_text(" ", strip=True)
 
-            if "/teams/tf/" not in href:
+            if not href or not nombre:
                 continue
 
-            nombre = enlace.get_text(
-                " ",
-                strip=True,
-            )
+            if href.startswith("/"):
+                href = "https://www.tfrrs.org" + href
 
-            if not nombre:
-                continue
-
-            url_equipo = urljoin(url, href)
-
-            equipos[url_equipo] = {
+            equipos.append({
                 "nombre": nombre,
                 "division": division,
-            }
+                "url": href,
+            })
 
-    return equipos
+    unicos = {}
+    for equipo in equipos:
+        unicos[equipo["url"]] = equipo
+
+    return list(unicos.values())
+
+
+def buscar_equipo(nombre, equipos):
+    objetivo = normalizar(nombre)
+
+    candidatos = []
+
+    for equipo in equipos:
+        nombre_equipo = normalizar(equipo["nombre"])
+        puntuacion = SequenceMatcher(
+            None, objetivo, nombre_equipo
+        ).ratio()
+
+        if objetivo == nombre_equipo:
+            puntuacion = 1.0
+
+        candidatos.append((puntuacion, equipo))
+
+    candidatos.sort(key=lambda x: x[0], reverse=True)
+    return candidatos[:5]
 
 
 def main():
-    deportistas = obtener_deportistas(
-        deporte="atletismo"
-    )
+    deportistas = obtener_deportistas(deporte="atletismo")
 
     universidades = sorted({
-        (d.get("universidad") or "").strip()
+        d.get("universidad", "").strip()
         for d in deportistas
-        if (d.get("universidad") or "").strip()
+        if d.get("universidad")
     })
 
     equipos = obtener_equipos()
 
-    print("\n========== CANDIDATOS POR UNIVERSIDAD ==========")
-    print("UNIVERSIDADES:", len(universidades))
-    print("EQUIPOS TFRRS:", len(equipos))
+    print("\n========== RESULTADO ==========")
+    print(f"ATLETAS EN SUPABASE: {len(deportistas)}")
+    print(f"UNIVERSIDADES: {len(universidades)}")
+    print(f"EQUIPOS TFRRS: {len(equipos)}")
+
+    print("\n========== EQUIVALENCIAS ==========")
+
+    pendientes = []
 
     for universidad in universidades:
-        candidatos = []
+        nombre_tfrrs = EQUIVALENCIAS.get(universidad)
 
-        for url, equipo in equipos.items():
-            score = puntuacion(
-                universidad,
-                equipo["nombre"],
-            )
+        if not nombre_tfrrs:
+            pendientes.append(universidad)
+            continue
 
-            candidatos.append((
-                score,
-                equipo["nombre"],
-                equipo["division"],
-                url,
-            ))
+        coincidencias = [
+            equipo for equipo in equipos
+            if normalizar(equipo["nombre"]) == normalizar(nombre_tfrrs)
+        ]
 
-        candidatos.sort(
-            key=lambda x: x[0],
-            reverse=True,
-        )
+        if coincidencias:
+            print(f"\n{universidad} -> {nombre_tfrrs}")
 
-        print(f"\n{universidad}")
-        print(
-            "Nombre sin mascota:",
-            limpiar_universidad(universidad),
-        )
+            for equipo in coincidencias:
+                print(
+                    f"  {equipo['division']} | "
+                    f"{equipo['url']}"
+                )
+        else:
+            pendientes.append(universidad)
 
-        for score, nombre, division, url in candidatos[:3]:
-            print(
-                f"  {score:.3f} | {division} | "
-                f"{nombre} | {url}"
-            )
+    print("\n========== PENDIENTES DE REVISIÓN ==========")
+
+    for universidad in pendientes:
+        print(universidad)
+
+    print(f"\nTOTAL PENDIENTES: {len(pendientes)}")
+    print("\nProceso terminado. No se ha escrito nada en Supabase.")
 
 
 if __name__ == "__main__":
