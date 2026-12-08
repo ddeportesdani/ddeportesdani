@@ -27,3 +27,14 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/cruzar_rosters_tfrrs.py
+
+      - name: Guardar archivos del cruce
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-cruce-tfrrs
+          path: |
+            automatizacion/coincidencias_tfrrs.json
+            automatizacion/candidatos_revision_tfrrs.json
+          if-no-files-found: warn
+          retention-days: 30
