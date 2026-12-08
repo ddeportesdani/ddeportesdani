@@ -6,11 +6,14 @@ Solo lectura:
 - No modifica Supabase.
 - No guarda estadísticas.
 - No modifica perfiles.
+- Guarda las coincidencias en un JSON para el siguiente proceso.
 """
 
+import json
 import re
 import time
 import unicodedata
+from pathlib import Path
 
 from conectores.supabase import obtener_deportistas
 from conectores.tfrrs import descargar_pagina_tfrrs
@@ -62,6 +65,44 @@ def extraer_deportistas_roster(url):
         }
 
     return list(encontrados.values())
+
+
+def guardar_coincidencias(coincidencias):
+    """
+    Guarda las coincidencias en JSON.
+    Elimina duplicados por ID de Supabase y URL TFRRS.
+    """
+    archivo_salida = (
+        Path(__file__).resolve().parent
+        / "coincidencias_tfrrs.json"
+    )
+
+    unicos = {}
+
+    for resultados in coincidencias.values():
+        for resultado in resultados:
+            clave = (
+                resultado["id"],
+                resultado["url_perfil"],
+            )
+            unicos[clave] = resultado
+
+    datos = list(unicos.values())
+
+    with open(archivo_salida, "w", encoding="utf-8") as archivo:
+        json.dump(
+            datos,
+            archivo,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    print(f"\nArchivo generado: {archivo_salida}")
+    print(f"Registros guardados: {len(datos)}")
+    print(
+        "Perfiles TFRRS únicos: "
+        f"{len({r['url_perfil'] for r in datos})}"
+    )
 
 
 def main():
@@ -151,14 +192,20 @@ def main():
                     "error": str(error),
                 })
 
+    # Guardar las coincidencias para el siguiente proceso.
+    guardar_coincidencias(coincidencias)
+
     print("\n========== RESULTADO DEL CRUCE ==========")
     print(f"ATLETAS EN SUPABASE: {len(deportistas)}")
     print(f"UNIVERSIDADES: {len(universidades)}")
     print(f"ROSTERS CONSULTADOS: {rosters_consultados}")
-    print(f"PERFILES TFRRS ENCONTRADOS: {sum(1 for _ in coincidencias)}")
+    print(
+        "PERFILES TFRRS ENCONTRADOS: "
+        f"{sum(1 for _ in coincidencias)}"
+    )
 
-    unicos = 0
-    repetidos = 0
+    atletas_unicos = 0
+    atletas_repetidos = 0
 
     print("\n========== COINCIDENCIAS ==========")
 
@@ -166,9 +213,9 @@ def main():
         urls = {r["url_perfil"] for r in resultados}
 
         if len(urls) == 1:
-            unicos += 1
+            atletas_unicos += 1
         else:
-            repetidos += 1
+            atletas_repetidos += 1
 
         for resultado in resultados:
             print(
@@ -198,13 +245,20 @@ def main():
             )
 
     print("\n========== RESUMEN ==========")
-    print(f"ATLETAS CON COINCIDENCIA: {unicos}")
-    print(f"ATLETAS CON VARIAS COINCIDENCIAS: {repetidos}")
-    print(f"ATLETAS SIN COINCIDENCIA: {len(deportistas) - len(encontrados)}")
+    print(f"ATLETAS CON COINCIDENCIA: {atletas_unicos}")
+    print(
+        "ATLETAS CON VARIAS COINCIDENCIAS: "
+        f"{atletas_repetidos}"
+    )
+    print(
+        "ATLETAS SIN COINCIDENCIA: "
+        f"{len(deportistas) - len(encontrados)}"
+    )
     print(f"ROSTERS CON ERROR: {len(errores)}")
 
     if errores:
         print("\n========== ERRORES ==========")
+
         for error in errores:
             print(
                 f"{error['universidad']} | "
