@@ -24,6 +24,31 @@ def main():
     for resultado in resultados:
         print(resultado)
 
+    print("\n--- DIAGNÓSTICO DE COMPETICIONES ---")
+
+    terminos = (
+        "youree",
+        "paddy doyle",
+        "penn relays",
+        "mets outdoor",
+    )
+
+    for numero, tabla in enumerate(
+        pagina["soup"].find_all("table"), start=1
+    ):
+        texto = tabla.get_text(" ", strip=True).lower()
+
+        if any(termino in texto for termino in terminos):
+            print(f"\nTABLA {numero}:")
+
+            for fila in tabla.find_all("tr"):
+                valores = [
+                    celda.get_text(" ", strip=True)
+                    for celda in fila.find_all(["th", "td"])
+                ]
+
+                if valores:
+                    print(" | ".join(valores))
 
 if __name__ == "__main__":
     main()
