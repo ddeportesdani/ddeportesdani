@@ -27,7 +27,10 @@ jobs:
       - name: Ejecutar todas las pruebas
         run: python -m unittest discover -s automatizacion -p "probar_*.py" -v
 
-      - name: Inspeccionar perfil real de TFRRS
+      - name: Inspeccionar perfiles TFRRS
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/inspeccionar_tfrrs.py
 
       - name: Simular registro de fuentes
