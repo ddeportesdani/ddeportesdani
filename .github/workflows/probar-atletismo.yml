@@ -55,3 +55,9 @@ jobs:
 
       - name: Validar resultados TFRRS
         run: python automatizacion/validar_resultados_tfrrs.py
+
+      - name: Simular carga de resultados TFRRS 
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/simular_carga_tfrrs.py
