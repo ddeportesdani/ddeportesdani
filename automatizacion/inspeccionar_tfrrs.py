@@ -1,55 +1,46 @@
 
+from urllib.parse import urljoin
+
 from conectores.tfrrs import descargar_pagina_tfrrs
-from conectores.extraer_resultados_tfrrs import extraer_resultados_pagina
+
 
 URL = (
-    "https://www.tfrrs.org/athletes/8935128/"
-    "St_Johns_NY/Naiara_Garcia_Moreno"
+    "https://www.tfrrs.org/teams/"
+    "NY_college_f_Albany.html?path=wtrack"
 )
 
 
 def main():
     pagina = descargar_pagina_tfrrs(URL)
+    soup = pagina["soup"]
 
-    resultados = extraer_resultados_pagina(
-        pagina["soup"],
-        temporada="2026-27",
-        url=URL,
-    )
+    print("UNIVERSIDAD: UAlbany")
+    print("TÍTULO:", pagina["titulo"])
+    print("TABLAS:", len(soup.find_all("table")))
 
-    print("ATLETA: Naiara Garcia Moreno")
-    print("TABLAS:", len(pagina["soup"].find_all("table")))
-    print("RESULTADOS EXTRAÍDOS:", len(resultados))
+    perfiles = {}
 
-    for resultado in resultados:
-        print(resultado)
+    for enlace in soup.find_all("a", href=True):
+        href = enlace["href"]
 
-    print("\n--- DIAGNÓSTICO DE COMPETICIONES ---")
+        if "/athletes/" not in href:
+            continue
 
-    terminos = (
-        "youree",
-        "paddy doyle",
-        "penn relays",
-        "mets outdoor",
-    )
+        url_perfil = urljoin(URL, href)
+        nombre = enlace.get_text(" ", strip=True)
 
-    for numero, tabla in enumerate(
-        pagina["soup"].find_all("table"), start=1
-    ):
-        texto = tabla.get_text(" ", strip=True).lower()
+        if url_perfil not in perfiles:
+            perfiles[url_perfil] = nombre
 
-        if any(termino in texto for termino in terminos):
-            print(f"\nTABLA {numero}:")
+    print("\n--- PERFILES INDIVIDUALES ---")
+    print("TOTAL ENCONTRADOS:", len(perfiles))
 
-            for fila in tabla.find_all("tr"):
-                valores = [
-                    celda.get_text(" ", strip=True)
-                    for celda in fila.find_all(["th", "td"])
-                ]
+    for nombre, url in [
+        (nombre, url)
+        for url, nombre in perfiles.items()
+    ]:
+        print(f"{nombre} | {url}")
 
-                if valores:
-                    print(" | ".join(valores))
 
 if __name__ == "__main__":
     main()
-
