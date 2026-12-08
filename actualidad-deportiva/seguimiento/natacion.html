@@ -4,15 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Toda la actualidad de la natación española: noticias, mínimas, récords, resultados y calendario.">
+  <meta name="description" content="Actualidad de la natación española: noticias, mínimas, récords, rankings y resultados.">
   <title>Natación | Seguimiento Diario - D Deportes Dani</title>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -21,10 +17,7 @@
       line-height: 1.6;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    a { text-decoration: none; color: inherit; }
 
     .topbar {
       background: #071b38;
@@ -40,12 +33,9 @@
     .brand {
       font-size: 21px;
       font-weight: 800;
-      letter-spacing: .5px;
     }
 
-    .brand span {
-      color: #55b5ff;
-    }
+    .brand span { color: #55b5ff; }
 
     .topbar nav {
       display: flex;
@@ -55,28 +45,13 @@
       font-weight: bold;
     }
 
-    .topbar nav a:hover {
-      color: #55b5ff;
-    }
+    .topbar nav a:hover { color: #55b5ff; }
 
     .sport-banner {
       background: #0c2d55;
       color: white;
       text-align: center;
       padding: 55px 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .sport-banner::after {
-      content: "";
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      border: 35px solid rgba(255,255,255,.05);
-      border-radius: 50%;
-      right: -100px;
-      top: -150px;
     }
 
     .eyebrow {
@@ -97,7 +72,6 @@
       max-width: 650px;
       margin: auto;
       color: #d7e8f8;
-      font-size: 16px;
     }
 
     .sport-menu {
@@ -167,9 +141,7 @@
       margin-bottom: 8px;
     }
 
-    .intro p {
-      color: #596a7e;
-    }
+    .intro p { color: #596a7e; }
 
     .news-placeholder {
       background: white;
@@ -233,10 +205,6 @@
       font-weight: bold;
     }
 
-    .section-card a:hover {
-      text-decoration: underline;
-    }
-
     .agenda-box {
       background: #0c2d55;
       color: white;
@@ -245,12 +213,132 @@
       margin-top: 35px;
     }
 
-    .agenda-box h2 {
-      margin-bottom: 8px;
+    .agenda-box p { color: #d7e8f8; }
+
+    /* MINIMAS */
+
+    .national-minimas { margin-top: 50px; }
+
+    .minima-info {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      border-left: 5px solid #1684d5;
+      box-shadow: 0 4px 15px rgba(15,40,70,.05);
+      margin-bottom: 30px;
     }
 
-    .agenda-box p {
-      color: #d7e8f8;
+    .minima-label {
+      color: #1684d5;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .minima-info h3 {
+      color: #102b4c;
+      font-size: 21px;
+      margin: 8px 0 15px;
+    }
+
+    .minima-info p {
+      color: #596a7e;
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .minima-subtitle {
+      color: #102b4c;
+      margin-bottom: 15px;
+      font-size: 19px;
+    }
+
+    .minima-category {
+      background: white;
+      padding: 20px;
+      border-radius: 9px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(15,40,70,.05);
+    }
+
+    .minima-category h4 {
+      color: #0c2d55;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .minima-category p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      background: white;
+      border-radius: 9px;
+      box-shadow: 0 4px 15px rgba(15,40,70,.05);
+    }
+
+    .minima-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .minima-table th {
+      background: #0c2d55;
+      color: white;
+      padding: 14px 10px;
+    }
+
+    .minima-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #e5ebf2;
+      color: #334155;
+    }
+
+    .minima-table tbody tr:nth-child(even) {
+      background: #f2f6fb;
+    }
+
+    .minima-note {
+      font-size: 12px;
+      color: #64748b;
+      margin: 15px 0;
+    }
+
+    .official-document {
+      display: inline-block;
+      background: #0c2d55;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .official-document:hover { background: #1684d5; }
+
+    /* FUTURAS MINIMAS INTERNACIONALES */
+
+    .international-minimas {
+      margin-top: 35px;
+    }
+
+    .international-box {
+      background: #eaf3fc;
+      border: 1px solid #c9def1;
+      border-radius: 10px;
+      padding: 22px;
+      color: #234363;
+    }
+
+    .international-box h3 {
+      margin-bottom: 8px;
+      color: #102b4c;
     }
 
     footer {
@@ -262,36 +350,18 @@
       font-size: 13px;
     }
 
-    footer strong {
-      color: white;
-    }
+    footer strong { color: white; }
 
     @media (max-width: 800px) {
-      .sections-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .topbar {
-        justify-content: center;
-      }
-
-      .topbar nav {
-        justify-content: center;
-      }
+      .sections-grid { grid-template-columns: repeat(2, 1fr); }
+      .topbar { justify-content: center; }
+      .topbar nav { justify-content: center; }
     }
 
     @media (max-width: 520px) {
-      .sections-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sport-menu {
-        position: relative;
-      }
-
-      .section-heading h2 {
-        font-size: 20px;
-      }
+      .sections-grid { grid-template-columns: 1fr; }
+      .sport-menu { position: relative; }
+      .section-heading h2 { font-size: 20px; }
     }
   </style>
 </head>
@@ -300,7 +370,6 @@
 
   <header class="topbar">
     <a href="../../index.html" class="brand">D DEPORTES <span>DANI</span></a>
-
     <nav>
       <a href="../../index.html">INICIO</a>
       <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
@@ -340,7 +409,6 @@
         <h2>Actualidad</h2>
         <span>NATACIÓN ESPAÑOLA</span>
       </div>
-
       <div class="news-placeholder">
         <strong>Noticias de natación</strong>
         Próximamente encontrarás aquí las últimas noticias, entrevistas,
@@ -356,48 +424,182 @@
 
       <div class="sections-grid">
 
-        <article class="section-card" id="minimas">
+        <article class="section-card">
           <span class="number">01 · CLASIFICACIÓN</span>
           <h3>Mínimas</h3>
           <p>Marcas exigidas para acceder a campeonatos nacionales e internacionales.</p>
-          <a href="#minimas">Consultar mínimas →</a>
+          <a href="#minimas-tablas">Consultar mínimas →</a>
         </article>
 
-        <article class="section-card" id="records">
+        <article class="section-card">
           <span class="number">02 · HISTORIA</span>
           <h3>Récords de España</h3>
           <p>Los mejores registros nacionales en piscina de 25 y 50 metros.</p>
           <a href="#records">Consultar récords →</a>
         </article>
 
-        <article class="section-card" id="rankings">
+        <article class="section-card">
           <span class="number">03 · CLASIFICACIONES</span>
           <h3>Rankings</h3>
           <p>Las mejores marcas de los nadadores españoles por prueba y categoría.</p>
           <a href="#rankings">Consultar rankings →</a>
         </article>
 
-        <article class="section-card" id="resultados">
+        <article class="section-card">
           <span class="number">04 · COMPETICIÓN</span>
           <h3>Resultados</h3>
           <p>Clasificaciones y marcas de las principales competiciones de natación.</p>
           <a href="#resultados">Ver resultados →</a>
         </article>
 
-        <article class="section-card" id="calendario">
+        <article class="section-card">
           <span class="number">05 · AGENDA</span>
           <h3>Calendario</h3>
           <p>Próximos campeonatos, fechas importantes y citas internacionales.</p>
           <a href="#calendario">Ver calendario →</a>
         </article>
 
-        <article class="section-card" id="protagonistas">
+        <article class="section-card">
           <span class="number">06 · NADADORES</span>
           <h3>Deportistas</h3>
           <p>Conoce a los nadadores españoles y sigue sus trayectorias.</p>
           <a href="../../ncaa/index.html">Conocer deportistas →</a>
         </article>
 
+      </div>
+    </section>
+
+    <!-- MINIMAS NACIONALES -->
+
+    <section id="minimas-tablas" class="national-minimas">
+
+      <div class="section-heading">
+        <h2>Mínimas nacionales</h2>
+        <span>TEMPORADA 2026-2027</span>
+      </div>
+
+      <div class="minima-info">
+        <span class="minima-label">CAMPEONATO NACIONAL</span>
+        <h3>Campeonato de España Absoluto OPEN de Primavera P50</h3>
+        <p><strong>Fechas previstas:</strong> 5 al 9 de marzo de 2027</p>
+        <p><strong>Sede:</strong> Sabadell</p>
+        <p><strong>Piscina:</strong> 50 metros</p>
+        <p><strong>Organismo:</strong> Real Federación Española de Natación (RFEN)</p>
+      </div>
+
+      <div class="minima-category">
+        <h4>Absoluto OPEN · Piscina de 50 metros</h4>
+        <p>
+          Las marcas oficiales de cada prueba se incorporarán una vez
+          contrastadas con la normativa de la competición.
+        </p>
+      </div>
+
+      <div class="minima-category">
+        <h4>Campeonato de España Junior</h4>
+        <p>Tabla de mínimas por prueba y categoría, pendiente de incorporar la normativa oficial.</p>
+      </div>
+
+      <div class="minima-category">
+        <h4>Campeonato de España Infantil</h4>
+        <p>Tabla de mínimas por prueba y categoría, pendiente de incorporar la normativa oficial.</p>
+      </div>
+
+      <div class="minima-category">
+        <h4>Campeonatos de España de invierno P25</h4>
+        <p>Espacio reservado para las marcas de clasificación en piscina corta.</p>
+      </div>
+
+      <p class="minima-note">
+        Las mínimas pueden variar según la competición, categoría, piscina
+        y normativa de cada temporada. Se publicarán con su documento oficial.
+      </p>
+
+      <a class="official-document"
+         href="https://www.rfen.es/"
+         target="_blank" rel="noopener">
+        Consultar web oficial de la RFEN →
+      </a>
+
+    </section>
+
+    <!-- MINIMAS INTERNACIONALES -->
+
+    <section class="international-minimas">
+      <div class="section-heading">
+        <h2>Mínimas internacionales</h2>
+        <span>SELECCIÓN ESPAÑOLA</span>
+      </div>
+
+      <div class="international-box">
+        <h3>Competiciones internacionales</h3>
+        <p>
+          Este apartado reunirá los criterios y marcas de clasificación
+          para Juegos Olímpicos, Campeonatos del Mundo, Campeonatos de Europa
+          y competiciones internacionales de categorías inferiores.
+        </p>
+        <p style="margin-top:12px;">
+          Cada competición tendrá su propia tabla, diferenciando las mínimas
+          oficiales de los criterios de selección de la RFEN.
+        </p>
+      </div>
+    </section>
+
+    <!-- APARTADOS PENDIENTES DE DESARROLLO -->
+
+    <section id="records" style="margin-top:45px;">
+      <div class="section-heading">
+        <h2>Récords de España</h2>
+        <span>PISCINA DE 25 Y 50 METROS</span>
+      </div>
+      <div class="news-placeholder">
+        <strong>Récords nacionales</strong>
+        Próximamente: tablas de récords masculinos y femeninos,
+        con marca, deportista, fecha y lugar.
+      </div>
+    </section>
+
+    <section id="rankings" style="margin-top:45px;">
+      <div class="section-heading">
+        <h2>Rankings nacionales</h2>
+        <span>CLASIFICACIONES</span>
+      </div>
+      <div class="news-placeholder">
+        <strong>Rankings de natación</strong>
+        Próximamente: mejores marcas españolas por prueba, categoría y temporada.
+      </div>
+    </section>
+
+    <section id="resultados" style="margin-top:45px;">
+      <div class="section-heading">
+        <h2>Resultados</h2>
+        <span>COMPETICIONES</span>
+      </div>
+      <div class="news-placeholder">
+        <strong>Resultados de natación</strong>
+        Próximamente: resultados de campeonatos nacionales e internacionales.
+      </div>
+    </section>
+
+    <section id="calendario" style="margin-top:45px;">
+      <div class="section-heading">
+        <h2>Calendario</h2>
+        <span>AGENDA DEPORTIVA</span>
+      </div>
+      <div class="news-placeholder">
+        <strong>Próximas competiciones</strong>
+        Próximamente: calendario de competiciones nacionales e internacionales.
+      </div>
+    </section>
+
+    <section id="protagonistas" style="margin-top:45px;">
+      <div class="section-heading">
+        <h2>Deportistas</h2>
+        <span>NATACIÓN ESPAÑOLA</span>
+      </div>
+      <div class="news-placeholder">
+        <strong>Los protagonistas de la natación</strong>
+        Próximamente: perfiles de nadadores españoles y seguimiento de sus carreras.
       </div>
     </section>
 
@@ -418,4 +620,3 @@
 
 </body>
 </html>
-
