@@ -1,0 +1,37 @@
+
+name: Prueba de conexión Swimcloud
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
+
+      - name: Comprobar conexión Swimcloud
+        run: python automatizacion/probar_swimcloud.py
+
+      - name: Guardar informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-swimcloud
+          path: |
+            automatizacion/swimcloud_inspeccion.json
+            automatizacion/swimcloud_inicio.html
+            automatizacion/swimcloud_resultados.html
+          if-no-files-found: warn
