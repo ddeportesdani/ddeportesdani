@@ -1,13 +1,14 @@
 
 """
-Cruza todos los deportistas de atletismo de Supabase con TFRRS.
+Cruce seguro de deportistas de atletismo de Supabase con TFRRS.
 
-- Reconoce nombres con apellidos adicionales.
-- Busca primero en el equipo universitario correcto.
-- Solo confirma automáticamente coincidencias fiables.
-- Busca globalmente los perfiles que sigan pendientes.
+- Busca primero en el roster de la universidad correcta.
+- Confirma únicamente coincidencias fuertes, únicas y mutuas.
+- No asigna un perfil TFRRS a varios deportistas.
+- Busca globalmente los deportistas pendientes.
+- Las coincidencias de otras universidades quedan como candidatas.
 - No modifica Supabase.
-- Genera coincidencias, candidatos y deportistas pendientes.
+- Genera tres informes JSON.
 """
 
 import json
@@ -24,6 +25,10 @@ from inspeccionar_tfrrs import EQUIVALENCIAS, obtener_equipos
 
 CARPETA = Path(__file__).resolve().parent
 
+UMBRAL_CANDIDATO = 0.80
+UMBRAL_CONFIRMACION = 0.90
+MARGEN_CONFIRMACION = 0.04
+
 
 def normalizar_nombre(nombre):
     texto = unicodedata.normalize("NFKD", str(nombre or ""))
@@ -39,10 +44,6 @@ def tokens_nombre(nombre):
     return set(normalizar_nombre(nombre).split())
 
 
-def clave_nombre(nombre):
-    return tuple(sorted(tokens_nombre(nombre)))
-
-
 def construir_nombre(deportista):
     return " ".join(
         parte for parte in (
@@ -54,10 +55,6 @@ def construir_nombre(deportista):
 
 
 def puntuacion_nombre(nombre_a, nombre_b):
-    """
-    Compara nombres ignorando orden, tildes y apellidos adicionales.
-    Naiara Garcia = Naiara Garcia Moreno.
-    """
     a = tokens_nombre(nombre_a)
     b = tokens_nombre(nombre_b)
 
@@ -85,10 +82,6 @@ def puntuacion_nombre(nombre_a, nombre_b):
     )
 
 
-def nombres_equivalentes(nombre_a, nombre_b):
-    return puntuacion_nombre(nombre_a, nombre_b) >= 0.80
-
-
 def guardar_json(nombre, datos):
     archivo = CARPETA / nombre
 
@@ -101,7 +94,6 @@ def guardar_json(nombre, datos):
         )
 
     print(f"Archivo generado: {archivo}")
-    return archivo
 
 
 def nombre_equipo_equivalente(universidad, equipo):
@@ -153,10 +145,172 @@ def crear_registro(deportista, atleta, equipo, puntuacion, motivo):
         "nombre_tfrrs": atleta["nombre"],
         "url_perfil": atleta["url"],
         "equipo_tfrrs": equipo["nombre"],
-        "division": equipo["division"],
+        "division": equipo.get("division"),
         "similitud": round(puntuacion, 3),
         "motivo": motivo,
     }
+
+
+def ordenar_candidatos(candidatos):
+    unicos = {}
+
+    for candidato in candidatos:
+        clave = (
+            candidato["id"],
+            candidato["url_perfil"],
+        )
+
+        anterior = unicos.get(clave)
+
+        if (
+            anterior is None
+            or candidato["similitud"] > anterior["similitud"]
+        ):
+            unicos[clave] = candidato
+
+    return sorted(
+        unicos.values(),
+        key=lambda x: (
+            -x["similitud"],
+            str(x["universidad"] or ""),
+            x["nombre"],
+        ),
+    )
+
+
+def obtener_mejor_y_segundo(opciones):
+    ordenadas = sorted(
+        opciones,
+        key=lambda x: x["puntuacion"],
+        reverse=True,
+    )
+
+    mejor = ordenadas[0]
+
+    segundo = (
+        ordenadas[1]["puntuacion"]
+        if len(ordenadas) > 1
+        else 0.0
+    )
+
+    return mejor, segundo
+
+
+def confirmar_coincidencias_mutuas(deportistas, atletas, equipo):
+    """
+    Confirma únicamente parejas que cumplen:
+    - Puntuación mínima de 0.90.
+    - El deportista tiene un único mejor perfil.
+    - El perfil tiene un único mejor deportista.
+    - Hay margen suficiente respecto al segundo candidato.
+    """
+
+    opciones_por_deportista = {}
+    opciones_por_perfil = {}
+
+    for deportista in deportistas:
+        nombre = construir_nombre(deportista)
+
+        for atleta in atletas:
+            puntuacion = puntuacion_nombre(
+                nombre,
+                atleta["nombre"],
+            )
+
+            if puntuacion < UMBRAL_CANDIDATO:
+                continue
+
+            opcion = {
+                "deportista": deportista,
+                "atleta": atleta,
+                "puntuacion": puntuacion,
+            }
+
+            opciones_por_deportista.setdefault(
+                deportista["id"], []
+            ).append(opcion)
+
+            opciones_por_perfil.setdefault(
+                atleta["url"], []
+            ).append(opcion)
+
+    confirmadas = []
+    candidatos = []
+
+    for opciones in opciones_por_deportista.values():
+        for opcion in opciones:
+            deportista = opcion["deportista"]
+            atleta = opcion["atleta"]
+            puntuacion = opcion["puntuacion"]
+
+            mejores_deportista, segundo_deportista = (
+                obtener_mejor_y_segundo(
+                    opciones_por_deportista[deportista["id"]]
+                )
+            )
+
+            opciones_perfil = opciones_por_perfil[atleta["url"]]
+
+            mejor_perfil, segundo_perfil = (
+                obtener_mejor_y_segundo(opciones_perfil)
+            )
+
+            es_mejor_deportista = (
+                mejores_deportista["atleta"]["url"] == atleta["url"]
+            )
+
+            es_mejor_perfil = (
+                mejor_perfil["deportista"]["id"] == deportista["id"]
+            )
+
+            margen_deportista = (
+                mejores_deportista["puntuacion"] - segundo_deportista
+            )
+
+            margen_perfil = (
+                mejor_perfil["puntuacion"] - segundo_perfil
+            )
+
+            confirmable = (
+                es_mejor_deportista
+                and es_mejor_perfil
+                and puntuacion >= UMBRAL_CONFIRMACION
+                and margen_deportista >= MARGEN_CONFIRMACION
+                and margen_perfil >= MARGEN_CONFIRMACION
+            )
+
+            if confirmable:
+                confirmadas.append(opcion)
+            else:
+                candidatos.append(opcion)
+
+    # Una última protección: un perfil solo puede aparecer
+    # una vez entre las coincidencias confirmadas.
+    perfiles_usados = set()
+    ids_usados = set()
+    resultado_seguro = []
+
+    for opcion in sorted(
+        confirmadas,
+        key=lambda x: x["puntuacion"],
+        reverse=True,
+    ):
+        id_deportista = opcion["deportista"]["id"]
+        url_perfil = opcion["atleta"]["url"]
+
+        if id_deportista in ids_usados:
+            candidatos.append(opcion)
+            continue
+
+        if url_perfil in perfiles_usados:
+            candidatos.append(opcion)
+            continue
+
+        ids_usados.add(id_deportista)
+        perfiles_usados.add(url_perfil)
+        resultado_seguro.append(opcion)
+
+    return resultado_seguro, candidatos
 
 
 def main():
@@ -167,7 +321,7 @@ def main():
     equipos = obtener_equipos()
 
     universidades = sorted({
-        d.get("universidad", "").strip()
+        (d.get("universidad") or "").strip()
         for d in deportistas
         if d.get("universidad")
     })
@@ -182,111 +336,16 @@ def main():
                 universidad, []
             ).append(deportista)
 
-    coincidencias = {}
+    coincidencias = []
     candidatos = []
     errores = []
 
     rosters_consultados = set()
     perfiles_procesados = set()
-
-    def registrar_coincidencia(deportista, atleta, equipo, puntuacion, motivo):
-        registro = crear_registro(
-            deportista,
-            atleta,
-            equipo,
-            puntuacion,
-            motivo,
-        )
-
-        coincidencias.setdefault(
-            deportista["id"], []
-        ).append(registro)
-
-        perfiles_procesados.add(deportista["id"])
-
-    def registrar_candidato(deportista, atleta, equipo, puntuacion, motivo):
-        candidatos.append(
-            crear_registro(
-                deportista,
-                atleta,
-                equipo,
-                puntuacion,
-                motivo,
-            )
-        )
-
-    def consultar_roster(equipo):
-        url = equipo["url"]
-
-        if url in rosters_consultados:
-            return
-
-        rosters_consultados.add(url)
-
-        try:
-            atletas_roster = extraer_deportistas_roster(url)
-
-            # Solo candidatos de la universidad que corresponde
-            # al equipo consultado.
-            universidades_equipo = [
-                universidad
-                for universidad in universidades
-                if nombre_equipo_equivalente(
-                    universidad,
-                    equipo["nombre"],
-                )
-            ]
-
-            deportistas_equipo = []
-
-            for universidad in universidades_equipo:
-                deportistas_equipo.extend(
-                    deportistas_por_universidad.get(universidad, [])
-                )
-
-            for atleta in atletas_roster:
-                posibles = []
-
-                for deportista in deportistas_equipo:
-                    puntuacion = puntuacion_nombre(
-                        construir_nombre(deportista),
-                        atleta["nombre"],
-                    )
-
-                    if puntuacion >= 0.80:
-                        posibles.append((deportista, puntuacion))
-
-                # No asociar si el nombre es ambiguo.
-                if len(posibles) == 1:
-                    deportista, puntuacion = posibles[0]
-
-                    registrar_coincidencia(
-                        deportista,
-                        atleta,
-                        equipo,
-                        puntuacion,
-                        "Coincidencia fiable en roster universitario",
-                    )
-
-                elif len(posibles) > 1:
-                    for deportista, puntuacion in posibles:
-                        registrar_candidato(
-                            deportista,
-                            atleta,
-                            equipo,
-                            puntuacion,
-                            "Nombre coincidente con varios deportistas",
-                        )
-
-        except Exception as error:
-            errores.append({
-                "equipo": equipo["nombre"],
-                "url": url,
-                "error": str(error),
-            })
+    urls_confirmadas = set()
 
     # =====================================================
-    # FASE 1: ROSTERS UNIVERSITARIOS
+    # FASE 1: ROSTERS DE LAS UNIVERSIDADES CON EQUIVALENCIA
     # =====================================================
 
     print("\n========== FASE 1: ROSTERS UNIVERSITARIOS ==========")
@@ -319,8 +378,71 @@ def main():
                 f"{len(equipos_prioritarios)}: {equipo['nombre']}"
             )
 
-        consultar_roster(equipo)
-        time.sleep(0.15)
+        try:
+            atletas = extraer_deportistas_roster(equipo["url"])
+            rosters_consultados.add(equipo["url"])
+
+            deportistas_equipo = []
+
+            for universidad in universidades:
+                if nombre_equipo_equivalente(
+                    universidad,
+                    equipo["nombre"],
+                ):
+                    deportistas_equipo.extend(
+                        deportistas_por_universidad.get(
+                            universidad, []
+                        )
+                    )
+
+            confirmadas, posibles = confirmar_coincidencias_mutuas(
+                deportistas_equipo,
+                atletas,
+                equipo,
+            )
+
+            for opcion in confirmadas:
+                deportista = opcion["deportista"]
+                atleta = opcion["atleta"]
+
+                if deportista["id"] in perfiles_procesados:
+                    continue
+
+                if atleta["url"] in urls_confirmadas:
+                    continue
+
+                coincidencias.append(
+                    crear_registro(
+                        deportista,
+                        atleta,
+                        equipo,
+                        opcion["puntuacion"],
+                        "Coincidencia única y mutua en roster universitario",
+                    )
+                )
+
+                perfiles_procesados.add(deportista["id"])
+                urls_confirmadas.add(atleta["url"])
+
+            for opcion in posibles:
+                candidatos.append(
+                    crear_registro(
+                        opcion["deportista"],
+                        opcion["atleta"],
+                        equipo,
+                        opcion["puntuacion"],
+                        "Coincidencia en universidad correcta pendiente de confirmar",
+                    )
+                )
+
+            time.sleep(0.15)
+
+        except Exception as error:
+            errores.append({
+                "equipo": equipo["nombre"],
+                "url": equipo["url"],
+                "error": str(error),
+            })
 
     # =====================================================
     # FASE 2: BÚSQUEDA GLOBAL
@@ -333,12 +455,13 @@ def main():
 
     print("\n========== FASE 2: BÚSQUEDA GLOBAL ==========")
     print(f"Deportistas pendientes: {len(pendientes)}")
-    print(f"Equipos TFRRS disponibles: {len(equipos)}")
 
     equipos_globales = [
         equipo for equipo in equipos
         if equipo["url"] not in rosters_consultados
     ]
+
+    print(f"Equipos TFRRS disponibles: {len(equipos_globales)}")
 
     for numero, equipo in enumerate(equipos_globales, 1):
         if numero % 50 == 0 or numero == 1:
@@ -348,20 +471,17 @@ def main():
             )
 
         try:
-            atletas_roster = extraer_deportistas_roster(
-                equipo["url"]
-            )
-
+            atletas = extraer_deportistas_roster(equipo["url"])
             rosters_consultados.add(equipo["url"])
 
-            for atleta in atletas_roster:
+            for atleta in atletas:
                 for deportista in pendientes:
                     puntuacion = puntuacion_nombre(
                         construir_nombre(deportista),
                         atleta["nombre"],
                     )
 
-                    if puntuacion < 0.80:
+                    if puntuacion < UMBRAL_CANDIDATO:
                         continue
 
                     misma_universidad = nombre_equipo_equivalente(
@@ -370,24 +490,25 @@ def main():
                     )
 
                     if misma_universidad:
-                        # Si no se confirmó en fase 1, queda
-                        # como candidato para evitar asociaciones
-                        # ambiguas o duplicadas.
-                        registrar_candidato(
-                            deportista,
-                            atleta,
-                            equipo,
-                            puntuacion,
-                            "Coincidencia en equipo esperado pendiente de confirmar",
+                        motivo = (
+                            "Coincidencia en equipo esperado "
+                            "pendiente de revisión"
                         )
                     else:
-                        registrar_candidato(
+                        motivo = (
+                            "Coincidencia en otro equipo TFRRS; "
+                            "no se asocia automáticamente"
+                        )
+
+                    candidatos.append(
+                        crear_registro(
                             deportista,
                             atleta,
                             equipo,
                             puntuacion,
-                            "Coincidencia en otro equipo TFRRS",
+                            motivo,
                         )
+                    )
 
             time.sleep(0.10)
 
@@ -399,67 +520,21 @@ def main():
             })
 
     # =====================================================
-    # GUARDAR COINCIDENCIAS
+    # GUARDAR INFORMES
     # =====================================================
 
-    registros = {}
+    coincidencias_unicas = {}
+    for registro in coincidencias:
+        clave = (registro["id"], registro["url_perfil"])
+        coincidencias_unicas[clave] = registro
 
-    for resultados in coincidencias.values():
-        for resultado in resultados:
-            clave = (
-                resultado["id"],
-                resultado["url_perfil"],
-            )
-            registros[clave] = resultado
+    datos_coincidencias = list(coincidencias_unicas.values())
 
-    datos_coincidencias = list(registros.values())
-
-    guardar_json(
-        "coincidencias_tfrrs.json",
-        datos_coincidencias,
-    )
-
-    # =====================================================
-    # GUARDAR CANDIDATOS SIN DUPLICADOS
-    # =====================================================
-
-    candidatos_unicos = {}
-
-    for candidato in candidatos:
-        clave = (
-            candidato["id"],
-            candidato["url_perfil"],
-        )
-
-        anterior = candidatos_unicos.get(clave)
-
-        if (
-            anterior is None
-            or candidato["similitud"] > anterior["similitud"]
-        ):
-            candidatos_unicos[clave] = candidato
-
-    datos_candidatos = sorted(
-        candidatos_unicos.values(),
-        key=lambda x: (
-            -x["similitud"],
-            x["universidad"] or "",
-            x["nombre"],
-        ),
-    )
-
-    guardar_json(
-        "candidatos_revision_tfrrs.json",
-        datos_candidatos,
-    )
-
-    # =====================================================
-    # DEPORTISTAS SIN COINCIDENCIA
-    # =====================================================
+    datos_candidatos = ordenar_candidatos(candidatos)
 
     ids_con_candidato = {
-        candidato["id"]
-        for candidato in datos_candidatos
+        registro["id"]
+        for registro in datos_candidatos
     }
 
     sin_coincidencia = [
@@ -477,6 +552,16 @@ def main():
     ]
 
     guardar_json(
+        "coincidencias_tfrrs.json",
+        datos_coincidencias,
+    )
+
+    guardar_json(
+        "candidatos_revision_tfrrs.json",
+        datos_candidatos,
+    )
+
+    guardar_json(
         "pendientes_tfrrs.json",
         sin_coincidencia,
     )
@@ -485,26 +570,16 @@ def main():
     # RESUMEN
     # =====================================================
 
-    perfiles_unicos = {
-        registro["url_perfil"]
-        for registro in datos_coincidencias
-    }
-
     print("\n========== RESUMEN FINAL ==========")
     print(f"ATLETAS EN SUPABASE: {len(deportistas)}")
     print(f"UNIVERSIDADES: {len(universidades)}")
     print(f"EQUIPOS TFRRS CONSULTADOS: {len(rosters_consultados)}")
-    print(f"PERFILES TFRRS ASOCIADOS: {len(perfiles_unicos)}")
+    print(f"PERFILES TFRRS ASOCIADOS: {len(urls_confirmadas)}")
     print(f"ATLETAS CON COINCIDENCIA: {len(perfiles_procesados)}")
-    print(
-        f"ATLETAS SIN COINCIDENCIA CONFIRMADA: "
-        f"{len(deportistas) - len(perfiles_procesados)}"
-    )
     print(f"CANDIDATOS PARA REVISAR: {len(datos_candidatos)}")
     print(f"SIN CANDIDATOS: {len(sin_coincidencia)}")
     print(f"ROSTERS CON ERROR: {len(errores)}")
 
-    # Comprobación específica de Naiara.
     print("\n========== COMPROBACIÓN NAIARA ==========")
 
     naiara = [
@@ -528,11 +603,10 @@ def main():
         for registro in naiara_candidatos:
             print(
                 f"NAIARA PENDIENTE: {registro['nombre_tfrrs']} | "
-                f"{registro['equipo_tfrrs']} | "
-                f"{registro['motivo']}"
+                f"{registro['equipo_tfrrs']}"
             )
     else:
-        print("Naiara sigue sin coincidencia.")
+        print("Naiara sigue sin coincidencia en este cruce.")
 
     if errores:
         print("\n========== ERRORES ==========")
