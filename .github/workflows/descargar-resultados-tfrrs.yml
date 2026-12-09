@@ -63,4 +63,6 @@ jobs:
             automatizacion/validacion_resultados_tfrrs.json
             automatizacion/simulacion_carga_tfrrs.json
             automatizacion/resultado_carga_tfrrs.json
+                        automatizacion/milesplit_inspeccion.json
+            automatizacion/milesplit_pagina_prueba.html
           if-no-files-found: warn
