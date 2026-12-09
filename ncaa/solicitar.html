@@ -298,7 +298,12 @@ form.addEventListener("submit", async (event) => {
     estado: data.get("estado"),
     division: data.get("division"),
     deporte: data.get("deporte").trim(),
-    ano_universidad: data.get("ano_universidad").trim(),
+    ano_universidad: {
+  "Freshman": 1,
+  "Sophomore": 2,
+  "Junior": 3,
+  "Senior": 4
+}[data.get("ano_universidad")],
     comunidad: data.get("comunidad")
   };
 
