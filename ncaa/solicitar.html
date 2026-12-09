@@ -73,6 +73,7 @@
 
     #formMessage {
       font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     #athleteForm .note {
@@ -213,11 +214,11 @@
 
       <label>División NCAA
         <select name="division" required>
-  <option value="">Selecciona división</option>
-  <option value="NCAA D1">NCAA D1</option>
-  <option value="NCAA D2">NCAA D2</option>
-  <option value="NCAA D3">NCAA D3</option>
-</select>
+          <option value="">Selecciona división</option>
+          <option value="NCAA D1">NCAA D1</option>
+          <option value="NCAA D2">NCAA D2</option>
+          <option value="NCAA D3">NCAA D3</option>
+        </select>
       </label>
 
       <label>Deporte
@@ -286,7 +287,6 @@
 
 <script>
 const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
 
 const supabaseClient = window.supabase.createClient(
@@ -312,13 +312,6 @@ form.addEventListener("submit", async (event) => {
 
   const data = new FormData(form);
 
-  const curso = cursos[data.get("ano_universidad")];
-
-  if (!curso) {
-    message.textContent = "Selecciona un curso universitario válido.";
-    return;
-  }
-
   const athlete = {
     nombre: data.get("nombre").trim(),
     apellido: data.get("apellido").trim(),
@@ -326,9 +319,21 @@ form.addEventListener("submit", async (event) => {
     estado: data.get("estado"),
     division: data.get("division"),
     deporte: data.get("deporte").trim(),
-    ano_universidad: curso,
+    ano_universidad: cursos[data.get("ano_universidad")],
     comunidad: data.get("comunidad")
   };
+
+  if (!athlete.ano_universidad) {
+    message.textContent = "Selecciona un curso universitario válido.";
+    return;
+  }
+
+  if (!["NCAA D1", "NCAA D2", "NCAA D3"].includes(athlete.division)) {
+    message.textContent = "Selecciona una división NCAA válida.";
+    return;
+  }
+
+  console.log("DATOS QUE SE ENVÍAN:", athlete);
 
   button.disabled = true;
   message.textContent = "Enviando propuesta...";
@@ -339,10 +344,17 @@ form.addEventListener("submit", async (event) => {
       .insert([athlete]);
 
     if (error) {
-      console.error("Error de Supabase:", error);
+      console.error("ERROR COMPLETO:", {
+        code: error.code,
+        message: error.message,
+        details: error.details,
+        hint: error.hint
+      });
+
+      console.error("DATOS ENVIADOS:", athlete);
 
       message.textContent =
-        "No se ha podido enviar. Inténtalo de nuevo.";
+        "Error " + error.code + ": " + error.message;
 
       return;
     }
@@ -351,6 +363,8 @@ form.addEventListener("submit", async (event) => {
 
     message.textContent =
       "¡Propuesta enviada! Dani la revisará antes de publicarla.";
+
+    console.log("Propuesta enviada correctamente.");
 
   } catch (error) {
     console.error("Error inesperado:", error);
