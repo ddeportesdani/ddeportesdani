@@ -4,6 +4,7 @@ Normaliza estadísticas individuales de partidos ESPN.
 
 Lee los boxscores masculino y femenino.
 Convierte los valores a campos numéricos.
+Recupera los metadatos del partido y de los equipos.
 No escribe en Supabase.
 """
 
@@ -92,21 +93,109 @@ def obtener_competicion(datos):
     return competiciones[0]
 
 
-def obtener_equipo(team):
+def obtener_id_equipo(equipo):
+    if not isinstance(equipo, dict):
+        return None
+
+    identificador = equipo.get("id")
+
+    return str(identificador) if identificador is not None else None
+
+
+def obtener_datos_competidores(competicion):
+    """
+    Recupera los datos de localía y marcador desde
+    header.competitions[].competitors[].
+    """
+    resultado = {}
+
+    competidores = competicion.get("competitors") or []
+
+    for competidor in competidores:
+        if not isinstance(competidor, dict):
+            continue
+
+        equipo = competidor.get("team") or {}
+
+        equipo_id = (
+            competidor.get("id")
+            or equipo.get("id")
+        )
+
+        if equipo_id is None:
+            continue
+
+        resultado[str(equipo_id)] = {
+            "id_espn": str(equipo_id),
+            "nombre": (
+                equipo.get("displayName")
+                or equipo.get("name")
+                or equipo.get("shortDisplayName")
+                or equipo.get("abbreviation")
+            ),
+            "abreviatura": equipo.get("abbreviation"),
+            "marcador": competidor.get("score"),
+            "local": competidor.get("homeAway"),
+            "ganador": competidor.get("winner"),
+        }
+
+    return resultado
+
+
+def obtener_equipo(team, datos_competidores):
     if not isinstance(team, dict):
-        return {}
+        team = {}
+
+    equipo_id = obtener_id_equipo(team)
+    datos_partido = datos_competidores.get(equipo_id, {})
 
     return {
-        "id_espn": team.get("id"),
+        "id_espn": equipo_id or datos_partido.get("id_espn"),
         "nombre": (
             team.get("displayName")
             or team.get("name")
+            or team.get("shortDisplayName")
+            or datos_partido.get("nombre")
             or team.get("abbreviation")
         ),
-        "abreviatura": team.get("abbreviation"),
-        "marcador": team.get("score"),
-        "local": team.get("homeAway"),
+        "abreviatura": (
+            team.get("abbreviation")
+            or datos_partido.get("abreviatura")
+        ),
+        "marcador": datos_partido.get("marcador"),
+        "local": datos_partido.get("local"),
+        "ganador": datos_partido.get("ganador"),
     }
+
+
+def obtener_nombre_partido(competicion, datos_competidores):
+    nombre = (
+        competicion.get("name")
+        or competicion.get("shortName")
+    )
+
+    if nombre:
+        return nombre
+
+    local = None
+    visitante = None
+
+    for equipo in datos_competidores.values():
+        if equipo.get("local") == "home":
+            local = equipo.get("nombre")
+        elif equipo.get("local") == "away":
+            visitante = equipo.get("nombre")
+
+    if visitante and local:
+        return f"{visitante} vs {local}"
+
+    if local:
+        return local
+
+    if visitante:
+        return visitante
+
+    return None
 
 
 def mapear_estadisticas(claves, valores):
@@ -209,30 +298,26 @@ def normalizar_partido(sexo, configuracion):
     datos = cargar_json(ruta)
 
     competicion = obtener_competicion(datos)
+    datos_competidores = obtener_datos_competidores(competicion)
 
     partido_id = (
         competicion.get("id")
         or configuracion["id_esperado"]
     )
 
-    equipos = (datos.get("boxscore") or {}).get("players") or []
+    boxscore = datos.get("boxscore") or {}
+    bloques_equipos = boxscore.get("players") or []
 
-    resultado = {
-        "sexo": sexo,
-        "partido_id": str(partido_id),
-        "fecha": competicion.get("date"),
-        "nombre_partido": (
-            competicion.get("name")
-            or competicion.get("shortName")
-        ),
-        "equipos": [],
-        "jugadores": [],
-        "resumen": {},
-    }
+    equipos = []
+    jugadores = []
 
-    for bloque_equipo in equipos:
-        equipo = obtener_equipo(bloque_equipo.get("team") or {})
-        resultado["equipos"].append(equipo)
+    for bloque_equipo in bloques_equipos:
+        equipo = obtener_equipo(
+            bloque_equipo.get("team") or {},
+            datos_competidores,
+        )
+
+        equipos.append(equipo)
 
         bloques = bloque_equipo.get("statistics") or []
 
@@ -250,25 +335,43 @@ def normalizar_partido(sexo, configuracion):
                     equipo,
                 )
 
-                resultado["jugadores"].append(jugador)
+                jugadores.append(jugador)
 
-    jugadores = resultado["jugadores"]
     participantes = [
         jugador for jugador in jugadores
         if jugador["participo"]
     ]
 
-    resultado["resumen"] = {
-        "total_jugadores": len(jugadores),
-        "participantes": len(participantes),
-        "no_participantes": len(jugadores) - len(participantes),
-        "participantes_con_id": sum(
-            bool(j["id_espn"]) for j in participantes
+    nombre_partido = obtener_nombre_partido(
+        competicion,
+        datos_competidores,
+    )
+
+    resultado = {
+        "sexo": sexo,
+        "partido_id": str(partido_id),
+        "fecha": competicion.get("date"),
+        "nombre_partido": nombre_partido,
+        "estado": (
+            (competicion.get("status") or {})
+            .get("type", {})
+            .get("detail")
         ),
-        "participantes_con_puntos": sum(
-            j["estadisticas"]["puntos"] is not None
-            for j in participantes
-        ),
+        "neutral_site": competicion.get("neutralSite"),
+        "equipos": equipos,
+        "jugadores": jugadores,
+        "resumen": {
+            "total_jugadores": len(jugadores),
+            "participantes": len(participantes),
+            "no_participantes": len(jugadores) - len(participantes),
+            "participantes_con_id": sum(
+                bool(j["id_espn"]) for j in participantes
+            ),
+            "participantes_con_puntos": sum(
+                j["estadisticas"]["puntos"] is not None
+                for j in participantes
+            ),
+        },
     }
 
     return resultado
@@ -287,31 +390,35 @@ def main():
             partido = normalizar_partido(sexo, configuracion)
             informe["partidos"].append(partido)
 
-            print(f"\n{sexo.upper()}")
+            print(f"\n========== {sexo.upper()} ==========")
             print(f"Partido: {partido['partido_id']}")
+            print(f"Nombre: {partido['nombre_partido']}")
             print(f"Fecha: {partido['fecha']}")
-            print(f"Jugadores: {partido['resumen']['total_jugadores']}")
-            print(f"Participantes: {partido['resumen']['participantes']}")
+
+            for equipo in partido["equipos"]:
+                print(
+                    f"Equipo: {equipo['nombre']} | "
+                    f"Localía: {equipo['local']} | "
+                    f"Marcador: {equipo['marcador']}"
+                )
+
             print(
-                "No participantes: "
+                f"Jugadores: {partido['resumen']['total_jugadores']}"
+            )
+            print(
+                f"Participantes: {partido['resumen']['participantes']}"
+            )
+            print(
+                f"No participantes: "
                 f"{partido['resumen']['no_participantes']}"
             )
-
-            for jugador in partido["jugadores"]:
-                if jugador["participo"]:
-                    stats = jugador["estadisticas"]
-                    print(
-                        f"{jugador['nombre']}: "
-                        f"{stats['puntos']} PTS, "
-                        f"{stats['rebotes']} REB, "
-                        f"{stats['asistencias']} AST"
-                    )
 
         except Exception as error:
             informe["partidos"].append({
                 "sexo": sexo,
                 "error": str(error),
             })
+
             print(f"ERROR {sexo}: {error}")
 
     with SALIDA.open("w", encoding="utf-8") as archivo:
@@ -322,9 +429,15 @@ def main():
             indent=2,
         )
 
-    print("\n========== RESUMEN ==========")
-    print(f"Partidos procesados: {len(informe['partidos'])}")
-    print(f"Informe: {SALIDA}")
+    partidos_correctos = [
+        partido for partido in informe["partidos"]
+        if "error" not in partido
+    ]
+
+    print("\n========== RESUMEN FINAL ==========")
+    print(f"Partidos correctos: {len(partidos_correctos)}")
+    print(f"Partidos con error: {len(informe['partidos']) - len(partidos_correctos)}")
+    print(f"Informe generado: {SALIDA}")
     print("Escritura en Supabase: NO")
 
 
