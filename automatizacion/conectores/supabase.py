@@ -147,8 +147,9 @@ def obtener_registros_inventario():
     )
 
 
+
 def obtener_deportistas(universidad=None, deporte=None):
-    """Consulta deportistas filtrando por universidad o deporte."""
+    """Consulta deportistas incluyendo su sexo."""
 
     if not universidad and not deporte:
         raise ValueError("Indica una universidad o un deporte")
@@ -164,10 +165,12 @@ def obtener_deportistas(universidad=None, deporte=None):
     return consultar_paginado(
         tabla="deportistas",
         columnas=(
-            "id,nombre,apellido,universidad,deporte,temporada"
+            "id,nombre,apellido,universidad,deporte,"
+            "temporada,sexo"
         ),
         filtros=filtros,
     )
+
 
 
 def obtener_deportistas_wagner():
