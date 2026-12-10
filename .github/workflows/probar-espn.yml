@@ -25,10 +25,15 @@ jobs:
       - name: Comprobar conexión ESPN
         run: python automatizacion/probar_espn.py
 
-      - name: Guardar informe
+      - name: Inspeccionar partidos ESPN
+        run: python automatizacion/inspeccionar_partidos_espn.py
+
+      - name: Guardar informes
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: informe-espn
-          path: automatizacion/espn_inspeccion.json
+          name: informes-espn
+          path: |
+            automatizacion/espn_inspeccion.json
+            automatizacion/espn_inspeccion_partidos.json
           if-no-files-found: warn
