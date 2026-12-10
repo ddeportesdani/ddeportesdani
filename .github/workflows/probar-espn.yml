@@ -28,6 +28,9 @@ jobs:
       - name: Inspeccionar partidos ESPN
         run: python automatizacion/inspeccionar_partidos_espn.py
 
+      - name: Inspeccionar box scores ESPN
+        run: python automatizacion/inspeccionar_boxscores_espn.py
+
       - name: Guardar informes
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,4 +39,7 @@ jobs:
           path: |
             automatizacion/espn_inspeccion.json
             automatizacion/espn_inspeccion_partidos.json
+            automatizacion/espn_inspeccion_boxscores.json
+            automatizacion/espn_boxscore_masculino.json
+            automatizacion/espn_boxscore_femenino.json
           if-no-files-found: warn
