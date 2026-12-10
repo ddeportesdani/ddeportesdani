@@ -22,6 +22,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests
 
+      - name: Auditar sexo de deportistas
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/auditar_sexo_baloncesto.py
+
       - name: Comprobar conexión ESPN
         run: python automatizacion/probar_espn.py
 
@@ -59,4 +65,5 @@ jobs:
             automatizacion/coincidencias_espn.json
             automatizacion/candidatos_espn.json
             automatizacion/pendientes_espn.json
+            automatizacion/auditoria_sexo_baloncesto.json
           if-no-files-found: warn
