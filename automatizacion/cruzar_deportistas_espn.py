@@ -1,120 +1,126 @@
 
 """
-Cruza los deportistas españoles de baloncesto de Supabase
-con los jugadores obtenidos de ESPN.
+Cruza deportistas de baloncesto de Supabase con jugadores de ESPN.
 
-- Utiliza el conector existente de Supabase.
-- Compara nombres ignorando tildes y puntuación.
-- Comprueba también la universidad/equipo.
-- No confirma coincidencias ambiguas.
-- No modifica Supabase.
+- Solo consulta Supabase: no escribe ni modifica datos.
+- Lee los jugadores del JSON normalizado de ESPN.
+- Agrupa apariciones repetidas por id_espn.
+- Compara nombre y universidad/equipo.
+- Genera coincidencias, candidatos y pendientes.
 """
 
 import json
 import re
+import sys
 import unicodedata
-from pathlib import Path
 from difflib import SequenceMatcher
+from pathlib import Path
 
-from conectores.supabase import obtener_deportistas
+
+DIRECTORIO = Path(__file__).resolve().parent
+sys.path.insert(0, str(DIRECTORIO))
+
+from conectores.supabase import obtener_deportistas  # noqa: E402
 
 
-CARPETA = Path(__file__).resolve().parent
+ARCHIVO_ESPN = DIRECTORIO / "espn_estadisticas_normalizadas.json"
 
-ARCHIVO_ESPN = CARPETA / "espn_estadisticas_normalizadas.json"
+ARCHIVO_COINCIDENCIAS = DIRECTORIO / "coincidencias_espn.json"
+ARCHIVO_CANDIDATOS = DIRECTORIO / "candidatos_espn.json"
+ARCHIVO_PENDIENTES = DIRECTORIO / "pendientes_espn.json"
 
-ARCHIVO_COINCIDENCIAS = CARPETA / "coincidencias_espn.json"
-ARCHIVO_CANDIDATOS = CARPETA / "candidatos_espn.json"
-ARCHIVO_PENDIENTES = CARPETA / "pendientes_espn.json"
+UMBRAL_CANDIDATO = 0.68
+UMBRAL_NOMBRE_ALTO = 0.97
+UMBRAL_EQUIPO_ALTO = 0.45
+MARGEN_AMBIGUEDAD = 0.08
 
-PALABRAS_GENERALES = {
-    "university",
-    "college",
-    "state",
-    "of",
-    "the",
-    "at",
-    "univ",
+PALABRAS_UNIVERSIDAD = {
+    "university", "universidad", "college", "of", "the",
+    "at", "and", "de", "la", "el", "los", "las",
+    "state", "university"
 }
 
 
 def normalizar(texto):
-    texto = unicodedata.normalize("NFKD", str(texto or ""))
+    """Minúsculas, sin acentos ni signos de puntuación."""
+
+    if texto is None:
+        return ""
+
+    texto = str(texto).strip().lower()
+    texto = unicodedata.normalize("NFD", texto)
     texto = "".join(
-        c for c in texto if not unicodedata.combining(c)
+        caracter
+        for caracter in texto
+        if unicodedata.category(caracter) != "Mn"
     )
-    texto = texto.lower()
     texto = re.sub(r"[^a-z0-9\s]", " ", texto)
-    return " ".join(texto.split())
+    texto = re.sub(r"\s+", " ", texto).strip()
+
+    return texto
 
 
-def tokens(texto):
-    return set(normalizar(texto).split())
+def tokens_utiles(texto):
+    return {
+        token
+        for token in normalizar(texto).split()
+        if token not in PALABRAS_UNIVERSIDAD
+    }
 
 
-def nombre_deportista(deportista):
-    return " ".join(
-        str(x).strip()
-        for x in (
-            deportista.get("nombre"),
-            deportista.get("apellido"),
-        )
-        if x
-    ).strip()
+def nombre_completo(deportista):
+    nombre = deportista.get("nombre") or ""
+    apellido = deportista.get("apellido") or ""
+    return f"{nombre} {apellido}".strip()
 
 
 def puntuacion_nombre(nombre_a, nombre_b):
-    a = tokens(nombre_a)
-    b = tokens(nombre_b)
+    """Combina similitud textual y coincidencia de palabras."""
 
-    if len(a) < 2 or len(b) < 2:
-        return 0.0
-
-    comunes = a & b
-
-    if len(comunes) < 2:
-        return 0.0
-
-    cobertura = len(comunes) / min(len(a), len(b))
-    proporcion = len(comunes) / max(len(a), len(b))
-
-    similitud = SequenceMatcher(
-        None,
-        " ".join(sorted(a)),
-        " ".join(sorted(b)),
-    ).ratio()
-
-    return max(
-        cobertura * 0.90 + proporcion * 0.10,
-        similitud,
-    )
-
-
-def puntuacion_universidad(universidad, equipo):
-    a = tokens(universidad) - PALABRAS_GENERALES
-    b = tokens(equipo) - PALABRAS_GENERALES
+    a = normalizar(nombre_a)
+    b = normalizar(nombre_b)
 
     if not a or not b:
         return 0.0
 
-    comunes = a & b
+    similitud_textual = SequenceMatcher(None, a, b).ratio()
+
+    tokens_a = set(a.split())
+    tokens_b = set(b.split())
+
+    if not tokens_a or not tokens_b:
+        similitud_palabras = 0.0
+    else:
+        comunes = len(tokens_a & tokens_b)
+        precision = comunes / len(tokens_a)
+        cobertura = comunes / len(tokens_b)
+
+        if precision + cobertura:
+            similitud_palabras = (
+                2 * precision * cobertura
+                / (precision + cobertura)
+            )
+        else:
+            similitud_palabras = 0.0
+
+    return max(similitud_textual, similitud_palabras)
+
+
+def puntuacion_universidad(universidad, equipo):
+    """Compara palabras distintivas de universidad y equipo ESPN."""
+
+    a = tokens_utiles(universidad)
+    b = tokens_utiles(equipo)
+
+    if not a or not b:
+        return 0.0
+
+    comunes = len(a & b)
 
     if not comunes:
         return 0.0
 
-    return len(comunes) / min(len(a), len(b))
-
-
-def guardar_json(archivo, datos):
-    with open(archivo, "w", encoding="utf-8") as salida:
-        json.dump(
-            datos,
-            salida,
-            ensure_ascii=False,
-            indent=2,
-        )
-
-    print(f"Archivo generado: {archivo}")
+    return comunes / min(len(a), len(b))
 
 
 def cargar_jugadores_espn():
@@ -123,166 +129,288 @@ def cargar_jugadores_espn():
             f"No existe el archivo {ARCHIVO_ESPN}"
         )
 
-    with open(ARCHIVO_ESPN, encoding="utf-8") as archivo:
+    with ARCHIVO_ESPN.open("r", encoding="utf-8") as archivo:
         datos = json.load(archivo)
+
+    partidos = datos.get("partidos", [])
+
+    if not isinstance(partidos, list):
+        raise ValueError(
+            "El campo 'partidos' del JSON de ESPN no es una lista"
+        )
 
     jugadores = {}
 
-    for partido in datos.get("partidos", []):
-        if partido.get("estado") != "Final":
+    for partido in partidos:
+        if not isinstance(partido, dict):
             continue
 
-        for jugador in partido.get("jugadores", []):
-            id_espn = str(jugador.get("id_espn") or "").strip()
+        partido_id = partido.get("partido_id")
+        sexo = partido.get("sexo")
+        estado = partido.get("estado")
 
-            if not id_espn:
+        for jugador in partido.get("jugadores", []):
+            if not isinstance(jugador, dict):
                 continue
 
+            id_espn = jugador.get("id_espn")
+            nombre = jugador.get("nombre")
+
+            if not id_espn or not nombre:
+                continue
+
+            id_espn = str(id_espn)
             equipo = jugador.get("equipo") or {}
 
-            registro = {
-                "id_espn": id_espn,
-                "nombre": jugador.get("nombre"),
-                "nombre_corto": jugador.get("nombre_corto"),
-                "equipo": equipo.get("nombre"),
-                "equipo_id_espn": equipo.get("id_espn"),
-                "sexo": partido.get("sexo"),
-                "partido_id": partido.get("partido_id"),
-                "participo": jugador.get("participo"),
-            }
+            if not isinstance(equipo, dict):
+                equipo = {}
 
-            # Conserva el mismo jugador aunque aparezca
-            # en más de un partido.
-            jugadores[id_espn] = registro
+            registro = jugadores.setdefault(
+                id_espn,
+                {
+                    "id_espn": id_espn,
+                    "nombre": nombre,
+                    "equipos": set(),
+                    "partidos": set(),
+                    "sexos": set(),
+                    "apariciones": 0,
+                    "participaciones": 0,
+                },
+            )
 
-    return list(jugadores.values())
+            nombre_equipo = equipo.get("nombre")
+            if nombre_equipo:
+                registro["equipos"].add(str(nombre_equipo))
+
+            if partido_id is not None:
+                registro["partidos"].add(str(partido_id))
+
+            if sexo:
+                registro["sexos"].add(str(sexo))
+
+            registro["apariciones"] += 1
+
+            if jugador.get("participo") is True:
+                registro["participaciones"] += 1
+            elif jugador.get("didNotPlay") is False:
+                registro["participaciones"] += 1
+            elif jugador.get("estadisticas"):
+                registro["participaciones"] += 1
+
+    resultado = []
+
+    for jugador in jugadores.values():
+        jugador["equipos"] = sorted(jugador["equipos"])
+        jugador["partidos"] = sorted(jugador["partidos"])
+        jugador["sexos"] = sorted(jugador["sexos"])
+        resultado.append(jugador)
+
+    return resultado
 
 
-def crear_registro(deportista, jugador, nombre_score, uni_score):
-    return {
-        "deportista_id": deportista["id"],
-        "nombre_deportista": nombre_deportista(deportista),
-        "universidad_supabase": deportista.get("universidad"),
-        "division": deportista.get("division"),
-        "nombre_espn": jugador.get("nombre"),
-        "equipo_espn": jugador.get("equipo"),
-        "id_espn": jugador.get("id_espn"),
-        "equipo_id_espn": jugador.get("equipo_id_espn"),
-        "sexo": jugador.get("sexo"),
-        "puntuacion_nombre": round(nombre_score, 3),
-        "puntuacion_universidad": round(uni_score, 3),
-        "partido_referencia": jugador.get("partido_id"),
-        "participo_en_partido": jugador.get("participo"),
-    }
+def preparar_deportistas():
+    deportistas = obtener_deportistas(deporte="baloncesto")
+
+    resultado = []
+
+    for deportista in deportistas:
+        if not deportista.get("id"):
+            continue
+
+        resultado.append({
+            "id": deportista.get("id"),
+            "nombre": deportista.get("nombre"),
+            "apellido": deportista.get("apellido"),
+            "nombre_completo": nombre_completo(deportista),
+            "universidad": deportista.get("universidad"),
+            "deporte": deportista.get("deporte"),
+            "temporada": deportista.get("temporada"),
+        })
+
+    return resultado
+
+
+def comparar_deportista(deportista, jugadores_espn):
+    nombre_db = deportista["nombre_completo"]
+    universidad_db = deportista.get("universidad") or ""
+
+    opciones = []
+
+    for jugador in jugadores_espn:
+        score_nombre = puntuacion_nombre(
+            nombre_db,
+            jugador["nombre"],
+        )
+
+        if score_nombre < UMBRAL_CANDIDATO:
+            continue
+
+        equipos = jugador.get("equipos", [])
+
+        if equipos:
+            score_equipo = max(
+                puntuacion_universidad(universidad_db, equipo)
+                for equipo in equipos
+            )
+        else:
+            score_equipo = 0.0
+
+        puntuacion_total = (
+            score_nombre * 0.75
+            + score_equipo * 0.25
+        )
+
+        opciones.append({
+            "id_espn": jugador["id_espn"],
+            "nombre_espn": jugador["nombre"],
+            "equipos_espn": equipos,
+            "partidos_espn": jugador["partidos"],
+            "apariciones_espn": jugador["apariciones"],
+            "participaciones_espn": jugador["participaciones"],
+            "puntuacion_nombre": round(score_nombre, 4),
+            "puntuacion_equipo": round(score_equipo, 4),
+            "puntuacion_total": round(puntuacion_total, 4),
+        })
+
+    opciones.sort(
+        key=lambda opcion: (
+            opcion["puntuacion_total"],
+            opcion["puntuacion_nombre"],
+        ),
+        reverse=True,
+    )
+
+    return opciones
+
+
+def guardar_json(ruta, contenido):
+    with ruta.open("w", encoding="utf-8") as archivo:
+        json.dump(
+            contenido,
+            archivo,
+            ensure_ascii=False,
+            indent=2,
+        )
 
 
 def main():
-    print("\n========== CRUCE SUPABASE - ESPN ==========")
+    print("========== CRUCE SUPABASE - ESPN ==========")
 
-    print("\n1. Consultando deportistas de baloncesto...")
+    jugadores_espn = cargar_jugadores_espn()
+    print(f"Jugadores únicos ESPN: {len(jugadores_espn)}")
 
-    deportistas = obtener_deportistas(deporte="baloncesto")
-
-    print(f"Deportistas encontrados: {len(deportistas)}")
-
-    print("\n2. Leyendo jugadores ESPN...")
-
-    jugadores = cargar_jugadores_espn()
-
-    print(f"Jugadores ESPN encontrados: {len(jugadores)}")
+    deportistas = preparar_deportistas()
+    print(f"Deportistas de baloncesto en Supabase: {len(deportistas)}")
 
     coincidencias = []
     candidatos = []
     pendientes = []
 
-    ids_con_coincidencia = set()
-
-    print("\n3. Comparando nombres y universidades...")
-
-    for deportista in deportistas:
-        nombre_db = nombre_deportista(deportista)
-        universidad_db = deportista.get("universidad") or ""
-
-        posibles = []
-
-        for jugador in jugadores:
-            nombre_score = puntuacion_nombre(
-                nombre_db,
-                jugador.get("nombre"),
-            )
-
-            uni_score = puntuacion_universidad(
-                universidad_db,
-                jugador.get("equipo"),
-            )
-
-            if nombre_score < 0.70 or uni_score < 0.50:
-                continue
-
-            registro = crear_registro(
-                deportista,
-                jugador,
-                nombre_score,
-                uni_score,
-            )
-
-            # Coincidencia automática únicamente cuando
-            # nombre y universidad son prácticamente exactos.
-            if nombre_score >= 0.95 and uni_score >= 0.99:
-                registro["estado"] = "coincidencia_alta"
-            else:
-                registro["estado"] = "revisar"
-
-            posibles.append(registro)
-
-        posibles.sort(
-            key=lambda x: (
-                x["puntuacion_nombre"],
-                x["puntuacion_universidad"],
-            ),
-            reverse=True,
+    for indice, deportista in enumerate(deportistas, start=1):
+        opciones = comparar_deportista(
+            deportista,
+            jugadores_espn,
         )
 
-        if not posibles:
+        registro = {
+            "deportista_id": deportista["id"],
+            "nombre_supabase": deportista["nombre_completo"],
+            "universidad_supabase": deportista["universidad"],
+            "temporada": deportista["temporada"],
+        }
+
+        if not opciones:
             pendientes.append({
-                "deportista_id": deportista["id"],
-                "nombre": nombre_db,
-                "universidad": universidad_db,
-                "division": deportista.get("division"),
+                **registro,
+                "motivo": (
+                    "No se encontró un jugador con suficiente "
+                    "similitud de nombre en los partidos analizados."
+                ),
             })
             continue
 
-        mejor = posibles[0]
+        mejor = opciones[0]
+        segundo = opciones[1] if len(opciones) > 1 else None
 
-        # No confirmar si hay dos candidatos prácticamente iguales.
-        ambiguo = (
-            len(posibles) > 1
-            and (
-                mejor["puntuacion_nombre"]
-                - posibles[1]["puntuacion_nombre"]
-            ) < 0.08
-            and mejor["id_espn"] != posibles[1]["id_espn"]
+        margen = (
+            mejor["puntuacion_total"]
+            - segundo["puntuacion_total"]
+            if segundo
+            else 1.0
         )
 
-        if mejor["estado"] == "coincidencia_alta" and not ambiguo:
-            coincidencias.append(mejor)
-            ids_con_coincidencia.add(deportista["id"])
+        resultado = {
+            **registro,
+            "mejor_candidato": mejor,
+            "otros_candidatos": opciones[1:5],
+            "margen_frente_al_segundo": round(margen, 4),
+        }
+
+        alta_confianza = (
+            mejor["puntuacion_nombre"] >= UMBRAL_NOMBRE_ALTO
+            and mejor["puntuacion_equipo"] >= UMBRAL_EQUIPO_ALTO
+            and margen >= MARGEN_AMBIGUEDAD
+        )
+
+        if alta_confianza:
+            coincidencias.append(resultado)
         else:
-            candidatos.extend(posibles[:5])
+            resultado["motivo_revision"] = (
+                "Revisar nombre, universidad o posibles homónimos."
+            )
+            candidatos.append(resultado)
 
-    guardar_json(ARCHIVO_COINCIDENCIAS, coincidencias)
-    guardar_json(ARCHIVO_CANDIDATOS, candidatos)
-    guardar_json(ARCHIVO_PENDIENTES, pendientes)
+        if indice % 50 == 0:
+            print(
+                f"Procesados {indice}/{len(deportistas)} deportistas"
+            )
 
-    print("\n========== RESUMEN ==========")
-    print(f"Deportistas Supabase: {len(deportistas)}")
-    print(f"Jugadores ESPN: {len(jugadores)}")
+    metadatos = {
+        "fuente": "ESPN",
+        "archivo_entrada": ARCHIVO_ESPN.name,
+        "deportistas_supabase": len(deportistas),
+        "jugadores_espn_unicos": len(jugadores_espn),
+        "coincidencias_alta_confianza": len(coincidencias),
+        "candidatos_revision": len(candidatos),
+        "pendientes": len(pendientes),
+        "escritura_supabase": False,
+        "alcance": (
+            "Solo se comparan los jugadores incluidos en los partidos "
+            "presentes en el JSON normalizado. No representa todavía "
+            "un cruce completo contra todas las plantillas NCAA."
+        ),
+    }
+
+    guardar_json(
+        ARCHIVO_COINCIDENCIAS,
+        {
+            "resumen": metadatos,
+            "coincidencias": coincidencias,
+        },
+    )
+
+    guardar_json(
+        ARCHIVO_CANDIDATOS,
+        {
+            "resumen": metadatos,
+            "candidatos": candidatos,
+        },
+    )
+
+    guardar_json(
+        ARCHIVO_PENDIENTES,
+        {
+            "resumen": metadatos,
+            "pendientes": pendientes,
+        },
+    )
+
+    print("\n========== RESULTADO ==========")
     print(f"Coincidencias de alta confianza: {len(coincidencias)}")
     print(f"Candidatos para revisar: {len(candidatos)}")
-    print(f"Deportistas pendientes: {len(pendientes)}")
-
-    print("\nESCRITURA EN SUPABASE: DESACTIVADA")
-    print("No se ha modificado ningún registro.")
+    print(f"Pendientes: {len(pendientes)}")
+    print("Escritura en Supabase: NO")
+    print("Informes JSON generados correctamente.")
 
 
 if __name__ == "__main__":
