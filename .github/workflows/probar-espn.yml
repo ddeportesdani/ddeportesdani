@@ -28,6 +28,12 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/auditar_sexo_baloncesto.py
 
+      - name: Preparar inventario de plantillas
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/preparar_inventario_plantillas.py
+
       - name: Comprobar conexión ESPN
         run: python automatizacion/probar_espn.py
 
@@ -66,4 +72,5 @@ jobs:
             automatizacion/candidatos_espn.json
             automatizacion/pendientes_espn.json
             automatizacion/auditoria_sexo_baloncesto.json
+            automatizacion/inventario_plantillas_baloncesto.json
           if-no-files-found: warn
