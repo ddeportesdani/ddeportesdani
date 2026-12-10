@@ -37,6 +37,12 @@ jobs:
       - name: Normalizar estadísticas de los jugadores
         run: python automatizacion/preparar_estadisticas_partido_espn.py
 
+      - name: Cruzar jugadores ESPN con Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python automatizacion/cruzar_deportistas_espn.py
+
       - name: Guardar informes
         if: always()
         uses: actions/upload-artifact@v4
@@ -50,4 +56,7 @@ jobs:
             automatizacion/espn_boxscore_femenino.json
             automatizacion/espn_inspeccion_estadisticas_individuales.json
             automatizacion/espn_estadisticas_normalizadas.json
+            automatizacion/coincidencias_espn.json
+            automatizacion/candidatos_espn.json
+            automatizacion/pendientes_espn.json
           if-no-files-found: warn
