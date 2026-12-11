@@ -1,12 +1,8 @@
-
 name: Descargar y cargar resultados TFRRS
 
 on:
-  # Ejecución automática todos los lunes a las 06:00 UTC.
   schedule:
     - cron: "0 6 * * 1"
-
-  # Permite ejecutar manualmente desde GitHub Actions.
   workflow_dispatch:
 
 permissions:
@@ -41,30 +37,47 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/cruzar_rosters_tfrrs.py
 
-
-      - name: Comprobar coincidencias TFRRS
+      - name: Comprobar coincidencias recién generadas
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
 
-          archivo = Path("automatizacion/coincidencias_tfrrs.json")
+          ruta = Path("automatizacion/coincidencias_tfrrs.json")
+          if not ruta.exists():
+              raise SystemExit("ERROR: el cruce no ha generado coincidencias_tfrrs.json")
 
-          if not archivo.exists():
-              raise SystemExit("ERROR: no se ha generado coincidencias_tfrrs.json")
+          datos = json.loads(ruta.read_text(encoding="utf-8"))
+          if not isinstance(datos, list) or not datos:
+              raise SystemExit("ERROR: cero coincidencias. Se cancela todo el proceso.")
 
-          with archivo.open(encoding="utf-8") as f:
-              datos = json.load(f)
+          excluidos = {839, 767, 13}
+          ids = set()
+          urls = set()
 
-          if not isinstance(datos, list):
-              raise SystemExit("ERROR: el archivo de coincidencias no contiene una lista")
+          for fila in datos:
+              if not isinstance(fila, dict):
+                  raise SystemExit("ERROR: registro de coincidencia inválido")
+              try:
+                  identificador = int(fila["id"])
+              except (KeyError, TypeError, ValueError):
+                  raise SystemExit("ERROR: coincidencia sin ID válido")
+
+              url = str(fila.get("url_perfil") or "")
+              if identificador in excluidos:
+                  raise SystemExit(f"ERROR: ID {identificador} está excluido para revisión manual")
+              if identificador in ids:
+                  raise SystemExit(f"ERROR: ID {identificador} aparece más de una vez")
+              if not url.startswith("https://www.tfrrs.org/athletes/"):
+                  raise SystemExit(f"ERROR: URL TFRRS inválida para ID {identificador}")
+              if url in urls:
+                  raise SystemExit(f"ERROR: URL asignada a más de un deportista: {url}")
+
+              ids.add(identificador)
+              urls.add(url)
 
           print(f"Coincidencias confirmadas: {len(datos)}")
-
-          if not datos:
-              raise SystemExit(
-                  "ERROR: cero coincidencias. Se cancela la descarga y la carga."
-              )
+          print("Asociaciones uno-a-uno: correctas")
           PY
 
       - name: Descargar resultados TFRRS
@@ -76,7 +89,7 @@ jobs:
       - name: Validar resultados
         run: python automatizacion/validar_resultados_tfrrs.py
 
-      - name: Simular carga en Supabase
+      - name: Simular carga en Supabase (solo lectura)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
