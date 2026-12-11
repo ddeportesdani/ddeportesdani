@@ -3,11 +3,14 @@
 Valida el informe de resultados TFRRS.
 
 No modifica Supabase ni altera el informe original.
+Comprueba asociaciones, fechas, marcas, duplicados
+y el límite de cinco competiciones por perfil.
 """
 
 import json
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 
@@ -21,6 +24,10 @@ CAMPOS_OBLIGATORIOS = (
     "competicion",
     "prueba",
     "marca",
+)
+
+PATRON_MARCA = re.compile(
+    r"^(?:\d+(?:\.\d+)?|\d+:\d+(?:\.\d+)?|\d+:\d+:\d+(?:\.\d+)?)$"
 )
 
 
@@ -38,14 +45,20 @@ def validar_marca(marca):
     if not isinstance(marca, str):
         return False
 
-    marca = marca.strip()
-
     return bool(
-        re.fullmatch(
-            r"\d{1,2}:\d{2}(?:\.\d+)?|\d+(?:\.\d+)?",
-            marca,
-        )
+        PATRON_MARCA.fullmatch(marca.strip())
     )
+
+
+def validar_fecha(fecha):
+    if not isinstance(fecha, str):
+        return False
+
+    try:
+        date.fromisoformat(fecha.strip())
+        return True
+    except ValueError:
+        return False
 
 
 def clave_competicion(resultado):
@@ -58,8 +71,8 @@ def clave_competicion(resultado):
 def clave_resultado(resultado):
     return (
         clave_competicion(resultado),
-        resultado.get("prueba"),
-        resultado.get("marca"),
+        (resultado.get("prueba") or "").strip().lower(),
+        (resultado.get("marca") or "").strip().lower(),
         resultado.get("puesto"),
         (resultado.get("datos_extra") or {}).get("ronda"),
     )
@@ -79,19 +92,68 @@ def main():
     total_duplicados = 0
     total_campos_vacios = 0
     total_marcas_invalidas = 0
+    total_fechas_invalidas = 0
     total_modalidades_no_identificadas = 0
+
     perfiles_mas_de_cinco = 0
+    perfiles_sin_deportista = 0
+    perfiles_con_varios_deportistas = 0
+    perfiles_sin_url = 0
+    perfiles_sin_resultados = 0
+
+    ids_asignados = Counter()
+    urls_vistas = set()
 
     for perfil in perfiles:
+        url = perfil.get("url_perfil")
         deportistas = perfil.get("deportistas", [])
         resultados = perfil.get("resultados", [])
 
+        if not url:
+            perfiles_sin_url += 1
+            incidencias.append({
+                "tipo": "perfil_sin_url",
+            })
+
+        elif url in urls_vistas:
+            incidencias.append({
+                "tipo": "url_perfil_repetida",
+                "url": url,
+            })
+
+        else:
+            urls_vistas.add(url)
+
         if not deportistas:
+            perfiles_sin_deportista += 1
             incidencias.append({
                 "tipo": "perfil_sin_deportista",
-                "url": perfil.get("url_perfil"),
+                "url": url,
             })
             continue
+
+        if len(deportistas) != 1:
+            perfiles_con_varios_deportistas += 1
+            incidencias.append({
+                "tipo": "perfil_con_varios_deportistas",
+                "url": url,
+                "deportistas": deportistas,
+            })
+
+        for deportista in deportistas:
+            identificador = deportista.get("id")
+
+            if not isinstance(identificador, int) or identificador <= 0:
+                incidencias.append({
+                    "tipo": "identificador_deportista_invalido",
+                    "url": url,
+                    "deportista": deportista,
+                })
+            else:
+                ids_asignados[identificador] += 1
+
+        if not resultados:
+            perfiles_sin_resultados += 1
 
         competiciones = {
             clave_competicion(resultado)
@@ -108,7 +170,7 @@ def main():
             perfiles_mas_de_cinco += 1
             incidencias.append({
                 "tipo": "mas_de_cinco_competiciones",
-                "url": perfil.get("url_perfil"),
+                "url": url,
                 "numero": numero_competiciones,
             })
 
@@ -123,7 +185,7 @@ def main():
         if duplicados:
             incidencias.append({
                 "tipo": "resultados_duplicados",
-                "url": perfil.get("url_perfil"),
+                "url": url,
                 "numero": duplicados,
             })
 
@@ -134,15 +196,22 @@ def main():
                     incidencias.append({
                         "tipo": "campo_obligatorio_vacio",
                         "campo": campo,
-                        "url": perfil.get("url_perfil"),
-                        "resultado": resultado,
+                        "url": url,
                     })
+
+            if not validar_fecha(resultado.get("fecha")):
+                total_fechas_invalidas += 1
+                incidencias.append({
+                    "tipo": "fecha_invalida",
+                    "url": url,
+                    "fecha": resultado.get("fecha"),
+                })
 
             if not validar_marca(resultado.get("marca")):
                 total_marcas_invalidas += 1
                 incidencias.append({
                     "tipo": "marca_formato_invalido",
-                    "url": perfil.get("url_perfil"),
+                    "url": url,
                     "marca": resultado.get("marca"),
                     "prueba": resultado.get("prueba"),
                 })
@@ -153,6 +222,31 @@ def main():
             if not modalidad:
                 total_modalidades_no_identificadas += 1
 
+    ids_repetidos = {
+        str(identificador): cantidad
+        for identificador, cantidad in ids_asignados.items()
+        if cantidad > 1
+    }
+
+    for identificador, cantidad in ids_repetidos.items():
+        incidencias.append({
+            "tipo": "deportista_asociado_a_varios_perfiles",
+            "deportista_id": int(identificador),
+            "numero_perfiles": cantidad,
+        })
+
+    errores_bloqueantes = (
+        perfiles_sin_url
+        + perfiles_sin_deportista
+        + perfiles_con_varios_deportistas
+        + total_duplicados
+        + total_campos_vacios
+        + total_marcas_invalidas
+        + total_fechas_invalidas
+        + perfiles_mas_de_cinco
+        + len(ids_repetidos)
+    )
+
     salida = {
         "perfiles_analizados": len(perfiles),
         "resultados_analizados": total_resultados,
@@ -162,15 +256,19 @@ def main():
             for k, v in sorted(distribucion.items())
         },
         "modalidades": dict(modalidades),
-        "perfiles_con_mas_de_cinco_competiciones": (
-            perfiles_mas_de_cinco
-        ),
+        "perfiles_sin_resultados": perfiles_sin_resultados,
+        "perfiles_con_mas_de_cinco_competiciones": perfiles_mas_de_cinco,
+        "perfiles_sin_url": perfiles_sin_url,
+        "perfiles_sin_deportista": perfiles_sin_deportista,
+        "perfiles_con_varios_deportistas": perfiles_con_varios_deportistas,
+        "deportistas_asociados_a_varios_perfiles": ids_repetidos,
         "resultados_duplicados": total_duplicados,
         "campos_obligatorios_vacios": total_campos_vacios,
         "marcas_con_formato_invalido": total_marcas_invalidas,
-        "modalidades_sin_identificar": (
-            total_modalidades_no_identificadas
-        ),
+        "fechas_invalidas": total_fechas_invalidas,
+        "modalidades_sin_identificar": total_modalidades_no_identificadas,
+        "errores_bloqueantes": errores_bloqueantes,
+        "apto_para_carga": errores_bloqueantes == 0,
         "incidencias": incidencias,
     }
 
@@ -183,24 +281,21 @@ def main():
         )
 
     print("\n========== VALIDACIÓN TFRRS ==========")
-    print(f"PERFILES ANALIZADOS: {len(perfiles)}")
+    print(f"PERFILES: {len(perfiles)}")
     print(f"RESULTADOS: {total_resultados}")
     print(f"COMPETICIONES: {total_competiciones}")
+    print(f"PERFILES SIN DEPORTISTA: {perfiles_sin_deportista}")
+    print(f"PERFILES CON VARIOS DEPORTISTAS: {perfiles_con_varios_deportistas}")
+    print(f"DEPORTISTAS EN VARIOS PERFILES: {len(ids_repetidos)}")
+    print(f"RESULTADOS DUPLICADOS: {total_duplicados}")
+    print(f"FECHAS INVÁLIDAS: {total_fechas_invalidas}")
+    print(f"MARCAS INVÁLIDAS: {total_marcas_invalidas}")
+    print(f"ERRORES BLOQUEANTES: {errores_bloqueantes}")
 
-    print("\nCOMPETICIONES POR DEPORTISTA:")
-    for numero, cantidad in sorted(distribucion.items()):
-        print(f"  {numero}: {cantidad} deportistas")
-
-    print("\nMODALIDADES:")
-    for modalidad, cantidad in sorted(modalidades.items()):
-        print(f"  {modalidad}: {cantidad}")
-
-    print("\n========== INCIDENCIAS ==========")
-    print(f"Perfiles con más de cinco competiciones: {perfiles_mas_de_cinco}")
-    print(f"Resultados duplicados: {total_duplicados}")
-    print(f"Campos obligatorios vacíos: {total_campos_vacios}")
-    print(f"Marcas con formato inválido: {total_marcas_invalidas}")
-    print(f"Modalidades sin identificar: {total_modalidades_no_identificadas}")
+    print(
+        "\nAPTO PARA CARGA:",
+        "SÍ" if salida["apto_para_carga"] else "NO",
+    )
 
     print(f"\nInforme generado: {SALIDA}")
     print("No se ha modificado Supabase.")
