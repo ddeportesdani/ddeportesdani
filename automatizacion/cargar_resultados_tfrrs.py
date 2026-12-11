@@ -2,14 +2,14 @@
 """
 Carga real de resultados TFRRS en Supabase.
 
-- Lee los registros nuevos de simulacion_carga_tfrrs.json.
-- Comprueba que los deportistas existen.
+- Exige una simulación validada y apta para carga.
+- Comprueba que los deportistas existen y son de atletismo.
 - Inserta por lotes de 100.
 - Evita duplicados mediante deportista_id + fingerprint.
-- No borra ni sobrescribe resultados históricos.
+- No actualiza ni elimina registros históricos.
+- Permite repetir la ejecución si una carga queda interrumpida.
 - Genera un informe detallado por deportista.
-- Comprueba expresamente si Naiara García Moreno (ID 1651)
-  está incluida en la carga.
+- Comprueba expresamente Naiara García Moreno (ID 1651).
 """
 
 import json
@@ -35,8 +35,8 @@ ID_NAIARA = 1651
 
 
 def conectar():
-    url = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    clave = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    clave = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 
     if not url or not clave:
         raise RuntimeError(
@@ -84,45 +84,78 @@ def cargar_simulacion():
             "El informe no corresponde a una simulación válida"
         )
 
-    if datos.get("registros_rechazados", 0) != 0:
+    if datos.get("apto_para_carga") is not True:
+        raise ValueError(
+            "La simulación no está marcada como apta para carga. "
+            "Se cancela la escritura."
+        )
+
+    if datos.get("registros_rechazados") != 0:
         raise ValueError(
             "Hay registros rechazados. Se cancela la carga."
         )
 
-    if datos.get("duplicados_en_lote", 0) != 0:
+    if datos.get("duplicados_en_lote") != 0:
         raise ValueError(
             "Hay duplicados en el lote. Se cancela la carga."
         )
 
     nuevos = datos.get("nuevos", [])
+    existentes = datos.get("existentes", [])
+    duplicados = datos.get("duplicados", [])
+    errores = datos.get("errores", [])
 
     if not isinstance(nuevos, list):
         raise ValueError("'nuevos' debe ser una lista")
 
+    if not isinstance(existentes, list):
+        raise ValueError("'existentes' debe ser una lista")
+
+    if not isinstance(duplicados, list):
+        raise ValueError("'duplicados' debe ser una lista")
+
+    if not isinstance(errores, list):
+        raise ValueError("'errores' debe ser una lista")
+
     if len(nuevos) != datos.get("registros_nuevos"):
         raise ValueError(
-            "El número de registros no coincide con el resumen"
+            "El número de registros nuevos no coincide con el resumen"
         )
 
-    return nuevos
+    if len(existentes) != datos.get("registros_ya_existentes"):
+        raise ValueError(
+            "El número de registros existentes no coincide con el resumen"
+        )
+
+    if len(duplicados) != datos.get("duplicados_en_lote"):
+        raise ValueError(
+            "El número de duplicados no coincide con el resumen"
+        )
+
+    if len(errores) != datos.get("registros_rechazados"):
+        raise ValueError(
+            "El número de errores no coincide con el resumen"
+        )
+
+    return datos, nuevos
 
 
 def validar_registros(registros):
     fingerprints = set()
+
+    obligatorios = [
+        "deportista_id",
+        "deporte_clave",
+        "temporada",
+        "fuente",
+        "fingerprint",
+    ]
 
     for numero, registro in enumerate(registros, start=1):
         if not isinstance(registro, dict):
             raise ValueError(
                 f"Registro {numero}: formato incorrecto"
             )
-
-        obligatorios = [
-            "deportista_id",
-            "deporte_clave",
-            "temporada",
-            "fuente",
-            "fingerprint",
-        ]
 
         for campo in obligatorios:
             if registro.get(campo) in (None, ""):
@@ -131,29 +164,62 @@ def validar_registros(registros):
                 )
 
         try:
-            registro["deportista_id"] = int(
-                registro["deportista_id"]
-            )
+            deportista_id = int(registro["deportista_id"])
         except (TypeError, ValueError):
             raise ValueError(
                 f"Registro {numero}: deportista_id no válido"
             )
 
-        fingerprint = str(registro["fingerprint"])
+        if deportista_id <= 0:
+            raise ValueError(
+                f"Registro {numero}: deportista_id debe ser positivo"
+            )
 
-        clave = (
-            registro["deportista_id"],
-            fingerprint,
-        )
+        registro["deportista_id"] = deportista_id
+
+        if not isinstance(registro["fingerprint"], str):
+            raise ValueError(
+                f"Registro {numero}: fingerprint debe ser texto"
+            )
+
+        fingerprint = registro["fingerprint"].strip()
+
+        if not fingerprint:
+            raise ValueError(
+                f"Registro {numero}: fingerprint vacío"
+            )
+
+        registro["fingerprint"] = fingerprint
+
+        if not isinstance(registro["datos_extra"], dict):
+            if registro.get("datos_extra") is None:
+                registro["datos_extra"] = {}
+            else:
+                raise ValueError(
+                    f"Registro {numero}: datos_extra debe ser un objeto"
+                )
+
+        clave = (deportista_id, fingerprint)
 
         if clave in fingerprints:
             raise ValueError(
                 "Duplicado dentro del lote: "
-                f"deportista {registro['deportista_id']}, "
+                f"deportista {deportista_id}, "
                 f"fingerprint {fingerprint}"
             )
 
         fingerprints.add(clave)
+
+
+def es_atletismo(deporte):
+    texto = str(deporte or "").strip().lower()
+
+    return (
+        "atlet" in texto
+        or "track" in texto
+        or "field" in texto
+        or "cross country" in texto
+    )
 
 
 def comprobar_deportistas(url, sesion, registros):
@@ -162,15 +228,15 @@ def comprobar_deportistas(url, sesion, registros):
         for registro in registros
     })
 
-    encontrados = set()
+    encontrados = {}
 
-    for inicio in range(0, len(ids), 100):
-        lote = ids[inicio:inicio + 100]
+    for inicio in range(0, len(ids), TAMANO_LOTE):
+        lote = ids[inicio:inicio + TAMANO_LOTE]
 
         respuesta = sesion.get(
             f"{url}/rest/v1/{TABLA_DEP}",
             params={
-                "select": "id",
+                "select": "id,nombre,apellido,universidad,deporte",
                 "id": "in.(" + ",".join(map(str, lote)) + ")",
             },
             timeout=TIMEOUT,
@@ -178,16 +244,39 @@ def comprobar_deportistas(url, sesion, registros):
 
         respuesta.raise_for_status()
 
-        encontrados.update(
-            int(fila["id"])
-            for fila in respuesta.json()
-        )
+        filas = respuesta.json()
 
-    faltantes = sorted(set(ids) - encontrados)
+        if not isinstance(filas, list):
+            raise RuntimeError(
+                "Respuesta inesperada al consultar deportistas"
+            )
+
+        for fila in filas:
+            encontrados[int(fila["id"])] = fila
+
+    faltantes = sorted(set(ids) - set(encontrados))
 
     if faltantes:
         raise ValueError(
             f"IDs de deportistas inexistentes: {faltantes}"
+        )
+
+    deportes_incorrectos = []
+
+    for deportista_id, deportista in encontrados.items():
+        if not es_atletismo(deportista.get("deporte")):
+            deportes_incorrectos.append({
+                "id": deportista_id,
+                "deporte": deportista.get("deporte"),
+            })
+
+    if deportes_incorrectos:
+        raise ValueError(
+            "Hay deportistas que no pertenecen a atletismo: "
+            + json.dumps(
+                deportes_incorrectos,
+                ensure_ascii=False,
+            )
         )
 
     print(f"Deportistas verificados: {len(encontrados)}")
@@ -196,9 +285,7 @@ def comprobar_deportistas(url, sesion, registros):
 
 
 def preparar_payload(registro):
-    datos_extra = dict(
-        registro.get("datos_extra") or {}
-    )
+    datos_extra = dict(registro.get("datos_extra") or {})
 
     datos_extra.setdefault(
         "modalidad",
@@ -245,7 +332,12 @@ def insertar_lote(url, sesion, registros):
             f"{respuesta.text}"
         )
 
-    contenido = respuesta.json()
+    try:
+        contenido = respuesta.json()
+    except ValueError:
+        raise RuntimeError(
+            "Supabase no ha devuelto JSON tras la inserción"
+        )
 
     if not isinstance(contenido, list):
         raise RuntimeError(
@@ -271,13 +363,13 @@ def imprimir_resumen_deportistas(registros, insertados_por_id):
 
     for deportista_id, cantidad in preparados.items():
         insertados = insertados_por_id.get(deportista_id, 0)
-        duplicados = cantidad - insertados
+        ignorados = cantidad - insertados
 
         print(
             f"ID {deportista_id}: "
             f"{cantidad} preparados | "
             f"{insertados} insertados | "
-            f"{duplicados} ya existentes"
+            f"{ignorados} ya existentes"
         )
 
     print("\n========== COMPROBACIÓN NAIARA ==========")
@@ -301,7 +393,12 @@ def imprimir_resumen_deportistas(registros, insertados_por_id):
 def main():
     print("========== CARGA REAL TFRRS ==========")
 
-    registros = cargar_simulacion()
+    simulacion, registros = cargar_simulacion()
+
+    validar_registros(registros)
+
+    print(f"Registros preparados: {len(registros)}")
+    print("Simulación validada: apta para carga.")
 
     if not registros:
         resumen = {
@@ -321,11 +418,7 @@ def main():
         print(f"Informe: {SALIDA}")
         return
 
-    validar_registros(registros)
-
     url, sesion = conectar()
-
-    print(f"Registros preparados: {len(registros)}")
 
     deportistas_verificados = comprobar_deportistas(
         url,
@@ -361,23 +454,17 @@ def main():
 
         print(
             f"Lote {numero_lote}: "
-            f"{cantidad} registros insertados "
-            f"de {len(lote)} preparados"
+            f"{cantidad} insertados de {len(lote)} preparados"
         )
 
-    preparados_por_id = crear_resumen_por_deportista(
-        payload
-    )
+    preparados_por_id = crear_resumen_por_deportista(payload)
 
     imprimir_resumen_deportistas(
         payload,
         insertados_por_id,
     )
 
-    cantidad_naiara = preparados_por_id.get(
-        ID_NAIARA,
-        0,
-    )
+    cantidad_naiara = preparados_por_id.get(ID_NAIARA, 0)
 
     resumen = {
         "registros_preparados": len(payload),
