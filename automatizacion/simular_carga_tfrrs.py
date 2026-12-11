@@ -2,10 +2,15 @@
 """
 Simulación de carga masiva TFRRS en Supabase.
 
-Consulta los fingerprints existentes mediante la API REST.
-NO inserta, actualiza ni elimina registros.
+- Solo lectura.
+- Un perfil debe corresponder a un único deportista.
+- Comprueba que los deportistas existen y son de atletismo.
+- Evita asignaciones múltiples.
+- Comprueba fingerprints actuales y anteriores.
+- No inserta, actualiza ni elimina registros.
 """
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,7 +26,10 @@ ARCHIVO_ENTRADA = DIRECTORIO / "resultados_tfrrs_simulacion.json"
 ARCHIVO_SALIDA = DIRECTORIO / "simulacion_carga_tfrrs.json"
 
 TABLA = "estadisticas_historial"
+TABLA_DEP = "deportistas"
+
 TAMANO_PAGINA = 1000
+TAMANO_LOTE = 100
 TIMEOUT = 30
 
 
@@ -36,8 +44,8 @@ def cargar_resultados():
 
 
 def crear_sesion():
-    url = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    clave = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    clave = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 
     if not url or not clave:
         raise RuntimeError(
@@ -49,12 +57,49 @@ def crear_sesion():
         "apikey": clave,
         "Authorization": f"Bearer {clave}",
         "Accept": "application/json",
+        "Content-Type": "application/json",
     })
 
     return url, sesion
 
 
+def obtener_deportistas_supabase(url, sesion, ids):
+    """Comprueba que los IDs existen y obtiene su deporte."""
+
+    deportistas = {}
+
+    ids = sorted(set(ids))
+
+    for inicio in range(0, len(ids), TAMANO_LOTE):
+        lote = ids[inicio:inicio + TAMANO_LOTE]
+
+        respuesta = sesion.get(
+            f"{url}/rest/v1/{TABLA_DEP}",
+            params={
+                "select": "id,nombre,apellido,universidad,deporte",
+                "id": f"in.({','.join(map(str, lote))})",
+            },
+            timeout=TIMEOUT,
+        )
+
+        respuesta.raise_for_status()
+
+        filas = respuesta.json()
+
+        if not isinstance(filas, list):
+            raise ValueError(
+                "Formato inesperado al consultar deportistas"
+            )
+
+        for fila in filas:
+            deportistas[int(fila["id"])] = fila
+
+    return deportistas
+
+
 def obtener_fingerprints(url, sesion, deportista_id):
+    """Obtiene todos los fingerprints históricos de un deportista."""
+
     fingerprints = set()
     inicio = 0
 
@@ -73,6 +118,11 @@ def obtener_fingerprints(url, sesion, deportista_id):
         respuesta.raise_for_status()
         filas = respuesta.json()
 
+        if not isinstance(filas, list):
+            raise ValueError(
+                "Formato inesperado al consultar historial"
+            )
+
         for fila in filas:
             if fila.get("fingerprint"):
                 fingerprints.add(fila["fingerprint"])
@@ -85,51 +135,178 @@ def obtener_fingerprints(url, sesion, deportista_id):
     return fingerprints
 
 
-def preparar_registros(informe):
+def fingerprint_anterior(resultado):
+    """
+    Reproduce el fingerprint de la versión anterior del conector.
+
+    Sirve para reconocer resultados históricos cuya huella no
+    incorporaba la ronda.
+    """
+
+    campos = [
+        resultado["deporte_clave"],
+        resultado["modalidad"],
+        resultado["temporada"],
+        resultado.get("fecha"),
+        resultado.get("competicion"),
+        resultado.get("prueba"),
+        resultado.get("marca"),
+        resultado.get("puesto"),
+    ]
+
+    contenido = json.dumps(
+        campos,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+
+    return hashlib.sha256(
+        contenido.encode("utf-8")
+    ).hexdigest()
+
+
+def es_atletismo(deporte):
+    texto = str(deporte or "").strip().lower()
+
+    return (
+        "atlet" in texto
+        or "track" in texto
+        or "field" in texto
+        or "cross country" in texto
+    )
+
+
+def preparar_registros(informe, deportistas_supabase):
     preparados = []
     errores = []
 
-    for perfil in informe.get("perfiles", []):
+    perfiles = informe.get("perfiles", [])
+
+    # Primero identificamos asociaciones repetidas.
+    perfiles_por_deportista = {}
+    urls_vistas = set()
+
+    for perfil in perfiles:
         url_perfil = perfil.get("url_perfil")
+        asociados = perfil.get("deportistas", [])
 
-        for deportista in perfil.get("deportistas", []):
-            deportista_id = deportista.get("id")
+        if url_perfil and url_perfil in urls_vistas:
+            errores.append({
+                "tipo": "url_perfil_repetida",
+                "url": url_perfil,
+            })
+            continue
 
-            if deportista_id is None:
+        if url_perfil:
+            urls_vistas.add(url_perfil)
+
+        if len(asociados) != 1:
+            errores.append({
+                "tipo": "perfil_no_individual",
+                "url": url_perfil,
+                "numero_deportistas": len(asociados),
+                "mensaje": (
+                    "El perfil debe tener exactamente "
+                    "un deportista asociado."
+                ),
+            })
+            continue
+
+        try:
+            deportista_id = int(asociados[0].get("id"))
+        except (TypeError, ValueError):
+            errores.append({
+                "tipo": "identificador_invalido",
+                "url": url_perfil,
+                "deportista": asociados[0],
+            })
+            continue
+
+        perfiles_por_deportista.setdefault(
+            deportista_id, []
+        ).append(perfil)
+
+    # Un deportista no puede tener varios perfiles confirmados.
+    ids_con_varios_perfiles = {
+        identificador
+        for identificador, lista in perfiles_por_deportista.items()
+        if len(lista) > 1
+    }
+
+    for identificador in sorted(ids_con_varios_perfiles):
+        errores.append({
+            "tipo": "deportista_con_varios_perfiles",
+            "deportista_id": identificador,
+            "numero_perfiles": len(
+                perfiles_por_deportista[identificador]
+            ),
+        })
+
+    # Procesamos exclusivamente asociaciones individuales.
+    for deportista_id, lista_perfiles in perfiles_por_deportista.items():
+
+        if deportista_id in ids_con_varios_perfiles:
+            continue
+
+        deportista_db = deportistas_supabase.get(deportista_id)
+
+        if not deportista_db:
+            errores.append({
+                "tipo": "deportista_no_existe_en_supabase",
+                "deportista_id": deportista_id,
+            })
+            continue
+
+        if not es_atletismo(deportista_db.get("deporte")):
+            errores.append({
+                "tipo": "deporte_no_es_atletismo",
+                "deportista_id": deportista_id,
+                "deporte": deportista_db.get("deporte"),
+            })
+            continue
+
+        perfil = lista_perfiles[0]
+        url_perfil = perfil.get("url_perfil")
+        deportista = perfil["deportistas"][0]
+
+        if not url_perfil:
+            errores.append({
+                "tipo": "perfil_sin_url",
+                "deportista_id": deportista_id,
+            })
+            continue
+
+        for resultado in perfil.get("resultados", []):
+            datos = dict(resultado)
+
+            datos["fuente"] = datos.get("fuente") or "TFRRS"
+            datos["url_fuente"] = (
+                datos.get("url_fuente") or url_perfil
+            )
+            datos["nombre_deportista"] = (
+                datos.get("nombre_deportista")
+                or deportista.get("nombre")
+                or (
+                    f"{deportista_db.get('nombre', '')} "
+                    f"{deportista_db.get('apellido', '')}"
+                ).strip()
+            )
+
+            try:
+                normalizado = normalizar_resultado(datos)
+                normalizado["deportista_id"] = deportista_id
+
+                preparados.append(normalizado)
+
+            except (ValueError, TypeError, KeyError) as error:
                 errores.append({
-                    "tipo": "sin_deportista_id",
-                    "url": url_perfil,
-                    "deportista": deportista,
+                    "tipo": "resultado_rechazado",
+                    "deportista_id": deportista_id,
+                    "nombre": deportista.get("nombre"),
+                    "competicion": resultado.get("competicion"),
+                    "prueba": resultado.get("prueba"),
+                    "error": str(error),
                 })
-                continue
-
-            for resultado in perfil.get("resultados", []):
-                datos = dict(resultado)
-
-                datos["fuente"] = datos.get("fuente") or "TFRRS"
-                datos["url_fuente"] = (
-                    datos.get("url_fuente") or url_perfil
-                )
-                datos["nombre_deportista"] = (
-                    datos.get("nombre_deportista")
-                    or deportista.get("nombre")
-                )
-
-                try:
-                    normalizado = normalizar_resultado(datos)
-                    normalizado["deportista_id"] = int(deportista_id)
-
-                    preparados.append(normalizado)
-
-                except (ValueError, TypeError, KeyError) as error:
-                    errores.append({
-                        "tipo": "resultado_rechazado",
-                        "deportista_id": deportista_id,
-                        "nombre": deportista.get("nombre"),
-                        "competicion": resultado.get("competicion"),
-                        "prueba": resultado.get("prueba"),
-                        "error": str(error),
-                    })
 
     return preparados, errores
 
@@ -144,7 +321,7 @@ def simular(url, sesion, preparados):
 
     for numero, deportista_id in enumerate(ids, start=1):
         print(
-            f"Consultando deportista {numero}/{len(ids)} "
+            f"Consultando historial {numero}/{len(ids)} "
             f"(ID {deportista_id})"
         )
 
@@ -160,8 +337,10 @@ def simular(url, sesion, preparados):
     vistos = set()
 
     for registro in preparados:
+        deportista_id = registro["deportista_id"]
+
         clave = (
-            registro["deportista_id"],
+            deportista_id,
             registro["fingerprint"],
         )
 
@@ -171,9 +350,17 @@ def simular(url, sesion, preparados):
 
         vistos.add(clave)
 
-        if registro["fingerprint"] in existentes_por_id[
-            registro["deportista_id"]
-        ]:
+        fingerprints_historicos = existentes_por_id[deportista_id]
+
+        # Huella actual o huella anterior sin ronda.
+        huellas_compatibles = {
+            registro["fingerprint"],
+            fingerprint_anterior(registro),
+        }
+
+        if huellas_compatibles.intersection(
+            fingerprints_historicos
+        ):
             existentes.append(registro)
         else:
             nuevos.append(registro)
@@ -186,17 +373,44 @@ def main():
 
     informe = cargar_resultados()
 
+    if not isinstance(informe, dict):
+        raise ValueError("El informe TFRRS debe ser un objeto JSON")
+
     url, sesion = crear_sesion()
 
-    print("Conexión REST preparada.")
-    print("Normalizando resultados...")
+    print("Conexión REST preparada. Solo lectura.")
 
-    preparados, errores = preparar_registros(informe)
+    # Recogemos los IDs candidatos para comprobarlos en Supabase.
+    ids = []
+
+    for perfil in informe.get("perfiles", []):
+        asociados = perfil.get("deportistas", [])
+
+        if len(asociados) == 1:
+            try:
+                ids.append(int(asociados[0].get("id")))
+            except (TypeError, ValueError):
+                pass
+
+    print("Comprobando deportistas en Supabase...")
+
+    deportistas_supabase = obtener_deportistas_supabase(
+        url,
+        sesion,
+        ids,
+    )
+
+    print("Normalizando y comprobando asociaciones...")
+
+    preparados, errores = preparar_registros(
+        informe,
+        deportistas_supabase,
+    )
 
     print(f"Resultados preparados: {len(preparados)}")
-    print(f"Resultados rechazados: {len(errores)}")
+    print(f"Incidencias: {len(errores)}")
 
-    print("Consultando Supabase...")
+    print("Consultando fingerprints históricos...")
 
     nuevos, existentes, duplicados = simular(
         url,
@@ -204,8 +418,14 @@ def main():
         preparados,
     )
 
+    apto = (
+        len(errores) == 0
+        and len(duplicados) == 0
+    )
+
     resumen = {
         "modo": "simulacion_sin_escritura",
+        "apto_para_carga": apto,
         "perfiles_analizados": len(informe.get("perfiles", [])),
         "resultados_preparados": len(preparados),
         "registros_nuevos": len(nuevos),
@@ -234,9 +454,15 @@ def main():
     print(f"Resultados preparados: {len(preparados)}")
     print(f"Registros nuevos: {len(nuevos)}")
     print(f"Ya existentes: {len(existentes)}")
-    print(f"Duplicados: {len(duplicados)}")
-    print(f"Rechazados: {len(errores)}")
+    print(f"Duplicados en el lote: {len(duplicados)}")
+    print(f"Incidencias: {len(errores)}")
     print(f"Deportistas asociados: {resumen['deportistas']}")
+
+    print(
+        "\nAPTO PARA CARGA:",
+        "SÍ" if apto else "NO",
+    )
+
     print(f"Informe: {ARCHIVO_SALIDA}")
     print("\nSIMULACIÓN TERMINADA. NO SE HA ESCRITO EN SUPABASE.")
 
