@@ -2,11 +2,24 @@
 name: Descargar y cargar resultados TFRRS
 
 on:
+  # Ejecución automática todos los lunes a las 06:00 UTC.
+  schedule:
+    - cron: "0 6 * * 1"
+
+  # Permite ejecutar manualmente desde GitHub Actions.
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: actualizacion-tfrrs
+  cancel-in-progress: false
 
 jobs:
   descargar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Descargar repositorio
@@ -21,9 +34,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r automatizacion/requirements.txt
-
-      - name: Inspeccionar resultados MileSplit
-        run: python automatizacion/probar_milesplit.py
 
       - name: Cruzar atletas con TFRRS
         env:
@@ -57,12 +67,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: informes-tfrrs
+          if-no-files-found: warn
           path: |
             automatizacion/coincidencias_tfrrs.json
             automatizacion/resultados_tfrrs_simulacion.json
             automatizacion/validacion_resultados_tfrrs.json
             automatizacion/simulacion_carga_tfrrs.json
             automatizacion/resultado_carga_tfrrs.json
-            automatizacion/milesplit_inspeccion.json
-            automatizacion/milesplit_pagina_prueba.html
-          if-no-files-found: warn
