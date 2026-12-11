@@ -3,7 +3,7 @@
 Conexión general con Supabase para fuentes y estadísticas deportivas.
 
 Incluye consultas paginadas y operaciones de escritura
-limitadas a las tablas de fuentes e historial estadístico.
+incrementales sin sobrescribir resultados históricos.
 """
 
 import os
@@ -35,15 +35,22 @@ def crear_cabeceras(clave):
     }
 
 
-def consultar_paginado(tabla, columnas, filtros=None):
-    """Consulta todos los registros de una tabla mediante paginación."""
+def consultar_paginado(
+    tabla,
+    columnas,
+    filtros=None,
+    orden=None,
+):
+    """Consulta registros mediante paginación."""
 
     url, clave = obtener_configuracion()
 
     parametros = {
         "select": columnas,
-        "order": "id.asc",
     }
+
+    if orden:
+        parametros["order"] = orden
 
     if filtros:
         parametros.update(filtros)
@@ -135,17 +142,13 @@ def guardar_fuente(fuente):
 
 
 def obtener_registros_inventario():
-    """
-    Obtiene universidad y deporte de todos los registros.
-
-    Solo lectura. No descarga fuentes ni modifica datos.
-    """
+    """Obtiene universidad y deporte de todos los registros."""
 
     return consultar_paginado(
         tabla="deportistas",
         columnas="id,universidad,deporte",
+        orden="id.asc",
     )
-
 
 
 def obtener_deportistas(universidad=None, deporte=None):
@@ -169,8 +172,8 @@ def obtener_deportistas(universidad=None, deporte=None):
             "temporada,sexo"
         ),
         filtros=filtros,
+        orden="id.asc",
     )
-
 
 
 def obtener_deportistas_wagner():
@@ -180,8 +183,9 @@ def obtener_deportistas_wagner():
 
 def guardar_estadisticas_historial(resultados):
     """
-    Guarda estadísticas históricas sin duplicar fingerprints.
-    No modifica la tabla principal de deportistas.
+    Inserta resultados nuevos sin modificar los existentes.
+    La restricción única deportista_id + fingerprint
+    evita duplicados.
     """
 
     if not isinstance(resultados, list):
@@ -194,7 +198,7 @@ def guardar_estadisticas_historial(resultados):
 
     cabeceras = crear_cabeceras(clave)
     cabeceras["Prefer"] = (
-        "resolution=merge-duplicates,return=representation"
+        "resolution=ignore-duplicates,return=representation"
     )
 
     respuesta = requests.post(
