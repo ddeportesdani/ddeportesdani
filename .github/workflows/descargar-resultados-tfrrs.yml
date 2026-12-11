@@ -41,6 +41,32 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python automatizacion/cruzar_rosters_tfrrs.py
 
+
+      - name: Comprobar coincidencias TFRRS
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          archivo = Path("automatizacion/coincidencias_tfrrs.json")
+
+          if not archivo.exists():
+              raise SystemExit("ERROR: no se ha generado coincidencias_tfrrs.json")
+
+          with archivo.open(encoding="utf-8") as f:
+              datos = json.load(f)
+
+          if not isinstance(datos, list):
+              raise SystemExit("ERROR: el archivo de coincidencias no contiene una lista")
+
+          print(f"Coincidencias confirmadas: {len(datos)}")
+
+          if not datos:
+              raise SystemExit(
+                  "ERROR: cero coincidencias. Se cancela la descarga y la carga."
+              )
+          PY
+
       - name: Descargar resultados TFRRS
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
