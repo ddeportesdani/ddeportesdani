@@ -2,34 +2,27 @@
 """
 Conector de atletismo NCAA.
 
-Fase inicial:
 - Normalización de resultados.
+- Conservación de indoor, outdoor y cross country.
 - Validación de campos.
-- Modalidad única: track_and_field.
-- Generación de fingerprint.
+- Fingerprints estables.
+- Identificación de rondas.
 - Sin conexiones externas ni escrituras en Supabase.
 """
 
 import hashlib
 import json
+import math
 import re
 from datetime import date
 
 
 MODALIDADES = {
     "track_and_field": "Atletismo",
+    "indoor": "Pista cubierta",
+    "outdoor": "Pista al aire libre",
+    "cross_country": "Campo a través",
 }
-
-
-def identificar_modalidad(valor=None):
-    """
-    Devuelve la modalidad general de atletismo.
-
-    No diferencia entre indoor, outdoor y cross country.
-    Acepta también resultados sin modalidad identificada.
-    """
-
-    return "track_and_field"
 
 
 def limpiar_texto(valor):
@@ -42,12 +35,48 @@ def limpiar_texto(valor):
     return texto or None
 
 
+def identificar_modalidad(valor=None):
+    """
+    Devuelve la modalidad general de atletismo.
+    Acepta indoor, outdoor y cross country.
+    """
+
+    return "track_and_field"
+
+
+def identificar_tipo_modalidad(valor=None):
+    """Identifica la modalidad específica cuando está disponible."""
+
+    texto = limpiar_texto(valor)
+
+    if not texto:
+        return None
+
+    normalizado = texto.lower().replace("-", "_").replace(" ", "_")
+
+    equivalencias = {
+        "indoor": "indoor",
+        "i": "indoor",
+        "track_indoor": "indoor",
+        "outdoor": "outdoor",
+        "o": "outdoor",
+        "track_outdoor": "outdoor",
+        "cross_country": "cross_country",
+        "crosscountry": "cross_country",
+        "xc": "cross_country",
+        "x_country": "cross_country",
+    }
+
+    return equivalencias.get(normalizado)
+
+
 def generar_fingerprint(resultado):
     """
-    Genera una huella estable para identificar un resultado.
+    Genera una huella estable.
 
-    La restricción UNIQUE (deportista_id, fingerprint) de Supabase
-    impedirá insertar dos veces el mismo resultado.
+    Mantiene el algoritmo anterior para resultados sin ronda.
+    Cuando existe ronda, la incorpora para distinguir preliminares,
+    semifinales y finales.
     """
 
     campos = [
@@ -60,6 +89,13 @@ def generar_fingerprint(resultado):
         resultado.get("marca"),
         resultado.get("puesto"),
     ]
+
+    ronda = limpiar_texto(
+        (resultado.get("datos_extra") or {}).get("ronda")
+    )
+
+    if ronda:
+        campos.append(ronda.upper())
 
     contenido = json.dumps(
         campos,
@@ -76,13 +112,12 @@ def normalizar_resultado(datos):
     """
     Valida y normaliza un resultado individual.
 
-    Todos los resultados se clasifican como track_and_field.
-    No inventa marcas ni realiza escrituras.
+    La modalidad general siempre es track_and_field.
+    La modalidad específica se conserva en datos_extra.
     """
 
-    modalidad = identificar_modalidad(
-        datos.get("modalidad") or datos.get("tipo")
-    )
+    if not isinstance(datos, dict):
+        raise ValueError("El resultado debe ser un objeto")
 
     temporada = limpiar_texto(datos.get("temporada"))
     fuente = limpiar_texto(datos.get("fuente"))
@@ -95,17 +130,23 @@ def normalizar_resultado(datos):
     if not fuente:
         raise ValueError("Falta la fuente")
 
-    if not prueba and not marca:
-        raise ValueError("El resultado necesita prueba o marca")
+    if not prueba or not marca:
+        raise ValueError("Falta la prueba o la marca")
 
     fecha = limpiar_texto(datos.get("fecha"))
 
     if fecha:
-        date.fromisoformat(fecha)
+        try:
+            date.fromisoformat(fecha)
+        except ValueError as error:
+            raise ValueError("La fecha no tiene formato ISO válido") from error
 
     puesto = datos.get("puesto")
 
     if puesto is not None:
+        if isinstance(puesto, bool):
+            raise ValueError("El puesto debe ser un número entero")
+
         puesto = int(puesto)
 
         if puesto < 1:
@@ -116,6 +157,38 @@ def normalizar_resultado(datos):
     if valor_numerico is not None:
         valor_numerico = float(valor_numerico)
 
+        if not math.isfinite(valor_numerico):
+            raise ValueError("El valor numérico no es válido")
+
+    datos_extra = datos.get("datos_extra") or {}
+
+    if not isinstance(datos_extra, dict):
+        raise ValueError("datos_extra debe ser un objeto")
+
+    # Copia para no modificar el objeto original.
+    datos_extra = dict(datos_extra)
+
+    modalidad_original = (
+        datos.get("modalidad")
+        or datos.get("tipo")
+        or datos_extra.get("modalidad")
+    )
+
+    tipo_modalidad = identificar_tipo_modalidad(
+        modalidad_original
+    )
+
+    if tipo_modalidad:
+        datos_extra["modalidad_original"] = tipo_modalidad
+
+    ronda = (
+        datos_extra.get("ronda")
+        or datos.get("ronda")
+    )
+
+    if ronda:
+        datos_extra["ronda"] = limpiar_texto(ronda).upper()
+
     resultado = {
         "deporte_clave": "atletismo",
         "nombre_deportista": limpiar_texto(
@@ -123,7 +196,7 @@ def normalizar_resultado(datos):
             or datos.get("nombre")
             or datos.get("atleta")
         ),
-        "modalidad": modalidad,
+        "modalidad": identificar_modalidad(modalidad_original),
         "temporada": temporada,
         "fecha": fecha,
         "competicion": limpiar_texto(
@@ -136,11 +209,8 @@ def normalizar_resultado(datos):
         "puesto": puesto,
         "fuente": fuente,
         "url_fuente": limpiar_texto(datos.get("url_fuente")),
-        "datos_extra": datos.get("datos_extra") or {},
+        "datos_extra": datos_extra,
     }
-
-    if not isinstance(resultado["datos_extra"], dict):
-        raise ValueError("datos_extra debe ser un objeto")
 
     resultado["fingerprint"] = generar_fingerprint(resultado)
 
@@ -156,6 +226,7 @@ def normalizar_lote(resultados):
     for posicion, datos in enumerate(resultados):
         try:
             validos.append(normalizar_resultado(datos))
+
         except (ValueError, TypeError, KeyError) as error:
             errores.append({
                 "posicion": posicion,
