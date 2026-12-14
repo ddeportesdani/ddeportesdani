@@ -87,18 +87,14 @@
     .international-box p{font-size:14px;margin-top:7px}
 
     .records-intro{color:#64748b;margin-bottom:20px}
+    .records-category{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .records-category button{border:0;background:#e5edf6;color:#173c65;padding:11px 18px;border-radius:6px;font-weight:bold;cursor:pointer;transition:.2s}
+    .records-category button.active,.records-category button:hover{background:#0c2d55;color:#fff}
     .records-selector,.records-gender{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-    .records-selector button,.records-gender button,.records-category button{border:0;background:#e5edf6;color:#173c65;padding:11px 18px;border-radius:6px;font-weight:bold;cursor:pointer;transition:.2s}
-    .records-selector button.active,.records-gender button.active,.records-category button.active,
-    .records-selector button:hover,.records-gender button:hover,.records-category button:hover{background:#0c2d55;color:#fff}
+    .records-selector button,.records-gender button{border:0;background:#e5edf6;color:#173c65;padding:11px 18px;border-radius:6px;font-weight:bold;cursor:pointer;transition:.2s}
+    .records-selector button.active,.records-gender button.active,.records-selector button:hover,.records-gender button:hover{background:#0c2d55;color:#fff}
     .records-status{background:#eaf3fc;border-left:4px solid #1684d5;padding:14px 18px;margin:15px 0;border-radius:6px;color:#234363;font-size:13px}
     .records-table td:last-child{min-width:190px}
-    .records-category{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-
-    .minima-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
-    .minima-controls label{font-weight:bold;color:#173c65;font-size:14px}
-    .minima-controls select{border:1px solid #cbd8e6;border-radius:6px;padding:10px 34px 10px 12px;background:#fff;color:#173c65;font-weight:bold}
-    .minima-table-wrap{margin-top:12px}
 
     .calendar-section{margin-bottom:35px}
     .calendar-intro{color:#64748b;margin-bottom:20px}
@@ -174,11 +170,14 @@
       </div>
     </section>
 
+    <!-- ACTUALIDAD -->
+
     <section id="actualidad">
       <div class="section-heading">
         <h2>Actualidad</h2>
         <span>ATLETISMO ESPAÑOL</span>
       </div>
+
       <div class="news-grid" id="news-grid">
         <div class="news-placeholder">
           <strong>Cargando noticias de atletismo...</strong>
@@ -186,6 +185,8 @@
         </div>
       </div>
     </section>
+
+    <!-- ACCESOS -->
 
     <section style="margin-top:42px">
       <div class="section-heading">
@@ -200,12 +201,14 @@
           <p>Marcas nacionales e internacionales y criterios oficiales de acceso a los campeonatos.</p>
           <a href="#minimas">Consultar mínimas →</a>
         </article>
+
         <article class="section-card">
           <span class="number">02 · HISTORIA</span>
           <h3>Récords de España</h3>
-          <p>Récords nacionales absolutos y de las categorías sub-23, sub-20 y sub-18.</p>
+          <p>Récords nacionales absolutos de aire libre, short track, ruta y marcha.</p>
           <a href="#records">Consultar récords →</a>
         </article>
+
         <article class="section-card">
           <span class="number">03 · AGENDA</span>
           <h3>Calendario</h3>
@@ -215,6 +218,8 @@
       </div>
     </section>
 
+    <!-- MÍNIMAS -->
+
     <section id="minimas" class="national-minimas">
       <div class="section-heading">
         <h2>Mínimas nacionales</h2>
@@ -222,39 +227,32 @@
       </div>
 
       <div class="minima-info">
-        <span class="minima-label">NORMATIVA RFEA · CIRCULAR 191/2026 · ACTUALIZADA EL 10 DE DICIEMBRE</span>
-        <h3>Mínimas de acceso al Campeonato de España Short Track 2027</h3>
-        <p>La circular oficial establece las mínimas para los campeonatos individuales Short Track de las categorías absoluta, sub-23, sub-20 y sub-18. Se admiten marcas logradas tanto al aire libre como en Short Track entre el 1 de noviembre de 2026 y el cierre de inscripción de cada campeonato.</p>
-        <p><strong>Importante:</strong> estas son las mínimas de participación para los campeonatos Short Track 2027. La circular también permite utilizar marcas al aire libre, pero eso no las convierte en mínimas independientes para los campeonatos nacionales de aire libre.</p>
-        <p>Las marcas de repesca se muestran en una vista separada: no equivalen a una mínima directa ni garantizan la admisión. La RFEA puede admitir atletas por orden de marca hasta completar los cupos de cada prueba.</p>
-        <a class="official-link" href="https://atletismorfea.es/sites/default/files/2026-10/191-2026%20Normas%20de%20participaci%C3%B3n%20e%20inscripciones%20en%20Campeonatos%20de%20Espa%C3%B1a%20Short%20Track%20individuales%202027.pdf" target="_blank" rel="noopener">Consultar Circular 191/2026 →</a>
+        <span class="minima-label">NORMATIVA RFEA</span>
+        <h3>Marcas de acceso a los Campeonatos de España</h3>
+        <p>La Real Federación Española de Atletismo establece las marcas mínimas y los criterios de participación en la normativa específica de cada campeonato.</p>
+        <p>Esta sección está centrada exclusivamente en las categorías absoluta, sub-23, sub-20 y sub-18, tanto en pista cubierta como al aire libre.</p>
+        <p>Las tablas se incorporarán conforme se publiquen las circulares oficiales de cada campeonato. No se mostrarán marcas de temporadas anteriores como si fueran válidas para 2027.</p>
+        <a class="official-link" href="https://www.atletismorfea.es/federacion/integridad-y-transparencia/transparencia/normas-reguladoras" target="_blank" rel="noopener">Consultar normativa oficial RFEA →</a>
       </div>
 
-      <div class="minima-controls">
-        <label for="minima-category">Categoría:</label>
-        <select id="minima-category">
-          <option value="absoluto">Absoluta</option>
-          <option value="sub23">Sub-23</option>
-          <option value="sub20">Sub-20</option>
-          <option value="sub18">Sub-18</option>
-        </select>
-        <label for="minima-type">Tipo de marca:</label>
-        <select id="minima-type">
-          <option value="directas">Mínimas directas</option>
-          <option value="repesca">Marcas de repesca</option>
-        </select>
+      <div class="minima-category">
+        <h4>Categoría absoluta</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España absolutos de short track y aire libre.</p>
       </div>
 
-      <div id="minima-table-container" class="minima-table-wrap" aria-live="polite"></div>
+      <div class="minima-category">
+        <h4>Categoría sub-23</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España sub-23 de short track y aire libre.</p>
+      </div>
 
-      <p class="note">— = la circular no establece una marca para esa categoría y prueba. En las pruebas de velocidad y vallas no se admite cronometraje manual. En 60 m, 60 m vallas, longitud y triple, las marcas al aire libre deben cumplir el límite de viento de World Athletics (+2,0 m/s como máximo). En 200 m, 300 m y 400 m se aplica el ajuste indicado por la RFEA para ordenar las listas de repesca.</p>
+      <div class="minima-category">
+        <h4>Categoría sub-20</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España sub-20 de short track y aire libre.</p>
+      </div>
 
-      <div class="international-box">
-        <h3>Fechas de los campeonatos Short Track</h3>
-        <p><strong>Sub-23:</strong> 6–7 de febrero de 2027 · sede por designar · inscripción y mínimas hasta el 25 de enero.</p>
-        <p><strong>Absoluto:</strong> 19–21 de febrero de 2027 · Antequera · inscripción y mínimas hasta el 8 de febrero.</p>
-        <p><strong>Sub-18:</strong> 13–14 de marzo de 2027 · Salamanca · inscripción y mínimas hasta el 1 de marzo.</p>
-        <p><strong>Sub-20:</strong> 20–21 de marzo de 2027 · Sabadell · inscripción y mínimas hasta el 8 de marzo.</p>
+      <div class="minima-category">
+        <h4>Categoría sub-18</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España sub-18 de short track y aire libre.</p>
       </div>
 
       <section class="international-minimas">
@@ -279,13 +277,15 @@
       </section>
     </section>
 
+    <!-- RÉCORDS -->
+
     <section id="records" class="records-section">
       <div class="section-heading">
         <h2>Récords de España</h2>
-        <span id="records-category-label">CATEGORÍA ABSOLUTA</span>
+        <span>CATEGORÍA ABSOLUTA</span>
       </div>
 
-      <p class="records-intro">Consulta los récords de España de las categorías absoluta, sub-23, sub-20 y sub-18. Cambia entre aire libre y Short Track y selecciona hombres, mujeres o relevos mixtos. En la categoría absoluta también se incluyen las distancias internacionales de ruta y marcha.</p>
+      <p class="records-intro">Consulta los récords de España de las categorías absoluta, sub-23, sub-20 y sub-18. Las categorías inferiores se cargan desde las tablas oficiales de récords de la RFEA; se excluyen las marcas pendientes de ratificación y no se mezclan las Mejores Marcas de España (MME).</p>
 
       <div class="records-category" role="group" aria-label="Categoría de edad">
         <button type="button" class="active" data-record-category="absoluto">Absoluta</button>
@@ -296,21 +296,25 @@
 
       <div class="records-selector" role="group" aria-label="Modalidad">
         <button type="button" class="active" data-record-mode="aire">Aire libre</button>
-        <button type="button" data-record-mode="short">Short Track</button>
+        <button type="button" data-record-mode="short">Short track</button>
       </div>
 
       <div class="records-status">
-        <strong>Sobre los datos:</strong> las tablas muestran los récords cargados en DDeportes Dani. No se incluyen las Mejores Marcas de España (MME) ni los registros pendientes de ratificación.
+        <strong>Cómo leer esta sección:</strong>
+        se muestran los récords vigentes de las tablas principales de «Récords de España», actualizados con las novedades de 2026. No se incorporan las «Mejores Marcas de España» (MME). Las marcas señaladas con asterisco como pendientes de ratificación se excluyen. Short Track identifica las pistas de 200 metros; en las categorías inferiores se clasifican aquí las pruebas señaladas como ST y las pruebas de 60 metros.
       </div>
 
-      <div class="records-gender" role="group" aria-label="Sexo">
+      <div class="records-gender" role="group" aria-label="Categoría">
         <button type="button" class="active" data-record-gender="hombres">Hombres</button>
         <button type="button" data-record-gender="mujeres">Mujeres</button>
         <button type="button" data-record-gender="mixto">Relevos mixtos</button>
       </div>
 
       <div id="records-table-container" aria-live="polite"></div>
+
     </section>
+
+    <!-- CALENDARIO -->
 
     <section id="calendario" class="calendar-section">
       <div class="section-heading">
@@ -320,160 +324,205 @@
 
       <p class="calendar-intro">Calendario de los principales Campeonatos de España y campeonatos internacionales de las categorías absoluta, sub-23, sub-20 y sub-18. Se incluyen competiciones de pista cubierta, aire libre, ruta, marcha y campo a través cuando corresponden a estas categorías.</p>
 
+      <!-- CAMPEONATOS NACIONALES SHORT TRACK -->
+
       <div class="calendar-group">
         <h3>Campeonatos de España · Short track</h3>
+
         <div class="calendar-list">
+
           <article class="calendar-item">
             <span class="calendar-date">6–7 FEBRERO 2027</span>
             <h4>Campeonato de España sub-23</h4>
             <p>Pista cubierta · Sede pendiente de confirmación.</p>
             <span class="calendar-tag">SUB-23</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">19–21 FEBRERO 2027</span>
             <h4>Campeonato de España absoluto</h4>
             <p>Pista cubierta · Antequera (Málaga).</p>
             <span class="calendar-tag">ABSOLUTO</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">13–14 MARZO 2027</span>
             <h4>Campeonato de España sub-18</h4>
             <p>Pista cubierta · Salamanca.</p>
             <span class="calendar-tag">SUB-18</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">20–21 MARZO 2027</span>
             <h4>Campeonato de España sub-20</h4>
             <p>Pista cubierta · Sabadell (Barcelona).</p>
             <span class="calendar-tag">SUB-20</span>
           </article>
+
         </div>
       </div>
 
+      <!-- CAMPEONATOS NACIONALES AIRE LIBRE -->
+
       <div class="calendar-group">
         <h3>Campeonatos de España · Aire libre</h3>
+
         <div class="calendar-list">
+
           <article class="calendar-item">
             <span class="calendar-date">19 JUNIO 2027</span>
             <h4>Campeonato de España sub-18</h4>
             <p>Aire libre · Sede pendiente de confirmación.</p>
             <span class="calendar-tag">SUB-18</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">3–4 JULIO 2027</span>
             <h4>Campeonato de España sub-20</h4>
             <p>Aire libre · Vigo (Pontevedra).</p>
             <span class="calendar-tag">SUB-20</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">10–11 JULIO 2027</span>
             <h4>Campeonato de España sub-23</h4>
             <p>Aire libre · Albacete.</p>
             <span class="calendar-tag">SUB-23</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">30 JULIO–1 AGOSTO 2027</span>
             <h4>Campeonato de España absoluto</h4>
             <p>Aire libre · La Nucía (Alicante).</p>
             <span class="calendar-tag">ABSOLUTO</span>
           </article>
+
         </div>
       </div>
 
+      <!-- CAMPEONATOS INTERNACIONALES ABSOLUTOS -->
+
       <div class="calendar-group">
         <h3>Campeonatos internacionales · Absoluta</h3>
+
         <div class="calendar-list">
+
           <article class="calendar-item">
             <span class="calendar-date">4–7 MARZO 2027</span>
             <h4>Campeonato de Europa de pista cubierta</h4>
             <p>Short track · Valencia (España).</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">13–14 MARZO 2027</span>
             <h4>Copa de Europa de lanzamientos</h4>
             <p>Lanzamientos · Nicosia (Chipre).</p>
             <span class="calendar-tag">ABSOLUTA Y SUB-23</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">28 MARZO 2027</span>
             <h4>Campeonato del Mundo de ruta</h4>
             <p>Ruta · Yangzhou (China).</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">17–18 ABRIL 2027</span>
             <h4>Campeonato de Europa de running</h4>
             <p>Pruebas de ruta · Belgrado (Serbia).</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">16 MAYO 2027</span>
             <h4>Campeonato de Europa de marcha por equipos</h4>
             <p>Marcha · Serres (Grecia).</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">22 MAYO 2027</span>
             <h4>Copa de Europa de 10.000 metros</h4>
             <p>10.000 m · Deva (Rumanía).</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">13–20 JUNIO 2027</span>
             <h4>Campeonato de Europa por equipos</h4>
             <p>Competiciones por divisiones · Estambul (Turquía).</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">10–19 SEPTIEMBRE 2027</span>
             <h4>Campeonato del Mundo al aire libre</h4>
             <p>Estadio Nacional · Pekín (China).</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
+
         </div>
       </div>
 
+      <!-- CAMPEONATOS INTERNACIONALES SUB23 -->
+
       <div class="calendar-group">
         <h3>Campeonatos internacionales · Sub-23</h3>
+
         <div class="calendar-list">
+
           <article class="calendar-item">
             <span class="calendar-date">13–14 MARZO 2027</span>
             <h4>Copa de Europa de lanzamientos</h4>
             <p>Competición internacional de lanzamientos · Nicosia (Chipre).</p>
             <span class="calendar-tag">SUB-23</span>
           </article>
+
           <article class="calendar-item">
             <span class="calendar-date">22–25 JULIO 2027</span>
             <h4>Campeonato de Europa sub-23</h4>
             <p>Aire libre · Bydgoszcz (Polonia).</p>
             <span class="calendar-tag">SUB-23</span>
           </article>
+
         </div>
       </div>
 
+      <!-- CAMPEONATOS INTERNACIONALES SUB20 -->
+
       <div class="calendar-group">
         <h3>Campeonatos internacionales · Sub-20</h3>
+
         <div class="calendar-list">
+
           <article class="calendar-item">
             <span class="calendar-date">15–18 JULIO 2027</span>
             <h4>Campeonato de Europa sub-20</h4>
             <p>Aire libre · Bydgoszcz (Polonia).</p>
             <span class="calendar-tag">SUB-20</span>
           </article>
+
         </div>
       </div>
 
+      <!-- CAMPEONATOS INTERNACIONALES SUB18 -->
+
       <div class="calendar-group">
         <h3>Campeonatos internacionales · Sub-18</h3>
+
         <div class="calendar-list">
+
           <article class="calendar-item">
             <span class="calendar-date">24 JULIO–1 AGOSTO 2027</span>
             <h4>Festival Olímpico de la Juventud Europea (FOJE)</h4>
             <p>Atletismo · Lignano Sabbiadoro (Italia).</p>
             <span class="calendar-tag">SUB-18</span>
           </article>
+
         </div>
+
         <p class="note">En 2027 no se disputa el Campeonato de Europa sub-18 de atletismo. El FOJE será la principal cita internacional juvenil de esta categoría.</p>
       </div>
 
@@ -531,15 +580,16 @@
 
     function formatDate(value) {
       if (!value) return "";
+
       return new Date(value).toLocaleDateString("es-ES", {
         day:"numeric",
         month:"long",
         year:"numeric"
       });
     }
-
     async function cargarNoticias() {
       const grid = document.getElementById("news-grid");
+
       if (!grid) return;
 
       const { data, error } = await supabaseClient
@@ -568,11 +618,14 @@
 
       if (error) {
         console.error("Error cargando noticias de atletismo:", error);
+
         grid.innerHTML = `
           <div class="news-placeholder">
             <strong>No se han podido cargar las noticias</strong>
             Inténtalo de nuevo más tarde.
-          </div>`;
+          </div>
+        `;
+
         return;
       }
 
@@ -581,21 +634,42 @@
           <div class="news-placeholder">
             <strong>Próximamente, noticias de atletismo</strong>
             Cuando haya noticias publicadas en esta categoría, aparecerán aquí automáticamente.
-          </div>`;
+          </div>
+        `;
+
         return;
       }
 
       grid.innerHTML = data.map(noticia => {
-        const titulo = escapeHTML(noticia.titular || noticia.titulo || "Actualidad del atletismo");
-        const resumen = escapeHTML(noticia.resumen || noticia.subtitulo || "");
-        const categoria = escapeHTML(noticia.categoria || noticia.deporte || "Atletismo");
-        const fecha = escapeHTML(formatDate(noticia.fecha_publicacion));
+        const titulo = escapeHTML(
+          noticia.titular || noticia.titulo || "Actualidad del atletismo"
+        );
+
+        const resumen = escapeHTML(
+          noticia.resumen || noticia.subtitulo || ""
+        );
+
+        const categoria = escapeHTML(
+          noticia.categoria || noticia.deporte || "Atletismo"
+        );
+
+        const fecha = escapeHTML(
+          formatDate(noticia.fecha_publicacion)
+        );
+
         const imagen = safeURL(noticia.imagen_url);
-        const urlNoticia = `../noticia.html?id=${encodeURIComponent(noticia.id)}`;
+
+        const urlNoticia =
+          `../noticia.html?id=${encodeURIComponent(noticia.id)}`;
 
         return `
           <a class="news-card" href="${urlNoticia}" aria-label="Leer noticia: ${titulo}">
-            ${imagen ? `<img src="${escapeHTML(imagen)}" alt="${titulo}" loading="lazy">` : ""}
+            ${
+              imagen
+                ? `<img src="${escapeHTML(imagen)}" alt="${titulo}" loading="lazy">`
+                : ""
+            }
+
             <div class="news-card-content">
               <span class="category">${categoria.toUpperCase()}</span>
               <h3>${titulo}</h3>
@@ -603,213 +677,14 @@
               <div class="news-date">DDEPORTES DANI · ${fecha}</div>
               <span class="news-link">LEER NOTICIA →</span>
             </div>
-          </a>`;
+          </a>
+        `;
       }).join("");
     }
 
     // ==========================================
-    // MÍNIMAS SHORT TRACK 2027 · CIRCULAR 191/2026
-    // ==========================================
-
-    const minimaData = {
-      directas: {
-        absoluto: [
-          ["60 m", "6.80", "7.50"],
-          ["200 m (ST)", "21.50", "24.40"],
-          ["200 m (AL)", "21.10", "24.00"],
-          ["400 m (ST)", "47.25", "54.50"],
-          ["400 m (AL)", "46.55", "53.80"],
-          ["800 m", "1:49.00", "2:07.00"],
-          ["1.500 m", "3:46.00 (milla: 4:05.00)", "4:28.00 (milla: 4:49.00)"],
-          ["3.000 m", "8:05.00", "9:30.00"],
-          ["60 m vallas", "8.05", "8.50"],
-          ["Salto de altura", "2.10 m", "1.76 m"],
-          ["Salto con pértiga", "5.35 m", "3.95 m"],
-          ["Salto de longitud", "7.70 m", "6.30 m"],
-          ["Triple salto", "15.50 m", "12.85 m"],
-          ["Lanzamiento de peso", "16.65 m", "14.10 m"],
-          ["Combinadas", "5.300 pt", "3.800 pt"]
-        ],
-        sub23: [
-          ["60 m", "6.95", "7.70"],
-          ["200 m (ST)", "22.10", "25.15"],
-          ["200 m (AL)", "21.70", "24.75"],
-          ["400 m (ST)", "48.50", "56.75"],
-          ["400 m (AL)", "47.80", "56.05"],
-          ["800 m", "1:52.00", "2:13.00"],
-          ["1.500 m", "3:54.00 (milla: 4:13.00)", "4:42.00 (milla: 5:04.00)"],
-          ["3.000 m", "8:20.00", "9:55.00"],
-          ["60 m vallas", "8.40", "9.00"],
-          ["Salto de altura", "2.02 m", "1.68 m"],
-          ["Salto con pértiga", "4.95 m", "3.55 m"],
-          ["Salto de longitud", "7.35 m", "5.85 m"],
-          ["Triple salto", "14.75 m", "12.10 m"],
-          ["Lanzamiento de peso", "14.50 m", "12.00 m"],
-          ["Combinadas", "4.800 pt", "3.200 pt"]
-        ],
-        sub20: [
-          ["60 m", "7.05", "7.80"],
-          ["200 m (ST)", "22.40", "25.25"],
-          ["200 m (AL)", "22.00", "24.85"],
-          ["400 m (ST)", "49.25", "57.25"],
-          ["400 m (AL)", "48.55", "56.55"],
-          ["800 m", "1:54.50", "2:15.50"],
-          ["1.500 m", "3:58.00", "4:47.50"],
-          ["3.000 m", "8:25.00", "10:05.00"],
-          ["60 m vallas", "8.40", "9.05"],
-          ["Salto de altura", "1.96 m", "1.67 m"],
-          ["Salto con pértiga", "4.60 m", "3.45 m"],
-          ["Salto de longitud", "7.00 m", "5.70 m"],
-          ["Triple salto", "14.25 m", "11.85 m"],
-          ["Lanzamiento de peso", "14.00 m", "11.40 m"],
-          ["Combinadas", "4.600 pt", "3.250 pt"]
-        ],
-        sub18: [
-          ["60 m", "7.10", "7.85"],
-          ["200 m (ST)", "22.75", "25.60"],
-          ["200 m (AL)", "22.35", "25.20"],
-          ["400 m (ST)", "50.25", "58.00"],
-          ["400 m (AL)", "49.55", "57.30"],
-          ["800 m", "1:57.00", "2:17.00"],
-          ["1.500 m", "4:07.00", "4:47.50"],
-          ["3.000 m", "8:47.50", "10:20.00"],
-          ["60 m vallas", "8.35", "9.00"],
-          ["Salto de altura", "1.93 m", "1.64 m"],
-          ["Salto con pértiga", "4.20 m", "3.35 m"],
-          ["Salto de longitud", "6.75 m", "5.65 m"],
-          ["Triple salto", "13.75 m", "11.75 m"],
-          ["Lanzamiento de peso", "14.50 m", "12.50 m"],
-          ["Combinadas", "4.400 pt", "3.250 pt"]
-        ]
-      },
-
-      repesca: {
-        absoluto: [
-          ["60 m", "6.95", "7.80"],
-          ["200 m (ST)", "22.20", "25.50"],
-          ["200 m (AL)", "21.80", "25.10"],
-          ["400 m (ST)", "49.00", "57.85"],
-          ["400 m (AL)", "48.30", "57.15"],
-          ["800 m", "1:52.50", "2:15.80"],
-          ["1.500 m", "3:52.00", "4:42.00"],
-          ["3.000 m", "8:15.00", "9:40.00"],
-          ["60 m vallas", "8.40", "9.10"],
-          ["Salto de altura", "2.04 m", "1.72 m"],
-          ["Salto con pértiga", "5.00 m", "3.75 m"],
-          ["Salto de longitud", "7.20 m", "5.70 m"],
-          ["Triple salto", "15.00 m", "12.00 m"],
-          ["Lanzamiento de peso", "16.00 m", "13.00 m"],
-          ["Combinadas", "4.700 pt", "3.400 pt"]
-        ],
-        sub23: [
-          ["60 m", "7.10", "8.10"],
-          ["200 m (ST)", "22.70", "26.10"],
-          ["200 m (AL)", "22.30", "25.70"],
-          ["400 m (ST)", "50.00", "59.50"],
-          ["400 m (AL)", "49.30", "58.80"],
-          ["800 m", "1:57.00", "2:23.00"],
-          ["1.500 m", "4:04.00", "4:59.00"],
-          ["3.000 m", "8:35.00", "10:20.00"],
-          ["60 m vallas", "8.95", "9.55"],
-          ["Salto de altura", "1.95 m", "1.60 m"],
-          ["Salto con pértiga", "4.60 m", "3.20 m"],
-          ["Salto de longitud", "6.70 m", "5.35 m"],
-          ["Triple salto", "14.00 m", "11.30 m"],
-          ["Lanzamiento de peso", "13.70 m", "11.50 m"],
-          ["Combinadas", "4.300 pt", "3.100 pt"]
-        ],
-        sub20: [
-          ["60 m", "7.20", "8.20"],
-          ["200 m (ST)", "23.00", "26.30"],
-          ["200 m (AL)", "22.60", "25.90"],
-          ["400 m (ST)", "50.70", "1:00.00"],
-          ["400 m (AL)", "50.00", "59.30"],
-          ["800 m", "1:58.50", "2:24.00"],
-          ["1.500 m", "4:08.00", "5:01.00"],
-          ["3.000 m", "8:50.00", "10:45.00"],
-          ["60 m vallas", "8.80", "9.65"],
-          ["Salto de altura", "1.91 m", "1.58 m"],
-          ["Salto con pértiga", "4.30 m", "3.10 m"],
-          ["Salto de longitud", "6.60 m", "5.30 m"],
-          ["Triple salto", "13.70 m", "11.20 m"],
-          ["Lanzamiento de peso", "14.00 m", "10.25 m"],
-          ["Combinadas", "4.200 pt", "2.850 pt"]
-        ],
-        sub18: [
-          ["60 m", "7.30", "8.25"],
-          ["200 m (ST)", "23.35", "26.50"],
-          ["200 m (AL)", "22.95", "26.10"],
-          ["400 m (ST)", "51.80", "1:00.50"],
-          ["400 m (AL)", "51.10", "59.80"],
-          ["800 m", "2:01.00", "2:26.00"],
-          ["1.500 m", "4:12.50", "5:03.00"],
-          ["3.000 m", "9:05.00", "10:35.00"],
-          ["60 m vallas", "8.70", "9.35"],
-          ["Salto de altura", "1.84 m", "1.57 m"],
-          ["Salto con pértiga", "3.90 m", "3.00 m"],
-          ["Salto de longitud", "6.40 m", "5.20 m"],
-          ["Triple salto", "13.40 m", "11.10 m"],
-          ["Lanzamiento de peso", "13.25 m", "12.15 m"],
-          ["Combinadas", "4.200 pt", "3.050 pt"]
-        ]
-      }
-    };
-
-    function renderMinimas() {
-      const category = document.getElementById("minima-category")?.value || "absoluto";
-      const type = document.getElementById("minima-type")?.value || "directas";
-      const container = document.getElementById("minima-table-container");
-      if (!container) return;
-
-      const rows = minimaData[type]?.[category] || [];
-
-      const categoryNames = {
-        absoluto: "Absoluta",
-        sub23: "Sub-23",
-        sub20: "Sub-20",
-        sub18: "Sub-18"
-      };
-
-      const typeNames = {
-        directas: "Mínimas directas",
-        repesca: "Marcas de repesca"
-      };
-
-      container.innerHTML = `
-        <div class="section-heading">
-          <h2>${typeNames[type]} · ${categoryNames[category]}</h2>
-          <span>RFEA 2027</span>
-        </div>
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr><th>Prueba</th><th>Hombres</th><th>Mujeres</th></tr>
-            </thead>
-            <tbody>
-              ${rows.map(([event, men, women]) => `
-                <tr>
-                  <td>${escapeHTML(event)}</td>
-                  <td>${escapeHTML(men || "—")}</td>
-                  <td>${escapeHTML(women || "—")}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-        <p class="note">
-          ${type === "directas"
-            ? "Marcas mínimas de participación publicadas por la RFEA."
-            : "Marcas de repesca: permiten optar a una plaza si quedan vacantes dentro del cupo de la prueba; no son mínimas directas."}
-        </p>
-      `;
-    }
-
-    document.getElementById("minima-category")?.addEventListener("change", renderMinimas);
-    document.getElementById("minima-type")?.addEventListener("change", renderMinimas);
-    renderMinimas();
-
-    // ==========================================
-    // RÉCORDS DE ESPAÑA · DATOS
+    // RÉCORDS DE ESPAÑA · CATEGORÍA ABSOLUTA
+    // Récords absolutos vigentes, con las actualizaciones oficiales de 2026.
     // ==========================================
 
     const recordsData = {
@@ -838,6 +713,7 @@
           ["Relevo 4 x 100 m", "38.46", "Selección Española"],
           ["Relevo 4 x 400 m", "3:00.26", "Selección Española"]
         ],
+
         mujeres: [
           ["100 m", "11.06", "Sandra Myers Brown"],
           ["200 m", "22.19", "Jaël-Sakura Bestué Ferrera"],
@@ -862,11 +738,13 @@
           ["Relevo 4 x 100 m", "42.11", "Selección Española"],
           ["Relevo 4 x 400 m", "3:21.25", "Selección Española"]
         ],
+
         mixto: [
           ["Relevo 4 x 100 m mixto", "40.42", "Selección Española"],
           ["Relevo 4 x 400 m mixto", "3:09.89", "Selección Española"]
         ]
       },
+
       short: {
         hombres: [
           ["60 m", "6.52", "Yunier Pérez Romero"],
@@ -885,6 +763,7 @@
           ["Heptatlón", "6.249 puntos", "Jorge Ureña Andreu"],
           ["Relevo 4 x 400 m", "3:05.18", "Selección Española"]
         ],
+
         mujeres: [
           ["60 m", "7.15", "María Isabel Pérez Rodríguez"],
           ["200 m", "22.69", "Jaël-Sakura Bestué Ferrera"],
@@ -902,11 +781,15 @@
           ["Pentatlón", "4.728 puntos", "María Vicente García"],
           ["Relevo 4 x 400 m", "3:25.68", "Selección Española"]
         ],
+
         mixto: [
           ["Relevo 4 x 400 m mixto", "3:16.96", "Selección Española"]
         ]
       }
     };
+
+    // Distancias internacionales oficiales de ruta y marcha.
+    // Se incorporan dentro de la vista de aire libre.
 
     const roadRecords = {
       hombres: [
@@ -925,13 +808,15 @@
         ["50.000 m marcha (pista)", "3:51:54.5", "José Marín Sospedra"],
         ["Maratón marcha", "2:56:57", "Miguel Ángel López Nicolás"]
       ],
+
       mujeres: [
         ["5 km ruta", "14:59", "Marta García Alonso"],
         ["10 km ruta", "31:11", "Carla Gallardo Puertas"],
         ["Medio maratón", "1:08:28", "Laura Luengo Caselles"],
         ["Maratón", "2:21:27", "Majida Maayouf Chajda"],
+        ["Maratón (sólo mujeres)", "2:27:38", "Marta Galimany Guasch"],
         ["100 km ruta", "7:17:50", "Gemma Arenas Alcazar"],
-        ["10 km marcha", "42:29+", "María Pérez García"],
+        ["10.000 m marcha (pista)", "42:12.93", "María Pérez García"],
         ["20 km marcha", "1:25:30+", "María Pérez García"],
         ["35 km marcha", "2:37:15", "María Pérez García"],
         ["50 km marcha", "4:05:46", "Julia Takacs Nyerges"],
@@ -940,276 +825,262 @@
       ]
     };
 
-        const ageRecords = {
+    // Récords de las categorías Sub-23, Sub-20 y Sub-18.
+    // Fuente: tablas principales de récords de la RFEA. No se incluyen MME ni registros con * pendiente de ratificación.
+    // Formato: prueba|marca|atleta|modalidad (aire/short).
+    const ageRecordsText = {
       sub23: {
-        hombres: {
-          aire: [
-            ["100 m", "10.16", "Aitor Same Ekobo Marama"],
-            ["200 m", "20.47", "Bruno Hortelano Roig"],
-            ["400 m", "45.20", "David Canal Valero"],
-            ["800 m", "1:43.74", "Kevin López Yerga"],
-            ["1.000 m", "2:17.29", "Ignacio Fontes García-Balibrea"],
-            ["1.500 m", "3:30.87", "Reyes Estévez López"],
-            ["Milla", "3:50.74", "Fermín Cacho Ruiz"],
-            ["3.000 m", "7:39.80", "Yusef El Nasri Serhani"],
-            ["5.000 m", "13:13.14", "Ouassim Oumaiz Errouch"],
-            ["10.000 m", "27:54.13", "Alejandro Gómez Cabral"],
-            ["110 m vallas", "13.14", "Asier Martínez Echarte"],
-            ["400 m vallas", "49.44", "José María Romera Videgain"],
-            ["3.000 m obstáculos", "8:15.74", "Domingo Ramón Menargues"],
-            ["Altura", "2.28 m", "Arturo Ortiz Santos"],
-            ["Pértiga", "5.78 m", "Montxu Miranda Díez"],
-            ["Longitud", "8.56 m", "Yago Lamela Tobio"],
-            ["Triple", "17.87 m", "Jordan Alejandro Díaz Fortún"],
-            ["Peso", "20.30 m", "Miguel Gómez Díaz"],
-            ["Disco", "64.68 m", "Yasiel Brayan Sotero Salazar"],
-            ["Martillo", "76.21 m", "Javier Cienfuegos Pinilla"],
-            ["Jabalina", "81.31 m", "Manu Quijera Poza"],
-            ["Decatlón", "8.214 puntos", "Antonio Peñalver Asensio"],
-            ["10.000 m marcha", "38:42.38", "Francisco Javier Fernández Peláez"],
-            ["20 km marcha", "1:17:55", "Paul McGrath Benito"],
-            ["20.000 m marcha", "1:22:31.8", "Juan Manuel Molina Morote"],
-            ["35 km marcha", "2:36:34", "Marc Tur Pico"],
-            ["4 x 100 m", "43.50", "Selección Española"]
-          ],
-          short: [
-            ["60 m", "6.54", "Abel Alejandro Jordán Jun"],
-            ["200 m", "20.87", "Antonio Sánchez Muñoz"],
-            ["400 m", "46.00", "David Canal Valero"],
-            ["800 m", "1:45.25", "Antonio Manuel Reina Ballesteros"],
-            ["1.000 m", "2:20.45", "Marc Alcalá Ibáñez"],
-            ["1.500 m", "3:35.29", "Fermín Cacho Ruiz"],
-            ["3.000 m", "7:44.39", "Oussaim Oumaiz Errouch"],
-            ["5.000 m", "13:49.86", "Antonio López Segura"],
-            ["60 m vallas", "7.53", "Abel Alejandro Jordán Jun"],
-            ["Heptatlón", "6.051 puntos", "Jorge Ureña Andreu"]
-          ]
-        },
-        mujeres: {
-          aire: [
-            ["100 m", "11.19", "Jaël-Sakura Bestué Ferrera"],
-            ["200 m", "23.01", "Jaël-Sakura Bestué Ferrera"],
-            ["400 m", "51.53", "Blanca Lacambra Sáiz"],
-            ["800 m", "1:59.17", "Rocío Arroyo Soria"],
-            ["1.000 m", "2:38.89", "Daniela García Tena"],
-            ["1.500 m", "4:04.24", "Natalia Rodríguez Martínez"],
-            ["Milla", "4:34.40", "Águeda Muñoz Marqués"],
-            ["2.000 m", "5:56.26", "Andrea Romero Escandell"],
-            ["3.000 m", "8:57.8", "Julia Vaquero Sousa"],
-            ["5.000 m", "15:19.69", "María Forero López"],
-            ["10.000 m", "32:48.89", "Alessandra Aguilar Morán"],
-            ["100 m vallas", "12.50", "Josephine Onyia Nnkiruka"],
-            ["400 m vallas", "54.34", "Sara Gallego Sotelo"],
-            ["Altura", "1.94 m", "Ruth Beitia Vila"],
-            ["Pértiga", "4.45 m", "Mónica Clemente Martí"],
-            ["Longitud", "6.89 m", "Concepción Montaner Coll"],
-            ["Triple", "14.23 m", "Ana Peleteiro Brión"],
-            ["Peso", "17.94 m", "Martina de la Puente Piñera"],
-            ["Disco", "58.61 m", "Inés López Arias"],
-            ["Martillo", "68.91 m", "Andrea Sales Vallés"],
-            ["Jabalina", "59.03 m", "Lidia Parada Santos"],
-            ["Heptatlón", "6.304 puntos", "María Vicente García"],
-            ["10.000 m marcha", "43:35.50", "Julia Takacs Nyerges"],
-            ["20 km marcha", "1:26:36", "María Pérez García"],
-            ["35 km marcha", "2:51:37", "Lucía Redondo Ardid"],
-            ["4 x 100 m", "43.50", "Selección Española Sub-23"]
-          ],
-          short: [
-            ["60 m", "7.24", "Josephine Onyia Nnkiruka"],
-            ["200 m", "23.19", "Blanca Lacambra Sáiz"],
-            ["400 m", "52.22", "María Julia Merino García"],
-            ["800 m", "2:01.86", "Marta Mitjans Muñoz"],
-            ["1.000 m", "2:45.31", "Nuria Fernández Domínguez"],
-            ["1.500 m", "4:09.94", "Águeda Muñoz Márquez"],
-            ["Milla", "4:47.92", "Patricia Padorno Betancort"],
-            ["2.000 m", "5:59.11", "María Abel Diéguez"],
-            ["3.000 m", "8:52.74", "Marta Domínguez Azpeleta"],
-            ["5.000 m", "16:35.18", "Vanessa Galán Dávila"],
-            ["60 m vallas", "7.84", "Josephine Onyia Nnkiruka"],
-            ["Pentatlón", "4.582 puntos", "María Vicente García"]
-          ]
-        },
-        mixto: {
-          aire: [
-            ["4 x 100 m mixto", "42.50", "Selección Española Sub-23"]
-          ],
-          short: []
-        }
+        hombres: `
+60 m|6.54|Abel Alejandro Jordán Jun|short
+100 m|10.16|Aitor Same Ekobo Marama|aire
+200 m|20.47|Bruno Hortelano Roig|aire
+200 m ST|20.87|Antonio Sánchez Muñoz|short
+400 m|45.20|David Canal Valero|aire
+400 m ST|46.00|David Canal Valero|short
+800 m|1:43.74|Kevin López Yerga|aire
+800 m ST|1:45.25|Antonio Manuel Reina Ballesteros|short
+1.000 m|2:17.29|Ignacio Fontes García-Balibrea|aire
+1.000 m ST|2:20.45|Marc Alcalá Ibáñez|short
+1.500 m|3:30.87|Reyes Estévez López|aire
+1.500 m ST|3:35.29|Fermín Cacho Ruiz|short
+Milla|3:50.74|Fermín Cacho Ruiz|aire
+3.000 m|7:39.80|Yusef El Nasri Serhani|aire
+3.000 m ST|7:44.39|Oussaim Oumaiz Errouch|short
+5.000 m|13:13.14|Ouassim Oumaiz Errouch|aire
+5.000 m ST|13:49.86|Antonio López Segura|short
+10.000 m|27:54.13|Alejandro Gómez Cabral|aire
+60 m vallas|7.53|Abel Alejandro Jordán Jun|short
+110 m vallas|13.14|Asier Martínez Echarte|aire
+400 m vallas|49.44|José María Romera Videgain|aire
+3.000 m obstáculos|8:15.74|Domingo Ramón Menargues|aire
+Altura|2.28|Arturo Ortiz Santos|aire
+Pértiga|5.78|Montxu Miranda Díez|aire
+Longitud|8.56|Yago Lamela Tobio|aire
+Triple|17.87|Jordan Alejandro Díaz Fortún|aire
+Peso|20.30|Miguel Gómez Díaz|aire
+Disco|64.68|Yasiel Brayan Sotero Salazar|aire
+Martillo|76.21|Javier Cienfuegos Pinilla|aire
+Jabalina|81.31|Manu Quijera Poza|aire
+Heptatlón ST|6.051|Jorge Ureña Andreu|short
+Decatlón|8.214|Antonio Peñalver Asensio|aire
+10.000 m marcha|38:42.38|Fco. Javier Fernández Peláez|aire
+20 km marcha|1:17:55|Paul McGrath Benito|aire
+20.000 m marcha|1:22:31.8|Juan Manuel Molina Morote|aire
+35 km marcha|2:36:34|Marc Tur Pico|aire
+`,
+        mujeres: `
+60 m|7.24|Josephine Onyia Nnkiruka|short
+100 m|11.19|Jaël-Sakura Bestué Ferrera|aire
+200 m|23.01|Jaël-Sakura Bestué Ferrera|aire
+200 m ST|23.19|Blanca Lacambra Sáiz|short
+400 m|51.50|Ana Prieto Benítez|aire
+400 m ST|52.22|María Julia Merino García|short
+800 m|1:58.52|Marta Mitjans Muñoz|aire
+800 m ST|2:01.86|Marta Mitjans Muñoz|short
+1.000 m|2:38.89|Daniela García Tena|aire
+1.000 m ST|2:44.63|Naiara García Moreno|short
+1.500 m|4:04.24|Natalia Rodríguez Martínez|aire
+1.500 m ST|4:09.94|Águeda Muñoz Márqués|short
+Milla|4:34.40|Águeda Muñoz Marques|aire
+Milla ST|4:45.74|Elena Liaño Rengel|short
+2.000 m|5:56.26|Andrea Romero Escandell|aire
+2.000 m ST|5:59.11|María Abel Diéguez|short
+3.000 m|8:57.8|Julia Vaquero Sousa|aire
+3.000 m ST|8:52.74|Marta Domínguez Azpeleta|short
+5.000 m|15:19.69|María Forero López|aire
+5.000 m ST|16:35.18|Vanessa Galán Dávila|short
+10.000 m|32:48.89|Alessandra Aguilar Morán|aire
+60 m vallas|7.84|Josephine Onyia Nnkiruka|short
+100 m vallas|12.50|Josephine Onyia Nnkiruka|aire
+400 m vallas|54.34|Sara Gallego Sotelo|aire
+Altura|1.94|Ruth Beitia Vila|aire
+Pértiga|4.45|Mónica Clemente Martí|aire
+Longitud|6.89|Concepción Montaner Coll|aire
+Triple|14.23|Ana Peleteiro Brión|aire
+Peso|17.94|Martina de la Puente Piñera|aire
+Disco|58.61|Inés López Arias|aire
+Martillo|70.58|Andrea Sales Vallés|aire
+Jabalina|59.03|Lidia Parada Santos|aire
+Pentatlón ST|4.582|María Vicente García|short
+Heptatlón|6.304|María Vicente García|aire
+10.000 m marcha|43:35.50|Julia Takacs Nyerges|aire
+20 km marcha|1:26:36|María Pérez García|aire
+35 km marcha|2:51:37|Lucía Redondo Ardid|aire
+4 x 100 m|43.50|Selección Española Sub23|aire
+`,
+        mixto: `
+4 x 100 m mixto|42.50|Selección Española Sub23|aire
+`
       },
-
       sub20: {
-        hombres: {
-          aire: [
-            ["100 m", "10.27", "Jorge Hernández Gómez"],
-            ["200 m", "20.74", "Ander Garaiar Pikabea"],
-            ["400 m", "45.82", "Gerson Pozo Mexino"],
-            ["800 m", "1:45.65", "Ronaldo Olivo Mercedes"],
-            ["1.000 m", "2:19.34", "Reyes Estévez López"],
-            ["1.500 m", "3:35.51", "Reyes Estévez López"],
-            ["Milla", "3:55.90", "Reyes Estévez López"],
-            ["3.000 m", "7:47.98", "Àlex Pintado Aznar"],
-            ["5.000 m", "13:42.16", "Alejandro Gómez Cabral"],
-            ["10.000 m", "29:10.9", "Iván Pérez Prida"],
-            ["110 m vallas", "13.31", "Luis Salort Asensio"],
-            ["400 m vallas", "49.66", "Iker Moreno Morata"],
-            ["3.000 m obstáculos", "8:28.35", "Bakr El Asri Mohsine"],
-            ["Altura", "2.27 m", "Miguel Ángel Sancho Rubio"],
-            ["Pértiga", "5.55 m", "Daniel Martí Lluch / Dídac Salas Planas"],
-            ["Longitud", "8.27 m", "Eusebio Cáceres López"],
-            ["Triple", "16.61 m", "Vicente Docavo Daviu"],
-            ["Peso", "19.55 m", "Alejandro Noguera Hernández"],
-            ["Disco", "65.89 m", "Yasiel Brayan Sotero Salazar"],
-            ["Martillo", "82.97 m", "Javier Cienfuegos Pinilla"],
-            ["Jabalina", "77.60 m", "Rafael Mahiques Gil"],
-            ["Decatlón", "7.623 puntos", "Pol Ferrer Moncusí"],
-            ["10 km marcha", "40:10", "Diego García Carrera"],
-            ["4 x 100 m", "39.27", "Selección Española"]
-          ],
-          short: [
-            ["60 m", "6.65", "Jorge Hernández Gómez"],
-            ["200 m", "20.99", "Pol Retamal Ávila"],
-            ["400 m", "46.65", "David García Zurita"],
-            ["800 m", "1:47.27", "Manuel Olmedo Villar"],
-            ["1.000 m", "2:23.70", "Pol Molins Rallo"],
-            ["1.500 m", "3:40.46", "Àlex Pintado Aznar"],
-            ["Milla", "3:58.89", "Pol Molins Rallo"],
-            ["2.000 m", "5:19.63", "Sergio del Barrio Artal"],
-            ["3.000 m", "7:47.98", "Àlex Pintado Aznar"],
-            ["5.000 m", "14:05.96", "Martín Iriondo Lizaso"],
-            ["60 m vallas", "7.62", "Daniel Castilla Miranda"],
-            ["Heptatlón", "5.984 puntos", "Eusebio Cáceres López"]
-          ]
-        },
-        mujeres: {
-          aire: [
-            ["100 m", "11.39", "María Portela Belmonte"],
-            ["200 m", "23.31", "Jaël-Sakura Bestué Ferrera"],
-            ["400 m", "52.50", "Berta Segura Berenjeno"],
-            ["800 m", "1:59.88", "Marta Mitjans Muñoz"],
-            ["1.000 m", "2:45.57", "Marta Mitjans Muñoz"],
-            ["1.500 m", "4:11.06", "Mireya Arnedillo Lahoz"],
-            ["Milla", "4:46.57", "María González Cuevas"],
-            ["3.000 m", "8:57.88", "Angelínes Rodríguez Alcalde"],
-            ["5.000 m", "15:38.61", "Carla Domínguez Torner"],
-            ["10.000 m", "34:33.44", "Natalia Requena Moreno"],
-            ["100 m vallas", "13.15", "Lerato Pagés Maboka"],
-            ["400 m vallas", "57.11", "Sara Gallego Sotelo"],
-            ["3.000 m obstáculos", "9:48.64", "Marta Serrano Azpiazu"],
-            ["Altura", "1.90 m", "Ona Bonet Bernadich"],
-            ["Pértiga", "4.30 m", "Miren Bartolomé Garayoa"],
-            ["Longitud", "6.64 m", "Concepción Montaner Coll"],
-            ["Triple", "14.17 m", "Ana Peleteiro Brión"],
-            ["Peso", "16.17 m", "Rita Lora Ribas"],
-            ["Disco", "55.85 m", "Andrea Njimi Tankeu Dejudji"],
-            ["Martillo", "65.70 m", "Berta Castells Franco"],
-            ["Jabalina", "54.41 m", "Mercedes Chilla López"],
-            ["Heptatlón", "6.115 puntos", "María Vicente García"],
-            ["10 km marcha", "43:57", "Sofía Santacreu Calatayud"],
-            ["4 x 100 m", "44.66", "Selección Española Sub-20"]
-          ],
-          short: [
-            ["60 m", "7.32", "Jaël-Sakura Bestué Ferrera"],
-            ["200 m", "23.64", "Mariona Armero Montané"],
-            ["400 m", "53.48", "Andrea Jiménez Hernández"],
-            ["800 m", "2:02.90", "Marta Mitjans Muñoz"],
-            ["1.000 m", "2:46.70", "Carlota Gasión Lázaro"],
-            ["1.500 m", "4:16.58", "Mireya Arnedillo Lahoz"],
-            ["Milla", "4:53.56", "Águeda Muñoz Marqués"],
-            ["3.000 m", "9:14.65", "Claudia Gutiérrez Alonso"],
-            ["60 m vallas", "8.24", "Lerato Pagés Maboka"],
-            ["Pentatlón", "4.412 puntos", "María Vicente García"]
-          ]
-        },
-        mixto: {
-          aire: [
-            ["4 x 100 m mixto", "42.78", "Selección Española"]
-          ],
-          short: []
-        }
+        hombres: `
+60 m|6.65|Jorge Hernández Gómez|short
+100 m|10.26|Ander Garaiar Pikabea|aire
+200 m|20.74|Ander Garaiar Pikabea|aire
+200 m ST|20.99|Pol Retamal Ávila|short
+400 m|45.82|Gerson Pozo Mexino|aire
+400 m ST|46.65|David García Zurita|short
+800 m|1:45.65|Ronaldo Olivo Mercedes|aire
+800 m ST|1:47.27|Manuel Olmedo Villar|short
+1.000 m|2:19.34|Reyes Estévez López|aire
+1.000 m ST|2:23.70|Pol Molins Rallo|short
+1.500 m|3:35.51|Reyes Estévez López|aire
+1.500 m ST|3:40.46|Àlex Pintado Aznar|short
+Milla|3:55.90|Reyes Estévez López|aire
+Milla ST|3:58.89|Pol Molins Rallo|short
+2.000 m ST|5:19.63+|Sergio del Barrio Artal|short
+3.000 m|7:47.98|Àlex Pintado Aznar|aire
+3.000 m ST|7:47.98|Àlex Pintado Aznar|short
+5.000 m|13:42.16|Alejandro Gómez Cabral|aire
+5.000 m ST|14:05.96|Martín Iriondo Lizaso|short
+10.000 m|29:10.9|Iván Pérez Prida|aire
+60 m vallas|7.62|Daniel Castilla Miranda|short
+110 m vallas|13.31|Luis Salort Asensio|aire
+400 m vallas|49.66|Iker Moreno Morata|aire
+3.000 m obstáculos|8:24.40|Bakr El Asri Mohsine|aire
+Altura|2.27|Miguel Ángel Sancho Rubio|aire
+Pértiga|5.55|Daniel Martí Lluch / Didac Salas Planas|aire
+Longitud|8.27|Eusebio Cáceres López|aire
+Triple|16.61|Vicente Docavo Daviu|aire
+Peso (6 kg)|19.55|Alejandro Noguera Hernández|aire
+Disco (1,750 kg)|65.89|Yasiel Brayan Sotero Salazar|aire
+Martillo (6 kg)|82.97|Javier Cienfuegos Pinilla|aire
+Jabalina (800 g)|77.60|Rafael Mahiques Gil|aire
+Heptatlón ST|5.984|Eusebio Cáceres López|short
+Decatlón|7.623|Pol Ferrer Moncusi|aire
+10 km marcha|40:10|Diego García Carrera|aire
+4 x 100 m|39.27|Selección Española|aire
+`,
+        mujeres: `
+60 m|7.32|Jaël-Sakura Bestué Ferrera|short
+100 m|11.39|María Portela Belmonte|aire
+200 m|23.31|Jaël-Sakura Bestué Ferrera|aire
+200 m ST|23.64|Mariona Armero Montané|short
+400 m|52.50|Berta Segura Berenjeno|aire
+400 m ST|53.48|Andrea Jiménez Hernández|short
+800 m|1:59.88|Marta Mitjans Muñoz|aire
+800 m ST|2:02.90|Marta Mitjans Muñoz|short
+1.000 m|2:45.57|Marta Mitjans Muñoz|aire
+1.000 m ST|2:46.70|Carlota Gasión Lázaro|short
+1.500 m|4:11.06|Mireya Arnedillo Lahoz|aire
+1.500 m ST|4:16.58|Mireya Arnedillo Lahoz|short
+Milla|4:46.57|María González Cuevas|aire
+Milla ST|4:53.56|Águeda Muñoz Marqués|short
+3.000 m|8:57.88|Angelínes Rodríguez Alcalde|aire
+3.000 m ST|9:14.65|Claudia Gutiérrez Alonso|short
+5.000 m|15:38.61|Carla Domínguez Torner|aire
+10.000 m|34:33.44|Natalia Requena Moreno|aire
+60 m vallas|8.24|Lerato Pagés Maboka|short
+100 m vallas|13.15|Lerato Pagés Maboka|aire
+400 m vallas|57.11|Sara Gallego Sotelo|aire
+3.000 m obstáculos|9:48.64|Marta Serrano Azpiazu|aire
+Altura|1.90|Ona Bonet Bernadich / Aitana Alonso Simón|aire
+Pértiga|4.30|Miren Bartolome Garayoa|aire
+Longitud|6.64|Concepción Montaner Coll|aire
+Triple|14.17|Ana Peleteiro Brión|aire
+Peso|16.17|Rita Lora Ribas|aire
+Disco|55.85|Andrea Njimi Tankeu Dejudji|aire
+Martillo|65.70|Berta Castells Franco|aire
+Jabalina|54.41|Mercedes Chilla López|aire
+Pentatlón ST|4.412|María Vicente García|short
+Heptatlón|6.115|María Vicente García|aire
+10 km marcha|43:57|Sofía Santacreu Calayatud|aire
+4 x 100 m|44.54|Selección Española Sub20|aire
+4 x 400 m|3:36.10|Selección Española|aire
+`,
+        mixto: `
+4 x 100 m mixto|42.69|Selección Española|aire
+4 x 400 m mixto|3:22.16|Selección Española Sub20|aire
+`
       },
-
       sub18: {
-        hombres: {
-          aire: [
-            ["100 m", "10.44", "Alejandro Rueda Sánchez"],
-            ["200 m", "21.15", "Pol Retamal Ávila"],
-            ["400 m", "46.67", "David García Zurita"],
-            ["800 m", "1:48.46", "Teófilo Benito Padilla"],
-            ["1.500 m", "3:42.36", "Reyes Estévez López"],
-            ["3.000 m", "8:06.50", "Óscar Gaitán Mordillo"],
-            ["5.000 m", "14:16.7", "Alejandro Gómez Cabral"],
-            ["110 m vallas", "13.38", "Anthony Yunier Pérez Valdés"],
-            ["400 m vallas", "50.38", "Aleix Porras Cantons"],
-            ["2.000 m obstáculos", "5:38.55", "Sergio del Barrio Artal"],
-            ["Altura", "2.21 m", "Jordi Rofes Moliner"],
-            ["Pértiga", "5.30 m", "Albert Vélez Martín"],
-            ["Longitud", "7.86 m", "Eusebio Cáceres López"],
-            ["Triple", "15.74 m", "Yago Lamela Tobio"],
-            ["Peso", "20.59 m", "Hugo Casañas Pedrares"],
-            ["Disco", "66.32 m", "Hugo Casañas Pedrares"],
-            ["Martillo", "77.01 m", "Miguel Alberto Blanco Rodríguez"],
-            ["Jabalina", "77.26 m", "Manu Quijera Poza"],
-            ["Decatlón", "7.355 puntos", "Imanol Egidazu de Diego"],
-            ["5.000 m marcha", "19:47.37", "Diego García Carrera"],
-            ["10 km marcha", "40:55", "Diego García Carrera"],
-            ["4 x 100 m", "40.53", "Selección Española"],
-            ["4 x 400 m", "3:11.07", "Selección Española"]
-          ],
-          short: [
-            ["60 m", "6.71", "Francisco de las Heras Arnedo"],
-            ["200 m", "21.37", "Alberto Gavaldá Pina / Mateo Pindado Arnanz"],
-            ["400 m", "47.22", "Tristán Luño Porroche"],
-            ["800 m", "1:51.19", "Aarón Ceballos Mateu"],
-            ["3.000 m", "8:02.53", "Xavi Cabanilles Añó"],
-            ["Heptatlón", "5.467 puntos", "Tayb David Loum Pascual"]
-          ]
-        },
-        mujeres: {
-          aire: [
-            ["100 m", "11.53", "Ainhoa Repáraz Sánchez"],
-            ["200 m", "23.61", "Jaël-Sakura Bestué Ferrera"],
-            ["400 m", "53.46", "María Julia Merino García"],
-            ["800 m", "2:05.08", "Nuria Fernández Domínguez"],
-            ["1.500 m", "4:19.78", "Claudia Gutiérrez Alonso"],
-            ["3.000 m", "9:14.96", "Xela Martínez Domínguez"],
-            ["5.000 m", "16:40.04", "Alicia González Méndez"],
-            ["100 m vallas", "13.25", "María Vicente García"],
-            ["400 m vallas", "57.36", "Salma Celeste Paralluelo Ayingono"],
-            ["2.000 m obstáculos", "6:30.31", "Xela Martínez Domínguez"],
-            ["Altura", "1.85 m", "Ruth Beitia Vila"],
-            ["Pértiga", "4.14 m", "Bárbara Cosculluela Órdögh"],
-            ["Longitud", "6.46 m", "Laura Martínez Martín"],
-            ["Triple", "14.17 m", "Ana Peleteiro Brión"],
-            ["Peso", "16.89 m", "Andrea Njimi Tankeu Djeudji"],
-            ["Disco", "51.85 m", "Andrea Njimi Tankeu Djeudji"],
-            ["Martillo", "67.37 m", "Gema Martí Higuero"],
-            ["Jabalina", "53.95 m", "Arantza Moreno Fernández"],
-            ["Heptatlón", "6.221 puntos", "María Vicente García"],
-            ["10 km marcha", "46:09", "Mari Cruz Díaz García"],
-            ["4 x 100 m", "45.91", "Selección Española"],
-            ["4 x 400 m", "3:50.44", "Selección Española"]
-          ],
-          short: [
-            ["60 m", "7.44", "Luna Arnás Ferreira"],
-            ["200 m", "23.64", "Mariona Armero Montané"],
-            ["400 m", "53.83", "Salma Celeste Paralluelo Ayingono"],
-            ["800 m", "2:07.89", "Marta Mitjans Muñoz"],
-            ["1.500 m", "4:23.18", "Xela Martínez Domínguez"],
-            ["3.000 m", "9:14.96", "Xela Martínez Domínguez"],
-            ["60 m vallas", "8.33", "María Vicente García"],
-            ["Pentatlón", "4.371 puntos", "María Vicente García"]
-          ]
-        },
-        mixto: {
-          aire: [],
-          short: []
-        }
+        hombres: `
+60 m|6.71|Francisco de las Heras Arnedo|short
+100 m|10.36|Francisco de las Heras Arnedo|aire
+100 m|10.44|Alejandro Rueda Sánchez|aire
+200 m|21.08|Iker Piñeira Navarro|aire
+200 m ST|21.37|Alberto Gavaldá Pina / Mateo Pindado Arnanz|short
+400 m|46.67|David García Zurita|aire
+400 m ST|47.22|Tristán Luño Porroche|short
+800 m|1:48.46|Teófilo Benito Padilla|aire
+800 m ST|1:51.19|Aarón Ceballos Mateu|short
+1.500 m|3:42.36|Reyes Estévez López|aire
+3.000 m|8:06.50|Óscar Gaitán Mordillo|aire
+3.000 m ST|8:02.53|Xavi Cabanilles Añó|short
+5.000 m|14:09.40|Guillem Cuartero Sans|aire
+110 m vallas|13.35|Nicolás Ceballos Muñagorri|aire
+400 m vallas|50.38|Aleix Porras Cantons|aire
+2.000 m obstáculos|5:38.55|Sergio del Barrio Artal|aire
+Altura|2.21|Jordi Rofes Moliner|aire
+Pértiga|5.30|Albert Velez Martín|aire
+Longitud|7.86|Eusebio Cáceres López|aire
+Triple|15.74|Yago Lamela Tobio|aire
+Peso (5 kg)|20.59|Hugo Casañas Pedrares|aire
+Disco (1,5 kg)|66.32|Hugo Casañas Pedrares|aire
+Martillo (5 kg)|77.01|Miguel Alberto Blanco Rodríguez|aire
+Jabalina (700 g)|77.26|Manu Quijera Poza|aire
+Heptatlón ST|5.467|Tayb David Loum Pascual|short
+Decatlón|7.355|Imanol Egidazu de Diego|aire
+5.000 m marcha|19:47.37|Diego García Carrera|aire
+10 km marcha|40:55|Diego García Carrera|aire
+4 x 100 m|40.53|Selección Española|aire
+4 x 400 m|3:11.07|Selección Española|aire
+`,
+        mujeres: `
+60 m|7.44|Luna Arnás Ferreira|short
+100 m|11.53|Ainhoa Repáraz Sánchez|aire
+200 m|23.57|Mariona Armero Montané|aire
+200 m ST|23.64|Mariona Armero Montané|short
+400 m|53.46|María Julia Merino García|aire
+400 m ST|53.83|Salma Celeste Paralluelo Ayingono|short
+800 m|2:04.73|Aitana Navajo Fluvia|aire
+800 m ST|2:07.89|Marta Mitjans Muñoz|short
+1.500 m|4:19.78|Claudia Gutiérrez Alonso|aire
+1.500 m ST|4:23.18|Xela Martínez Domínguez|short
+3.000 m|9:14.96|Xela Martínez Domínguez|aire
+3.000 m ST|9:14.96|Xela Martínez Domínguez|short
+5.000 m|16:40.04|Alicia González Méndez|aire
+60 m vallas|8.33|María Vicente García|short
+100 m vallas|13.25|María Vicente García|aire
+400 m vallas|57.36|Salma Celeste Paralluelo Ayingono|aire
+2.000 m obstáculos|6:30.31|Xela Martínez Domínguez|aire
+Altura|1.85|Ruth Beitia Vila|aire
+Altura|1.86|Aitana Alonso Simón|aire
+Pértiga|4.15|Alba Benito Rodríguez|aire
+Longitud|6.46|Laura Martínez Martín|aire
+Triple|14.17|Ana Peleteiro Brión|aire
+Peso (3 kg)|16.89|Andrea Njimi Tankeu Djeudji|aire
+Disco (1 kg)|51.85|Andrea Njimi Tankeu Djeudji|aire
+Martillo (3 kg)|67.37|Gema Martí Higuero|aire
+Jabalina (500 g)|53.95|Arantza Moreno Fernández|aire
+Pentatlón ST|4.371|María Vicente García|short
+Heptatlón|6.221|María Vicente García|aire
+10 km marcha|46:09|Mari Cruz Díaz García|aire
+4 x 100 m|45.91|Selección Española|aire
+4 x 400 m|3:41.43|Selección Española|aire
+`,
+        mixto: ``
       }
     };
 
-    // ==========================================
-    // SELECTORES Y RENDERIZADO DE RÉCORDS
-    // ==========================================
+    function parseAgeRecords(text) {
+      return String(text || "").trim().split("\n").filter(Boolean).map(line => {
+        const [event, mark, athlete, mode] = line.split("|");
+        return [event, mark, athlete, mode];
+      });
+    }
+
+    const ageRecords = {};
+    Object.entries(ageRecordsText).forEach(([category, genders]) => {
+      ageRecords[category] = {};
+      Object.entries(genders).forEach(([gender, text]) => {
+        const parsed = parseAgeRecords(text);
+        ageRecords[category][gender] = {
+          aire: parsed.filter(row => row[3] === "aire").map(([event, mark, athlete]) => [event, mark, athlete]),
+          short: parsed.filter(row => row[3] === "short").map(([event, mark, athlete]) => [event, mark, athlete])
+        };
+      });
+    });
 
     let currentRecordsCategory = "absoluto";
     let currentRecordsMode = "aire";
@@ -1230,10 +1101,8 @@
       if (!container) return;
 
       let rows = [];
-
       if (currentRecordsCategory === "absoluto") {
-        rows = [...(recordsData[currentRecordsMode]?.[currentRecordsGender] || [])];
-
+        rows = [...(recordsData[currentRecordsMode][currentRecordsGender] || [])];
         if (currentRecordsMode === "aire" && currentRecordsGender !== "mixto") {
           rows = rows.concat(roadRecords[currentRecordsGender] || []);
         }
@@ -1241,67 +1110,26 @@
         rows = ageRecords[currentRecordsCategory]?.[currentRecordsGender]?.[currentRecordsMode] || [];
       }
 
-      const categoryLabels = {
-        absoluto: "CATEGORÍA ABSOLUTA",
-        sub23: "CATEGORÍA SUB-23",
-        sub20: "CATEGORÍA SUB-20",
-        sub18: "CATEGORÍA SUB-18"
-      };
-
-      const label = document.getElementById("records-category-label");
-      if (label) {
-        label.textContent = categoryLabels[currentRecordsCategory] || "";
-      }
-
-      const isAgeCategory = currentRecordsCategory !== "absoluto";
+      const labels = { absoluto: "CATEGORÍA ABSOLUTA", sub23: "CATEGORÍA SUB-23", sub20: "CATEGORÍA SUB-20", sub18: "CATEGORÍA SUB-18" };
+      const heading = document.querySelector("#records .section-heading span");
+      if (heading) heading.textContent = labels[currentRecordsCategory];
 
       container.innerHTML = `
         <div class="table-responsive">
           <table class="data-table records-table">
-            <thead>
-              <tr>
-                <th>Prueba</th>
-                <th>Récord de España</th>
-                <th>Atleta / selección</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                rows.length
-                  ? rows.map(([event, mark, athlete]) => `
-                      <tr>
-                        <td>${escapeRecord(event)}</td>
-                        <td>${escapeRecord(mark || "—")}</td>
-                        <td>${escapeRecord(athlete || "—")}</td>
-                      </tr>
-                    `).join("")
-                  : `
-                      <tr>
-                        <td colspan="3">No hay registros cargados para esta selección.</td>
-                      </tr>
-                    `
-              }
-            </tbody>
+            <thead><tr><th>Prueba</th><th>Récord de España</th><th>Atleta / selección</th></tr></thead>
+            <tbody>${rows.length ? rows.map(([event, mark, athlete]) => `
+              <tr><td>${escapeRecord(event)}</td><td>${escapeRecord(mark || "—")}</td><td>${escapeRecord(athlete || "—")}</td></tr>
+            `).join("") : `<tr><td colspan="3">No hay registros publicados para esta combinación.</td></tr>`}</tbody>
           </table>
         </div>
-
-        <p class="note">
-          ${
-            isAgeCategory
-              ? "Se muestran los registros incluidos en la tabla de esta categoría. No se mezclan las Mejores Marcas de España (MME) con los récords."
-              : currentRecordsMode === "short"
-                ? "Short Track identifica las pruebas disputadas en pistas de 200 metros."
-                : "La vista de aire libre reúne las pruebas de pista, concursos y las distancias internacionales de ruta y marcha."
-          }
-        </p>
+        <p class="note">${currentRecordsCategory === "absoluto" ? (currentRecordsMode === "short" ? "Short Track corresponde a pistas de 200 metros. Las pruebas de ruta y marcha se muestran en la vista de aire libre." : "La vista de aire libre reúne las pruebas de pista, concursos y las distancias internacionales de ruta y marcha.") : "Datos de la tabla principal de Récords de España de la RFEA. No se incluyen las Mejores Marcas de España (MME) ni registros marcados con asterisco como pendientes de ratificación. En Short Track se agrupan las pruebas señaladas como ST y las pruebas de 60 metros."}</p>
       `;
     }
 
     document.querySelectorAll("[data-record-category]").forEach(button => {
       button.addEventListener("click", () => {
-        document.querySelectorAll("[data-record-category]").forEach(item => {
-          item.classList.remove("active");
-        });
+        document.querySelectorAll("[data-record-category]").forEach(item => item.classList.remove("active"));
         button.classList.add("active");
         currentRecordsCategory = button.dataset.recordCategory;
         renderRecords();
@@ -1310,9 +1138,7 @@
 
     document.querySelectorAll("[data-record-mode]").forEach(button => {
       button.addEventListener("click", () => {
-        document.querySelectorAll("[data-record-mode]").forEach(item => {
-          item.classList.remove("active");
-        });
+        document.querySelectorAll("[data-record-mode]").forEach(item => item.classList.remove("active"));
         button.classList.add("active");
         currentRecordsMode = button.dataset.recordMode;
         renderRecords();
@@ -1321,9 +1147,7 @@
 
     document.querySelectorAll("[data-record-gender]").forEach(button => {
       button.addEventListener("click", () => {
-        document.querySelectorAll("[data-record-gender]").forEach(item => {
-          item.classList.remove("active");
-        });
+        document.querySelectorAll("[data-record-gender]").forEach(item => item.classList.remove("active"));
         button.classList.add("active");
         currentRecordsGender = button.dataset.recordGender;
         renderRecords();
@@ -1337,3 +1161,4 @@
 
 </body>
 </html>
+    
