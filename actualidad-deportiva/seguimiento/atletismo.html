@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -72,6 +72,11 @@
     .minima-category{background:#fff;padding:20px;border-radius:9px;margin-bottom:18px;box-shadow:0 4px 15px rgba(15,40,70,.05)}
     .minima-category h4{color:#0c2d55;margin-bottom:8px;font-size:17px}
     .minima-category p{color:#64748b;font-size:14px}
+    .minima-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+    .minima-controls label{font-weight:bold;color:#173c65;font-size:14px}
+    .minima-controls select{border:1px solid #cbd8e6;border-radius:6px;padding:10px 34px 10px 12px;background:#fff;color:#173c65;font-weight:bold}
+    .records-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .records-links .official-link{margin:0}
 
     .table-responsive{overflow-x:auto;background:#fff;border-radius:9px;box-shadow:0 4px 15px rgba(15,40,70,.05);margin:15px 0}
     .data-table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px;text-align:center}
@@ -222,37 +227,35 @@
     <section id="minimas" class="national-minimas">
       <div class="section-heading">
         <h2>Mínimas nacionales</h2>
-        <span>TEMPORADA 2027</span>
+        <span>TEMPORADA 2027 · SHORT TRACK</span>
       </div>
 
       <div class="minima-info">
-        <span class="minima-label">NORMATIVA RFEA</span>
+        <span class="minima-label">CIRCULAR RFEA 191/2026 · ACTUALIZADA EL 10 DE DICIEMBRE</span>
         <h3>Marcas de acceso a los Campeonatos de España</h3>
-        <p>La Real Federación Española de Atletismo establece las marcas mínimas y los criterios de participación en la normativa específica de cada campeonato.</p>
-        <p>Esta sección está centrada exclusivamente en las categorías absoluta, sub-23, sub-20 y sub-18, tanto en pista cubierta como al aire libre.</p>
-        <p>Las tablas se incorporarán conforme se publiquen las circulares oficiales de cada campeonato. No se mostrarán marcas de temporadas anteriores como si fueran válidas para 2027.</p>
-        <a class="official-link" href="https://www.atletismorfea.es/federacion/integridad-y-transparencia/transparencia/normas-reguladoras" target="_blank" rel="noopener">Consultar normativa oficial RFEA →</a>
+        <p>La última versión de la circular regula los campeonatos individuales de Short Track 2027. Las marcas mínimas pueden conseguirse tanto al aire libre como en Short Track, desde el 1 de noviembre de 2026 hasta el cierre del plazo de inscripción de cada campeonato.</p>
+        <p>La tabla muestra únicamente las categorías absoluta, sub-23, sub-20 y sub-18. Cuando la circular no establece una mínima para una prueba y categoría, se indica con un guion.</p>
+        <p><strong>Importante:</strong> estas son las mínimas de acceso a los campeonatos de Short Track, aunque se admitan marcas al aire libre. No deben interpretarse como mínimas de los Campeonatos de España al aire libre.</p>
+        <a class="official-link" href="https://atletismorfea.es/sites/default/files/2026-10/191-2026%20Normas%20de%20participaci%C3%B3n%20e%20inscripciones%20en%20Campeonatos%20de%20Espa%C3%B1a%20Short%20Track%20individuales%202027.pdf" target="_blank" rel="noopener">Consultar Circular 191/2026 →</a>
       </div>
 
-      <div class="minima-category">
-        <h4>Categoría absoluta</h4>
-        <p>Mínimas y criterios de participación para los Campeonatos de España absolutos de short track y aire libre.</p>
+      <div class="minima-controls">
+        <label for="minima-category-select">Categoría</label>
+        <select id="minima-category-select">
+          <option value="absoluto">Absoluta</option>
+          <option value="sub23">Sub-23</option>
+          <option value="sub20">Sub-20</option>
+          <option value="sub18">Sub-18</option>
+        </select>
+        <div class="records-selector" role="group" aria-label="Tipo de marca">
+          <button type="button" class="active" data-minima-type="directas">Mínimas directas</button>
+          <button type="button" data-minima-type="repesca">Marcas de repesca</button>
+        </div>
       </div>
 
-      <div class="minima-category">
-        <h4>Categoría sub-23</h4>
-        <p>Mínimas y criterios de participación para los Campeonatos de España sub-23 de short track y aire libre.</p>
-      </div>
-
-      <div class="minima-category">
-        <h4>Categoría sub-20</h4>
-        <p>Mínimas y criterios de participación para los Campeonatos de España sub-20 de short track y aire libre.</p>
-      </div>
-
-      <div class="minima-category">
-        <h4>Categoría sub-18</h4>
-        <p>Mínimas y criterios de participación para los Campeonatos de España sub-18 de short track y aire libre.</p>
-      </div>
+      <div id="minima-table-container" aria-live="polite"></div>
+      <p class="note">Las marcas de repesca no equivalen a una mínima directa: permiten entrar en la lista de espera y solo se aplican si quedan plazas disponibles tras admitir a los atletas con mínima. La admisión final depende de los cupos y del procedimiento de la RFEA.</p>
+      <p class="note">En las pruebas de velocidad y vallas no se admite cronometraje manual. En 60 m, 60 m vallas, longitud y triple salto, las marcas al aire libre deben cumplir el límite reglamentario de viento (máximo +2,0 m/s).</p>
 
       <section class="international-minimas">
         <div class="section-heading">
@@ -281,19 +284,26 @@
     <section id="records" class="records-section">
       <div class="section-heading">
         <h2>Récords de España</h2>
-        <span>CATEGORÍA ABSOLUTA</span>
+        <span id="records-category-label">CATEGORÍA ABSOLUTA</span>
       </div>
 
-      <p class="records-intro">Consulta los récords de España absolutos de las pruebas olímpicas de atletismo, además de las distancias internacionales de ruta y marcha. Puedes cambiar entre aire libre y short track y consultar los registros masculinos, femeninos y mixtos.</p>
+      <p class="records-intro">Consulta los récords de España absolutos y de las categorías sub-23, sub-20 y sub-18. En Short Track se consideran las pistas de 200 metros, no simplemente las competiciones celebradas bajo techo.</p>
+
+      <div class="records-selector" role="group" aria-label="Categoría de edad">
+        <button type="button" class="active" data-record-category="absoluto">Absoluta</button>
+        <button type="button" data-record-category="sub23">Sub-23</button>
+        <button type="button" data-record-category="sub20">Sub-20</button>
+        <button type="button" data-record-category="sub18">Sub-18</button>
+      </div>
 
       <div class="records-selector" role="group" aria-label="Modalidad">
         <button type="button" class="active" data-record-mode="aire">Aire libre</button>
-        <button type="button" data-record-mode="short">Short track</button>
+        <button type="button" data-record-mode="short">Short Track</button>
       </div>
 
       <div class="records-status">
-        <strong>Cómo leer esta sección:</strong>
-        solo se muestran marcas recogidas como récords de España absolutos en las referencias oficiales de la RFEA consultadas. Las celdas que indican «Sin dato verificado» no significan que no exista récord: indican que no se ha incorporado una marca sin poder contrastarla. Short track identifica las pistas de 200 metros, no simplemente las competiciones bajo techo.
+        <strong>Verificación:</strong>
+        para las categorías inferiores se incorporan los registros que aparecen como récords de España en las tablas de la RFEA y las nuevas ratificaciones de la Circular 208/2026. No se incluyen las entradas señaladas como pendientes de ratificación ni las MME (mejores marcas españolas que no son récords ratificados). Consulta los enlaces oficiales de cada categoría para el histórico completo y sus posibles actualizaciones.
       </div>
 
       <div class="records-gender" role="group" aria-label="Categoría">
@@ -305,14 +315,17 @@
       <div id="records-table-container" aria-live="polite"></div>
 
       <p class="records-source">
-        Fuente principal:
-        <a href="https://www.rfeacontent.es/records/records.html" target="_blank" rel="noopener">Histórico de récords de la RFEA</a>
-        y
-        <a href="https://atletismorfea.es/sites/default/files/2026-11/208-2026%20R%C3%A9cords%20de%20Espa%C3%B1a%20ratificados%20-%20noviembre%202026.pdf" target="_blank" rel="noopener">Circular RFEA 208/2026 de récords ratificados</a>.
-        La tabla de referencia de récords absolutos de la RFEA fue actualizada el 20 de septiembre de 2026 y se ha contrastado con las ratificaciones publicadas en noviembre de 2026.
+        Fuentes: <a href="https://www.rfeacontent.es/records/records.html" target="_blank" rel="noopener">Histórico oficial de récords de la RFEA</a> ·
+        <a href="https://atletismorfea.es/sites/default/files/2026-11/208-2026%20R%C3%A9cords%20de%20Espa%C3%B1a%20ratificados%20-%20noviembre%202026.pdf" target="_blank" rel="noopener">Circular 208/2026 de récords ratificados</a>.
       </p>
-
-      <a class="official-link" href="https://atletismorfea.es/competicion/historiales" target="_blank" rel="noopener">Consultar récords e históricos RFEA →</a>
+      <div class="records-links">
+        <a class="official-link" href="https://www.rfeacontent.es/records/recordsESP_Sub23_hombres.htm" target="_blank" rel="noopener">Récords Sub-23 hombres</a>
+        <a class="official-link" href="https://www.rfeacontent.es/records/recordsESP_Sub23_mujeres.htm" target="_blank" rel="noopener">Récords Sub-23 mujeres</a>
+        <a class="official-link" href="https://www.rfeacontent.es/records/recordsESP_Sub20_hombres.htm" target="_blank" rel="noopener">Récords Sub-20 hombres</a>
+        <a class="official-link" href="https://www.rfeacontent.es/records/recordsESP_Sub20_mujeres.htm" target="_blank" rel="noopener">Récords Sub-20 mujeres</a>
+        <a class="official-link" href="https://www.rfeacontent.es/records/recordsESP_Sub18_hombres.htm" target="_blank" rel="noopener">Récords Sub-18 hombres</a>
+        <a class="official-link" href="https://www.rfeacontent.es/records/recordsESP_Sub18_mujeres.htm" target="_blank" rel="noopener">Récords Sub-18 mujeres</a>
+      </div>
     </section>
 
     <!-- CALENDARIO -->
@@ -418,135 +431,54 @@
           <article class="calendar-item">
             <span class="calendar-date">13–14 MARZO 2027</span>
             <h4>Copa de Europa de lanzamientos</h4>
-            <p>Lanzamientos · Nicosia (Chipre).</p>
-            <span class="calendar-tag">ABSOLUTA Y SUB-23</span>
-          </article>
-
-          <article class="calendar-item">
-            <span class="calendar-date">28 MARZO 2027</span>
-            <h4>Campeonato del Mundo de ruta</h4>
-            <p>Ruta · Yangzhou (China).</p>
-            <span class="calendar-tag">ABSOLUTA</span>
-          </article>
-
-          <article class="calendar-item">
-            <span class="calendar-date">17–18 ABRIL 2027</span>
-            <h4>Campeonato de Europa de running</h4>
-            <p>Pruebas de ruta · Belgrado (Serbia).</p>
-            <span class="calendar-tag">ABSOLUTA</span>
-          </article>
-
-          <article class="calendar-item">
-            <span class="calendar-date">16 MAYO 2027</span>
-            <h4>Campeonato de Europa de marcha por equipos</h4>
-            <p>Marcha · Serres (Grecia).</p>
-            <span class="calendar-tag">ABSOLUTA</span>
-          </article>
-
-          <article class="calendar-item">
-            <span class="calendar-date">22 MAYO 2027</span>
-            <h4>Copa de Europa de 10.000 metros</h4>
-            <p>10.000 m · Deva (Rumanía).</p>
-            <span class="calendar-tag">ABSOLUTA</span>
-          </article>
-
-          <article class="calendar-item">
-            <span class="calendar-date">13–20 JUNIO 2027</span>
-            <h4>Campeonato de Europa por equipos</h4>
-            <p>Competiciones por divisiones · Estambul (Turquía).</p>
-            <span class="calendar-tag">ABSOLUTA</span>
-          </article>
-
-          <article class="calendar-item">
-            <span class="calendar-date">10–19 SEPTIEMBRE 2027</span>
-            <h4>Campeonato del Mundo al aire libre</h4>
-            <p>Estadio Nacional · Pekín (China).</p>
+            <p>Lanzamientos · Lugar pendiente de confirmación.</p>
             <span class="calendar-tag">ABSOLUTA</span>
           </article>
 
         </div>
       </div>
 
-      <!-- CAMPEONATOS INTERNACIONALES SUB23 -->
+      <!-- CAMPEONATOS INTERNACIONALES DE CATEGORÍAS -->
 
       <div class="calendar-group">
-        <h3>Campeonatos internacionales · Sub-23</h3>
+        <h3>Campeonatos internacionales · Categorías inferiores</h3>
 
         <div class="calendar-list">
 
           <article class="calendar-item">
-            <span class="calendar-date">13–14 MARZO 2027</span>
-            <h4>Copa de Europa de lanzamientos</h4>
-            <p>Competición internacional de lanzamientos · Nicosia (Chipre).</p>
-            <span class="calendar-tag">SUB-23</span>
-          </article>
-
-          <article class="calendar-item">
-            <span class="calendar-date">22–25 JULIO 2027</span>
+            <span class="calendar-date">JULIO 2027</span>
             <h4>Campeonato de Europa sub-23</h4>
-            <p>Aire libre · Bydgoszcz (Polonia).</p>
+            <p>Aire libre · Fechas y sede pendientes de confirmación oficial.</p>
             <span class="calendar-tag">SUB-23</span>
           </article>
 
-        </div>
-      </div>
-
-      <!-- CAMPEONATOS INTERNACIONALES SUB20 -->
-
-      <div class="calendar-group">
-        <h3>Campeonatos internacionales · Sub-20</h3>
-
-        <div class="calendar-list">
-
           <article class="calendar-item">
-            <span class="calendar-date">15–18 JULIO 2027</span>
+            <span class="calendar-date">JULIO 2027</span>
             <h4>Campeonato de Europa sub-20</h4>
-            <p>Aire libre · Bydgoszcz (Polonia).</p>
+            <p>Aire libre · Fechas y sede pendientes de confirmación oficial.</p>
             <span class="calendar-tag">SUB-20</span>
           </article>
 
-        </div>
-      </div>
-
-      <!-- CAMPEONATOS INTERNACIONALES SUB18 -->
-
-      <div class="calendar-group">
-        <h3>Campeonatos internacionales · Sub-18</h3>
-
-        <div class="calendar-list">
-
           <article class="calendar-item">
-            <span class="calendar-date">24 JULIO–1 AGOSTO 2027</span>
-            <h4>Festival Olímpico de la Juventud Europea (FOJE)</h4>
-            <p>Atletismo · Lignano Sabbiadoro (Italia).</p>
+            <span class="calendar-date">JULIO 2027</span>
+            <h4>Festival Olímpico de la Juventud Europea</h4>
+            <p>FOJE · Principal cita internacional de la categoría sub-18.</p>
             <span class="calendar-tag">SUB-18</span>
           </article>
 
         </div>
-
-        <p class="note">En 2027 no se disputa el Campeonato de Europa sub-18 de atletismo. El FOJE será la principal cita internacional juvenil de esta categoría.</p>
       </div>
 
-      <div class="international-box" style="margin-top:28px">
-        <h3>Fuentes oficiales del calendario</h3>
-        <p>Las fechas y sedes pueden sufrir modificaciones. Se actualizará esta agenda conforme se publiquen nuevas circulares y confirmaciones oficiales.</p>
-        <a class="official-link" href="https://www.atletismorfea.es/competicion" target="_blank" rel="noopener">Calendario RFEA →</a>
-        <a class="official-link" href="https://www.european-athletics.com/competitions" target="_blank" rel="noopener">European Athletics →</a>
-        <a class="official-link" href="https://www.worldathletics.org/competitions" target="_blank" rel="noopener">World Athletics →</a>
-        <a class="official-link" href="https://eyof2027.org/en/" target="_blank" rel="noopener">FOJE 2027 →</a>
+      <div class="agenda-box">
+        <h3>Calendario en actualización</h3>
+        <p>Las fechas, sedes y criterios de participación se revisarán conforme la RFEA y las federaciones internacionales publiquen sus circulares y programas definitivos.</p>
       </div>
-    </section>
-
-    <section class="agenda-box">
-      <h2>El atletismo español, siempre en seguimiento</h2>
-      <p>Noticias, grandes campeonatos, marcas y plusmarcas de las categorías absoluta, sub-23, sub-20 y sub-18.</p>
     </section>
 
   </main>
 
   <footer>
-    <strong>DDeportes Dani</strong><br>
-    Seguimiento Diario · Toda la actualidad del atletismo español
+    <strong>DDeportes Dani</strong> · Seguimiento del atletismo español
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -562,18 +494,19 @@
 
     function escapeHTML(value) {
       return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
       })[char]);
     }
 
     function safeURL(value) {
+      if (!value) return "";
       try {
-        const url = new URL(value);
-        return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+        const url = new URL(value, window.location.origin);
+        return ["http:", "https:"].includes(url.protocol) ? url.href : "";
       } catch {
         return "";
       }
@@ -581,17 +514,17 @@
 
     function formatDate(value) {
       if (!value) return "";
-
-      return new Date(value).toLocaleDateString("es-ES", {
-        day:"numeric",
-        month:"long",
-        year:"numeric"
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleDateString("es-ES", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
       });
     }
 
     async function cargarNoticias() {
       const grid = document.getElementById("news-grid");
-
       if (!grid) return;
 
       const { data, error } = await supabaseClient
@@ -685,8 +618,106 @@
     }
 
     // ==========================================
-    // RÉCORDS DE ESPAÑA · CATEGORÍA ABSOLUTA
-    // Datos contrastados con las tablas de récords de la RFEA.
+    // MÍNIMAS SHORT TRACK 2027 · CIRCULAR 191/2026
+    // Valores organizados por categoría y sexo.
+    // Guion = la circular no publica mínima para esa categoría/prueba.
+    // ==========================================
+    const minimaData = {
+      directas: {
+        absoluto: [
+          ["60 m", "6.80", "7.50"], ["200 m (ST)", "21.50", "24.40"], ["200 m (AL)", "21.10", "24.00"],
+          ["400 m (ST)", "47.25", "54.50"], ["400 m (AL)", "46.55", "53.80"], ["800 m", "1:49.00", "2:07.00"],
+          ["1.500 m (milla equivalente)", "3:46.00 (4:05.00)", "4:28.00 (4:49.00)"], ["3.000 m", "8:05.00", "9:30.00"],
+          ["60 m vallas", "8.05", "8.50"], ["Salto de altura", "2.10 m", "1.76 m"], ["Salto con pértiga", "5.35 m", "3.95 m"],
+          ["Salto de longitud", "7.70 m", "6.30 m"], ["Triple salto", "15.50 m", "12.85 m"], ["Lanzamiento de peso", "16.65 m", "14.10 m"], ["Combinadas", "5.300 pt", "3.800 pt"]
+        ],
+        sub23: [
+          ["60 m", "6.95", "7.70"], ["200 m (ST)", "22.10", "25.15"], ["200 m (AL)", "21.70", "24.75"],
+          ["400 m (ST)", "48.50", "56.75"], ["400 m (AL)", "47.80", "56.05"], ["800 m", "1:52.00", "2:13.00"],
+          ["1.500 m (milla equivalente)", "3:54.00 (4:13.00)", "4:42.00 (5:04.00)"], ["3.000 m", "8:20.00", "9:55.00"],
+          ["60 m vallas", "8.40", "9.00"], ["Salto de altura", "2.02 m", "1.68 m"], ["Salto con pértiga", "4.95 m", "3.55 m"],
+          ["Salto de longitud", "7.35 m", "5.85 m"], ["Triple salto", "14.75 m", "12.10 m"], ["Lanzamiento de peso", "14.50 m", "12.00 m"], ["Combinadas", "4.800 pt", "3.200 pt"]
+        ],
+        sub20: [
+          ["60 m", "7.05", "7.80"], ["200 m (ST)", "22.40", "25.25"], ["200 m (AL)", "22.00", "24.85"],
+          ["400 m (ST)", "49.25", "57.25"], ["400 m (AL)", "48.55", "56.55"], ["800 m", "1:54.50", "2:15.50"],
+          ["1.500 m", "3:58.00", "4:47.50"], ["3.000 m", "8:25.00", "10:05.00"], ["60 m vallas", "8.40", "9.05"],
+          ["Salto de altura", "1.96 m", "1.67 m"], ["Salto con pértiga", "4.60 m", "3.45 m"], ["Salto de longitud", "7.00 m", "5.70 m"],
+          ["Triple salto", "14.25 m", "11.85 m"], ["Lanzamiento de peso", "14.00 m", "11.40 m"], ["Combinadas", "4.600 pt", "3.250 pt"]
+        ],
+        sub18: [
+          ["60 m", "7.10", "7.85"], ["200 m (ST)", "22.75", "25.60"], ["200 m (AL)", "22.35", "25.20"],
+          ["400 m (ST)", "50.25", "58.00"], ["400 m (AL)", "49.55", "57.30"], ["800 m", "1:57.00", "2:17.00"],
+          ["1.500 m", "4:07.00", "4:47.50"], ["3.000 m", "8:47.50", "10:20.00"], ["60 m vallas", "8.35", "9.00"],
+          ["Salto de altura", "1.93 m", "1.64 m"], ["Salto con pértiga", "4.20 m", "3.35 m"], ["Salto de longitud", "6.75 m", "5.65 m"],
+          ["Triple salto", "13.75 m", "11.75 m"], ["Lanzamiento de peso", "14.50 m", "12.50 m"], ["Combinadas", "4.400 pt", "3.250 pt"]
+        ]
+      },
+      repesca: {
+        absoluto: [
+          ["60 m", "6.95", "7.80"], ["200 m (ST)", "21.80", "25.50"], ["200 m (AL)", "21.80", "25.10"],
+          ["400 m (ST)", "49.00", "57.85"], ["400 m (AL)", "48.30", "57.15"], ["800 m", "1:52.50", "2:15.80"],
+          ["1.500 m", "3:52.00", "4:42.00"], ["3.000 m", "8:15.00", "9:40.00"], ["60 m vallas", "8.40", "9.10"],
+          ["Salto de altura", "2.04 m", "1.72 m"], ["Salto con pértiga", "5.00 m", "3.75 m"], ["Salto de longitud", "7.20 m", "5.70 m"],
+          ["Triple salto", "15.00 m", "12.00 m"], ["Lanzamiento de peso", "16.00 m", "13.00 m"], ["Combinadas", "4.700 pt", "3.400 pt"]
+        ],
+        sub23: [
+          ["60 m", "7.10", "8.10"], ["200 m (ST)", "22.20", "26.10"], ["200 m (AL)", "21.80", "25.70"],
+          ["400 m (ST)", "50.00", "59.50"], ["400 m (AL)", "49.30", "58.80"], ["800 m", "1:57.00", "2:23.00"],
+          ["1.500 m", "4:04.00", "4:59.00"], ["3.000 m", "8:35.00", "10:20.00"], ["60 m vallas", "8.80", "9.55"],
+          ["Salto de altura", "1.95 m", "1.60 m"], ["Salto con pértiga", "4.60 m", "3.20 m"], ["Salto de longitud", "6.70 m", "5.35 m"],
+          ["Triple salto", "14.00 m", "11.30 m"], ["Lanzamiento de peso", "13.70 m", "11.50 m"], ["Combinadas", "4.300 pt", "3.100 pt"]
+        ],
+        sub20: [
+          ["60 m", "7.20", "8.20"], ["200 m (ST)", "22.70", "26.30"], ["200 m (AL)", "22.30", "25.90"],
+          ["400 m (ST)", "50.70", "1:00.00"], ["400 m (AL)", "50.00", "59.30"], ["800 m", "1:58.50", "2:24.00"],
+          ["1.500 m", "4:08.00", "5:01.00"], ["3.000 m", "8:50.00", "10:45.00"], ["60 m vallas", "8.70", "9.65"],
+          ["Salto de altura", "1.91 m", "1.58 m"], ["Salto con pértiga", "4.30 m", "3.10 m"], ["Salto de longitud", "6.60 m", "5.30 m"],
+          ["Triple salto", "13.70 m", "11.20 m"], ["Lanzamiento de peso", "14.00 m", "10.25 m"], ["Combinadas", "4.200 pt", "2.850 pt"]
+        ],
+        sub18: [
+          ["60 m", "7.30", "8.25"], ["200 m (ST)", "23.00", "26.50"], ["200 m (AL)", "22.60", "26.10"],
+          ["400 m (ST)", "51.80", "1:00.50"], ["400 m (AL)", "51.10", "59.80"], ["800 m", "2:01.00", "2:26.00"],
+          ["1.500 m", "4:12.50", "5:03.00"], ["3.000 m", "9:05.00", "10:35.00"], ["60 m vallas", "9.40", "9.35"],
+          ["Salto de altura", "1.84 m", "1.57 m"], ["Salto con pértiga", "3.90 m", "3.00 m"], ["Salto de longitud", "6.40 m", "5.20 m"],
+          ["Triple salto", "13.40 m", "11.10 m"], ["Lanzamiento de peso", "13.25 m", "12.15 m"], ["Combinadas", "4.200 pt", "3.050 pt"]
+        ]
+      }
+    };
+
+    let currentMinimaCategory = "absoluto";
+    let currentMinimaType = "directas";
+
+    function renderMinimas() {
+      const container = document.getElementById("minima-table-container");
+      if (!container) return;
+      const rows = minimaData[currentMinimaType][currentMinimaCategory] || [];
+      container.innerHTML = `
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>Prueba</th><th>Hombres</th><th>Mujeres</th></tr></thead>
+            <tbody>${rows.map(([event, men, women]) => `<tr><td>${escapeRecord(event)}</td><td>${escapeRecord(men)}</td><td>${escapeRecord(women)}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>`;
+    }
+
+    document.getElementById("minima-category-select")?.addEventListener("change", event => {
+      currentMinimaCategory = event.target.value;
+      renderMinimas();
+    });
+    document.querySelectorAll("[data-minima-type]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-minima-type]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        currentMinimaType = button.dataset.minimaType;
+        renderMinimas();
+      });
+    });
+    renderMinimas();
+
+    // ==========================================
+    // RÉCORDS DE ESPAÑA · ABSOLUTA Y CATEGORÍAS INFERIORES
+    // Récords absolutos originales + novedades inferiores ratificadas en Circular 208/2026.
     // ==========================================
 
     const recordsData = {
@@ -827,6 +858,51 @@
       ]
     };
 
+    // Registros de categorías inferiores: registros contrastados en las tablas RFEA
+    // y novedades ratificadas en la Circular 208/2026 (noviembre de 2026).
+    // Esta vista recoge las novedades verificadas de 2026; los enlaces superiores
+    // conducen al histórico completo oficial de cada categoría.
+    const ageRecords = {
+      sub23: {
+        hombres: { aire: [], short: [] },
+        mujeres: { aire: [
+          ["400 m", "51.50", "Ana Prieto Benítez"],
+          ["800 m", "1:58.52", "Marta Mitjans Muñoz"]
+        ], short: [
+          ["800 m", "2:01.86", "Marta Mitjans Muñoz"],
+          ["1.000 m", "2:43.97", "Naiara García Moreno"],
+          ["Milla", "4:45.74", "Elena Liaño Rengel"]
+        ] },
+        mixto: { aire: [["4 x 100 m mixto", "42.50", "Selección Española"]], short: [] }
+      },
+      sub20: {
+        hombres: { aire: [["100 m", "10.26", "Ander Garaiar Pikabea"]], short: [] },
+        mujeres: { aire: [["4 x 100 m", "44.54", "Selección Española Sub-20"]], short: [] },
+        mixto: { aire: [["4 x 100 m mixto", "42.69", "Selección Española"]], short: [] }
+      },
+      sub18: {
+        hombres: { aire: [
+          ["100 m", "10.36", "Francisco de las Heras Arnedo"],
+          ["200 m", "21.08", "Iker Piñeira Navarro"],
+          ["5.000 m", "14:09.40", "Guillem Cuartero Sans"],
+          ["110 m vallas", "13.35", "Nicolás Ceballos Muñagorri"]
+        ], short: [
+          ["60 m", "6.71", "Francisco de las Heras Arnedo"],
+          ["200 m", "21.37", "Mateo Pindado Arranz"],
+          ["400 m", "47.22", "Tristán Luño Porroche"]
+        ] },
+        mujeres: { aire: [
+          ["200 m", "23.57", "Mariona Armero Montané"],
+          ["800 m", "2:04.73", "Aitana Navajo Fluvia"],
+          ["Salto con pértiga", "4.15 m", "Alba Benito Rodríguez"]
+        ], short: [
+          ["200 m", "23.64", "Mariona Armero Montané"]
+        ] },
+        mixto: { aire: [], short: [] }
+      }
+    };
+
+    let currentRecordsCategory = "absoluto";
     let currentRecordsMode = "aire";
     let currentRecordsGender = "hombres";
 
@@ -842,46 +918,43 @@
 
     function renderRecords() {
       const container = document.getElementById("records-table-container");
-
       if (!container) return;
 
-      let rows = [
-        ...(recordsData[currentRecordsMode][currentRecordsGender] || [])
-      ];
-
-      if (currentRecordsMode === "aire" && currentRecordsGender !== "mixto") {
-        rows = rows.concat(roadRecords[currentRecordsGender] || []);
+      let rows = [];
+      if (currentRecordsCategory === "absoluto") {
+        rows = [...(recordsData[currentRecordsMode][currentRecordsGender] || [])];
+        if (currentRecordsMode === "aire" && currentRecordsGender !== "mixto") {
+          rows = rows.concat(roadRecords[currentRecordsGender] || []);
+        }
+      } else {
+        rows = ageRecords[currentRecordsCategory]?.[currentRecordsGender]?.[currentRecordsMode] || [];
       }
+
+      const categoryLabels = { absoluto: "CATEGORÍA ABSOLUTA", sub23: "CATEGORÍA SUB-23", sub20: "CATEGORÍA SUB-20", sub18: "CATEGORÍA SUB-18" };
+      const label = document.getElementById("records-category-label");
+      if (label) label.textContent = categoryLabels[currentRecordsCategory];
 
       container.innerHTML = `
         <div class="table-responsive">
           <table class="data-table records-table">
-            <thead>
-              <tr>
-                <th>Prueba</th>
-                <th>Récord de España</th>
-                <th>Atleta</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map(([event, mark, athlete]) => `
-                <tr>
-                  <td>${escapeRecord(event)}</td>
-                  <td>${escapeRecord(mark || "Sin dato verificado")}</td>
-                  <td>${escapeRecord(athlete || "—")}</td>
-                </tr>
-              `).join("")}
-            </tbody>
+            <thead><tr><th>Prueba</th><th>Récord de España</th><th>Atleta / selección</th></tr></thead>
+            <tbody>${rows.length ? rows.map(([event, mark, athlete]) => `
+              <tr><td>${escapeRecord(event)}</td><td>${escapeRecord(mark || "—")}</td><td>${escapeRecord(athlete || "—")}</td></tr>
+            `).join("") : `<tr><td colspan="3">No hay nuevas ratificaciones verificadas para esta combinación en la Circular 208/2026.</td></tr>`}</tbody>
           </table>
         </div>
-
-        ${
-          currentRecordsMode === "short"
-            ? '<p class="note">Short track corresponde a las pistas de 200 metros. Las pruebas de ruta y marcha no aparecen en esta vista. En los concursos, cuando la RFEA no diferencia el registro por instalación, se mantiene el récord absoluto único.</p>'
-            : '<p class="note">La vista de aire libre reúne las pruebas olímpicas y, en un bloque adicional, las distancias internacionales de ruta y marcha con récord español publicado. En los concursos, cuando la RFEA no diferencia el registro por instalación, se mantiene el récord absoluto único.</p>'
-        }
+        <p class="note">${currentRecordsCategory === "absoluto" ? (currentRecordsMode === "short" ? "Short Track identifica las pistas de 200 metros. Las pruebas de ruta y marcha se muestran en la vista de aire libre." : "La vista de aire libre reúne las pruebas olímpicas y las distancias internacionales de ruta y marcha.") : "Se muestran las nuevas marcas de categoría verificadas en la documentación RFEA consultada. Utiliza los enlaces oficiales de la categoría para consultar el histórico completo de récords."}</p>
       `;
     }
+
+    document.querySelectorAll("[data-record-category]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-record-category]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        currentRecordsCategory = button.dataset.recordCategory;
+        renderRecords();
+      });
+    });
 
     document.querySelectorAll("[data-record-mode]").forEach(button => {
       button.addEventListener("click", () => {
