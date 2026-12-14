@@ -1365,83 +1365,80 @@
     }
 
     function renderRecords() {
-      const container = document.getElementById("records-table-container");
+  const container = document.getElementById("records-table-container");
+  if (!container) return;
 
-      if (!container) return;
+  let rows = [];
 
-      let rows = [];
+  if (currentRecordsCategory === "absoluto") {
+    rows = [...(recordsData[currentRecordsMode][currentRecordsGender] || [])];
 
-      if (currentRecordsCategory === "absoluto") {
-        rows = [
-          ...(recordsData[currentRecordsMode][currentRecordsGender] || [])
-        ];
+    if (currentRecordsMode === "aire" && currentRecordsGender !== "mixto") {
+      rows = rows.concat(roadRecords[currentRecordsGender] || []);
+    }
+  } else {
+    rows =
+      ageRecords[currentRecordsCategory]
+        ? ageRecords[currentRecordsCategory][currentRecordsGender][currentRecordsMode] || []
+        : [];
+  }
 
-        if (
-          currentRecordsMode === "aire" &&
-          currentRecordsGender !== "mixto"
-        ) {
-          rows = rows.concat(
-            roadRecords[currentRecordsGender] || []
-          );
-        }
-      } else {
-        rows =
-          ageRecords[currentRecordsCategory]
-            ?.[currentRecordsGender]
-            ?.[currentRecordsMode] || [];
+  const categoryLabels = {
+    absoluto: "CATEGORÍA ABSOLUTA",
+    sub23: "CATEGORÍA SUB-23",
+    sub20: "CATEGORÍA SUB-20",
+    sub18: "CATEGORÍA SUB-18"
+  };
+
+  const label = document.getElementById("records-category-label");
+  if (label) label.textContent = categoryLabels[currentRecordsCategory];
+
+  const isAgeCategory = currentRecordsCategory !== "absoluto";
+
+  container.innerHTML = `
+    <div class="table-responsive">
+      <table class="data-table records-table">
+        <thead>
+          <tr>
+            <th>Prueba</th>
+            <th>Récord de España</th>
+            <th>Atleta / selección</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${
+            rows.length
+              ? rows.map(([event, mark, athlete]) => `
+                  <tr>
+                    <td>${escapeRecord(event)}</td>
+                    <td>${escapeRecord(mark || "—")}</td>
+                    <td>${escapeRecord(athlete || "—")}</td>
+                  </tr>
+                `).join("")
+              : `
+                <tr>
+                  <td colspan="3">
+                    No hay récords cargados para esta selección.
+                    Consulta la tabla oficial de la RFEA.
+                  </td>
+                </tr>
+              `
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      ${
+        isAgeCategory
+          ? "Datos de las tablas oficiales de récords de España de la RFEA. Se excluyen las marcas señaladas como pendientes de ratificación y las Mejores Marcas de España (MME)."
+          : currentRecordsMode === "short"
+            ? "Short Track identifica las pruebas disputadas en pistas de 200 metros. Las pruebas de ruta y marcha se muestran en la vista de aire libre."
+            : "La vista de aire libre reúne las pruebas de pista, concursos, ruta y marcha."
       }
-
-      const categoryLabels = {
-        absoluto: "CATEGORÍA ABSOLUTA",
-        sub23: "CATEGORÍA SUB-23",
-        sub20: "CATEGORÍA SUB-20",
-        sub18: "CATEGORÍA SUB-18"
-      };
-
-      const label = document.getElementById("records-category-label");
-
-      if (label) {
-        label.textContent = categoryLabels[currentRecordsCategory];
-      }
-
-      const isAgeCategory = currentRecordsCategory !== "absoluto";
-
-      container.innerHTML = `
-        <div class="table-responsive">
-          <table class="data-table records-table">
-            <thead>
-              <tr>
-                <th>Prueba</th>
-                <th>Récord de España</th>
-                <th>Atleta / selección</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              ${
-                rows.length
-                  ? rows.map(([event, mark, athlete]) => `
-                    <tr>
-                      <td>${escapeRecord(event)}</td>
-                      <td>${escapeRecord(mark || "—")}</td>
-                      <td>${escapeRecord(athlete || "—")}</td>
-                    </tr>
-                  `).join("")
-                  : `
-                    <tr>
-                      <td colspan="3">
-                        ${
-                          isAgeCategory
-                            ? "La Circular 208/2026 no recoge nuevas ratificaciones para esta combinación. Consulta el histórico oficial de la categoría en los enlaces inferiores."
-                            : "No hay registros cargados para esta combinación."
-                        }
-                      </td>
-                    </tr>
-                  `
-              }
-            </tbody>
-          </table>
-        </div>
+    </p>
+  `;
+}
 
         <p class="note">
           ${
