@@ -2,269 +2,732 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atletismo | DDeportes Dani</title>
-<meta name="description" content="Actualidad, noticias y seguimiento del atletismo español en DDeportes Dani.">
-<style>
-:root{
-  --navy:#071b38;--blue:#164878;--lightblue:#80bcff;
-  --bg:#f1f5fa;--text:#26364a;--muted:#687b91;
-  --white:#fff;--border:#e1e8f0;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.container{width:min(1200px,92%);margin:auto}
-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:100}
-.header-inner{width:min(1200px,92%);min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900}
-.logo img{height:40px;width:auto}
-.logo strong{color:var(--lightblue)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#fff;font-size:12px;font-weight:bold}
-nav a:hover,.sports-nav a:hover{color:var(--lightblue)}
-.topline{background:#eaf3fc;padding:9px 0;font-size:11px;color:var(--blue);font-weight:bold}
-.topline-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.masthead{padding:35px 0 25px;border-bottom:4px solid var(--navy);text-align:center}
-.masthead .brand{color:var(--blue);font-size:12px;font-weight:900;letter-spacing:4px}
-.masthead h1{font-size:clamp(35px,6vw,65px);color:var(--navy);line-height:1.1;margin:10px 0;font-weight:900;letter-spacing:-2px}
-.masthead h1 span{color:#2875bd}
-.masthead p{color:var(--muted);font-size:14px}
-.sports-nav{background:#fff;border-bottom:1px solid var(--border)}
-.sports-nav .container{display:flex;gap:22px;padding:15px 0;overflow-x:auto;white-space:nowrap}
-.sports-nav a{font-size:12px;font-weight:900;color:var(--navy)}
-.section-label{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.section-label span{background:var(--navy);color:#fff;padding:7px 12px;font-size:10px;font-weight:900;letter-spacing:1px}
-.section-label:after{content:"";height:1px;background:var(--border);flex:1}
-.hero{padding:38px 0}
-.hero-panel{background:linear-gradient(115deg,rgba(7,27,56,.94),rgba(22,72,120,.78)),url('https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=1600&q=85') center/cover;border-radius:5px;color:#fff;padding:clamp(30px,6vw,70px);min-height:300px;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--lightblue)}
-.hero h2{font-size:clamp(32px,5vw,56px);line-height:1.08;max-width:760px;margin:12px 0}
-.hero p{max-width:650px;color:#e0eaf5;font-size:15px}
-.hero-link{display:inline-block;margin-top:20px;background:#80bcff;color:#071b38;padding:11px 17px;font-size:11px;font-weight:900;width:max-content;border-radius:3px}
-.latest-section{background:var(--bg);padding:50px 0}
-.section-heading{font-size:30px;color:var(--navy);margin-bottom:8px}
-.section-intro{color:var(--muted);margin-bottom:25px}
-.latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.empty{background:#fff;border:1px dashed #b7c8da;padding:35px;text-align:center;grid-column:1/-1;color:var(--muted)}
-.empty h3{color:var(--navy);margin-bottom:8px}
-.news-card{display:block;background:#fff;border:1px solid var(--border);overflow:hidden;border-radius:5px;transition:.2s;color:inherit}
-.news-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px #071b3810}
-.news-card img{width:100%;height:210px;object-fit:cover;display:block;background:#eaf3fc}
-.news-card-content{padding:18px}
-.category{color:#2875bd;font-size:10px;font-weight:900;letter-spacing:1px}
-.news-card h3{color:var(--navy);font-size:19px;line-height:1.3;margin:8px 0}
-.news-card p{color:var(--muted);font-size:13px}
-.news-date{color:var(--muted);font-size:11px;margin-top:12px}
-.news-link{display:inline-block;color:#2875bd;font-weight:900;font-size:11px;margin-top:12px}
-.disciplines-section{padding:55px 0}
-.disciplines-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
-.discipline{border:1px solid var(--border);background:#fff;overflow:hidden;transition:.2s}
-.discipline:hover{transform:translateY(-4px);border-color:var(--lightblue);box-shadow:0 8px 20px #071b3810}
-.discipline img{width:100%;height:145px;object-fit:cover;display:block;background:var(--bg)}
-.discipline-content{padding:15px}
-.discipline h3{color:var(--navy);font-size:16px}
-.discipline p{color:var(--muted);font-size:12px;margin-top:5px}
-.discipline span{display:inline-block;color:#2875bd;font-weight:900;font-size:10px;margin-top:10px}
-.info-section{background:var(--bg);padding:45px 0}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.info-card{background:#fff;border:1px solid var(--border);padding:23px;border-top:4px solid #2875bd}
-.info-card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
-.info-card p{color:var(--muted);font-size:13px}
-.agenda-section{padding:45px 0}
-.agenda-box{background:var(--navy);color:#fff;padding:32px;border-left:5px solid var(--lightblue)}
-.agenda-box h2{font-size:25px;margin-bottom:8px}
-.agenda-box p{color:#d4e2f1;font-size:14px}
-footer{background:var(--navy);color:#fff;padding:38px 5%;text-align:center}
-footer .logo{justify-content:center;margin-bottom:12px}
-footer p{color:#c4d5ea;font-size:12px;margin-top:7px}
-footer a:hover{color:var(--lightblue)}
-@media(max-width:850px){.latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.disciplines-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.info-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.header-inner{padding:12px 0;align-items:flex-start;flex-direction:column}.latest-grid{grid-template-columns:1fr}.disciplines-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discipline img{height:115px}.hero-panel{min-height:270px}.topline-inner{font-size:10px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Actualidad del atletismo español: noticias, mínimas, récords de España y calendario nacional e internacional de 2027.">
+  <title>Atletismo | Seguimiento Diario - DDeportes Dani</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f2f5f9;color:#172338;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+
+    .topbar{background:#071b38;color:#fff;padding:13px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .brand{font-size:21px;font-weight:800;white-space:nowrap}
+    .brand span{color:#55b5ff}
+    .topbar nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:bold}
+    .topbar nav a:hover{color:#55b5ff}
+
+    .sport-banner{background:#0c2d55;color:#fff;text-align:center;padding:55px 20px}
+    .eyebrow{color:#75c4ff;font-size:12px;font-weight:bold;letter-spacing:3px;margin-bottom:12px}
+    .sport-banner h1{font-size:clamp(36px,6vw,58px);margin-bottom:10px;letter-spacing:2px}
+    .sport-banner p{max-width:720px;margin:auto;color:#d7e8f8}
+
+    .sport-menu{background:#fff;padding:15px 5%;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;box-shadow:0 3px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
+    .sport-menu a{padding:8px 14px;border-radius:5px;font-size:13px;font-weight:bold;color:#18395f}
+    .sport-menu a:hover{background:#e5f2ff;color:#0876ce}
+
+    .container{max-width:1150px;margin:35px auto;padding:0 20px}
+    .section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px;border-bottom:2px solid #dce5ef;padding-bottom:12px}
+    .section-heading h2{font-size:24px;color:#102b4c}
+    .section-heading span{color:#1684d5;font-size:12px;font-weight:bold;letter-spacing:1px;text-align:right}
+
+    .intro{background:#fff;border-radius:10px;padding:25px;margin-bottom:35px;box-shadow:0 4px 15px rgba(15,40,70,.05)}
+    .intro h2{color:#102b4c;margin-bottom:8px}
+    .intro p{color:#596a7e}
+
+    .hero-photo{height:310px;border-radius:10px;margin:0 0 35px;background:linear-gradient(90deg,rgba(7,27,56,.85),rgba(7,27,56,.15)),url('https://atletismorfea.es/sites/default/files/inline-images/Heptatlon_mujeres_Abs_Andrea_Medina%20%281%29.jpg') center 38%/cover;display:flex;align-items:flex-end;padding:28px;color:#fff}
+    .hero-photo div{max-width:650px}
+    .hero-photo small{color:#a9d8ff;font-weight:bold;letter-spacing:2px}
+    .hero-photo h2{font-size:clamp(25px,4vw,39px);line-height:1.15;margin:7px 0}
+    .hero-photo p{color:#edf5fc;font-size:14px}
+
+    .news-placeholder{background:#fff;border-radius:10px;padding:35px 20px;text-align:center;color:#64748b;border:1px dashed #b8c9da;grid-column:1/-1}
+    .news-placeholder strong{display:block;color:#173c65;font-size:18px;margin-bottom:7px}
+    .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .news-card{display:block;background:#fff;border:1px solid #e1e8f0;border-radius:9px;overflow:hidden;box-shadow:0 4px 15px rgba(15,40,70,.05);transition:transform .2s,box-shadow .2s}
+    .news-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(15,40,70,.1)}
+    .news-card img{width:100%;height:190px;object-fit:cover;display:block;background:#eaf3fc}
+    .news-card-content{padding:18px}
+    .news-card .category{color:#1684d5;font-size:11px;font-weight:bold;letter-spacing:1px}
+    .news-card h3{color:#102b4c;font-size:18px;line-height:1.3;margin:8px 0}
+    .news-card p{color:#64748b;font-size:14px}
+    .news-date{color:#8291a3;font-size:12px;margin-top:12px}
+    .news-link{display:inline-block;color:#0876ce;font-size:12px;font-weight:bold;margin-top:12px}
+
+    .sections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .section-card{background:#fff;padding:24px;border-radius:10px;box-shadow:0 4px 15px rgba(15,40,70,.05);border-top:4px solid #1684d5;transition:transform .2s,box-shadow .2s}
+    .section-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(15,40,70,.1)}
+    .section-card .number{color:#1684d5;font-size:12px;font-weight:bold;letter-spacing:1px}
+    .section-card h3{color:#102b4c;font-size:19px;margin:8px 0}
+    .section-card p{color:#64748b;font-size:14px}
+    .section-card a{display:inline-block;margin-top:15px;color:#0876ce;font-size:13px;font-weight:bold}
+
+    .national-minimas,.international-minimas,.records-section,.calendar-section{margin-top:50px}
+    .minima-info{background:#fff;padding:25px;border-radius:10px;border-left:5px solid #1684d5;box-shadow:0 4px 15px rgba(15,40,70,.05);margin-bottom:22px}
+    .minima-label{color:#1684d5;font-size:11px;font-weight:bold;letter-spacing:1.5px}
+    .minima-info h3{color:#102b4c;font-size:21px;margin:8px 0 12px}
+    .minima-info p{color:#596a7e;font-size:14px;margin:6px 0}
+    .minima-category{background:#fff;padding:20px;border-radius:9px;margin-bottom:18px;box-shadow:0 4px 15px rgba(15,40,70,.05)}
+    .minima-category h4{color:#0c2d55;margin-bottom:8px;font-size:17px}
+    .minima-category p{color:#64748b;font-size:14px}
+
+    .table-responsive{overflow-x:auto;background:#fff;border-radius:9px;box-shadow:0 4px 15px rgba(15,40,70,.05);margin:15px 0}
+    .data-table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px;text-align:center}
+    .data-table th{background:#0c2d55;color:#fff;padding:13px 10px;white-space:nowrap}
+    .data-table td{padding:11px 10px;border-bottom:1px solid #e5ebf2;color:#334155}
+    .data-table tbody tr:nth-child(even){background:#f2f6fb}
+    .note{font-size:12px;color:#64748b;margin:14px 0 18px}
+
+    .official-link{display:inline-block;background:#0c2d55;color:#fff;padding:12px 18px;border-radius:6px;font-size:13px;font-weight:bold;margin:5px 8px 5px 0}
+    .official-link:hover{background:#1684d5}
+
+    .international-box{background:#eaf3fc;border:1px solid #c9def1;border-radius:10px;padding:22px;color:#234363;margin-bottom:20px}
+    .international-box h3{margin-bottom:8px;color:#102b4c}
+    .international-box p{font-size:14px;margin-top:7px}
+
+    .records-intro{color:#64748b;margin-bottom:20px}
+    .records-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+    .records-tabs a{background:#0c2d55;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;font-weight:bold}
+    .records-tabs a:hover{background:#1684d5}
+    .records-block{margin-top:28px;scroll-margin-top:85px}
+    .records-block h3{color:#102b4c;font-size:22px;margin-bottom:5px}
+    .records-block details{background:#fff;border-radius:9px;margin-bottom:15px;box-shadow:0 4px 15px rgba(15,40,70,.05);overflow:hidden}
+    .records-block summary{background:#0c2d55;color:#fff;padding:14px 18px;cursor:pointer;font-weight:bold}
+    .records-block summary:hover{background:#1684d5}
+    .records-block .table-responsive{border-radius:0;box-shadow:none;margin:0}
+    .records-block .data-table{min-width:720px}
+
+    .calendar-section{margin-bottom:35px}
+    .calendar-intro{color:#64748b;margin-bottom:20px}
+    .calendar-group{margin-top:28px}
+    .calendar-group h3{font-size:20px;color:#102b4c;border-left:4px solid #1684d5;padding-left:12px;margin-bottom:15px}
+    .calendar-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .calendar-item{background:#fff;border:1px solid #e1e8f0;border-left:4px solid #1684d5;border-radius:8px;padding:17px;box-shadow:0 4px 12px rgba(15,40,70,.04)}
+    .calendar-date{color:#1684d5;font-size:12px;font-weight:bold;letter-spacing:.5px}
+    .calendar-item h4{color:#102b4c;font-size:16px;margin:5px 0}
+    .calendar-item p{color:#64748b;font-size:13px}
+    .calendar-tag{display:inline-block;background:#e8f3fc;color:#176ca8;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:bold;margin-top:9px}
+    .calendar-tag.pending{background:#f2f3f5;color:#68778a}
+
+    .agenda-box{background:#0c2d55;color:#fff;border-radius:10px;padding:28px;margin-top:35px}
+    .agenda-box p{color:#d7e8f8;margin-top:6px}
+
+    footer{background:#071b38;color:#cbd8e8;padding:28px 20px;text-align:center;margin-top:55px;font-size:13px}
+    footer strong{color:#fff}
+
+    @media(max-width:800px){
+      .sections-grid{grid-template-columns:repeat(2,1fr)}
+      .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .topbar{justify-content:center}
+      .topbar nav{justify-content:center}
+    }
+    @media(max-width:600px){
+      .sections-grid,.news-grid,.calendar-list{grid-template-columns:1fr}
+      .sport-menu{position:relative}
+      .section-heading h2{font-size:20px}
+      .section-heading{align-items:flex-start}
+      .hero-photo{height:270px;padding:20px}
+      .topbar nav{gap:12px}
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <div class="header-inner">
-    <a class="logo" href="../../"><img src="../../logo.jpg" alt="DDeportes Dani"><span>DDEPORTES <strong>DANI</strong></span></a>
+
+  <header class="topbar">
+    <a href="../../index.html" class="brand">D DEPORTES <span>DANI</span></a>
     <nav>
-      <a href="../../">INICIO</a>
-      <a href="../">ACTUALIDAD</a>
-      <a href="#noticias">NOTICIAS</a>
-      <a href="#disciplinas">DISCIPLINAS</a>
-      <a href="#agenda">AGENDA</a>
+      <a href="../../index.html">INICIO</a>
+      <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
+      <a href="../index.html">ACTUALIDAD</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<div class="topline"><div class="container topline-inner">
-  <span>PERIÓDICO DEPORTIVO DIGITAL</span><span>ATLETISMO · COMPETICIÓN · ACTUALIDAD</span>
-</div></div>
+  <section class="sport-banner">
+    <div class="eyebrow">SEGUIMIENTO DIARIO · DEPORTES OLÍMPICOS</div>
+    <h1>ATLETISMO</h1>
+    <p>Noticias, mínimas, récords y calendario de las principales competiciones nacionales e internacionales.</p>
+  </section>
 
-<div class="container">
-  <div class="masthead">
-    <div class="brand">DDEPORTES DANI PRESENTA</div>
-    <h1>ATLETISMO <span>ESPAÑOL</span></h1>
-    <p>Noticias, resultados y seguimiento de los protagonistas del atletismo</p>
-  </div>
-</div>
+  <nav class="sport-menu">
+    <a href="#actualidad">Actualidad</a>
+    <a href="#minimas">Mínimas</a>
+    <a href="#records">Récords</a>
+    <a href="#calendario">Calendario</a>
+  </nav>
 
-<div class="sports-nav"><div class="container">
-  <a href="atletismo.html">ATLETISMO</a>
-  <a href="natacion.html">NATACIÓN</a>
-  <a href="baloncesto.html">BALONCESTO</a>
-  <a href="futbol.html">FÚTBOL</a>
-  <a href="ciclismo.html">CICLISMO</a>
-  <a href="tenis.html">TENIS</a>
-  <a href="gimnasia.html">GIMNASIA</a>
-  <a href="otros-deportes.html">OTROS DEPORTES</a>
-</div></div>
+  <main class="container">
 
-<main>
-<section class="hero">
-  <div class="container">
-    <div class="hero-panel">
-      <span class="eyebrow">SEGUIMIENTO DIARIO · ATLETISMO</span>
-      <h2>Todo el atletismo español, en un mismo lugar</h2>
-      <p>Actualidad, competiciones y actuaciones de los atletas españoles en pista, ruta, campo a través, marcha y otras disciplinas.</p>
-      <a class="hero-link" href="#noticias">VER ÚLTIMAS NOTICIAS ↓</a>
-    </div>
-  </div>
-</section>
+    <section class="intro">
+      <h2>El atletismo español, al detalle</h2>
+      <p>Sigue la actualidad de los atletas españoles en pista, ruta, marcha, campo a través y concursos. Consulta las marcas de referencia, las plusmarcas nacionales y las próximas citas del calendario de las categorías absoluta, sub-23, sub-20 y sub-18.</p>
+    </section>
 
-<section class="latest-section" id="noticias">
-  <div class="container">
-    <div class="section-label"><span>ACTUALIDAD</span></div>
-    <h2 class="section-heading">Últimas noticias de atletismo</h2>
-    <p class="section-intro">Noticias y contenidos propios de DDeportes Dani sobre atletismo.</p>
-    <div class="latest-grid" id="news-grid">
-      <div class="empty"><h3>Cargando noticias...</h3><p>Estamos buscando las últimas publicaciones de atletismo.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="disciplines-section" id="disciplinas">
-  <div class="container">
-    <div class="section-label"><span>UN DEPORTE, MUCHAS DISCIPLINAS</span></div>
-    <h2 class="section-heading">Especialidades del atletismo</h2>
-    <p class="section-intro">Un espacio para seguir las distintas modalidades del atletismo.</p>
-    <div class="disciplines-grid">
-      <article class="discipline"><img src="https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=700&q=80" alt="Carrera en pista" loading="lazy"><div class="discipline-content"><h3>Pista</h3><p>Velocidad, mediofondo, fondo y vallas.</p></div></article>
-      <article class="discipline"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80" alt="Carrera en ruta" loading="lazy"><div class="discipline-content"><h3>Ruta</h3><p>Maratón, medio maratón y carreras populares.</p></div></article>
-      <article class="discipline"><img src="https://images.unsplash.com/photo-1502904550040-7534597429ae?auto=format&fit=crop&w=700&q=80" alt="Atleta saltando" loading="lazy"><div class="discipline-content"><h3>Concursos</h3><p>Saltos y lanzamientos.</p></div></article>
-      <article class="discipline"><img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=700&q=80" alt="Atletismo al aire libre" loading="lazy"><div class="discipline-content"><h3>Campo a través</h3><p>Cross y pruebas de campo.</p></div></article>
-      <article class="discipline"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=700&q=80" alt="Atletismo" loading="lazy"><div class="discipline-content"><h3>Marcha</h3><p>Marcha atlética y grandes campeonatos.</p></div></article>
-      <article class="discipline"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=700&q=80" alt="Atletismo adaptado" loading="lazy"><div class="discipline-content"><h3>Atletismo paralímpico</h3><p>Atletas, marcas y competiciones.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="info-section">
-  <div class="container">
-    <div class="section-label"><span>SEGUIMIENTO</span></div>
-    <h2 class="section-heading">El atletismo, más allá de la competición</h2>
-    <p class="section-intro">Apartados para ampliar progresivamente la cobertura de la temporada.</p>
-    <div class="info-grid">
-      <article class="info-card"><h3>Atletas españoles</h3><p>Perfiles y seguimiento de los deportistas nacionales, sus temporadas y sus principales resultados.</p></article>
-      <article class="info-card"><h3>Marcas y récords</h3><p>Espacio para recopilar registros destacados y récords del atletismo español.</p></article>
-      <article class="info-card"><h3>Campeonatos y mínimas</h3><p>Información sobre grandes citas, criterios de clasificación y marcas de referencia.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="agenda-section" id="agenda">
-  <div class="container">
-    <div class="agenda-box">
-      <h2>Calendario y resultados</h2>
-      <p>Este espacio se podrá ampliar con las próximas competiciones, sus horarios y los resultados de los atletas españoles.</p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <a class="logo" href="../../"><img src="../../logo.jpg" alt="DDeportes Dani"><span>DDEPORTES <strong>DANI</strong></span></a>
-  <p>ATLETISMO · SEGUIMIENTO DIARIO</p>
-  <p>Noticias y contenidos propios de DDeportes Dani.</p>
-  <p><a href="../">Volver a Actualidad Deportiva</a> &nbsp; | &nbsp; <a href="../../">Página principal</a></p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
-  })[char]);
-}
-function safeURL(value) {
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
-  } catch { return ""; }
-}
-function formatDate(value) {
-  if (!value) return "";
-  return new Date(value).toLocaleDateString("es-ES", {
-    day:"numeric", month:"long", year:"numeric"
-  });
-}
-
-async function cargarNoticias() {
-  const grid = document.getElementById("news-grid");
-  if (!grid) return;
-
-  const { data, error } = await supabaseClient
-    .from("noticias")
-    .select(`
-      id, titular, resumen, imagen_url, noticia_url, categoria,
-      fecha_publicacion, titulo, subtitulo, slug, deporte, estado,
-      destacada:destacado
-    `)
-    .eq("estado", "publicado")
-    .not("fecha_publicacion", "is", null)
-    .lte("fecha_publicacion", new Date().toISOString())
-    .or("deporte.ilike.atletismo,categoria.ilike.atletismo")
-    .order("fecha_publicacion", { ascending:false })
-    .limit(9);
-
-  if (error) {
-    console.error("Error cargando noticias de atletismo:", error);
-    grid.innerHTML = `<div class="empty"><h3>No se han podido cargar las noticias</h3><p>Inténtalo de nuevo más tarde.</p></div>`;
-    return;
-  }
-  if (!data || data.length === 0) {
-    grid.innerHTML = `<div class="empty"><h3>Próximamente, nuestras noticias de atletismo</h3><p>Cuando haya noticias publicadas en esta categoría, aparecerán aquí automáticamente.</p></div>`;
-    return;
-  }
-
-  grid.innerHTML = data.map(noticia => {
-    const titulo = escapeHTML(noticia.titular || noticia.titulo || "Actualidad del atletismo");
-    const resumen = escapeHTML(noticia.resumen || noticia.subtitulo || "");
-    const categoria = escapeHTML(noticia.categoria || noticia.deporte || "Atletismo");
-    const fecha = escapeHTML(formatDate(noticia.fecha_publicacion));
-    const imagen = safeURL(noticia.imagen_url);
-    const urlNoticia = `../noticia.html?id=${encodeURIComponent(noticia.id)}`;
-
-    return `<a class="news-card" href="${urlNoticia}" aria-label="Leer noticia: ${titulo}">
-      ${imagen ? `<img src="${escapeHTML(imagen)}" alt="${titulo}" loading="lazy">` : ""}
-      <div class="news-card-content">
-        <span class="category">${categoria.toUpperCase()}</span>
-        <h3>${titulo}</h3>
-        <p>${resumen}</p>
-        <div class="news-date">DDEPORTES DANI · ${fecha}</div>
-        <span class="news-link">LEER NOTICIA →</span>
+    <section class="hero-photo" aria-label="Atletismo español">
+      <div>
+        <small>ATLETISMO ESPAÑOL · DDEPORTES DANI</small>
+        <h2>Velocidad, resistencia y talento en cada disciplina</h2>
+        <p>Un espacio para seguir las grandes actuaciones y competiciones del atletismo nacional e internacional.</p>
       </div>
-    </a>`;
-  }).join("");
-}
-document.addEventListener("DOMContentLoaded", cargarNoticias);
-</script>
+    </section>
+
+    <!-- ACTUALIDAD -->
+
+    <section id="actualidad">
+      <div class="section-heading">
+        <h2>Actualidad</h2>
+        <span>ATLETISMO ESPAÑOL</span>
+      </div>
+
+      <div class="news-grid" id="news-grid">
+        <div class="news-placeholder">
+          <strong>Cargando noticias de atletismo...</strong>
+          Estamos buscando las últimas publicaciones de DDeportes Dani.
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESOS -->
+
+    <section style="margin-top:42px">
+      <div class="section-heading">
+        <h2>Información y seguimiento</h2>
+        <span>CONSULTA LOS DATOS</span>
+      </div>
+
+      <div class="sections-grid">
+        <article class="section-card">
+          <span class="number">01 · CLASIFICACIÓN</span>
+          <h3>Mínimas</h3>
+          <p>Marcas nacionales e internacionales y criterios oficiales de acceso a los campeonatos.</p>
+          <a href="#minimas">Consultar mínimas →</a>
+        </article>
+
+        <article class="section-card">
+          <span class="number">02 · HISTORIA</span>
+          <h3>Récords de España</h3>
+          <p>Algunas de las plusmarcas absolutas más destacadas del atletismo español.</p>
+          <a href="#records">Consultar récords →</a>
+        </article>
+
+        <article class="section-card">
+          <span class="number">03 · AGENDA</span>
+          <h3>Calendario</h3>
+          <p>Campeonatos nacionales e internacionales de las categorías absoluta, sub-23, sub-20 y sub-18.</p>
+          <a href="#calendario">Ver calendario →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- MÍNIMAS -->
+
+    <section id="minimas" class="national-minimas">
+      <div class="section-heading">
+        <h2>Mínimas nacionales</h2>
+        <span>TEMPORADA 2027</span>
+      </div>
+
+      <div class="minima-info">
+        <span class="minima-label">NORMATIVA RFEA</span>
+        <h3>Marcas de acceso a los Campeonatos de España</h3>
+        <p>La Real Federación Española de Atletismo establece las marcas mínimas y los criterios de participación en la normativa específica de cada campeonato.</p>
+        <p>Esta sección está centrada exclusivamente en las categorías absoluta, sub-23, sub-20 y sub-18, tanto en pista cubierta como al aire libre.</p>
+        <p>Las tablas se incorporarán conforme se publiquen las circulares oficiales de cada campeonato. No se mostrarán marcas de temporadas anteriores como si fueran válidas para 2027.</p>
+        <a class="official-link" href="https://www.atletismorfea.es/federacion/integridad-y-transparencia/transparencia/normas-reguladoras" target="_blank" rel="noopener">Consultar normativa oficial RFEA →</a>
+      </div>
+
+      <div class="minima-category">
+        <h4>Categoría absoluta</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España absolutos de short track y aire libre.</p>
+      </div>
+
+      <div class="minima-category">
+        <h4>Categoría sub-23</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España sub-23 de short track y aire libre.</p>
+      </div>
+
+      <div class="minima-category">
+        <h4>Categoría sub-20</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España sub-20 de short track y aire libre.</p>
+      </div>
+
+      <div class="minima-category">
+        <h4>Categoría sub-18</h4>
+        <p>Mínimas y criterios de participación para los Campeonatos de España sub-18 de short track y aire libre.</p>
+      </div>
+
+      <section class="international-minimas">
+        <div class="section-heading">
+          <h2>Mínimas internacionales</h2>
+          <span>TEMPORADA 2027</span>
+        </div>
+
+        <div class="international-box">
+          <h3>Campeonato de Europa de pista cubierta · Valencia</h3>
+          <p><strong>Fechas:</strong> 4 al 7 de marzo de 2027.</p>
+          <p>La RFEA establece criterios específicos de preselección para la categoría absoluta. La consecución de una marca no garantiza automáticamente la selección, ya que también se aplican los criterios federativos y de elegibilidad.</p>
+          <a class="official-link" href="https://atletismorfea.es/sites/default/files/2026-12/222-2026%20Criterios%20espec%C3%ADficos%20de%20preselecci%C3%B3n%20para%20el%20Campeonato%20de%20Europa%20Indoor%202027%20%28Valencia%29.pdf" target="_blank" rel="noopener">Consultar criterios RFEA →</a>
+        </div>
+
+        <div class="international-box">
+          <h3>Campeonatos internacionales de categorías de edad</h3>
+          <p>Los criterios de clasificación para los Europeos sub-23 y sub-20, así como para el Festival Olímpico de la Juventud Europea sub-18, se incorporarán cuando estén publicados por las federaciones correspondientes.</p>
+          <p>En 2027 no se celebrará un Campeonato de Europa sub-18 de atletismo. La principal cita internacional de esta categoría será el FOJE.</p>
+          <a class="official-link" href="https://www.european-athletics.com/competitions" target="_blank" rel="noopener">Calendario European Athletics →</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- RÉCORDS -->
+
+    <section id="records" class="records-section">
+      <div class="section-heading">
+        <h2>Récords de España</h2>
+        <span>CATEGORÍA ABSOLUTA</span>
+      </div>
+
+      <p class="records-intro">Selección de plusmarcas nacionales destacadas en categoría absoluta. Para consultar el registro federativo completo y sus posibles actualizaciones, puedes acceder a la documentación oficial de la RFEA.</p>
+
+      <div class="records-tabs">
+        <a href="#records-women">Categoría femenina</a>
+        <a href="#records-men">Categoría masculina</a>
+      </div>
+
+      <div id="records-women" class="records-block">
+        <h3>Récords destacados · Mujeres</h3>
+
+        <details open>
+          <summary>Ver tabla femenina</summary>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Prueba</th>
+                  <th>Marca</th>
+                  <th>Atleta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Altura</td><td>2.02 m</td><td>Ruth Beitia</td></tr>
+                <tr><td>Longitud</td><td>7.06 m</td><td>Niurka Montalvo</td></tr>
+                <tr><td>1.500 m</td><td>3:57.75</td><td>Marta Pérez</td></tr>
+                <tr><td>3.000 m obstáculos</td><td>9:09.39</td><td>Marta Domínguez</td></tr>
+                <tr><td>400 m</td><td>49.67</td><td>Sandra Myers</td></tr>
+                <tr><td>200 m</td><td>22.19</td><td>Jaël-Sakura Bestué</td></tr>
+                <tr><td>100 m vallas</td><td>12.50</td><td>Josephine Onyia</td></tr>
+                <tr><td>20 km marcha</td><td>1:25:30</td><td>María Pérez</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div id="records-men" class="records-block">
+        <h3>Récords destacados · Hombres</h3>
+
+        <details open>
+          <summary>Ver tabla masculina</summary>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Prueba</th>
+                  <th>Marca</th>
+                  <th>Atleta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Triple salto</td><td>18.18 m</td><td>Jordan Díaz</td></tr>
+                <tr><td>800 m</td><td>1:42.04</td><td>Mohamed Attaoui</td></tr>
+                <tr><td>5.000 m</td><td>12:45.01</td><td>Mohamed Katir</td></tr>
+                <tr><td>1.500 m</td><td>3:28.76</td><td>Mohamed Katir</td></tr>
+                <tr><td>Longitud</td><td>8.56 m</td><td>Yago Lamela</td></tr>
+                <tr><td>110 m vallas</td><td>13.04</td><td>Orlando Ortega</td></tr>
+                <tr><td>100 m</td><td>10.06</td><td>Bruno Hortelano</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <p class="note">Esta selección es orientativa y no sustituye al listado oficial de récords. Conviene comprobar la vigencia de cada marca en la RFEA antes de utilizarla como dato actualizado.</p>
+
+      <a class="official-link" href="https://atletismorfea.es/" target="_blank" rel="noopener">Consultar web oficial RFEA →</a>
+    </section>
+
+    <!-- CALENDARIO -->
+
+    <section id="calendario" class="calendar-section">
+      <div class="section-heading">
+        <h2>Calendario de competiciones</h2>
+        <span>TEMPORADA 2027</span>
+      </div>
+
+      <p class="calendar-intro">Calendario de los principales Campeonatos de España y campeonatos internacionales de las categorías absoluta, sub-23, sub-20 y sub-18. Se incluyen competiciones de pista cubierta, aire libre, ruta, marcha y campo a través cuando corresponden a estas categorías.</p>
+
+      <!-- CAMPEONATOS NACIONALES SHORT TRACK -->
+
+      <div class="calendar-group">
+        <h3>Campeonatos de España · Short track</h3>
+
+        <div class="calendar-list">
+
+          <article class="calendar-item">
+            <span class="calendar-date">6–7 FEBRERO 2027</span>
+            <h4>Campeonato de España sub-23</h4>
+            <p>Pista cubierta · Sede pendiente de confirmación.</p>
+            <span class="calendar-tag">SUB-23</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">19–21 FEBRERO 2027</span>
+            <h4>Campeonato de España absoluto</h4>
+            <p>Pista cubierta · Antequera (Málaga).</p>
+            <span class="calendar-tag">ABSOLUTO</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">13–14 MARZO 2027</span>
+            <h4>Campeonato de España sub-18</h4>
+            <p>Pista cubierta · Salamanca.</p>
+            <span class="calendar-tag">SUB-18</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">20–21 MARZO 2027</span>
+            <h4>Campeonato de España sub-20</h4>
+            <p>Pista cubierta · Sabadell (Barcelona).</p>
+            <span class="calendar-tag">SUB-20</span>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- CAMPEONATOS NACIONALES AIRE LIBRE -->
+
+      <div class="calendar-group">
+        <h3>Campeonatos de España · Aire libre</h3>
+
+        <div class="calendar-list">
+
+          <article class="calendar-item">
+            <span class="calendar-date">19 JUNIO 2027</span>
+            <h4>Campeonato de España sub-18</h4>
+            <p>Aire libre · Sede pendiente de confirmación.</p>
+            <span class="calendar-tag">SUB-18</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">3–4 JULIO 2027</span>
+            <h4>Campeonato de España sub-20</h4>
+            <p>Aire libre · Vigo (Pontevedra).</p>
+            <span class="calendar-tag">SUB-20</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">10–11 JULIO 2027</span>
+            <h4>Campeonato de España sub-23</h4>
+            <p>Aire libre · Sede pendiente de confirmación.</p>
+            <span class="calendar-tag">SUB-23</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">30 JULIO–1 AGOSTO 2027</span>
+            <h4>Campeonato de España absoluto</h4>
+            <p>Aire libre · La Nucía (Alicante).</p>
+            <span class="calendar-tag">ABSOLUTO</span>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- CAMPEONATOS INTERNACIONALES ABSOLUTOS -->
+
+      <div class="calendar-group">
+        <h3>Campeonatos internacionales · Absoluta</h3>
+
+        <div class="calendar-list">
+
+          <article class="calendar-item">
+            <span class="calendar-date">4–7 MARZO 2027</span>
+            <h4>Campeonato de Europa de pista cubierta</h4>
+            <p>Short track · Valencia (España).</p>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">13–14 MARZO 2027</span>
+            <h4>Copa de Europa de lanzamientos</h4>
+            <p>Lanzamientos · Nicosia (Chipre).</p>
+            <span class="calendar-tag">ABSOLUTA Y SUB-23</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">28 MARZO 2027</span>
+            <h4>Campeonato del Mundo de ruta</h4>
+            <p>Ruta · Yangzhou (China).</p>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">17–18 ABRIL 2027</span>
+            <h4>Campeonato de Europa de running</h4>
+            <p>Pruebas de ruta · Belgrado (Serbia).</p>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">16 MAYO 2027</span>
+            <h4>Campeonato de Europa de marcha por equipos</h4>
+            <p>Marcha · Serres (Grecia).</p>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">22 MAYO 2027</span>
+            <h4>Copa de Europa de 10.000 metros</h4>
+            <p>10.000 m · Deva (Rumanía).</p>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">13–20 JUNIO 2027</span>
+            <h4>Campeonato de Europa por equipos</h4>
+            <p>Competiciones por divisiones · Estambul (Turquía).</p>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">10–19 SEPTIEMBRE 2027</span>
+            <h4>Campeonato del Mundo al aire libre</h4>
+            <p>Estadio Nacional · Pekín (China).</p>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- CAMPEONATOS INTERNACIONALES SUB23 -->
+
+      <div class="calendar-group">
+        <h3>Campeonatos internacionales · Sub-23</h3>
+
+        <div class="calendar-list">
+
+          <article class="calendar-item">
+            <span class="calendar-date">13–14 MARZO 2027</span>
+            <h4>Copa de Europa de lanzamientos</h4>
+            <p>Competición internacional de lanzamientos · Nicosia (Chipre).</p>
+            <span class="calendar-tag">SUB-23</span>
+          </article>
+
+          <article class="calendar-item">
+            <span class="calendar-date">22–25 JULIO 2027</span>
+            <h4>Campeonato de Europa sub-23</h4>
+            <p>Aire libre · Bydgoszcz (Polonia).</p>
+            <span class="calendar-tag">SUB-23</span>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- CAMPEONATOS INTERNACIONALES SUB20 -->
+
+      <div class="calendar-group">
+        <h3>Campeonatos internacionales · Sub-20</h3>
+
+        <div class="calendar-list">
+
+          <article class="calendar-item">
+            <span class="calendar-date">15–18 JULIO 2027</span>
+            <h4>Campeonato de Europa sub-20</h4>
+            <p>Aire libre · Bydgoszcz (Polonia).</p>
+            <span class="calendar-tag">SUB-20</span>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- CAMPEONATOS INTERNACIONALES SUB18 -->
+
+      <div class="calendar-group">
+        <h3>Campeonatos internacionales · Sub-18</h3>
+
+        <div class="calendar-list">
+
+          <article class="calendar-item">
+            <span class="calendar-date">24 JULIO–1 AGOSTO 2027</span>
+            <h4>Festival Olímpico de la Juventud Europea (FOJE)</h4>
+            <p>Atletismo · Lignano Sabbiadoro (Italia).</p>
+            <span class="calendar-tag">SUB-18</span>
+          </article>
+
+        </div>
+
+        <p class="note">En 2027 no se disputa el Campeonato de Europa sub-18 de atletismo. El FOJE será la principal cita internacional juvenil de esta categoría.</p>
+      </div>
+
+      <div class="international-box" style="margin-top:28px">
+        <h3>Fuentes oficiales del calendario</h3>
+        <p>Las fechas y sedes pueden sufrir modificaciones. Se actualizará esta agenda conforme se publiquen nuevas circulares y confirmaciones oficiales.</p>
+        <a class="official-link" href="https://www.atletismorfea.es/competicion" target="_blank" rel="noopener">Calendario RFEA →</a>
+        <a class="official-link" href="https://www.european-athletics.com/competitions" target="_blank" rel="noopener">European Athletics →</a>
+        <a class="official-link" href="https://www.worldathletics.org/competitions" target="_blank" rel="noopener">World Athletics →</a>
+        <a class="official-link" href="https://eyof2027.org/en/" target="_blank" rel="noopener">FOJE 2027 →</a>
+      </div>
+    </section>
+
+    <section class="agenda-box">
+      <h2>El atletismo español, siempre en seguimiento</h2>
+      <p>Noticias, grandes campeonatos, marcas y plusmarcas de las categorías absoluta, sub-23, sub-20 y sub-18.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>DDeportes Dani</strong><br>
+    Seguimiento Diario · Toda la actualidad del atletismo español
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+      })[char]);
+    }
+
+    function safeURL(value) {
+      try {
+        const url = new URL(value);
+        return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+
+      return new Date(value).toLocaleDateString("es-ES", {
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+      });
+    }
+
+    async function cargarNoticias() {
+      const grid = document.getElementById("news-grid");
+
+      if (!grid) return;
+
+      const { data, error } = await supabaseClient
+        .from("noticias")
+        .select(`
+          id,
+          titular,
+          resumen,
+          imagen_url,
+          noticia_url,
+          categoria,
+          fecha_publicacion,
+          titulo,
+          subtitulo,
+          slug,
+          deporte,
+          estado,
+          destacada:destacado
+        `)
+        .eq("estado", "publicado")
+        .not("fecha_publicacion", "is", null)
+        .lte("fecha_publicacion", new Date().toISOString())
+        .or("deporte.ilike.atletismo,categoria.ilike.atletismo")
+        .order("fecha_publicacion", { ascending:false })
+        .limit(9);
+
+      if (error) {
+        console.error("Error cargando noticias de atletismo:", error);
+
+        grid.innerHTML = `
+          <div class="news-placeholder">
+            <strong>No se han podido cargar las noticias</strong>
+            Inténtalo de nuevo más tarde.
+          </div>
+        `;
+
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = `
+          <div class="news-placeholder">
+            <strong>Próximamente, noticias de atletismo</strong>
+            Cuando haya noticias publicadas en esta categoría, aparecerán aquí automáticamente.
+          </div>
+        `;
+
+        return;
+      }
+
+      grid.innerHTML = data.map(noticia => {
+        const titulo = escapeHTML(
+          noticia.titular || noticia.titulo || "Actualidad del atletismo"
+        );
+
+        const resumen = escapeHTML(
+          noticia.resumen || noticia.subtitulo || ""
+        );
+
+        const categoria = escapeHTML(
+          noticia.categoria || noticia.deporte || "Atletismo"
+        );
+
+        const fecha = escapeHTML(
+          formatDate(noticia.fecha_publicacion)
+        );
+
+        const imagen = safeURL(noticia.imagen_url);
+
+        const urlNoticia =
+          `../noticia.html?id=${encodeURIComponent(noticia.id)}`;
+
+        return `
+          <a class="news-card" href="${urlNoticia}" aria-label="Leer noticia: ${titulo}">
+            ${
+              imagen
+                ? `<img src="${escapeHTML(imagen)}" alt="${titulo}" loading="lazy">`
+                : ""
+            }
+
+            <div class="news-card-content">
+              <span class="category">${categoria.toUpperCase()}</span>
+              <h3>${titulo}</h3>
+              <p>${resumen}</p>
+              <div class="news-date">DDEPORTES DANI · ${fecha}</div>
+              <span class="news-link">LEER NOTICIA →</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", cargarNoticias);
+  </script>
+
 </body>
 </html>
