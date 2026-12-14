@@ -88,16 +88,12 @@
     .international-box p{font-size:14px;margin-top:7px}
 
     .records-intro{color:#64748b;margin-bottom:20px}
-    .records-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-    .records-tabs a{background:#0c2d55;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;font-weight:bold}
-    .records-tabs a:hover{background:#1684d5}
-    .records-block{margin-top:28px;scroll-margin-top:85px}
-    .records-block h3{color:#102b4c;font-size:22px;margin-bottom:5px}
-    .records-block details{background:#fff;border-radius:9px;margin-bottom:15px;box-shadow:0 4px 15px rgba(15,40,70,.05);overflow:hidden}
-    .records-block summary{background:#0c2d55;color:#fff;padding:14px 18px;cursor:pointer;font-weight:bold}
-    .records-block summary:hover{background:#1684d5}
-    .records-block .table-responsive{border-radius:0;box-shadow:none;margin:0}
-    .records-block .data-table{min-width:720px}
+    .records-selector,.records-gender{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .records-selector button,.records-gender button{border:0;background:#e5edf6;color:#173c65;padding:11px 18px;border-radius:6px;font-weight:bold;cursor:pointer;transition:.2s}
+    .records-selector button.active,.records-gender button.active,.records-selector button:hover,.records-gender button:hover{background:#0c2d55;color:#fff}
+    .records-status{background:#eaf3fc;border-left:4px solid #1684d5;padding:14px 18px;margin:15px 0;border-radius:6px;color:#234363;font-size:13px}
+    .records-table td:last-child{min-width:190px}
+    .records-source{margin-top:20px;font-size:12px;color:#64748b}
 
     .calendar-section{margin-bottom:35px}
     .calendar-intro{color:#64748b;margin-bottom:20px}
@@ -208,7 +204,7 @@
         <article class="section-card">
           <span class="number">02 · HISTORIA</span>
           <h3>Récords de España</h3>
-          <p>Algunas de las plusmarcas absolutas más destacadas del atletismo español.</p>
+          <p>Récords nacionales absolutos de aire libre, short track, ruta y marcha.</p>
           <a href="#records">Consultar récords →</a>
         </article>
 
@@ -288,73 +284,35 @@
         <span>CATEGORÍA ABSOLUTA</span>
       </div>
 
-      <p class="records-intro">Selección de plusmarcas nacionales destacadas en categoría absoluta. Para consultar el registro federativo completo y sus posibles actualizaciones, puedes acceder a la documentación oficial de la RFEA.</p>
+      <p class="records-intro">Consulta los récords de España absolutos de las pruebas olímpicas de atletismo, además de las distancias internacionales de ruta y marcha. Puedes cambiar entre aire libre y short track y consultar los registros masculinos, femeninos y mixtos.</p>
 
-      <div class="records-tabs">
-        <a href="#records-women">Categoría femenina</a>
-        <a href="#records-men">Categoría masculina</a>
+      <div class="records-selector" role="group" aria-label="Modalidad">
+        <button type="button" class="active" data-record-mode="aire">Aire libre</button>
+        <button type="button" data-record-mode="short">Short track</button>
       </div>
 
-      <div id="records-women" class="records-block">
-        <h3>Récords destacados · Mujeres</h3>
-
-        <details open>
-          <summary>Ver tabla femenina</summary>
-          <div class="table-responsive">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Prueba</th>
-                  <th>Marca</th>
-                  <th>Atleta</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Altura</td><td>2.02 m</td><td>Ruth Beitia</td></tr>
-                <tr><td>Longitud</td><td>7.06 m</td><td>Niurka Montalvo</td></tr>
-                <tr><td>1.500 m</td><td>3:57.75</td><td>Marta Pérez</td></tr>
-                <tr><td>3.000 m obstáculos</td><td>9:09.39</td><td>Marta Domínguez</td></tr>
-                <tr><td>400 m</td><td>49.67</td><td>Sandra Myers</td></tr>
-                <tr><td>200 m</td><td>22.19</td><td>Jaël-Sakura Bestué</td></tr>
-                <tr><td>100 m vallas</td><td>12.50</td><td>Josephine Onyia</td></tr>
-                <tr><td>20 km marcha</td><td>1:25:30</td><td>María Pérez</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
+      <div class="records-status">
+        <strong>Cómo leer esta sección:</strong>
+        solo se muestran marcas recogidas como récords de España absolutos en las referencias oficiales de la RFEA consultadas. Las celdas que indican «Sin dato verificado» no significan que no exista récord: indican que no se ha incorporado una marca sin poder contrastarla. Short track identifica las pistas de 200 metros, no simplemente las competiciones bajo techo.
       </div>
 
-      <div id="records-men" class="records-block">
-        <h3>Récords destacados · Hombres</h3>
-
-        <details open>
-          <summary>Ver tabla masculina</summary>
-          <div class="table-responsive">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Prueba</th>
-                  <th>Marca</th>
-                  <th>Atleta</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Triple salto</td><td>18.18 m</td><td>Jordan Díaz</td></tr>
-                <tr><td>800 m</td><td>1:42.04</td><td>Mohamed Attaoui</td></tr>
-                <tr><td>5.000 m</td><td>12:45.01</td><td>Mohamed Katir</td></tr>
-                <tr><td>1.500 m</td><td>3:28.76</td><td>Mohamed Katir</td></tr>
-                <tr><td>Longitud</td><td>8.56 m</td><td>Yago Lamela</td></tr>
-                <tr><td>110 m vallas</td><td>13.04</td><td>Orlando Ortega</td></tr>
-                <tr><td>100 m</td><td>10.06</td><td>Bruno Hortelano</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
+      <div class="records-gender" role="group" aria-label="Categoría">
+        <button type="button" class="active" data-record-gender="hombres">Hombres</button>
+        <button type="button" data-record-gender="mujeres">Mujeres</button>
+        <button type="button" data-record-gender="mixto">Relevos mixtos</button>
       </div>
 
-      <p class="note">Esta selección es orientativa y no sustituye al listado oficial de récords. Conviene comprobar la vigencia de cada marca en la RFEA antes de utilizarla como dato actualizado.</p>
+      <div id="records-table-container" aria-live="polite"></div>
 
-      <a class="official-link" href="https://atletismorfea.es/" target="_blank" rel="noopener">Consultar web oficial RFEA →</a>
+      <p class="records-source">
+        Fuente principal:
+        <a href="https://www.rfeacontent.es/records/records.html" target="_blank" rel="noopener">Histórico de récords de la RFEA</a>
+        y
+        <a href="https://atletismorfea.es/sites/default/files/2026-11/208-2026%20R%C3%A9cords%20de%20Espa%C3%B1a%20ratificados%20-%20noviembre%202026.pdf" target="_blank" rel="noopener">Circular RFEA 208/2026 de récords ratificados</a>.
+        La tabla de referencia de récords absolutos de la RFEA fue actualizada el 20 de septiembre de 2026 y se ha contrastado con las ratificaciones publicadas en noviembre de 2026.
+      </p>
+
+      <a class="official-link" href="https://atletismorfea.es/competicion/historiales" target="_blank" rel="noopener">Consultar récords e históricos RFEA →</a>
     </section>
 
     <!-- CALENDARIO -->
@@ -429,7 +387,7 @@
           <article class="calendar-item">
             <span class="calendar-date">10–11 JULIO 2027</span>
             <h4>Campeonato de España sub-23</h4>
-            <p>Aire libre · Sede pendiente de confirmación.</p>
+            <p>Aire libre · Albacete.</p>
             <span class="calendar-tag">SUB-23</span>
           </article>
 
@@ -725,6 +683,233 @@
         `;
       }).join("");
     }
+
+    // ==========================================
+    // RÉCORDS DE ESPAÑA · CATEGORÍA ABSOLUTA
+    // Datos contrastados con las tablas de récords de la RFEA.
+    // ==========================================
+
+    const recordsData = {
+      aire: {
+        hombres: [
+          ["100 m", "10.06", "Bruno Hortelano Roig"],
+          ["200 m", "20.04", "Bruno Hortelano Roig"],
+          ["400 m", "44.69", "Bruno Hortelano Roig"],
+          ["800 m", "1:42.04", "Mohamed Attaoui Tijani"],
+          ["1.500 m", "3:28.76", "Mohamed Katir El Haouzi"],
+          ["5.000 m", "12:45.01", "Mohamed Katir El Haouzi"],
+          ["10.000 m", "26:49.49", "Thierry Ndikumwenayo Ndayikunda"],
+          ["110 m vallas", "13.04", "Orlando Ortega Alejo"],
+          ["400 m vallas", "48.11", "Jesús David Delgado Pérez"],
+          ["3.000 m obstáculos", "8:05.69", "Fernando Carro Morillo"],
+          ["Salto de altura", "2.34 m", "Arturo Ortiz Santos"],
+          ["Salto con pértiga", "5.81 m", "Montxu Miranda Díez"],
+          ["Salto de longitud", "8.56 m", "Yago Lamela Tobio"],
+          ["Triple salto", "18.18 m", "Jordan Alejandro Díaz Fortún"],
+          ["Lanzamiento de peso", "21.47 m", "Manuel Martínez Gutiérrez"],
+          ["Lanzamiento de disco", "69.50 m", "Mario Pestano García"],
+          ["Lanzamiento de martillo", "79.38 m", "Javier Cienfuegos Pinilla"],
+          ["Lanzamiento de jabalina", "84.80 m", "Odei Jainaga Larrea"],
+          ["Decatlón", "8.526 puntos", "Francisco Javier Benet Martín"],
+          ["20 km marcha", "1:17:22", "Francisco Javier Fernández Peláez"],
+          ["Relevo 4 x 100 m", "38.46", "Selección Española"],
+          ["Relevo 4 x 400 m", "3:00.26", "Selección Española"],
+          ["Relevo mixto de marcha (maratón)", "", ""]
+        ],
+
+        mujeres: [
+          ["100 m", "11.06", "Sandra Myers Brown"],
+          ["200 m", "22.19", "Jaël-Sakura Bestué Ferrera"],
+          ["400 m", "49.67", "Sandra Myers Brown"],
+          ["800 m", "1:57.45", "Maite Zúñiga Domínguez"],
+          ["1.500 m", "3:57.75", "Marta Pérez Miguel"],
+          ["5.000 m", "14:33.40", "Marta García Alonso"],
+          ["10.000 m", "30:51.69", "Marta Domínguez Azpeleta"],
+          ["100 m vallas", "12.50", "Josephine Onyia Nnkiruka"],
+          ["400 m vallas", "54.34", "Sara Gallego Sotelo"],
+          ["3.000 m obstáculos", "9:09.39", "Marta Domínguez Azpeleta"],
+          ["Salto de altura", "2.02 m", "Ruth Beitia Vila"],
+          ["Salto con pértiga", "4.56 m", "Naroa Agirre Kamio"],
+          ["Salto de longitud", "7.06 m", "Niurka Montalvo Amaro"],
+          ["Triple salto", "14.87 m", "Ana Peleteiro Brión"],
+          ["Lanzamiento de peso", "18.80 m", "María Belén Toimil Fernández"],
+          ["Lanzamiento de disco", "61.89 m", "Sabina Asenjo Álvarez"],
+          ["Lanzamiento de martillo", "72.00 m", "Laura Redondo Mora"],
+          ["Lanzamiento de jabalina", "65.39 m", "Yulenmis Aguilar Martínez"],
+          ["Heptatlón", "6.372 puntos", "María Vicente García"],
+          ["20 km marcha", "1:25:30+", "María Pérez García"],
+          ["Relevo 4 x 100 m", "42.11", "Selección Española"],
+          ["Relevo 4 x 400 m", "3:21.25", "Selección Española"]
+        ],
+
+        mixto: [
+          ["Relevo 4 x 100 m mixto", "40.42", "Selección Española"],
+          ["Relevo 4 x 400 m mixto", "3:09.89", "Selección Española"]
+        ]
+      },
+
+      short: {
+        hombres: [
+          ["60 m", "6.52", "Yunier Pérez Romero"],
+          ["200 m", "20.65", "Adrià Alfonso Medero"],
+          ["400 m", "45.58", "Óscar Husillos Domingo"],
+          ["800 m", "1:44.48", "Mohamed Attaoui Tijani"],
+          ["1.000 m", "2:14.52", "Mohamed Attaoui Tijani"],
+          ["1.500 m", "3:33.28", "Adel Mechaal Mechaal"],
+          ["3.000 m", "7:24.68", "Mohamed Katir El Haouzi"],
+          ["60 m vallas", "7.42", "Enrique Llopis Domenech"],
+          ["Salto de altura", "2.34 m", "Arturo Ortiz Santos"],
+          ["Salto con pértiga", "5.81 m", "Montxu Miranda Díez"],
+          ["Salto de longitud", "8.56 m", "Yago Lamela Tobio"],
+          ["Triple salto", "18.18 m", "Jordan Alejandro Díaz Fortún"],
+          ["Lanzamiento de peso", "21.47 m", "Manuel Martínez Gutiérrez"],
+          ["Heptatlón", "6.249 puntos", "Jorge Ureña Andreu"],
+          ["Relevo 4 x 400 m", "3:05.18", "Selección Española"]
+        ],
+
+        mujeres: [
+          ["60 m", "7.15", "María Isabel Pérez Rodríguez"],
+          ["200 m", "22.69", "Jaël-Sakura Bestué Ferrera"],
+          ["400 m", "50.99", "Sandra Myers Brown / Paula Sevilla López-Vieja"],
+          ["800 m", "1:59.52", "María Teresa Martínez Jiménez"],
+          ["1.000 m", "2:37.57", "Esther Guerrero Puigdevall"],
+          ["1.500 m", "4:01.77", "Nuria Fernández Domínguez"],
+          ["3.000 m", "8:34.28", "Marta García Alonso"],
+          ["60 m vallas", "7.83", "Glory Alozie Oluchi"],
+          ["Salto de altura", "2.02 m", "Ruth Beitia Vila"],
+          ["Salto con pértiga", "4.56 m", "Naroa Agirre Kamio"],
+          ["Salto de longitud", "7.06 m", "Niurka Montalvo Amaro"],
+          ["Triple salto", "14.87 m", "Ana Peleteiro Brión"],
+          ["Lanzamiento de peso", "18.80 m", "María Belén Toimil Fernández"],
+          ["Pentatlón", "4.728 puntos", "María Vicente García"],
+          ["Relevo 4 x 400 m", "3:25.68", "Selección Española"]
+        ],
+
+        mixto: [
+          ["Relevo 4 x 400 m mixto", "3:16.96", "Selección Española"]
+        ]
+      }
+    };
+
+    // Distancias internacionales oficiales de ruta y marcha.
+    // Se incorporan dentro de la vista de aire libre.
+
+    const roadRecords = {
+      hombres: [
+        ["5 km ruta", "13:08", "Thierry Ndikumwenayo Ndayikunda"],
+        ["10 km ruta", "27:15", "Rodrigue Kwizera Ndihokubwayo"],
+        ["Medio maratón", "59:39", "Carlos Mayo Nieto"],
+        ["Maratón", "2:05:48", "Tariku Novales Quinteiro"],
+        ["100 km ruta", "6:21:06", "Carlos Gazapo Bravo"],
+        ["20 km marcha", "1:17:22", "Francisco Javier Fernández Peláez"],
+        ["35 km marcha", "2:23:48", "Miguel Ángel López Nicolás"],
+        ["50 km marcha", "3:38:43", "Valentí Massana Gracia"],
+        ["10.000 m marcha (pista)", "37:53.09", "Francisco Javier Fernández Peláez"],
+        ["20.000 m marcha (pista)", "1:22:31.8", "Juan Manuel Molina Morote"],
+        ["30.000 m marcha (pista)", "2:07:59.8", "José Marín Sospedra"],
+        ["35.000 m marcha (pista)", "2:38:12.0+", "Jorge Llopart Ribas"],
+        ["50.000 m marcha (pista)", "3:51:54.5", "José Marín Sospedra"],
+        ["Maratón marcha", "2:56:57", "Miguel Ángel López Nicolás"]
+      ],
+
+      mujeres: [
+        ["5 km ruta", "14:59", "Marta García Alonso"],
+        ["10 km ruta", "31:11", "Carla Gallardo Puertas"],
+        ["Medio maratón", "1:08:28", "Laura Luengo Caselles"],
+        ["Maratón", "2:21:27", "Majida Maayouf Chajda"],
+        ["100 km ruta", "7:17:50", "Gemma Arenas Alcazar"],
+        ["10 km marcha", "42:29+", "María Pérez García"],
+        ["20 km marcha", "1:25:30+", "María Pérez García"],
+        ["35 km marcha", "2:37:15", "María Pérez García"],
+        ["50 km marcha", "4:05:46", "Julia Takacs Nyerges"],
+        ["Medio maratón marcha", "1:30:06", "María Pérez García"],
+        ["20.000 m marcha (pista)", "1:32:22.4", "Eva Pérez Trujillo"]
+      ]
+    };
+
+    let currentRecordsMode = "aire";
+    let currentRecordsGender = "hombres";
+
+    function escapeRecord(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function renderRecords() {
+      const container = document.getElementById("records-table-container");
+
+      if (!container) return;
+
+      let rows = [
+        ...(recordsData[currentRecordsMode][currentRecordsGender] || [])
+      ];
+
+      if (currentRecordsMode === "aire" && currentRecordsGender !== "mixto") {
+        rows = rows.concat(roadRecords[currentRecordsGender] || []);
+      }
+
+      container.innerHTML = `
+        <div class="table-responsive">
+          <table class="data-table records-table">
+            <thead>
+              <tr>
+                <th>Prueba</th>
+                <th>Récord de España</th>
+                <th>Atleta</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([event, mark, athlete]) => `
+                <tr>
+                  <td>${escapeRecord(event)}</td>
+                  <td>${escapeRecord(mark || "Sin dato verificado")}</td>
+                  <td>${escapeRecord(athlete || "—")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        ${
+          currentRecordsMode === "short"
+            ? '<p class="note">Short track corresponde a las pistas de 200 metros. Las pruebas de ruta y marcha no aparecen en esta vista. En los concursos, cuando la RFEA no diferencia el registro por instalación, se mantiene el récord absoluto único.</p>'
+            : '<p class="note">La vista de aire libre reúne las pruebas olímpicas y, en un bloque adicional, las distancias internacionales de ruta y marcha con récord español publicado. En los concursos, cuando la RFEA no diferencia el registro por instalación, se mantiene el récord absoluto único.</p>'
+        }
+      `;
+    }
+
+    document.querySelectorAll("[data-record-mode]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-record-mode]").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        currentRecordsMode = button.dataset.recordMode;
+
+        renderRecords();
+      });
+    });
+
+    document.querySelectorAll("[data-record-gender]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-record-gender]").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        currentRecordsGender = button.dataset.recordGender;
+
+        renderRecords();
+      });
+    });
+
+    renderRecords();
 
     document.addEventListener("DOMContentLoaded", cargarNoticias);
   </script>
