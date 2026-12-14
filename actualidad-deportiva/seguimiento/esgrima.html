@@ -2,484 +2,1318 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Esgrima | DDeportes Dani</title>
-<meta name="description" content="Actualidad, noticias, rankings, resultados y seguimiento de la esgrima española en DDeportes Dani.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esgrima | DDeportes Dani</title>
+  <meta name="description" content="Actualidad, rankings internacionales, resultados y calendario de la esgrima española.">
+  <style>
+    :root {
+      --navy:#071b38;
+      --blue:#0878df;
+      --light:#f1f5fa;
+      --text:#26384d;
+      --muted:#718096;
+      --border:#dfe7f0;
+      --white:#fff;
+    }
 
-<style>
-:root{
-  --navy:#071b38;
-  --blue:#164878;
-  --lightblue:#80bcff;
-  --bg:#f1f5fa;
-  --text:#26364a;
-  --muted:#687b91;
-  --white:#fff;
-  --border:#e1e8f0;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.6}
-a{text-decoration:none;color:inherit}
-.container{width:min(1200px,92%);margin:auto}
+    * { box-sizing:border-box; margin:0; padding:0; }
 
-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:100}
-.header-inner{width:min(1200px,92%);min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900}
-.logo img{height:40px;width:auto}
-.logo strong{color:var(--lightblue)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#fff;font-size:12px;font-weight:bold}
-nav a:hover,.sports-nav a:hover{color:var(--lightblue)}
+    body {
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:#fff;
+      line-height:1.6;
+    }
 
-.topline{background:#eaf3fc;padding:9px 0;font-size:11px;color:var(--blue);font-weight:bold}
-.topline-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    a { color:inherit; text-decoration:none; }
 
-.masthead{padding:35px 0 25px;border-bottom:4px solid var(--navy);text-align:center}
-.masthead .brand{color:var(--blue);font-size:12px;font-weight:900;letter-spacing:4px}
-.masthead h1{font-size:clamp(35px,6vw,65px);color:var(--navy);line-height:1.1;margin:10px 0;font-weight:900;letter-spacing:-2px}
-.masthead h1 span{color:#2875bd}
-.masthead p{color:var(--muted);font-size:14px}
+    .topline {
+      background:var(--navy);
+      color:#dce8f7;
+      padding:8px 5%;
+      font-size:11px;
+      letter-spacing:1.2px;
+      font-weight:700;
+    }
 
-.sports-nav{background:#fff;border-bottom:1px solid var(--border)}
-.sports-nav .container{display:flex;gap:22px;padding:15px 0;overflow-x:auto;white-space:nowrap}
-.sports-nav a{font-size:12px;font-weight:900;color:var(--navy)}
+    header {
+      background:white;
+      border-bottom:1px solid var(--border);
+    }
 
-.section-label{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.section-label span{background:var(--navy);color:#fff;padding:7px 12px;font-size:10px;font-weight:900;letter-spacing:1px}
-.section-label:after{content:"";height:1px;background:var(--border);flex:1}
+    .masthead {
+      max-width:1200px;
+      margin:auto;
+      padding:20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
 
-.hero{padding:38px 0}
-.hero-panel{
-  background:linear-gradient(115deg,rgba(7,27,56,.94),rgba(22,72,120,.72)),
-  url('https://img.olympics.com/images/image/private/t_s_w960/t_s_16_9_g_auto/f_auto/primary/w1q6injtrpsdmsxpyi9s') center/cover;
-  border-radius:5px;color:#fff;padding:clamp(30px,6vw,70px);
-  min-height:320px;display:flex;flex-direction:column;justify-content:center
-}
-.eyebrow{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--lightblue)}
-.hero h2{font-size:clamp(32px,5vw,56px);line-height:1.08;max-width:760px;margin:12px 0}
-.hero p{max-width:650px;color:#e0eaf5;font-size:15px}
-.hero-link{display:inline-block;margin-top:20px;background:#80bcff;color:#071b38;padding:11px 17px;font-size:11px;font-weight:900;width:max-content;border-radius:3px}
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:var(--navy);
+      font-size:24px;
+      font-weight:900;
+      letter-spacing:-1px;
+    }
 
-.latest-section{background:var(--bg);padding:50px 0}
-.section-heading{font-size:30px;color:var(--navy);margin-bottom:8px}
-.section-intro{color:var(--muted);margin-bottom:25px}
+    .logo img {
+      width:48px;
+      height:48px;
+      object-fit:contain;
+    }
 
-.latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.empty{background:#fff;border:1px dashed #b7c8da;padding:35px;text-align:center;grid-column:1/-1;color:var(--muted)}
-.empty h3{color:var(--navy);margin-bottom:8px}
+    .logo strong { color:var(--blue); }
 
-.news-card{display:block;background:#fff;border:1px solid var(--border);overflow:hidden;border-radius:5px;transition:.2s;color:inherit}
-.news-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px #071b3810}
-.news-card img{width:100%;height:210px;object-fit:cover;display:block;background:#eaf3fc}
-.news-card-content{padding:18px}
-.category{color:#2875bd;font-size:10px;font-weight:900;letter-spacing:1px}
-.news-card h3{color:var(--navy);font-size:19px;line-height:1.3;margin:8px 0}
-.news-card p{color:var(--muted);font-size:13px}
-.news-date{color:var(--muted);font-size:11px;margin-top:12px}
-.news-link{display:inline-block;color:#2875bd;font-weight:900;font-size:11px;margin-top:12px}
+    .masthead-label {
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-align:right;
+    }
 
-.weapons-section{padding:55px 0}
-.weapons-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.weapon-card{background:#fff;border:1px solid var(--border);padding:25px;border-top:4px solid #2875bd}
-.weapon-card h3{color:var(--navy);font-size:22px;margin-bottom:8px}
-.weapon-card p{color:var(--muted);font-size:13px}
-.weapon-card span{display:inline-block;color:#2875bd;font-weight:900;font-size:10px;margin-top:12px;letter-spacing:1px}
+    .main-nav {
+      background:var(--navy);
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:0;
+    }
 
-.info-section{background:var(--bg);padding:50px 0}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.info-card{background:#fff;border:1px solid var(--border);padding:23px;border-top:4px solid #2875bd}
-.info-card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
-.info-card p{color:var(--muted);font-size:13px}
+    .main-nav a {
+      color:white;
+      padding:13px 17px;
+      font-size:12px;
+      font-weight:700;
+      transition:.2s;
+    }
 
-.data-section{padding:50px 0}
-.data-box{background:#fff;border:1px solid var(--border);padding:28px;margin-bottom:20px}
-.data-box h3{color:var(--navy);font-size:21px;margin-bottom:10px}
-.data-box p{color:var(--muted);font-size:14px;margin-bottom:12px}
-.data-list{margin:15px 0 15px 20px;color:var(--text);font-size:14px}
-.data-list li{margin:7px 0}
+    .main-nav a:hover { background:var(--blue); }
 
-.action-link{display:inline-block;background:var(--navy);color:#fff;padding:12px 18px;border-radius:3px;font-size:12px;font-weight:900;margin:8px 8px 0 0}
-.action-link:hover{background:#2875bd}
+    .sport-nav {
+      background:#edf3f9;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:8px;
+      padding:10px;
+    }
 
-.calendar-section{background:var(--bg);padding:50px 0}
-.calendar-highlight{background:#fff;border-left:5px solid #2875bd;padding:23px;margin-bottom:15px}
-.calendar-highlight h3{color:var(--navy);font-size:18px;margin-bottom:7px}
-.calendar-highlight p{color:var(--muted);font-size:13px}
+    .sport-nav a {
+      color:var(--navy);
+      font-size:11px;
+      font-weight:800;
+      padding:7px 10px;
+    }
 
-.agenda-box{background:var(--navy);color:#fff;padding:32px;border-left:5px solid var(--lightblue);margin-top:35px}
-.agenda-box h2{font-size:25px;margin-bottom:8px}
-.agenda-box p{color:#d4e2f1;font-size:14px}
+    .hero {
+      min-height:340px;
+      background:
+        linear-gradient(90deg,rgba(4,20,43,.94),rgba(4,20,43,.55)),
+        url("https://images.unsplash.com/photo-1564415051543-cb73a746c8a9?auto=format&fit=crop&w=1800&q=85")
+        center 40%/cover;
+      display:flex;
+      align-items:center;
+      color:white;
+    }
 
-footer{background:var(--navy);color:#fff;padding:38px 5%;text-align:center}
-footer .logo{justify-content:center;margin-bottom:12px}
-footer p{color:#c4d5ea;font-size:12px;margin-top:7px}
-footer a:hover{color:var(--lightblue)}
+    .hero-content {
+      max-width:1200px;
+      width:100%;
+      padding:55px 25px;
+      margin:auto;
+    }
 
-@media(max-width:850px){
-  .latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .weapons-grid{grid-template-columns:1fr}
-  .info-grid{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .header-inner{padding:12px 0;align-items:flex-start;flex-direction:column}
-  .latest-grid{grid-template-columns:1fr}
-  .hero-panel{min-height:270px}
-  .topline-inner{font-size:10px}
-}
-</style>
+    .eyebrow {
+      color:#69b5ff;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:2px;
+      margin-bottom:12px;
+    }
+
+    .hero h1 {
+      font-size:clamp(36px,6vw,58px);
+      line-height:1.05;
+      margin-bottom:16px;
+      text-transform:uppercase;
+    }
+
+    .hero p {
+      max-width:650px;
+      color:#e2ebf6;
+      font-size:16px;
+    }
+
+    .container {
+      max-width:1200px;
+      margin:auto;
+      padding-left:22px;
+      padding-right:22px;
+    }
+
+    section { padding:55px 0; }
+
+    .section-label {
+      color:var(--blue);
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:1.8px;
+      margin-bottom:9px;
+    }
+
+    .section-heading {
+      color:var(--navy);
+      font-size:clamp(25px,4vw,34px);
+      line-height:1.2;
+      margin-bottom:10px;
+    }
+
+    .section-intro {
+      color:var(--muted);
+      max-width:760px;
+      margin-bottom:28px;
+    }
+
+    .latest-section { background:var(--light); }
+
+    .latest-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:20px;
+    }
+
+    .news-card {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:8px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:.2s;
+    }
+
+    .news-card:hover {
+      transform:translateY(-3px);
+      box-shadow:0 8px 22px #071b3812;
+    }
+
+    .news-card img {
+      width:100%;
+      height:190px;
+      object-fit:cover;
+      background:#e5edf5;
+    }
+
+    .news-card-content { padding:18px; }
+
+    .category {
+      color:var(--blue);
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:1px;
+    }
+
+    .news-card h3 {
+      color:var(--navy);
+      font-size:18px;
+      line-height:1.3;
+      margin:8px 0;
+    }
+
+    .news-card p {
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .news-date {
+      margin-top:15px;
+      color:#91a0b1;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .news-link {
+      display:inline-block;
+      margin-top:12px;
+      color:var(--blue);
+      font-size:11px;
+      font-weight:900;
+    }
+
+    .news-placeholder,.empty {
+      grid-column:1/-1;
+      background:white;
+      border:1px dashed #bdcbd9;
+      padding:30px;
+      text-align:center;
+      color:var(--muted);
+      border-radius:7px;
+    }
+
+    .news-placeholder strong {
+      display:block;
+      color:var(--navy);
+      margin-bottom:5px;
+    }
+
+    .weapons-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:20px;
+    }
+
+    .weapon-card {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:8px;
+      overflow:hidden;
+    }
+
+    .weapon-card img {
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .weapon-card-content { padding:20px; }
+
+    .weapon-card h3 {
+      color:var(--navy);
+      font-size:21px;
+      margin-bottom:7px;
+    }
+
+    .weapon-card p {
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .ranking-section { background:var(--light); }
+
+    .ranking-panel {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:9px;
+      padding:24px;
+      margin-top:22px;
+    }
+
+    .ranking-controls {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:20px 0;
+    }
+
+    .ranking-controls label {
+      color:var(--navy);
+      font-size:12px;
+      font-weight:800;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    select {
+      min-width:170px;
+      padding:11px 13px;
+      border:1px solid #cbd7e4;
+      border-radius:5px;
+      background:white;
+      color:var(--navy);
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .ranking-title {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:25px 0 12px;
+    }
+
+    .ranking-title h3 {
+      color:var(--navy);
+      font-size:20px;
+    }
+
+    .ranking-date {
+      color:var(--muted);
+      font-size:11px;
+    }
+
+    .table-wrap {
+      width:100%;
+      overflow-x:auto;
+    }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      min-width:540px;
+    }
+
+    th {
+      background:var(--navy);
+      color:white;
+      text-align:left;
+      padding:12px;
+      font-size:11px;
+      letter-spacing:.5px;
+    }
+
+    td {
+      padding:12px;
+      border-bottom:1px solid var(--border);
+      font-size:13px;
+    }
+
+    tbody tr:nth-child(even) { background:#f7f9fc; }
+
+    .rank-number {
+      color:var(--blue);
+      font-weight:900;
+      width:65px;
+    }
+
+    .rank-points {
+      font-weight:800;
+      color:var(--navy);
+    }
+
+    .pending {
+      color:#8795a5;
+      font-style:italic;
+    }
+
+    .rank-note {
+      background:#f2f7fc;
+      border-left:3px solid var(--blue);
+      padding:13px 16px;
+      margin-top:16px;
+      color:#64758a;
+      font-size:12px;
+    }
+
+    .teams-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      margin-top:20px;
+    }
+
+    .team-card {
+      border:1px solid var(--border);
+      border-radius:7px;
+      padding:18px;
+      background:white;
+    }
+
+    .team-card h4 {
+      color:var(--navy);
+      font-size:16px;
+      margin-bottom:10px;
+    }
+
+    .team-data {
+      display:flex;
+      gap:25px;
+      flex-wrap:wrap;
+    }
+
+    .team-data span {
+      display:block;
+      color:var(--muted);
+      font-size:10px;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+
+    .team-data strong {
+      display:block;
+      color:var(--navy);
+      font-size:21px;
+    }
+
+    .team-pending {
+      color:#8795a5;
+      font-size:12px;
+      font-style:italic;
+      margin-top:5px;
+    }
+
+    .calendar-section { background:#fff; }
+
+    .calendar-list {
+      display:grid;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .calendar-item {
+      display:grid;
+      grid-template-columns:125px 1fr auto;
+      align-items:center;
+      gap:18px;
+      padding:17px 20px;
+      border:1px solid var(--border);
+      border-radius:7px;
+      background:white;
+    }
+
+    .calendar-date {
+      color:var(--blue);
+      font-size:13px;
+      font-weight:900;
+    }
+
+    .calendar-item h3 {
+      color:var(--navy);
+      font-size:16px;
+    }
+
+    .calendar-item p {
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .calendar-tag {
+      background:#eaf3fc;
+      color:#1266b5;
+      padding:6px 9px;
+      border-radius:4px;
+      font-size:10px;
+      font-weight:900;
+      white-space:nowrap;
+    }
+
+    .calendar-note {
+      color:var(--muted);
+      font-size:12px;
+      margin-top:16px;
+    }
+
+    .results-section { background:var(--light); }
+
+    .results-box {
+      background:white;
+      border:1px solid var(--border);
+      padding:25px;
+      border-radius:8px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .results-box h3 {
+      color:var(--navy);
+      margin-bottom:8px;
+    }
+
+    .closing-box {
+      background:var(--navy);
+      color:white;
+      padding:35px;
+      border-radius:9px;
+      text-align:center;
+    }
+
+    .closing-box h2 {
+      font-size:25px;
+      margin-bottom:8px;
+    }
+
+    .closing-box p {
+      color:#d3dfed;
+      max-width:720px;
+      margin:auto;
+    }
+
+    footer {
+      background:#04152d;
+      color:#b9c9dc;
+      text-align:center;
+      padding:35px 20px;
+      font-size:12px;
+    }
+
+    footer .logo {
+      color:white;
+      justify-content:center;
+      margin-bottom:15px;
+    }
+
+    footer p { margin:6px 0; }
+
+    footer a { color:#80bdff; }
+
+    @media(max-width:850px) {
+      .latest-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .weapons-grid { grid-template-columns:1fr; }
+      .weapons-grid .weapon-card {
+        display:grid;
+        grid-template-columns:38% 1fr;
+      }
+      .weapons-grid .weapon-card img { height:100%; min-height:150px; }
+    }
+
+    @media(max-width:600px) {
+      .masthead { padding:14px; }
+      .logo { font-size:20px; }
+      .masthead-label { display:none; }
+      .main-nav a { padding:11px 9px; font-size:10px; }
+      .latest-grid { grid-template-columns:1fr; }
+      .teams-grid { grid-template-columns:1fr; }
+      .calendar-item {
+        grid-template-columns:1fr;
+        gap:5px;
+      }
+      .calendar-tag { justify-self:start; }
+      .ranking-panel { padding:15px; }
+      .ranking-controls { flex-direction:column; }
+      select { width:100%; }
+      .weapons-grid .weapon-card {
+        grid-template-columns:1fr;
+      }
+      .weapons-grid .weapon-card img { height:180px; }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="header-inner">
+  <div class="topline">
+    DDEPORTES DANI · SEGUIMIENTO DE LA ESGRIMA ESPAÑOLA
+  </div>
+
+  <header>
+    <div class="masthead">
+      <a class="logo" href="../../">
+        <img src="../../logo.jpg" alt="DDeportes Dani">
+        <span>DDEPORTES <strong>DANI</strong></span>
+      </a>
+      <div class="masthead-label">
+        ACTUALIDAD DEPORTIVA<br>
+        SEGUIMIENTO DIARIO
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <a href="../../">INICIO</a>
+      <a href="../">ACTUALIDAD</a>
+      <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
+      <a href="#noticias">NOTICIAS</a>
+      <a href="#rankings">RANKINGS</a>
+      <a href="#calendario">CALENDARIO</a>
+    </nav>
+
+    <nav class="sport-nav">
+      <a href="atletismo.html">ATLETISMO</a>
+      <a href="natacion.html">NATACIÓN</a>
+      <a href="esgrima.html">ESGRIMA</a>
+      <a href="ciclismo.html">CICLISMO</a>
+      <a href="gimnasia.html">GIMNASIA</a>
+      <a href="otros-deportes.html">OTROS DEPORTES</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">SEGUIMIENTO DEPORTIVO</div>
+        <h1>Esgrima</h1>
+        <p>
+          Toda la actualidad de la esgrima española: sus protagonistas,
+          la evolución de los rankings internacionales, los equipos
+          nacionales y las grandes citas de la temporada.
+        </p>
+      </div>
+    </section>
+
+    <!-- NOTICIAS -->
+
+    <section class="latest-section" id="noticias">
+      <div class="container">
+        <div class="section-label">ACTUALIDAD</div>
+        <h2 class="section-heading">Últimas noticias de esgrima</h2>
+        <p class="section-intro">
+          Noticias, resultados y actuaciones de los esgrimistas españoles.
+        </p>
+
+        <div class="latest-grid" id="news-grid">
+          <div class="news-placeholder">
+            <strong>Cargando noticias...</strong>
+            Estamos buscando las últimas publicaciones de esgrima.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARMAS -->
+
+    <section id="armas">
+      <div class="container">
+        <div class="section-label">LAS TRES ARMAS</div>
+        <h2 class="section-heading">Tres modalidades, una selección</h2>
+        <p class="section-intro">
+          La esgrima olímpica se disputa en espada, florete y sable,
+          tanto en categoría masculina como femenina.
+        </p>
+
+        <div class="weapons-grid">
+
+          <article class="weapon-card">
+            <img
+              src="https://images.unsplash.com/photo-1564415051543-cb73a746c8a9?auto=format&fit=crop&w=800&q=85"
+              alt="Competición de esgrima">
+            <div class="weapon-card-content">
+              <h3>Espada</h3>
+              <p>
+                En espada, todo el cuerpo es superficie válida.
+                Los dos tiradores pueden puntuar simultáneamente.
+              </p>
+            </div>
+          </article>
+
+          <article class="weapon-card">
+            <img
+              src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=85"
+              alt="Deporte de combate">
+            <div class="weapon-card-content">
+              <h3>Florete</h3>
+              <p>
+                El blanco válido se limita al tronco y se aplica
+                la convención de prioridad para conceder el tocado.
+              </p>
+            </div>
+          </article>
+
+          <article class="weapon-card">
+            <img
+              src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=85"
+              alt="Competición deportiva">
+            <div class="weapon-card-content">
+              <h3>Sable</h3>
+              <p>
+                Se puede puntuar con el filo y la punta.
+                El blanco válido comprende el tronco, los brazos y la cabeza.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKINGS -->
+
+    <section class="ranking-section" id="rankings">
+      <div class="container">
+        <div class="section-label">RANKINGS INTERNACIONALES</div>
+        <h2 class="section-heading">La esgrima española en el mundo</h2>
+        <p class="section-intro">
+          Seguimiento de los tres españoles mejor clasificados en cada arma
+          y de la posición de los equipos nacionales en el ranking mundial.
+        </p>
+
+        <div class="ranking-panel">
+
+          <div class="ranking-controls">
+            <label>
+              Categoría
+              <select id="category-select">
+                <option value="senior">Absoluta</option>
+                <option value="junior">Júnior</option>
+              </select>
+            </label>
+
+            <label>
+              Arma
+              <select id="weapon-select">
+                <option value="espada">Espada</option>
+                <option value="florete">Florete</option>
+                <option value="sable">Sable</option>
+              </select>
+            </label>
+
+            <label>
+              Sexo
+              <select id="gender-select">
+                <option value="masculino">Masculino</option>
+                <option value="femenino">Femenino</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ranking-title">
+            <h3 id="individual-heading">Espada masculina · Absoluta</h3>
+            <span class="ranking-date" id="individual-date">
+              Temporada 2026-2027
+            </span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>POSICIÓN ESPAÑA</th>
+                  <th>ESGRIMISTA</th>
+                  <th>RANKING MUNDIAL</th>
+                  <th>PUNTOS FIE</th>
+                </tr>
+              </thead>
+              <tbody id="individual-ranking-body">
+                <tr>
+                  <td colspan="4" class="pending">
+                    Datos pendientes de verificación.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rank-note">
+            Se mostrarán los tres españoles mejor situados en el ranking
+            individual mundial de la FIE. La posición española indica el
+            orden entre los tiradores de España; la posición mundial es
+            la clasificación absoluta del deportista.
+          </div>
+
+          <div class="ranking-title" style="margin-top:35px">
+            <h3 id="team-heading">Equipo español · Espada masculina</h3>
+            <span class="ranking-date">Ranking mundial por equipos</span>
+          </div>
+
+          <div class="teams-grid" id="team-ranking">
+            <article class="team-card">
+              <h4>España</h4>
+              <div class="team-pending">
+                Clasificación y puntos pendientes de verificación.
+              </div>
+            </article>
+          </div>
+
+          <div class="rank-note">
+            Los rankings individuales y por equipos se presentan por separado.
+            Los puntos de una clasificación individual no se utilizan para
+            calcular la posición del equipo.
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDARIO INTERNACIONAL -->
+
+    <section class="calendar-section" id="calendario">
+      <div class="container">
+        <div class="section-label">TEMPORADA 2026-2027</div>
+        <h2 class="section-heading">Calendario internacional</h2>
+        <p class="section-intro">
+          Grandes premios, Copas del Mundo y campeonatos internacionales
+          del calendario de la FIE. Esta agenda no incluye competiciones nacionales.
+        </p>
+
+        <div class="calendar-list">
+
+          <article class="calendar-item">
+            <div class="calendar-date">17–20 DICIEMBRE 2026</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Tiflis</h3>
+              <p>Georgia · Florete masculino y femenino</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">17–20 DICIEMBRE 2026</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Busan</h3>
+              <p>Corea del Sur · Sable masculino y femenino</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">18–20 DICIEMBRE 2026</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Budapest</h3>
+              <p>Hungría · Espada femenina</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">7–10 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Nueva Delhi</h3>
+              <p>India · Sable masculino y femenino</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">7–10 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Fujairah</h3>
+              <p>Emiratos Árabes Unidos · Florete masculino y femenino</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">8–10 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Basilea</h3>
+              <p>Suiza · Espada masculina</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">8–10 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Udine</h3>
+              <p>Italia · Espada femenina</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">15–17 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo de Singapur</h3>
+              <p>Singapur · Florete femenino absoluto</p>
+            </div>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">15–17 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo de París</h3>
+              <p>Francia · Florete masculino absoluto</p>
+            </div>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">15–17 ENERO 2027</div>
+            <div>
+              <h3>Grand Prix de Túnez</h3>
+              <p>Túnez · Sable masculino y femenino absoluto</p>
+            </div>
+            <span class="calendar-tag">ABSOLUTA</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">21–24 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de El Cairo</h3>
+              <p>Egipto · Espada masculina y femenina</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+          <article class="calendar-item">
+            <div class="calendar-date">21–24 ENERO 2027</div>
+            <div>
+              <h3>Copa del Mundo júnior y cadete de Plovdiv</h3>
+              <p>Bulgaria · Sable masculino y femenino</p>
+            </div>
+            <span class="calendar-tag">JÚNIOR / CADETE</span>
+          </article>
+
+        </div>
+
+        <p class="calendar-note">
+          Calendario inicial de las próximas citas internacionales.
+          Las fechas y sedes pueden sufrir modificaciones y se ampliará
+          la agenda conforme avance la temporada.
+        </p>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+
+    <section class="results-section" id="resultados">
+      <div class="container">
+        <div class="section-label">COMPETICIONES</div>
+        <h2 class="section-heading">Resultados internacionales</h2>
+        <p class="section-intro">
+          Seguimiento de las actuaciones de los tiradores y equipos españoles
+          en las competiciones internacionales.
+        </p>
+
+        <div class="results-box">
+          <h3>Próximamente</h3>
+          <p>
+            Aquí se incorporarán los resultados de las pruebas internacionales,
+            con especial atención a los españoles y a las actuaciones de los
+            equipos nacionales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="closing-box">
+          <h2>La esgrima española, en seguimiento</h2>
+          <p>
+            Noticias, rankings internacionales, resultados y calendario
+            de las grandes competiciones de espada, florete y sable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
     <a class="logo" href="../../">
       <img src="../../logo.jpg" alt="DDeportes Dani">
       <span>DDEPORTES <strong>DANI</strong></span>
     </a>
-    <nav>
-      <a href="../../">INICIO</a>
-      <a href="../">ACTUALIDAD</a>
-      <a href="#noticias">NOTICIAS</a>
-      <a href="#armas">ARMAS</a>
-      <a href="#rankings">RANKINGS</a>
-      <a href="#calendario">CALENDARIO</a>
-    </nav>
-  </div>
-</header>
+    <p>ESGRIMA · SEGUIMIENTO DIARIO</p>
+    <p>Noticias y contenidos propios de DDeportes Dani.</p>
+    <p>
+      <a href="../">Volver a Actualidad Deportiva</a>
+      &nbsp; | &nbsp;
+      <a href="../../">Página principal</a>
+    </p>
+  </footer>
 
-<div class="topline">
-  <div class="container topline-inner">
-    <span>PERIÓDICO DEPORTIVO DIGITAL</span>
-    <span>ESGRIMA · COMPETICIÓN · ACTUALIDAD</span>
-  </div>
-</div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<div class="container">
-  <div class="masthead">
-    <div class="brand">DDEPORTES DANI PRESENTA</div>
-    <h1>ESGRIMA <span>ESPAÑOLA</span></h1>
-    <p>Noticias, rankings, competiciones y seguimiento de los tiradores españoles</p>
-  </div>
-</div>
+  <script>
+    const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
 
-<div class="sports-nav">
-  <div class="container">
-    <a href="atletismo.html">ATLETISMO</a>
-    <a href="natacion.html">NATACIÓN</a>
-    <a href="esgrima.html">ESGRIMA</a>
-    <a href="baloncesto.html">BALONCESTO</a>
-    <a href="futbol.html">FÚTBOL</a>
-    <a href="ciclismo.html">CICLISMO</a>
-    <a href="tenis.html">TENIS</a>
-    <a href="gimnasia.html">GIMNASIA</a>
-    <a href="otros-deportes.html">OTROS DEPORTES</a>
-  </div>
-</div>
-
-<main>
-
-<section class="hero">
-  <div class="container">
-    <div class="hero-panel">
-      <span class="eyebrow">SEGUIMIENTO DIARIO · ESGRIMA</span>
-      <h2>Todo el mundo de la esgrima española, en un mismo lugar</h2>
-      <p>Actualidad, competiciones y actuaciones de los tiradores españoles en espada, florete y sable, tanto en categoría masculina como femenina.</p>
-      <a class="hero-link" href="#noticias">VER ÚLTIMAS NOTICIAS ↓</a>
-    </div>
-  </div>
-</section>
-
-<section class="latest-section" id="noticias">
-  <div class="container">
-    <div class="section-label"><span>ACTUALIDAD</span></div>
-    <h2 class="section-heading">Últimas noticias de esgrima</h2>
-    <p class="section-intro">Noticias y contenidos propios de DDeportes Dani sobre la esgrima española.</p>
-    <div class="latest-grid" id="news-grid">
-      <div class="empty">
-        <h3>Cargando noticias...</h3>
-        <p>Estamos buscando las últimas publicaciones de esgrima.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="weapons-section" id="armas">
-  <div class="container">
-    <div class="section-label"><span>LAS TRES ARMAS</span></div>
-    <h2 class="section-heading">Especialidades de la esgrima</h2>
-    <p class="section-intro">Seguimiento de las tres armas olímpicas y de sus competiciones nacionales e internacionales.</p>
-
-    <div class="weapons-grid">
-      <article class="weapon-card">
-        <h3>Espada</h3>
-        <p>Seguimiento de las pruebas individuales y por equipos de espada masculina y femenina.</p>
-        <span>ESPADA · MASCULINA Y FEMENINA</span>
-      </article>
-
-      <article class="weapon-card">
-        <h3>Florete</h3>
-        <p>Actualidad de los tiradores españoles en las competiciones nacionales y en el circuito internacional.</p>
-        <span>FLORETE · MASCULINO Y FEMENINO</span>
-      </article>
-
-      <article class="weapon-card">
-        <h3>Sable</h3>
-        <p>Resultados, rankings y seguimiento de los representantes españoles en sable.</p>
-        <span>SABLE · MASCULINO Y FEMENINO</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="info-section">
-  <div class="container">
-    <div class="section-label"><span>SEGUIMIENTO</span></div>
-    <h2 class="section-heading">La esgrima, más allá de la competición</h2>
-    <p class="section-intro">Los principales apartados para seguir la temporada de los tiradores españoles.</p>
-
-    <div class="info-grid">
-      <article class="info-card">
-        <h3>Rankings nacionales</h3>
-        <p>Clasificaciones de la RFEE por arma, categoría y género, con seguimiento de la evolución de los tiradores.</p>
-      </article>
-
-      <article class="info-card">
-        <h3>Selección española</h3>
-        <p>Criterios de participación y selección para las competiciones internacionales de las diferentes categorías.</p>
-      </article>
-
-      <article class="info-card">
-        <h3>Campeonatos</h3>
-        <p>Campeonatos de España, torneos nacionales de ranking, ligas de clubes y grandes citas internacionales.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="data-section" id="rankings">
-  <div class="container">
-    <div class="section-label"><span>CLASIFICACIONES</span></div>
-    <h2 class="section-heading">Rankings de esgrima</h2>
-    <p class="section-intro">Consulta las clasificaciones oficiales de la temporada 2026-2027.</p>
-
-    <div class="data-box">
-      <h3>Ranking nacional RFEE</h3>
-      <p>La Real Federación Española de Esgrima publica los rankings nacionales. Puedes consultar la clasificación seleccionando temporada, arma, categoría y género.</p>
-      <ul class="data-list">
-        <li>Espada masculina y femenina.</li>
-        <li>Florete masculino y femenino.</li>
-        <li>Sable masculino y femenino.</li>
-        <li>Categorías y temporada disponibles en la plataforma oficial.</li>
-      </ul>
-      <a class="action-link" href="https://app.skermo.org/ranking-rfee/public/RFEE" target="_blank" rel="noopener">CONSULTAR RANKING NACIONAL →</a>
-    </div>
-
-    <div class="data-box">
-      <h3>Ranking internacional FIE</h3>
-      <p>Clasificaciones internacionales de la Federación Internacional de Esgrima, con rankings individuales por arma, género y categoría.</p>
-      <a class="action-link" href="https://fie.org/athletes" target="_blank" rel="noopener">CONSULTAR RANKING FIE →</a>
-    </div>
-  </div>
-</section>
-
-<section class="data-section" id="seleccion">
-  <div class="container">
-    <div class="section-label"><span>SELECCIÓN ESPAÑOLA</span></div>
-    <h2 class="section-heading">Criterios de participación y selección</h2>
-    <p class="section-intro">Normativa de la temporada 2026-2027 para las competiciones internacionales.</p>
-
-    <div class="data-box">
-      <h3>¿Cómo se selecciona a los tiradores?</h3>
-      <p>La RFEE establece criterios específicos para cada categoría y arma. La clasificación nacional y los rankings internos tienen un papel fundamental en la selección de los representantes españoles.</p>
-      <ul class="data-list">
-        <li>Participación en Copas del Mundo y competiciones internacionales.</li>
-        <li>Rankings internos de las categorías cadete y junior.</li>
-        <li>Criterios específicos para los Campeonatos de Europa y del Mundo.</li>
-        <li>Plazas de selección técnica por parte del Comité Nacional Técnico y de Competición.</li>
-      </ul>
-      <p>Los criterios pueden variar según la categoría, el arma y la competición. Por ello, no se presentan como mínimas de marcas deportivas.</p>
-      <a class="action-link" href="https://esgrima.es/descargas/" target="_blank" rel="noopener">DOCUMENTACIÓN OFICIAL RFEE →</a>
-    </div>
-  </div>
-</section>
-
-<section class="data-section" id="resultados">
-  <div class="container">
-    <div class="section-label"><span>COMPETICIONES</span></div>
-    <h2 class="section-heading">Resultados</h2>
-    <p class="section-intro">Clasificaciones y resultados de las pruebas nacionales de esgrima.</p>
-
-    <div class="data-box">
-      <h3>Resultados oficiales</h3>
-      <p>Consulta los resultados de los Torneos Nacionales de Ranking, Campeonatos de España, ligas de clubes y demás competiciones gestionadas por la RFEE.</p>
-      <a class="action-link" href="https://app.skermo.org/calendar/public/rfee/results?setLang=es" target="_blank" rel="noopener">CONSULTAR RESULTADOS →</a>
-    </div>
-  </div>
-</section>
-
-<section class="calendar-section" id="calendario">
-  <div class="container">
-    <div class="section-label"><span>AGENDA DEPORTIVA</span></div>
-    <h2 class="section-heading">Calendario de esgrima 2026-2027</h2>
-    <p class="section-intro">Próximas citas del calendario nacional y competiciones internacionales.</p>
-
-    <div class="calendar-highlight">
-      <h3>19 de diciembre de 2026 · Torneo Nacional de Ranking M20</h3>
-      <p>Sable masculino y femenino. Madrid, Pabellón Central del Consejo Superior de Deportes.</p>
-    </div>
-
-    <div class="calendar-highlight">
-      <h3>20 de diciembre de 2026 · Torneo Nacional de Ranking M17</h3>
-      <p>Sable masculino y femenino. Madrid, Pabellón Central del Consejo Superior de Deportes.</p>
-    </div>
-
-    <div class="calendar-highlight">
-      <h3>Temporada 2026-2027</h3>
-      <p>El calendario incluye competiciones nacionales, torneos internacionales, circuitos europeos, Copas del Mundo y Campeonatos de España.</p>
-    </div>
-
-    <a class="action-link" href="https://app.skermo.org/calendar/public/rfee?setLang=es" target="_blank" rel="noopener">CALENDARIO OFICIAL RFEE →</a>
-    <a class="action-link" href="https://esgrima.es/wp-content/uploads/2026/11/CALENDARIO-2026-2027_18noviembre.pdf" target="_blank" rel="noopener">DOCUMENTO DE TEMPORADA →</a>
-  </div>
-</section>
-
-<section class="data-section" id="deportistas">
-  <div class="container">
-    <div class="section-label"><span>PROTAGONISTAS</span></div>
-    <h2 class="section-heading">Deportistas españoles</h2>
-    <p class="section-intro">Un espacio para conocer a los tiradores españoles y seguir sus trayectorias.</p>
-
-    <div class="data-box">
-      <h3>Los protagonistas de la esgrima</h3>
-      <p>Próximamente se incorporarán perfiles de deportistas españoles de espada, florete y sable, con sus resultados y principales logros nacionales e internacionales.</p>
-    </div>
-  </div>
-</section>
-
-<section class="container">
-  <div class="agenda-box">
-    <h2>La esgrima española, siempre en seguimiento</h2>
-    <p>Un espacio para seguir las competiciones, descubrir nuevos talentos y conocer los resultados de nuestros tiradores.</p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <a class="logo" href="../../">
-    <img src="../../logo.jpg" alt="DDeportes Dani">
-    <span>DDEPORTES <strong>DANI</strong></span>
-  </a>
-  <p>ESGRIMA · SEGUIMIENTO DIARIO</p>
-  <p>Noticias y contenidos propios de DDeportes Dani.</p>
-  <p><a href="../">Volver a Actualidad Deportiva</a> &nbsp; | &nbsp; <a href="../../">Página principal</a></p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://qizogdfgjkgzjhdzhnmc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lopHHwGv5NBOfIswGOlJ6Q_qvs2K9X3";
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-function safeURL(value) {
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
-function formatDate(value) {
-  if (!value) return "";
-  return new Date(value).toLocaleDateString("es-ES", {
-    day:"numeric",
-    month:"long",
-    year:"numeric"
-  });
-}
-
-async function cargarNoticias() {
-  const grid = document.getElementById("news-grid");
-  if (!grid) return;
-
-  const { data, error } = await supabaseClient
-    .from("noticias")
-    .select(`
-      id, titular, resumen, imagen_url, noticia_url, categoria,
-      fecha_publicacion, titulo, subtitulo, slug, deporte, estado,
-      destacada:destacado
-    `)
-    .eq("estado", "publicado")
-    .not("fecha_publicacion", "is", null)
-    .lte("fecha_publicacion", new Date().toISOString())
-    .or("deporte.ilike.esgrima,categoria.ilike.esgrima")
-    .order("fecha_publicacion", { ascending:false })
-    .limit(9);
-
-  if (error) {
-    console.error("Error cargando noticias de esgrima:", error);
-    grid.innerHTML = `
-      <div class="empty">
-        <h3>No se han podido cargar las noticias</h3>
-        <p>Inténtalo de nuevo más tarde.</p>
-      </div>`;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    grid.innerHTML = `
-      <div class="empty">
-        <h3>Próximamente, nuestras noticias de esgrima</h3>
-        <p>Cuando haya noticias publicadas en esta categoría, aparecerán aquí automáticamente.</p>
-      </div>`;
-    return;
-  }
-
-  grid.innerHTML = data.map(noticia => {
-    const titulo = escapeHTML(
-      noticia.titular || noticia.titulo || "Actualidad de la esgrima"
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
     );
-    const resumen = escapeHTML(
-      noticia.resumen || noticia.subtitulo || ""
-    );
-    const categoria = escapeHTML(
-      noticia.categoria || noticia.deporte || "Esgrima"
-    );
-    const fecha = escapeHTML(formatDate(noticia.fecha_publicacion));
-    const imagen = safeURL(noticia.imagen_url);
-    const urlNoticia = `../noticia.html?id=${encodeURIComponent(noticia.id)}`;
 
-    return `
-      <a class="news-card" href="${urlNoticia}" aria-label="Leer noticia: ${titulo}">
-        ${imagen ? `<img src="${escapeHTML(imagen)}" alt="${titulo}" loading="lazy">` : ""}
-        <div class="news-card-content">
-          <span class="category">${categoria.toUpperCase()}</span>
-          <h3>${titulo}</h3>
-          <p>${resumen}</p>
-          <div class="news-date">DDEPORTES DANI · ${fecha}</div>
-          <span class="news-link">LEER NOTICIA →</span>
-        </div>
-      </a>`;
-  }).join("");
-}
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+      })[char]);
+    }
 
-document.addEventListener("DOMContentLoaded", cargarNoticias);
-</script>
+    function safeURL(value) {
+      try {
+        const url = new URL(value);
+        return ["https:","http:"].includes(url.protocol) ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+      return new Date(value).toLocaleDateString("es-ES", {
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+      });
+    }
+
+    async function cargarNoticias() {
+      const grid = document.getElementById("news-grid");
+      if (!grid) return;
+
+      const { data, error } = await supabaseClient
+        .from("noticias")
+        .select(`
+          id,
+          titular,
+          resumen,
+          imagen_url,
+          categoria,
+          fecha_publicacion,
+          titulo,
+          subtitulo,
+          deporte,
+          estado
+        `)
+        .eq("estado","publicado")
+        .not("fecha_publicacion","is",null)
+        .lte("fecha_publicacion",new Date().toISOString())
+        .or("deporte.ilike.esgrima,categoria.ilike.esgrima")
+        .order("fecha_publicacion",{ascending:false})
+        .limit(9);
+
+      if (error) {
+        console.error("Error cargando noticias de esgrima:",error);
+        grid.innerHTML = `
+          <div class="news-placeholder">
+            <strong>No se han podido cargar las noticias</strong>
+            Inténtalo de nuevo más tarde.
+          </div>
+        `;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = `
+          <div class="news-placeholder">
+            <strong>Próximamente, noticias de esgrima</strong>
+            Cuando haya noticias publicadas en esta categoría, aparecerán aquí.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = data.map(noticia => {
+        const titulo = escapeHTML(
+          noticia.titular || noticia.titulo || "Actualidad de esgrima"
+        );
+
+        const resumen = escapeHTML(
+          noticia.resumen || noticia.subtitulo || ""
+        );
+
+        const categoria = escapeHTML(
+          noticia.categoria || noticia.deporte || "Esgrima"
+        );
+
+        const fecha = escapeHTML(formatDate(noticia.fecha_publicacion));
+        const imagen = safeURL(noticia.imagen_url);
+
+        const urlNoticia =
+          `../noticia.html?id=${encodeURIComponent(noticia.id)}`;
+
+        return `
+          <a class="news-card" href="${urlNoticia}">
+            ${imagen ? `
+              <img src="${escapeHTML(imagen)}"
+                   alt="${titulo}"
+                   loading="lazy">
+            ` : ""}
+
+            <div class="news-card-content">
+              <span class="category">${categoria.toUpperCase()}</span>
+              <h3>${titulo}</h3>
+              <p>${resumen}</p>
+              <div class="news-date">DDEPORTES DANI · ${fecha}</div>
+              <span class="news-link">LEER NOTICIA →</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    /*
+      DATOS DE RANKING
+
+      Estructura preparada para introducir los datos oficiales FIE.
+
+      Cada modalidad tendrá:
+      - Los tres mejores españoles del ranking individual.
+      - Su posición mundial.
+      - Sus puntos FIE.
+      - La posición y puntos del equipo español.
+
+      No se rellenan posiciones que no estén verificadas.
+      Para añadir un deportista, utiliza este formato:
+
+      {
+        name: "Nombre Apellido",
+        worldRank: 25,
+        points: 48.5
+      }
+
+      Para el equipo:
+
+      {
+        rank: 12,
+        points: 145
+      }
+    */
+
+    const rankingData = {
+      senior: {
+        espada: {
+          masculino: {
+            athletes: [],
+            team: null
+          },
+          femenino: {
+            athletes: [],
+            team: null
+          }
+        },
+        florete: {
+          masculino: {
+            athletes: [],
+            team: null
+          },
+          femenino: {
+            athletes: [],
+            team: null
+          }
+        },
+        sable: {
+          masculino: {
+            athletes: [],
+            team: null
+          },
+          femenino: {
+            athletes: [],
+            team: null
+          }
+        }
+      },
+
+      junior: {
+        espada: {
+          masculino: {
+            athletes: [],
+            team: null
+          },
+          femenino: {
+            athletes: [],
+            team: null
+          }
+        },
+        florete: {
+          masculino: {
+            athletes: [],
+            team: null
+          },
+          femenino: {
+            athletes: [],
+            team: null
+          }
+        },
+        sable: {
+          masculino: {
+            athletes: [],
+            team: null
+          },
+          femenino: {
+            athletes: [],
+            team: null
+          }
+        }
+      }
+    };
+
+    const categoryNames = {
+      senior:"Absoluta",
+      junior:"Júnior"
+    };
+
+    const weaponNames = {
+      espada:"Espada",
+      florete:"Florete",
+      sable:"Sable"
+    };
+
+    const genderNames = {
+      masculino:"masculina",
+      femenino:"femenina"
+    };
+
+    function renderRankings() {
+      const category = document.getElementById("category-select").value;
+      const weapon = document.getElementById("weapon-select").value;
+      const gender = document.getElementById("gender-select").value;
+
+      const data = rankingData[category][weapon][gender];
+
+      const weaponName = weaponNames[weapon];
+      const categoryName = categoryNames[category];
+      const genderName = genderNames[gender];
+
+      document.getElementById("individual-heading").textContent =
+        `${weaponName} ${genderName} · ${categoryName}`;
+
+      document.getElementById("team-heading").textContent =
+        `Equipo español · ${weaponName} ${genderName}`;
+
+      const body = document.getElementById("individual-ranking-body");
+
+      if (!data.athletes || data.athletes.length === 0) {
+        body.innerHTML = `
+          <tr>
+            <td colspan="4" class="pending">
+              Ranking pendiente de verificación y actualización.
+            </td>
+          </tr>
+        `;
+      } else {
+        body.innerHTML = data.athletes.slice(0,3).map((athlete,index) => `
+          <tr>
+            <td class="rank-number">${index + 1}.º</td>
+            <td><strong>${escapeHTML(athlete.name)}</strong></td>
+            <td>${athlete.worldRank ? "#" + escapeHTML(athlete.worldRank) : "—"}</td>
+            <td class="rank-points">
+              ${athlete.points !== undefined ? escapeHTML(athlete.points) : "—"}
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      const teamContainer = document.getElementById("team-ranking");
+
+      if (!data.team) {
+        teamContainer.innerHTML = `
+          <article class="team-card">
+            <h4>España</h4>
+            <div class="team-pending">
+              Posición mundial y puntos pendientes de verificación.
+            </div>
+          </article>
+        `;
+      } else {
+        teamContainer.innerHTML = `
+          <article class="team-card">
+            <h4>España · ${weaponName} ${genderName}</h4>
+            <div class="team-data">
+              <div>
+                <span>Posición mundial</span>
+                <strong>${data.team.rank ? "#" + escapeHTML(data.team.rank) : "—"}</strong>
+              </div>
+              <div>
+                <span>Puntos</span>
+                <strong>${data.team.points !== undefined ? escapeHTML(data.team.points) : "—"}</strong>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+    }
+
+    document.getElementById("category-select")
+      .addEventListener("change",renderRankings);
+
+    document.getElementById("weapon-select")
+      .addEventListener("change",renderRankings);
+
+    document.getElementById("gender-select")
+      .addEventListener("change",renderRankings);
+
+    document.addEventListener("DOMContentLoaded",() => {
+      cargarNoticias();
+      renderRankings();
+    });
+  </script>
 
 </body>
 </html>
