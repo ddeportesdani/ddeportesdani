@@ -1081,80 +1081,278 @@
     // Novedades de récords ratificados por la Circular RFEA 208/2026.
     // No constituye un listado histórico exhaustivo de cada categoría.
 
-    const ageRecords = {
-      sub23: {
-        hombres: {
-          aire: [],
-          short: []
-        },
-        mujeres: {
-          aire: [
-            ["400 m", "51.50", "Ana Prieto Benítez"],
-            ["800 m", "1:58.52", "Marta Mitjans Muñoz"]
-          ],
-          short: []
-        },
-        mixto: {
-          aire: [
-            ["4 x 100 m mixto", "42.50", "Selección Española"]
-          ],
-          short: []
-        }
-      },
+   const ageRecords = {
+  sub23: {
+    hombres: {
+      aire: [
+        ["100 m", "10.16", "Aitor Same Ekobo Marama"],
+        ["200 m", "20.47", "Bruno Hortelano Roig"],
+        ["400 m", "45.20", "David Canal Valero"],
+        ["800 m", "1:43.74", "Kevin López Yerga"],
+        ["1.000 m", "2:17.29", "Ignacio Fontes García-Balibrea"],
+        ["1.500 m", "3:30.87", "Reyes Estévez López"],
+        ["Milla", "3:50.74", "Fermín Cacho Ruiz"],
+        ["3.000 m", "7:39.80", "Yusef El Nasri Serhani"],
+        ["5.000 m", "13:13.14", "Ouassim Oumaiz Errouch"],
+        ["10.000 m", "27:54.13", "Alejandro Gómez Cabral"],
+        ["110 m vallas", "13.14", "Asier Martínez Echarte"],
+        ["400 m vallas", "49.44", "José María Romera Videgain"],
+        ["3.000 m obstáculos", "8:15.74", "Domingo Ramón Menargues"],
+        ["Altura", "2.28 m", "Arturo Ortiz Santos"],
+        ["Pértiga", "5.78 m", "Montxu Miranda Díez"],
+        ["Longitud", "8.56 m", "Yago Lamela Tobio"],
+        ["Triple", "17.87 m", "Jordan Alejandro Díaz Fortún"],
+        ["Peso", "20.30 m", "Miguel Gómez Díaz"],
+        ["Disco", "64.68 m", "Yasiel Brayan Sotero Salazar"],
+        ["Martillo", "76.21 m", "Javier Cienfuegos Pinilla"],
+        ["Jabalina", "81.31 m", "Manu Quijera Poza"],
+        ["Decatlón", "8.214 puntos", "Antonio Peñalver Asensio"],
+        ["10.000 m marcha", "38:42.38", "Francisco Javier Fernández Peláez"],
+        ["20 km marcha", "1:17:55", "Paul McGrath Benito"],
+        ["20.000 m marcha", "1:22:31.8", "Juan Manuel Molina Morote"],
+        ["35 km marcha", "2:36:34", "Marc Tur Pico"],
+        ["4 x 100 m", "43.50", "Selección Española"],
+      ],
+      short: [
+        ["60 m", "6.54", "Abel Alejandro Jordán Jun"],
+        ["200 m", "20.87", "Antonio Sánchez Muñoz"],
+        ["400 m", "46.00", "David Canal Valero"],
+        ["800 m", "1:45.25", "Antonio Manuel Reina Ballesteros"],
+        ["1.000 m", "2:20.45", "Marc Alcalá Ibáñez"],
+        ["1.500 m", "3:35.29", "Fermín Cacho Ruiz"],
+        ["3.000 m", "7:44.39", "Oussaim Oumaiz Errouch"],
+        ["5.000 m", "13:49.86", "Antonio López Segura"],
+        ["60 m vallas", "7.53", "Abel Alejandro Jordán Jun"],
+        ["Heptatlón", "6.051 puntos", "Jorge Ureña Andreu"]
+      ]
+    },
 
-      sub20: {
-        hombres: {
-          aire: [
-            ["100 m", "10.26", "Ander Garaiar Pikabea"]
-          ],
-          short: []
-        },
-        mujeres: {
-          aire: [
-            ["Salto de altura", "1.90 m", "Aitana Alonso Simón"],
-            ["4 x 100 m", "44.54", "Selección Española"]
-          ],
-          short: []
-        },
-        mixto: {
-          aire: [
-            ["4 x 100 m mixto", "42.69", "Selección Española"]
-          ],
-          short: []
-        }
-      },
+    mujeres: {
+      aire: [
+        ["100 m", "11.19", "Jaël-Sakura Bestué Ferrera"],
+        ["200 m", "23.01", "Jaël-Sakura Bestué Ferrera"],
+        ["400 m", "51.53", "Blanca Lacambra Sáiz"],
+        ["800 m", "1:59.17", "Rocío Arroyo Soria"],
+        ["1.000 m", "2:38.89", "Daniela García Tena"],
+        ["1.500 m", "4:04.24", "Natalia Rodríguez Martínez"],
+        ["Milla", "4:34.40", "Águeda Muñoz Marqués"],
+        ["2.000 m", "5:56.26", "Andrea Romero Escandell"],
+        ["3.000 m", "8:57.8", "Julia Vaquero Sousa"],
+        ["5.000 m", "15:19.69", "María Forero López"],
+        ["10.000 m", "32:48.89", "Alessandra Aguilar Morán"],
+        ["100 m vallas", "12.50", "Josephine Onyia Nnkiruka"],
+        ["400 m vallas", "54.34", "Sara Gallego Sotelo"],
+        ["Altura", "1.94 m", "Ruth Beitia Vila"],
+        ["Pértiga", "4.45 m", "Mónica Clemente Martí"],
+        ["Longitud", "6.89 m", "Concepción Montaner Coll"],
+        ["Triple", "14.23 m", "Ana Peleteiro Brión"],
+        ["Peso", "17.94 m", "Martina de la Puente Piñera"],
+        ["Disco", "58.61 m", "Inés López Arias"],
+        ["Martillo", "68.91 m", "Andrea Sales Vallés"],
+        ["Jabalina", "59.03 m", "Lidia Parada Santos"],
+        ["Heptatlón", "6.304 puntos", "María Vicente García"],
+        ["10.000 m marcha", "43:35.50", "Julia Takacs Nyerges"],
+        ["20 km marcha", "1:26:36", "María Pérez García"],
+        ["35 km marcha", "2:51:37", "Lucía Redondo Ardid"],
+        ["4 x 100 m", "43.50", "Selección Española Sub-23"]
+      ],
+      short: [
+        ["60 m", "7.24", "Josephine Onyia Nnkiruka"],
+        ["200 m", "23.19", "Blanca Lacambra Sáiz"],
+        ["400 m", "52.22", "María Julia Merino García"],
+        ["800 m", "2:01.86", "Marta Mitjans Muñoz"],
+        ["1.000 m", "2:45.31", "Nuria Fernández Domínguez"],
+        ["1.500 m", "4:09.94", "Águeda Muñoz Márqués"],
+        ["Milla", "4:47.92", "Patricia Padorno Betancort"],
+        ["2.000 m", "5:59.11", "María Abel Diéguez"],
+        ["3.000 m", "8:52.74", "Marta Domínguez Azpeleta"],
+        ["5.000 m", "16:35.18", "Vanessa Galán Dávila"],
+        ["60 m vallas", "7.84", "Josephine Onyia Nnkiruka"],
+        ["Pentatlón", "4.582 puntos", "María Vicente García"]
+      ]
+    },
 
-      sub18: {
-        hombres: {
-          aire: [
-            ["100 m (semifinal)", "10.39", "Francisco de las Heras Arnedo"],
-            ["100 m (final)", "10.36", "Francisco de las Heras Arnedo"],
-            ["200 m (semifinal)", "21.08", "Iker Piñeira Navarro"],
-            ["200 m (final)", "21.08", "Iker Piñeira Navarro"],
-            ["5.000 m", "14:09.40", "Guillem Cuartero Sans"],
-            ["110 m vallas", "13.36", "Nicolás Ceballos Muñagorri"],
-            ["110 m vallas", "13.35", "Nicolás Ceballos Muñagorri"]
-          ],
-          short: []
-        },
-        mujeres: {
-          aire: [
-            ["200 m", "23.57", "Mariona Armero Montané"],
-            ["800 m", "2:04.73", "Aitana Navajo Fluvia"],
-            ["Salto con pértiga", "4.15 m", "Alba Benito Rodríguez"]
-          ],
-          short: []
-        },
-        mixto: {
-          aire: [],
-          short: []
-        }
-      }
-    };
+    mixto: {
+      aire: [
+        ["4 x 100 m mixto", "42.50", "Selección Española Sub-23"]
+      ],
+      short: []
+    }
+  },
 
-    let currentRecordsCategory = "absoluto";
-    let currentRecordsMode = "aire";
-    let currentRecordsGender = "hombres";
+  sub20: {
+    hombres: {
+      aire: [
+        ["100 m", "10.27", "Jorge Hernández Gómez"],
+        ["200 m", "20.74", "Ander Garaiar Pikabea"],
+        ["400 m", "45.82", "Gerson Pozo Mexino"],
+        ["800 m", "1:45.65", "Ronaldo Olivo Mercedes"],
+        ["1.000 m", "2:19.34", "Reyes Estévez López"],
+        ["1.500 m", "3:35.51", "Reyes Estévez López"],
+        ["Milla", "3:55.90", "Reyes Estévez López"],
+        ["3.000 m", "7:47.98", "Àlex Pintado Aznar"],
+        ["5.000 m", "13:42.16", "Alejandro Gómez Cabral"],
+        ["10.000 m", "29:10.9", "Iván Pérez Prida"],
+        ["110 m vallas", "13.31", "Luis Salort Asensio"],
+        ["400 m vallas", "49.66", "Iker Moreno Morata"],
+        ["3.000 m obstáculos", "8:28.35", "Bakr El Asri Mohsine"],
+        ["Altura", "2.27 m", "Miguel Ángel Sancho Rubio"],
+        ["Pértiga", "5.55 m", "Daniel Martí Lluch / Dídac Salas Planas"],
+        ["Longitud", "8.27 m", "Eusebio Cáceres López"],
+        ["Triple", "16.61 m", "Vicente Docavo Daviu"],
+        ["Peso", "19.55 m", "Alejandro Noguera Hernández"],
+        ["Disco", "65.89 m", "Yasiel Brayan Sotero Salazar"],
+        ["Martillo", "82.97 m", "Javier Cienfuegos Pinilla"],
+        ["Jabalina", "77.60 m", "Rafael Mahiques Gil"],
+        ["Decatlón", "7.623 puntos", "Pol Ferrer Moncusí"],
+        ["10 km marcha", "40:10", "Diego García Carrera"],
+        ["4 x 100 m", "39.27", "Selección Española"]
+      ],
+      short: [
+        ["60 m", "6.65", "Jorge Hernández Gómez"],
+        ["200 m", "20.99", "Pol Retamal Ávila"],
+        ["400 m", "46.65", "David García Zurita"],
+        ["800 m", "1:47.27", "Manuel Olmedo Villar"],
+        ["1.000 m", "2:23.70", "Pol Molins Rallo"],
+        ["1.500 m", "3:40.46", "Àlex Pintado Aznar"],
+        ["Milla", "3:58.89", "Pol Molins Rallo"],
+        ["2.000 m", "5:19.63", "Sergio del Barrio Artal"],
+        ["3.000 m", "7:47.98", "Àlex Pintado Aznar"],
+        ["5.000 m", "14:05.96", "Martín Iriondo Lizaso"],
+        ["60 m vallas", "7.62", "Daniel Castilla Miranda"],
+        ["Heptatlón", "5.984 puntos", "Eusebio Cáceres López"]
+      ]
+    },
+
+    mujeres: {
+      aire: [
+        ["100 m", "11.39", "María Portela Belmonte"],
+        ["200 m", "23.31", "Jaël-Sakura Bestué Ferrera"],
+        ["400 m", "52.50", "Berta Segura Berenjeno"],
+        ["800 m", "1:59.88", "Marta Mitjans Muñoz"],
+        ["1.000 m", "2:45.57", "Marta Mitjans Muñoz"],
+        ["1.500 m", "4:11.06", "Mireya Arnedillo Lahoz"],
+        ["Milla", "4:46.57", "María González Cuevas"],
+        ["3.000 m", "8:57.88", "Angelínes Rodríguez Alcalde"],
+        ["5.000 m", "15:38.61", "Carla Domínguez Torner"],
+        ["10.000 m", "34:33.44", "Natalia Requena Moreno"],
+        ["100 m vallas", "13.15", "Lerato Pagés Maboka"],
+        ["400 m vallas", "57.11", "Sara Gallego Sotelo"],
+        ["3.000 m obstáculos", "9:48.64", "Marta Serrano Azpiazu"],
+        ["Altura", "1.90 m", "Ona Bonet Bernadich"],
+        ["Pértiga", "4.30 m", "Miren Bartolomé Garayoa"],
+        ["Longitud", "6.64 m", "Concepción Montaner Coll"],
+        ["Triple", "14.17 m", "Ana Peleteiro Brión"],
+        ["Peso", "16.17 m", "Rita Lora Ribas"],
+        ["Disco", "55.85 m", "Andrea Njimi Tankeu Dejudji"],
+        ["Martillo", "65.70 m", "Berta Castells Franco"],
+        ["Jabalina", "54.41 m", "Mercedes Chilla López"],
+        ["Heptatlón", "6.115 puntos", "María Vicente García"],
+        ["10 km marcha", "43:57", "Sofía Santacreu Calatayud"],
+        ["4 x 100 m", "44.66", "Selección Española Sub-20"]
+      ],
+      short: [
+        ["60 m", "7.32", "Jaël-Sakura Bestué Ferrera"],
+        ["200 m", "23.64", "Mariona Armero Montané"],
+        ["400 m", "53.48", "Andrea Jiménez Hernández"],
+        ["800 m", "2:02.90", "Marta Mitjans Muñoz"],
+        ["1.000 m", "2:46.70", "Carlota Gasión Lázaro"],
+        ["1.500 m", "4:16.58", "Mireya Arnedillo Lahoz"],
+        ["Milla", "4:53.56", "Águeda Muñoz Marqués"],
+        ["3.000 m", "9:14.65", "Claudia Gutiérrez Alonso"],
+        ["60 m vallas", "8.24", "Lerato Pagés Maboka"],
+        ["Pentatlón", "4.412 puntos", "María Vicente García"]
+      ]
+    },
+
+    mixto: {
+      aire: [
+        ["4 x 100 m mixto", "42.78", "Selección Española"]
+      ],
+      short: []
+    }
+  },
+
+  sub18: {
+    hombres: {
+      aire: [
+        ["100 m", "10.44", "Alejandro Rueda Sánchez"],
+        ["200 m", "21.15", "Pol Retamal Ávila"],
+        ["400 m", "46.67", "David García Zurita"],
+        ["800 m", "1:48.46", "Teófilo Benito Padilla"],
+        ["1.500 m", "3:42.36", "Reyes Estévez López"],
+        ["3.000 m", "8:06.50", "Óscar Gaitán Mordillo"],
+        ["5.000 m", "14:16.7", "Alejandro Gómez Cabral"],
+        ["110 m vallas", "13.38", "Anthony Yunier Pérez Valdés"],
+        ["400 m vallas", "50.38", "Aleix Porras Cantons"],
+        ["2.000 m obstáculos", "5:38.55", "Sergio del Barrio Artal"],
+        ["Altura", "2.21 m", "Jordi Rofes Moliner"],
+        ["Pértiga", "5.30 m", "Albert Vélez Martín"],
+        ["Longitud", "7.86 m", "Eusebio Cáceres López"],
+        ["Triple", "15.74 m", "Yago Lamela Tobio"],
+        ["Peso", "20.59 m", "Hugo Casañas Pedrares"],
+        ["Disco", "66.32 m", "Hugo Casañas Pedrares"],
+        ["Martillo", "77.01 m", "Miguel Alberto Blanco Rodríguez"],
+        ["Jabalina", "77.26 m", "Manu Quijera Poza"],
+        ["Decatlón", "7.355 puntos", "Imanol Egidazu de Diego"],
+        ["5.000 m marcha", "19:47.37", "Diego García Carrera"],
+        ["10 km marcha", "40:55", "Diego García Carrera"],
+        ["4 x 100 m", "40.53", "Selección Española"],
+        ["4 x 400 m", "3:11.07", "Selección Española"]
+      ],
+      short: [
+        ["60 m", "6.71", "Francisco de las Heras Arnedo"],
+        ["200 m", "21.37", "Alberto Gavaldá Pina / Mateo Pindado Arnanz"],
+        ["400 m", "47.22", "Tristán Luño Porroche"],
+        ["800 m", "1:51.19", "Aarón Ceballos Mateu"],
+        ["3.000 m", "8:02.53", "Xavi Cabanilles Añó"],
+        ["Heptatlón", "5.467 puntos", "Tayb David Loum Pascual"]
+      ]
+    },
+
+    mujeres: {
+      aire: [
+        ["100 m", "11.53", "Ainhoa Repáraz Sánchez"],
+        ["200 m", "23.61", "Jaël-Sakura Bestué Ferrera"],
+        ["400 m", "53.46", "María Julia Merino García"],
+        ["800 m", "2:05.08", "Nuria Fernández Domínguez"],
+        ["1.500 m", "4:19.78", "Claudia Gutiérrez Alonso"],
+        ["3.000 m", "9:14.96", "Xela Martínez Domínguez"],
+        ["5.000 m", "16:40.04", "Alicia González Méndez"],
+        ["100 m vallas", "13.25", "María Vicente García"],
+        ["400 m vallas", "57.36", "Salma Celeste Paralluelo Ayingono"],
+        ["2.000 m obstáculos", "6:30.31", "Xela Martínez Domínguez"],
+        ["Altura", "1.85 m", "Ruth Beitia Vila"],
+        ["Pértiga", "4.14 m", "Bárbara Cosculluela Órdögh"],
+        ["Longitud", "6.46 m", "Laura Martínez Martín"],
+        ["Triple", "14.17 m", "Ana Peleteiro Brión"],
+        ["Peso", "16.89 m", "Andrea Njimi Tankeu Djeudji"],
+        ["Disco", "51.85 m", "Andrea Njimi Tankeu Djeudji"],
+        ["Martillo", "67.37 m", "Gema Martí Higuero"],
+        ["Jabalina", "53.95 m", "Arantza Moreno Fernández"],
+        ["Heptatlón", "6.221 puntos", "María Vicente García"],
+        ["10 km marcha", "46:09", "Mari Cruz Díaz García"],
+        ["4 x 100 m", "45.91", "Selección Española"],
+        ["4 x 400 m", "3:50.44", "Selección Española"]
+      ],
+      short: [
+        ["60 m", "7.44", "Luna Arnás Ferreira"],
+        ["200 m", "23.64", "Mariona Armero Montané"],
+        ["400 m", "53.83", "Salma Celeste Paralluelo Ayingono"],
+        ["800 m", "2:07.89", "Marta Mitjans Muñoz"],
+        ["1.500 m", "4:23.18", "Xela Martínez Domínguez"],
+        ["3.000 m", "9:14.96", "Xela Martínez Domínguez"],
+        ["60 m vallas", "8.33", "María Vicente García"],
+        ["Pentatlón", "4.371 puntos", "María Vicente García"]
+      ]
+    },
+
+    mixto: {
+      aire: [],
+      short: []
+    }
+  }
+};
 
     function escapeRecord(value) {
       return String(value ?? "").replace(/[&<>"']/g, char => ({
