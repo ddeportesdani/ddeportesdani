@@ -308,7 +308,7 @@ select{width:100%}
   </div>
 </section>
 
-<!-- NUEVO APARTADO CAMINO A LA28 -->
+<!-- CAMINO A LA28 -->
 <section class="la28-section" id="la28">
   <div class="container">
     <div class="section-label">OBJETIVO LOS ÁNGELES 2028</div>
@@ -321,22 +321,10 @@ select{width:100%}
     </div>
 
     <div class="la28-stats">
-      <div class="la28-stat">
-        <strong>12</strong>
-        <span>Pruebas olímpicas</span>
-      </div>
-      <div class="la28-stat">
-        <strong>212</strong>
-        <span>Plazas totales</span>
-      </div>
-      <div class="la28-stat">
-        <strong>48</strong>
-        <span>Equipos clasificados</span>
-      </div>
-      <div class="la28-stat">
-        <strong>60</strong>
-        <span>Plazas individuales</span>
-      </div>
+      <div class="la28-stat"><strong>12</strong><span>Pruebas olímpicas</span></div>
+      <div class="la28-stat"><strong>212</strong><span>Plazas totales</span></div>
+      <div class="la28-stat"><strong>48</strong><span>Equipos clasificados</span></div>
+      <div class="la28-stat"><strong>60</strong><span>Plazas individuales</span></div>
     </div>
 
     <div class="la28-warning">
@@ -410,45 +398,27 @@ select{width:100%}
     <div class="la28-timeline">
       <div class="la28-timeline-item">
         <div class="la28-timeline-date">1 ABRIL 2027</div>
-        <div>
-          <h4>Inicio del periodo clasificatorio</h4>
-          <p>Comienza el periodo de resultados que contará para los rankings olímpicos individuales y por equipos.</p>
-        </div>
+        <div><h4>Inicio del periodo clasificatorio</h4><p>Comienza el periodo de resultados que contará para los rankings olímpicos individuales y por equipos.</p></div>
       </div>
       <div class="la28-timeline-item">
         <div class="la28-timeline-date">1 ABRIL 2028</div>
-        <div>
-          <h4>Cierre de los rankings oficiales</h4>
-          <p>Se establece el ranking mundial de equipos y el ranking individual ajustado que determinarán las plazas olímpicas.</p>
-        </div>
+        <div><h4>Cierre de los rankings oficiales</h4><p>Se establece el ranking mundial de equipos y el ranking individual ajustado que determinarán las plazas olímpicas.</p></div>
       </div>
       <div class="la28-timeline-item">
         <div class="la28-timeline-date">12–30 ABRIL 2028</div>
-        <div>
-          <h4>Torneos clasificatorios zonales</h4>
-          <p>Última vía de clasificación individual para los países que no hayan conseguido plaza en esa arma por las vías anteriores.</p>
-        </div>
+        <div><h4>Torneos clasificatorios zonales</h4><p>Última vía de clasificación individual para los países que no hayan conseguido plaza en esa arma por las vías anteriores.</p></div>
       </div>
       <div class="la28-timeline-item">
         <div class="la28-timeline-date">8 MAYO 2028</div>
-        <div>
-          <h4>Confirmación de plazas por la FIE</h4>
-          <p>La Federación Internacional de Esgrima comunicará oficialmente los equipos y deportistas clasificados.</p>
-        </div>
+        <div><h4>Confirmación de plazas por la FIE</h4><p>La Federación Internacional de Esgrima comunicará oficialmente los equipos y deportistas clasificados.</p></div>
       </div>
       <div class="la28-timeline-item">
         <div class="la28-timeline-date">31 MAYO 2028</div>
-        <div>
-          <h4>Confirmación de plazas por los comités olímpicos</h4>
-          <p>Fecha límite para que los comités olímpicos nacionales confirmen el uso de las plazas obtenidas.</p>
-        </div>
+        <div><h4>Confirmación de plazas por los comités olímpicos</h4><p>Fecha límite para que los comités olímpicos nacionales confirmen el uso de las plazas obtenidas.</p></div>
       </div>
       <div class="la28-timeline-item">
         <div class="la28-timeline-date">14–30 JULIO 2028</div>
-        <div>
-          <h4>Juegos Olímpicos de Los Ángeles</h4>
-          <p>Celebración de los Juegos Olímpicos LA28.</p>
-        </div>
+        <div><h4>Juegos Olímpicos de Los Ángeles</h4><p>Celebración de los Juegos Olímpicos LA28.</p></div>
       </div>
     </div>
 
@@ -584,8 +554,8 @@ async function cargarNoticias(){
 }
 
 /* RANKINGS INDIVIDUALES Y POR EQUIPOS.
-   Datos de la temporada 2026-2027 recopilados para esta actualización.
-   Los puntos no disponibles se dejan expresamente como null.
+   Actualización de rankings júnior y cadete con los datos facilitados.
+   Los rankings absolutos y los equipos se mantienen sin cambios.
 */
 const rankingData={
   senior:{
@@ -644,21 +614,22 @@ const rankingData={
       }
     }
   },
+
   junior:{
     espada:{
       masculino:{
         athletes:[
-          {name:"Rayan Rami Rozpide",worldRank:72,points:16.25},
-          {name:"Pablo Ruiz Vázquez",worldRank:120,points:10},
-          {name:"Rubén García Miguel",worldRank:158,points:6.875}
+          {name:"Rayan Rami Rozpide",worldRank:76,points:16.25},
+          {name:"Pablo Ruiz Vázquez",worldRank:127,points:10},
+          {name:"Rubén García Miguel",worldRank:165,points:6.875}
         ],
         team:{rank:20,points:113}
       },
       femenino:{
         athletes:[
           {name:"Lucía Abajo Salcedo",worldRank:50,points:28},
-          {name:"Silvia Gómez López",worldRank:78,points:16.25},
-          {name:"Lucía Angulo San Martín",worldRank:181,points:6}
+          {name:"Silvia Gómez López",worldRank:76,points:18.25},
+          {name:"Lucía Angulo San Martín",worldRank:166,points:7}
         ],
         team:{rank:12,points:174}
       }
@@ -666,17 +637,17 @@ const rankingData={
     florete:{
       masculino:{
         athletes:[
-          {name:"Alejandro Lorenzo Pereira",worldRank:56,points:24},
-          {name:"Yixing Gao",worldRank:99,points:13.25},
-          {name:"Leone Mendizabal",worldRank:201,points:4.25}
+          {name:"Alejandro Lorenzo Pereira",worldRank:59,points:22.5},
+          {name:"Yixing Gao",worldRank:102,points:13},
+          {name:"Leone Mendizabal",worldRank:229,points:4}
         ],
         team:{rank:15,points:134}
       },
       femenino:{
         athletes:[
-          {name:"Martina Rosa",worldRank:110,points:12},
-          {name:"Julia Honciu",worldRank:123,points:9.85},
-          {name:"Alice Casals",worldRank:170,points:5.5}
+          {name:"Martina Ros",worldRank:114,points:12},
+          {name:"Julia Honciu",worldRank:128,points:9.75},
+          {name:"Alice Casals",worldRank:177,points:5.5}
         ],
         team:{rank:28,points:78}
       }
@@ -684,37 +655,38 @@ const rankingData={
     sable:{
       masculino:{
         athletes:[
-          {name:"Darío Olangua",worldRank:78,points:17.5},
-          {name:"Markel Amat",worldRank:123,points:9.5},
-          {name:"Adrián Román",worldRank:151,points:7.5}
+          {name:"Darío Olangua",worldRank:58,points:15.5},
+          {name:"Markel Amat",worldRank:120,points:9.5},
+          {name:"Adrián Román",worldRank:168,points:6.5}
         ],
         team:{rank:18,points:141}
       },
       femenino:{
         athletes:[
-          {name:"Violeta Martí",worldRank:113,points:10},
-          {name:"June Ruiz",worldRank:143,points:7},
-          {name:"Laia Martín",worldRank:167,points:5.75}
+          {name:"Violeta Martí",worldRank:106,points:10},
+          {name:"June Ruiz",worldRank:148,points:4},
+          {name:"Laia Martín",worldRank:172,points:5.75}
         ],
         team:{rank:27,points:88}
       }
     }
   },
+
   cadet:{
     espada:{
       masculino:{
         athletes:[
           {name:"Raúl Estirado",worldRank:11,points:42},
           {name:"Alberto Martín",worldRank:142,points:4},
-          {name:"Álvaro García",worldRank:200,points:2}
+          {name:"Álvaro García",worldRank:204,points:2}
         ],
         team:null
       },
       femenino:{
         athletes:[
-          {name:"Clara Grigaliunas",worldRank:23,points:22.5},
-          {name:"Inés Cristia",worldRank:102,points:4.5},
-          {name:"Valeria Muñoz",worldRank:178,points:2}
+          {name:"Clara Grigaliunas",worldRank:20,points:26.5},
+          {name:"Inés Cristia",worldRank:100,points:5.5},
+          {name:"Valeria Muñoz",worldRank:162,points:4}
         ],
         team:null
       }
@@ -722,17 +694,17 @@ const rankingData={
     florete:{
       masculino:{
         athletes:[
-          {name:"Yixing Gao",worldRank:17,points:32},
-          {name:"Miguel Sánchez",worldRank:61,points:10},
-          {name:"Carlos Segarra",worldRank:83,points:8}
+          {name:"Yixing Gao",worldRank:24,points:29},
+          {name:"Miguel Sánchez",worldRank:90,points:10},
+          {name:"Carlos Segarra",worldRank:104,points:6}
         ],
         team:null
       },
       femenino:{
         athletes:[
-          {name:"Julia Honciu",worldRank:25,points:24.5},
-          {name:"Andrea de Diego",worldRank:35,points:19},
-          {name:"Nerea Dorelle",worldRank:138,points:3}
+          {name:"Julia Honciu",worldRank:28,points:24.5},
+          {name:"Andrea de Diego",worldRank:40,points:19},
+          {name:"Nerea Dorelle",worldRank:150,points:3}
         ],
         team:null
       }
@@ -740,17 +712,17 @@ const rankingData={
     sable:{
       masculino:{
         athletes:[
-          {name:"Alejandro Flórez de Vargas",worldRank:7,points:40},
-          {name:"Javier Martos",worldRank:25,points:21},
-          {name:"Nicolás Escobedo",worldRank:36,points:15}
+          {name:"Alejandro Flórez de Vargas",worldRank:6,points:39},
+          {name:"Javier Martos",worldRank:26,points:21},
+          {name:"Nicolás Escobedo",worldRank:37,points:15}
         ],
         team:null
       },
       femenino:{
         athletes:[
-          {name:"Violeta Martí",worldRank:18,points:26},
-          {name:"María González de Herrero",worldRank:34,points:24},
-          {name:"Clara Gómez",worldRank:67,points:11}
+          {name:"Violeta Martí",worldRank:20,points:26},
+          {name:"María González de Herrero",worldRank:25,points:24},
+          {name:"Clara Gómez",worldRank:61,points:11}
         ],
         team:null
       }
@@ -807,10 +779,7 @@ function renderRankings(){
   }
 }
 
-/* CAMINO A LA28
-   Se muestran los rankings FIE de la temporada 2026-2027 como referencia.
-   No son el ranking olímpico AOR ni el ranking olímpico por equipos.
-*/
+/* CAMINO A LA28 */
 function renderLA28(){
   const weapon=document.getElementById("la28-weapon").value;
   const gender=document.getElementById("la28-gender").value;
@@ -862,10 +831,7 @@ function renderLA28(){
   `).join("");
 }
 
-/* CALENDARIO INTERNACIONAL
-   Se incorporan las citas recopiladas durante la revisión.
-   Las fechas/sedes no confirmadas se identifican en la descripción.
-*/
+/* CALENDARIO INTERNACIONAL */
 const calendarEvents=[
   {date:"17–20 diciembre 2026",month:202612,title:"Copa del Mundo júnior y cadete de Tiflis",place:"Georgia",detail:"Florete masculino y femenino",category:"junior-cadet",weapons:["florete"],tag:"JÚNIOR / CADETE"},
   {date:"17–20 diciembre 2026",month:202612,title:"Copa del Mundo júnior y cadete de Busan",place:"Corea del Sur",detail:"Sable masculino y femenino",category:"junior-cadet",weapons:["sable"],tag:"JÚNIOR / CADETE"},
