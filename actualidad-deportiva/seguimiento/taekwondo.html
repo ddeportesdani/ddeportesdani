@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>Taekwondo | Seguimiento Diario - DDeportes Dani</title>
+
+<style>
+:root{
+  --bg:#071b35;
+  --bg2:#0b294d;
+  --blue:#0878df;
+  --blue2:#20a4ff;
+  --light:#eaf4ff;
+  --text:#172b45;
+  --muted:#718096;
+  --white:#fff;
+  --line:#dce7f3;
+  --green:#159b69;
+  --gold:#e4a321;
+  --red:#d85b63;
+  --shadow:0 12px 35px rgba(0,25,60,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+/* NAVEGACIÓN */
+header{
+  background:#06172c;
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 4px 18px rgba(0,0,0,.2);
+}
+.nav{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span{color:#39aaff}
+.nav-links{
+  display:flex;
+  gap:24px;
+  align-items:center;
+  font-size:13px;
+  font-weight:700;
+}
+.nav-links a{color:#d8e8f8;transition:.2s}
+.nav-links a:hover{color:#39aaff}
+.menu-btn{
+  display:none;
+  background:transparent;
+  border:1px solid #41617f;
+  color:white;
+  padding:8px 11px;
+  border-radius:8px;
+}
+
+/* HERO */
+.hero{
+  background:
+    radial-gradient(circle at 85% 20%,rgba(29,150,255,.28),transparent 30%),
+    linear-gradient(120deg,#06172c,#0a2e56 65%,#075da9);
+  color:white;
+  padding:70px 0 64px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"TKD";
+  position:absolute;
+  right:4%;
+  bottom:-40px;
+  font-size:clamp(130px,24vw,300px);
+  font-weight:900;
+  color:rgba(255,255,255,.045);
+  line-height:1;
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:30px;
+  color:#b9e0ff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,68px);
+  line-height:1;
+  margin:22px 0 16px;
+  letter-spacing:-2px;
+}
+.hero h1 span{color:#42b2ff}
+.hero p{
+  max-width:650px;
+  color:#d3e6f8;
+  font-size:16px;
+  line-height:1.7;
+  margin:0;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:27px;
+}
+.hero-meta span{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;
+  padding:9px 13px;
+  font-size:12px;
+  color:#e7f4ff;
+}
+
+/* CONTENIDO */
+main{padding:38px 0 70px}
+.section{margin-bottom:48px;scroll-margin-top:90px}
+.section-heading{margin-bottom:20px}
+.kicker{
+  color:var(--blue);
+  text-transform:uppercase;
+  letter-spacing:1.4px;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+.section-heading h2{
+  color:#0a2443;
+  font-size:clamp(25px,4vw,34px);
+  margin:0 0 9px;
+  letter-spacing:-.7px;
+}
+.section-heading p{
+  color:var(--muted);
+  line-height:1.6;
+  margin:0;
+  max-width:800px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:-1px;
+  margin-bottom:42px;
+}
+.stat{
+  background:white;
+  padding:20px;
+  border-radius:13px;
+  box-shadow:var(--shadow);
+  border:1px solid #e8eff7;
+}
+.stat strong{
+  display:block;
+  color:#0878df;
+  font-size:30px;
+  margin-bottom:5px;
+}
+.stat span{
+  color:#74849a;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+/* TARJETAS Y PANELES */
+.panel{
+  background:white;
+  border:1px solid #e3ebf4;
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.panel-inner{padding:22px}
+.panel-title{
+  font-size:17px;
+  color:#102d4e;
+  font-weight:900;
+  margin:0 0 7px;
+}
+.panel-subtitle{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin:0 0 18px;
+}
+.note{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  border-radius:8px;
+  padding:14px 16px;
+  color:#31516f;
+  font-size:13px;
+  line-height:1.6;
+}
+.note strong{color:#0a3767}
+.note.warning{
+  background:#fff8e9;
+  border-left-color:var(--gold);
+  color:#72551c;
+}
+.note.success{
+  background:#eaf8f1;
+  border-left-color:var(--green);
+  color:#236449;
+}
+
+/* RANKING */
+.rank-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-bottom:18px;
+}
+.switch{
+  display:flex;
+  gap:5px;
+  background:#eaf1f8;
+  padding:5px;
+  border-radius:10px;
+}
+.switch button,.weight-btn{
+  border:0;
+  cursor:pointer;
+  border-radius:7px;
+  padding:10px 15px;
+  color:#52657b;
+  background:transparent;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+.switch button.active,.weight-btn.active{
+  background:#0878df;
+  color:white;
+  box-shadow:0 4px 12px rgba(8,120,223,.22);
+}
+.weight-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:17px;
+}
+.weight-btn{
+  background:white;
+  border:1px solid var(--line);
+  padding:9px 13px;
+}
+.weight-btn:hover{border-color:var(--blue)}
+.rank-summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:13px;
+}
+.rank-summary h3{
+  font-size:19px;
+  color:#102d4e;
+  margin:0;
+}
+.rank-date{
+  color:#72839a;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+}
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:480px;
+}
+thead{background:#f0f6fc}
+th{
+  padding:13px 15px;
+  text-align:left;
+  color:#667b93;
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:.8px;
+}
+td{
+  padding:15px;
+  border-bottom:1px solid #edf1f6;
+  font-size:14px;
+}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fbff}
+.position{
+  color:#0878df;
+  font-weight:900;
+  font-size:16px;
+}
+.athlete{font-weight:800;color:#173653}
+.points{font-weight:800;font-variant-numeric:tabular-nums}
+.medal-tag{
+  display:inline-block;
+  margin-left:7px;
+  padding:4px 7px;
+  border-radius:5px;
+  background:#e7f2ff;
+  color:#1269b8;
+  font-size:9px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.rank-foot{
+  padding:13px 16px;
+  background:#f8fbff;
+  border-top:1px solid #edf1f6;
+  color:#718096;
+  font-size:11px;
+  line-height:1.5;
+}
+
+/* LOS ÁNGELES */
+.la-hero{
+  background:linear-gradient(120deg,#082344,#075ba5);
+  color:white;
+  border-radius:16px;
+  padding:26px;
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
+}
+.la-hero:after{
+  content:"2028";
+  position:absolute;
+  right:15px;
+  bottom:-22px;
+  color:rgba(255,255,255,.07);
+  font-size:100px;
+  font-weight:900;
+}
+.la-hero h3{font-size:25px;margin:0 0 8px}
+.la-hero p{
+  color:#d3e9ff;
+  max-width:700px;
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+  position:relative;
+  z-index:1;
+}
+.la-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+.la-card{
+  background:white;
+  border:1px solid #e3ebf4;
+  border-radius:13px;
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+.la-card h4{
+  margin:0 0 13px;
+  color:#102d4e;
+  font-size:17px;
+}
+.la-card .weight-label{
+  color:#0878df;
+  font-size:11px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:9px;
+}
+.la-status{
+  display:inline-block;
+  background:#edf2f7;
+  color:#52657b;
+  padding:6px 9px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.la-card p{
+  color:#728096;
+  font-size:12px;
+  line-height:1.5;
+  margin:12px 0 0;
+}
+.la-rules{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:18px;
+}
+.rule{
+  background:#f7faff;
+  border:1px solid #e2edf8;
+  border-radius:10px;
+  padding:15px;
+}
+.rule strong{
+  display:block;
+  color:#0a3767;
+  font-size:13px;
+  margin-bottom:6px;
+}
+.rule p{
+  color:#718096;
+  font-size:11px;
+  line-height:1.5;
+  margin:0;
+}
+
+/* CALENDARIO */
+.calendar-list{display:grid;gap:11px}
+.event{
+  display:grid;
+  grid-template-columns:105px 1fr auto;
+  align-items:center;
+  gap:17px;
+  background:white;
+  border:1px solid #e4ecf5;
+  border-radius:12px;
+  padding:16px 18px;
+  box-shadow:0 5px 16px rgba(0,25,60,.035);
+}
+.event-date{
+  color:#0878df;
+  font-size:12px;
+  font-weight:900;
+  line-height:1.45;
+  text-transform:uppercase;
+}
+.event h4{margin:0 0 5px;color:#153553;font-size:15px}
+.event p{margin:0;color:#7a899c;font-size:12px}
+.event-type{
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  padding:7px 9px;
+  border-radius:6px;
+  color:#1269b8;
+  background:#eaf4ff;
+  white-space:nowrap;
+}
+.event-type.world{background:#e9f7f0;color:#178157}
+.event-type.continental{background:#fff5e3;color:#9b6b10}
+
+/* RESULTADOS */
+.results-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.result-card{
+  background:white;
+  border:1px solid #e3ebf4;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.result-head{
+  padding:19px 20px;
+  background:linear-gradient(120deg,#092648,#0b4d86);
+  color:white;
+}
+.result-head .date{
+  color:#a9d8ff;
+  font-size:10px;
+  text-transform:uppercase;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.result-head h3{font-size:18px;margin:7px 0 4px}
+.result-head p{font-size:11px;color:#d0e7fa;margin:0}
+.result-body{padding:18px 20px}
+.result-line{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid #edf1f6;
+  font-size:13px;
+}
+.result-line:last-child{border-bottom:0}
+.result-name{font-weight:800;color:#25435f}
+.result-weight{color:#8290a2;font-size:11px}
+.medal{
+  min-width:76px;
+  text-align:center;
+  padding:6px 8px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.gold{background:#fff3d2;color:#9a6b00}
+.silver{background:#edf1f5;color:#596b7d}
+.bronze{background:#f8e9df;color:#9c572b}
+.fifth{background:#eaf4ff;color:#1769ad}
+.result-extra{
+  color:#73849a;
+  font-size:11px;
+  line-height:1.5;
+  margin-top:13px;
+}
+
+/* ACTUALIDAD / INFO */
+.info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.info-card{
+  background:white;
+  border:1px solid #e3ebf4;
+  border-radius:13px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.info-card h3{font-size:16px;color:#123454;margin:0 0 9px}
+.info-card p{font-size:13px;color:#718096;line-height:1.6;margin:0}
+.info-card strong{color:#0b5da5}
+
+/* FOOTER */
+footer{
+  background:#06172c;
+  color:#b6c8dc;
+  padding:30px 0;
+  text-align:center;
+}
+footer strong{color:white;letter-spacing:1px}
+footer p{font-size:11px;margin:9px 0 0;color:#8da5bd}
+.back-top{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  color:white;
+  background:#0878df;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 5px 16px rgba(0,70,150,.25);
+  display:none;
+}
+.back-top.show{display:block}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    padding:18px 5%;
+    background:#06172c;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .la-rules{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .hero{padding:54px 0}
+  .hero h1{letter-spacing:-1px}
+  .stats{gap:9px}
+  .stat{padding:15px}
+  .stat strong{font-size:25px}
+  .la-grid,.results-grid,.info-grid{grid-template-columns:1fr}
+  .event{
+    grid-template-columns:78px 1fr;
+    gap:10px;
+    padding:14px;
+  }
+  .event-type{grid-column:2;justify-self:start}
+  .panel-inner{padding:16px}
+  .rank-controls{align-items:flex-start}
+  .weight-list{gap:5px}
+  .weight-btn{padding:8px 10px}
+  .result-line{gap:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="../index.html">D DEPORTES <span>DANI</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html">INICIO</a>
+      <a href="index.html">SEGUIMIENTO DIARIO</a>
+      <a href="../actualidad-deportiva/index.html">ACTUALIDAD</a>
+      <a href="#ranking">RANKING</a>
+      <a href="#la2028">LA28</a>
+      <a href="#calendario">CALENDARIO</a>
+      <a href="#resultados">RESULTADOS</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">🥋 Seguimiento deportivo · Temporada 2026/2027</div>
+    <h1>TAEKWONDO <span>ESPAÑOL</span></h1>
+    <p>
+      Seguimiento del taekwondo español en la élite internacional.
+      Rankings mundiales, calendario de grandes competiciones, resultados
+      y el camino hacia los Juegos Olímpicos de Los Ángeles 2028.
+    </p>
+    <div class="hero-meta">
+      <span>🇪🇸 Deportistas españoles</span>
+      <span>Ranking mundial · Noviembre 2026</span>
+      <span>Objetivo: Los Ángeles 2028</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="stats">
+    <div class="stat">
+      <strong>25</strong>
+      <span>Registros españoles</span>
+    </div>
+    <div class="stat">
+      <strong>8</strong>
+      <span>Pesos olímpicos</span>
+    </div>
+    <div class="stat">
+      <strong>4</strong>
+      <span>Categorías masculinas</span>
+    </div>
+    <div class="stat">
+      <strong>4</strong>
+      <span>Categorías femeninas</span>
+    </div>
+  </div>
+
+  <!-- RANKING MUNDIAL -->
+  <section class="section" id="ranking">
+    <div class="section-heading">
+      <div class="kicker">Clasificación internacional</div>
+      <h2>Ranking mundial</h2>
+      <p>
+        Los mejores deportistas españoles de cada categoría olímpica
+        según la clasificación mundial de noviembre de 2026.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-inner">
+        <div class="rank-controls">
+          <div class="switch" aria-label="Seleccionar sexo">
+            <button class="active" data-sex="M" type="button">Masculino</button>
+            <button data-sex="F" type="button">Femenino</button>
+          </div>
+        </div>
+
+        <div class="weight-list" id="weightList"></div>
+
+        <div class="rank-summary">
+          <h3 id="rankTitle">Masculino · -58 kg</h3>
+          <span class="rank-date">Ranking · Noviembre 2026</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Posición mundial</th>
+                <th>Deportista</th>
+                <th>Puntos</th>
+              </tr>
+            </thead>
+            <tbody id="rankTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="rank-foot">
+        Clasificación mundial facilitada para DDeportes Dani. Se muestran
+        los tres primeros españoles de cada peso, ampliando a cuatro
+        cuando existe empate en la tercera posición española.
+        Los puntos utilizan coma decimal.
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMINO A LA 2028 -->
+  <section class="section" id="la2028">
+    <div class="section-heading">
+      <div class="kicker">Objetivo olímpico</div>
+      <h2>Camino a Los Ángeles 2028</h2>
+      <p>
+        Seguimiento de las opciones españolas para conseguir una plaza
+        en los Juegos Olímpicos.
+      </p>
+    </div>
+
+    <div class="la-hero">
+      <h3>LA28 · El camino olímpico</h3>
+      <p>
+        El ranking mundial y el ranking olímpico de World Taekwondo
+        son clasificaciones diferentes. Por eso, los puestos del ranking
+        mundial de noviembre de 2026 no se utilizan para declarar a ningún
+        deportista clasificado o en plaza olímpica.
+      </p>
+    </div>
+
+    <div class="note warning" style="margin-bottom:18px">
+      <strong>Estado del seguimiento:</strong> pendiente de incorporar
+      los datos del ranking olímpico oficial por categoría. No se asignan
+      posiciones de corte ni estados de clasificación sin esos datos.
+    </div>
+
+    <div class="la-grid" id="laGrid"></div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-inner">
+        <h3 class="panel-title">¿Cómo se consigue una plaza?</h3>
+        <p class="panel-subtitle">
+          Vías principales contempladas en el sistema de clasificación
+          de taekwondo para Los Ángeles 2028.
+        </p>
+
+        <div class="la-rules">
+          <div class="rule">
+            <strong>Ranking olímpico</strong>
+            <p>
+              Los cinco primeros deportistas elegibles de cada peso
+              en el ranking olímpico publicado en enero de 2028
+              obtienen una plaza para su Comité Olímpico Nacional,
+              con un máximo de una plaza por país y categoría.
+            </p>
+          </div>
+          <div class="rule">
+            <strong>Grand Slam Champions Series</strong>
+            <p>
+              Existe una vía adicional de clasificación a través
+              de la clasificación de méritos de la Grand Slam
+              Champions Series.
+            </p>
+          </div>
+          <div class="rule">
+            <strong>Clasificatorios continentales</strong>
+            <p>
+              Las plazas restantes se distribuyen mediante los
+              torneos continentales de clasificación, de acuerdo
+              con el sistema oficial de LA28.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDARIO -->
+  <section class="section" id="calendario">
+    <div class="section-heading">
+      <div class="kicker">Próximas grandes citas</div>
+      <h2>Calendario internacional</h2>
+      <p>
+        Competiciones internacionales absolutas de referencia
+        para el taekwondo español durante 2027.
+      </p>
+    </div>
+
+    <div class="calendar-list">
+      <article class="event">
+        <div class="event-date">Junio<br>2027</div>
+        <div>
+          <h4>World Taekwondo Grand Prix · Roma</h4>
+          <p>Roma · Italia · Circuito internacional absoluto</p>
+        </div>
+        <span class="event-type">Grand Prix</span>
+      </article>
+
+      <article class="event">
+        <div class="event-date">16–27<br>junio</div>
+        <div>
+          <h4>Juegos Europeos</h4>
+          <p>Estambul · Turquía</p>
+        </div>
+        <span class="event-type continental">Multideporte</span>
+      </article>
+
+      <article class="event">
+        <div class="event-date">7–13<br>julio</div>
+        <div>
+          <h4>Campeonato del Mundo</h4>
+          <p>Astana · Kazajistán</p>
+        </div>
+        <span class="event-type world">Mundial</span>
+      </article>
+
+      <article class="event">
+        <div class="event-date">26–29<br>agosto</div>
+        <div>
+          <h4>World Taekwondo Grand Prix · París</h4>
+          <p>París · Francia</p>
+        </div>
+        <span class="event-type">Grand Prix</span>
+      </article>
+
+      <article class="event">
+        <div class="event-date">21–24<br>octubre</div>
+        <div>
+          <h4>World Taekwondo Grand Prix · Manchester</h4>
+          <p>Manchester · Reino Unido</p>
+        </div>
+        <span class="event-type">Grand Prix</span>
+      </article>
+
+      <article class="event">
+        <div class="event-date">3–5<br>diciembre</div>
+        <div>
+          <h4>World Taekwondo Grand Prix Final</h4>
+          <p>Tai'an · China</p>
+        </div>
+        <span class="event-type">Grand Prix Final</span>
+      </article>
+    </div>
+
+    <div class="note" style="margin-top:15px">
+      Las fechas y sedes se incorporan según la planificación internacional
+      disponible para 2027. Las citas pendientes de confirmación definitiva
+      podrán actualizarse cuando se publique el calendario final.
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="section" id="resultados">
+    <div class="section-heading">
+      <div class="kicker">Temporada 2026</div>
+      <h2>Resultados españoles</h2>
+      <p>
+        Medallas y actuaciones destacadas de los deportistas españoles
+        en las grandes competiciones internacionales.
+      </p>
+    </div>
+
+    <div class="results-grid">
+
+      <!-- EUROPEO ABSOLUTO -->
+      <article class="result-card">
+        <div class="result-head">
+          <div class="date">11–14 mayo 2026 · Múnich</div>
+          <h3>Campeonato de Europa absoluto</h3>
+          <p>Seis medallas para España, además de quintos puestos.</p>
+        </div>
+        <div class="result-body">
+          <div class="result-line">
+            <div>
+              <div class="result-name">Jairo Agenjo</div>
+              <div class="result-weight">-54 kg</div>
+            </div>
+            <span class="medal gold">Oro</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Elsa Secanell</div>
+              <div class="result-weight">-62 kg</div>
+            </div>
+            <span class="medal silver">Plata</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Sergio Troitiño</div>
+              <div class="result-weight">-87 kg</div>
+            </div>
+            <span class="medal silver">Plata</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Iván García</div>
+              <div class="result-weight">+87 kg</div>
+            </div>
+            <span class="medal silver">Plata</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Adriana Cerezo</div>
+              <div class="result-weight">-49 kg</div>
+            </div>
+            <span class="medal bronze">Bronce</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Joel Martín Villalobos</div>
+              <div class="result-weight">Parataekwondo · K44 -63 kg</div>
+            </div>
+            <span class="medal bronze">Bronce</span>
+          </div>
+          <div class="result-extra">
+            Quinta posición: Adrián Vicente (-63 kg), Daniel Quesada (-74 kg),
+            Juan Antonio Milán (-80 kg), Belén Morán (-73 kg),
+            Tania Castiñeira (+73 kg) y Rachid El Hayani (K44 -58 kg).
+          </div>
+        </div>
+      </article>
+
+      <!-- GRAND PRIX ROMA -->
+      <article class="result-card">
+        <div class="result-head">
+          <div class="date">3–5 junio 2026 · Roma</div>
+          <h3>World Taekwondo Grand Prix</h3>
+          <p>Juan Antonio Milán conquista el oro en -80 kg.</p>
+        </div>
+        <div class="result-body">
+          <div class="result-line">
+            <div>
+              <div class="result-name">Juan Antonio Milán</div>
+              <div class="result-weight">-80 kg</div>
+            </div>
+            <span class="medal gold">Oro</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Adriana Cerezo</div>
+              <div class="result-weight">-49 kg</div>
+            </div>
+            <span class="medal bronze">Bronce</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Violeta Díaz</div>
+              <div class="result-weight">-49 kg</div>
+            </div>
+            <span class="medal fifth">9.ª</span>
+          </div>
+          <div class="result-extra">
+            España cerró el Grand Prix con el oro de Milán, el bronce
+            de Cerezo y la plata de Joel Martín en el torneo de parataekwondo.
+          </div>
+        </div>
+      </article>
+
+      <!-- PRESIDENT CUP -->
+      <article class="result-card">
+        <div class="result-head">
+          <div class="date">4 junio 2026 · Roma</div>
+          <h3>WT President's Cup Europe</h3>
+          <p>Otro triunfo internacional de Juan Antonio Milán.</p>
+        </div>
+        <div class="result-body">
+          <div class="result-line">
+            <div>
+              <div class="result-name">Juan Antonio Milán</div>
+              <div class="result-weight">-80 kg</div>
+            </div>
+            <span class="medal gold">Oro</span>
+          </div>
+          <div class="result-extra">
+            Milán logró el triunfo en la President's Cup después de
+            proclamarse campeón del Grand Prix de Roma.
+          </div>
+        </div>
+      </article>
+
+      <!-- EUROPEO SUB21 -->
+      <article class="result-card">
+        <div class="result-head">
+          <div class="date">15–18 diciembre 2026 · Split</div>
+          <h3>Campeonato de Europa Sub-21</h3>
+          <p>España termina con cinco medallas.</p>
+        </div>
+        <div class="result-body">
+          <div class="result-line">
+            <div>
+              <div class="result-name">Violeta Díaz</div>
+              <div class="result-weight">-49 kg</div>
+            </div>
+            <span class="medal gold">Oro</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Lena Moreno</div>
+              <div class="result-weight">-67 kg</div>
+            </div>
+            <span class="medal gold">Oro</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Mikel Fernández</div>
+              <div class="result-weight">-80 kg</div>
+            </div>
+            <span class="medal silver">Plata</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Alexander Hakobyan</div>
+              <div class="result-weight">-74 kg</div>
+            </div>
+            <span class="medal bronze">Bronce</span>
+          </div>
+          <div class="result-line">
+            <div>
+              <div class="result-name">Elsa Secanell</div>
+              <div class="result-weight">-62 kg</div>
+            </div>
+            <span class="medal bronze">Bronce</span>
+          </div>
+          <div class="result-extra">
+            Quinta posición: Jairo Agenjo (-54 kg), Alex de Dios (-58 kg),
+            Sofía García (-53 kg), Carla Sesar (-57 kg),
+            Adrián Salanova (-68 kg), Rocío Hernández (-62 kg)
+            y Helena García (-73 kg).
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN -->
+  <section class="section" id="informacion">
+    <div class="section-heading">
+      <div class="kicker">Seguimiento</div>
+      <h2>Sobre esta sección</h2>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Ranking mundial</h3>
+        <p>
+          La tabla recoge los mejores puestos españoles de las ocho
+          categorías olímpicas en el ranking mundial de noviembre
+          de 2026. La posición mundial y los puntos se muestran
+          por separado de la clasificación olímpica.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>Camino a Los Ángeles</h3>
+        <p>
+          El apartado olímpico seguirá la clasificación específica
+          de World Taekwondo y las diferentes vías de obtención
+          de plazas. No se considerará clasificado a un deportista
+          únicamente por su puesto en el ranking mundial.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>D DEPORTES DANI</strong>
+    <p>Seguimiento del deporte español · Taekwondo</p>
+    <p>© 2026 DDeportes Dani</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+
+<script>
+/* DATOS DEL RANKING MUNDIAL · NOVIEMBRE 2026 */
+const ranking = {
+  M: {
+    "-58 kg": [
+      {pos:18,name:"Jairo Agenjo",points:"49,85"},
+      {pos:20,name:"Jesús Farile",points:"48,76"},
+      {pos:66,name:"Javier Otero",points:"20,00"},
+      {pos:66,name:"Alex de Dios",points:"20,00"}
+    ],
+    "-68 kg": [
+      {pos:1,name:"Adrián Vicente",points:"172,41"},
+      {pos:27,name:"Joan Jorquera",points:"37,24"},
+      {pos:50,name:"Iker Abad",points:"24,54"}
+    ],
+    "-80 kg": [
+      {pos:4,name:"Juan Antonio Milán",points:"128,64"},
+      {pos:17,name:"Mikel Fernández",points:"61,28"},
+      {pos:74,name:"Alexander Hakobyan",points:"15,67"}
+    ],
+    "+80 kg": [
+      {pos:7,name:"Sergio Troitiño",points:"77,61"},
+      {pos:14,name:"Iván Lysenko",points:"64,56"},
+      {pos:15,name:"Iván García",points:"62,85"}
+    ]
+  },
+  F: {
+    "-49 kg": [
+      {pos:5,name:"Violeta Díaz",points:"127,34"},
+      {pos:10,name:"Adriana Cerezo",points:"97,76"},
+      {pos:118,name:"Lluisa Garcies",points:"12,24"}
+    ],
+    "-57 kg": [
+      {pos:12,name:"Arlet Ortiz",points:"69,89"},
+      {pos:29,name:"Laura Rodríguez",points:"39,33"},
+      {pos:30,name:"Alma Pérez",points:"37,96"}
+    ],
+    "-67 kg": [
+      {pos:5,name:"Lena Moreno",points:"94,44"},
+      {pos:41,name:"Helena García",points:"30,39"},
+      {pos:143,name:"Ekaterina Rebón",points:"4,54"}
+    ],
+    "+67 kg": [
+      {pos:9,name:"Tania Castiñeira",points:"83,37"},
+      {pos:20,name:"Belén Morán",points:"20,79"},
+      {pos:49,name:"Ane Vallo",points:"20,79"}
+    ]
+  }
+};
+
+const olympicWeights = {
+  M:["-58 kg","-68 kg","-80 kg","+80 kg"],
+  F:["-49 kg","-57 kg","-67 kg","+67 kg"]
+};
+
+let selectedSex = "M";
+let selectedWeight = "-58 kg";
+
+const weightList = document.getElementById("weightList");
+const rankTable = document.getElementById("rankTable");
+const rankTitle = document.getElementById("rankTitle");
+
+function renderWeights(){
+  weightList.innerHTML = "";
+  olympicWeights[selectedSex].forEach(weight=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "weight-btn" + (weight===selectedWeight ? " active" : "");
+    button.textContent = weight;
+    button.addEventListener("click",()=>{
+      selectedWeight = weight;
+      renderWeights();
+      renderRanking();
+    });
+    weightList.appendChild(button);
+  });
+}
+
+function renderRanking(){
+  const sexName = selectedSex==="M" ? "Masculino" : "Femenino";
+  rankTitle.textContent = sexName + " · " + selectedWeight;
+  rankTable.innerHTML = "";
+
+  const athletes = ranking[selectedSex][selectedWeight] || [];
+
+  athletes.forEach((athlete,index)=>{
+    const row = document.createElement("tr");
+
+    const positionCell = document.createElement("td");
+    positionCell.className = "position";
+    positionCell.textContent = athlete.pos + (selectedSex==="M" ? ".º" : ".ª");
+
+    const nameCell = document.createElement("td");
+    nameCell.className = "athlete";
+    nameCell.textContent = athlete.name;
+
+    if(selectedSex==="M" && selectedWeight==="-68 kg" && index===0){
+      const tag=document.createElement("span");
+      tag.className="medal-tag";
+      tag.textContent="N.º 1 mundial";
+      nameCell.appendChild(tag);
+    }
+
+    const pointsCell = document.createElement("td");
+    pointsCell.className = "points";
+    pointsCell.textContent = athlete.points;
+
+    row.appendChild(positionCell);
+    row.appendChild(nameCell);
+    row.appendChild(pointsCell);
+    rankTable.appendChild(row);
+  });
+}
+
+document.querySelectorAll("[data-sex]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedSex=button.dataset.sex;
+    selectedWeight=olympicWeights[selectedSex][0];
+
+    document.querySelectorAll("[data-sex]").forEach(item=>{
+      item.classList.toggle("active",item===button);
+    });
+
+    renderWeights();
+    renderRanking();
+  });
+});
+
+/* TARJETAS DEL SEGUIMIENTO OLÍMPICO */
+const laCategories = [
+  {sex:"Masculino",weight:"-58 kg"},
+  {sex:"Masculino",weight:"-68 kg"},
+  {sex:"Masculino",weight:"-80 kg"},
+  {sex:"Masculino",weight:"+80 kg"},
+  {sex:"Femenino",weight:"-49 kg"},
+  {sex:"Femenino",weight:"-57 kg"},
+  {sex:"Femenino",weight:"-67 kg"},
+  {sex:"Femenino",weight:"+67 kg"}
+];
+
+const laGrid=document.getElementById("laGrid");
+
+laCategories.forEach(category=>{
+  const card=document.createElement("article");
+  card.className="la-card";
+
+  const label=document.createElement("div");
+  label.className="weight-label";
+  label.textContent=category.sex;
+
+  const title=document.createElement("h4");
+  title.textContent=category.weight;
+
+  const status=document.createElement("span");
+  status.className="la-status";
+  status.textContent="Pendiente de ranking olímpico";
+
+  const description=document.createElement("p");
+  description.textContent=
+    "Se actualizará con la clasificación olímpica específica de World Taekwondo. El ranking mundial no determina por sí solo la plaza.";
+
+  card.appendChild(label);
+  card.appendChild(title);
+  card.appendChild(status);
+  card.appendChild(description);
+  laGrid.appendChild(card);
+});
+
+/* MENÚ MÓVIL */
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+  });
+});
+
+/* VOLVER ARRIBA */
+const backTop=document.getElementById("backTop");
+
+window.addEventListener("scroll",()=>{
+  backTop.classList.toggle("show",window.scrollY>450);
+});
+
+backTop.addEventListener("click",()=>{
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* INICIO */
+renderWeights();
+renderRanking();
+</script>
+
+</body>
+</html>
