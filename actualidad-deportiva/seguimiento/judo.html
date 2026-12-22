@@ -2,1203 +2,877 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b35">
-
-  <title>Judo | Seguimiento Diario - DDeportes Dani</title>
-
-  <style>
-    :root {
-      --navy: #071b35;
-      --navy-light: #102b50;
-      --blue: #0878e8;
-      --blue-light: #39a2ff;
-      --cyan: #62d5ff;
-      --white: #ffffff;
-      --bg: #f3f7fc;
-      --text: #17283e;
-      --muted: #718096;
-      --border: #dce6f1;
-      --green: #15966b;
-      --shadow: 0 12px 35px rgba(7, 27, 53, .09);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    select {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1180px, 92%);
-      margin: auto;
-    }
-
-    /* CABECERA */
-
-    header {
-      background: var(--navy);
-      color: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 5px 20px rgba(0,0,0,.18);
-    }
-
-    .header-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: -.5px;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--cyan);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      font-size: .85rem;
-      font-weight: 700;
-      color: #dceaff;
-      transition: color .2s;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: var(--cyan);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      color: white;
-      border: 0;
-      font-size: 1.7rem;
-      cursor: pointer;
-    }
-
-    /* HERO */
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(57,162,255,.25), transparent 30%),
-        linear-gradient(125deg, #06162d 0%, #0c3564 58%, #0878e8 100%);
-      color: white;
-      padding: 82px 0 75px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero::after {
-      content: "柔道";
-      position: absolute;
-      right: 5%;
-      bottom: -75px;
-      font-size: clamp(8rem, 19vw, 17rem);
-      line-height: 1;
-      font-weight: 900;
-      color: rgba(255,255,255,.055);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: .76rem;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.3rem);
-      line-height: 1;
-      font-weight: 900;
-      margin-bottom: 20px;
-      letter-spacing: -2px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      font-size: 1.08rem;
-      color: #e0edff;
-      margin-bottom: 30px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      border-radius: 8px;
-      padding: 12px 20px;
-      font-size: .88rem;
-      font-weight: 800;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: white;
-      color: var(--navy);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      background: #eaf5ff;
-    }
-
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,.55);
-      color: white;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255,255,255,.12);
-    }
-
-    /* RESUMEN */
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: -28px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .stat-card {
-      background: white;
-      border-radius: 12px;
-      padding: 23px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 2rem;
-      color: var(--blue);
-      line-height: 1.2;
-      margin-bottom: 5px;
-    }
-
-    .stat-card span {
-      font-size: .83rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    /* SECCIONES */
-
-    section {
-      padding: 75px 0;
-    }
-
-    .section-heading {
-      margin-bottom: 30px;
-    }
-
-    .section-heading .eyebrow {
-      color: var(--blue);
-      margin-bottom: 7px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      color: var(--navy);
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      max-width: 720px;
-    }
-
-    /* PRESENTACIÓN */
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 35px;
-      align-items: center;
-    }
-
-    .intro-copy p {
-      color: #53647a;
-      margin-bottom: 14px;
-    }
-
-    .intro-highlight {
-      background: linear-gradient(135deg, var(--navy), #104d89);
-      color: white;
-      border-radius: 16px;
-      padding: 30px;
-      box-shadow: var(--shadow);
-    }
-
-    .intro-highlight h3 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-    }
-
-    .intro-highlight p {
-      color: #d8eaff;
-      font-size: .92rem;
-    }
-
-    .highlight-number {
-      font-size: 2.5rem;
-      color: var(--cyan);
-      font-weight: 900;
-      line-height: 1.2;
-      margin-bottom: 5px;
-    }
-
-    /* RANKING */
-
-    #rankings {
-      background: #eaf1f9;
-    }
-
-    .ranking-panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 27px;
-      box-shadow: var(--shadow);
-    }
-
-    .ranking-controls {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-bottom: 25px;
-    }
-
-    .control-group label {
-      display: block;
-      font-size: .78rem;
-      color: var(--muted);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .7px;
-      margin-bottom: 7px;
-    }
-
-    .control-group select {
-      width: 100%;
-      background: #f5f8fc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      color: var(--navy);
-      font-weight: 700;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .control-group select:focus {
-      border-color: var(--blue);
-    }
-
-    .ranking-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-
-    .ranking-title h3 {
-      color: var(--navy);
-      font-size: 1.25rem;
-    }
-
-    .ranking-tag {
-      background: #e8f3ff;
-      color: #0867bd;
-      font-size: .72rem;
-      font-weight: 800;
-      border-radius: 30px;
-      padding: 6px 11px;
-      white-space: nowrap;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 480px;
-    }
-
-    thead {
-      background: var(--navy);
-      color: white;
-    }
-
-    th {
-      padding: 14px 16px;
-      text-align: left;
-      font-size: .76rem;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-    }
-
-    td {
-      padding: 15px 16px;
-      border-bottom: 1px solid #e8eef5;
-      font-size: .9rem;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    tbody tr:hover {
-      background: #f5f9ff;
-    }
-
-    .position {
-      font-weight: 900;
-      color: var(--blue);
-      white-space: nowrap;
-    }
-
-    .athlete-name {
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .points {
-      font-weight: 800;
-      color: #40546d;
-      white-space: nowrap;
-    }
-
-    .no-points {
-      color: #98a5b5;
-      font-size: .82rem;
-      font-style: italic;
-    }
-
-    .ranking-note {
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: .78rem;
-    }
-
-    .empty-ranking {
-      padding: 25px;
-      text-align: center;
-      color: var(--muted);
-      background: #f7f9fc;
-      border-radius: 8px;
-    }
-
-    /* CALENDARIO */
-
-    .calendar-list {
-      display: grid;
-      gap: 13px;
-    }
-
-    .calendar-item {
-      display: grid;
-      grid-template-columns: 115px 1fr auto;
-      align-items: center;
-      gap: 20px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 22px;
-      transition: .2s;
-    }
-
-    .calendar-item:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .calendar-date {
-      background: #eaf4ff;
-      color: var(--blue);
-      border-radius: 8px;
-      text-align: center;
-      padding: 10px 8px;
-      font-size: .82rem;
-      font-weight: 900;
-      line-height: 1.4;
-    }
-
-    .calendar-info h3 {
-      color: var(--navy);
-      font-size: 1rem;
-      margin-bottom: 3px;
-    }
-
-    .calendar-info p {
-      color: var(--muted);
-      font-size: .83rem;
-    }
-
-    .calendar-type {
-      background: #eef2f7;
-      color: #52657c;
-      border-radius: 30px;
-      padding: 6px 10px;
-      font-size: .7rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    /* RESULTADOS Y ACTUALIDAD */
-
-    .two-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-    }
-
-    .content-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: 0 6px 20px rgba(7,27,53,.04);
-    }
-
-    .content-card h3 {
-      color: var(--navy);
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-    }
-
-    .content-card p {
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .coming-soon {
-      display: inline-block;
-      margin-top: 18px;
-      background: #eaf4ff;
-      color: #0870ce;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: .72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: var(--navy);
-      color: #d5e5f8;
-      padding: 35px 0;
-      text-align: center;
-    }
-
-    footer strong {
-      color: white;
-      font-size: 1.1rem;
-    }
-
-    footer p {
-      font-size: .8rem;
-      margin-top: 8px;
-      color: #a9bfd9;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 850px) {
-      .header-inner {
-        flex-wrap: wrap;
-        padding: 15px 0;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 10px 0;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      .intro-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .ranking-controls {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .calendar-item {
-        grid-template-columns: 90px 1fr;
-      }
-
-      .calendar-type {
-        grid-column: 2;
-        justify-self: start;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 65px 0 60px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .stat-card {
-        padding: 17px;
-      }
-
-      .stat-card strong {
-        font-size: 1.6rem;
-      }
-
-      section {
-        padding: 55px 0;
-      }
-
-      .ranking-panel {
-        padding: 16px;
-      }
-
-      .ranking-controls {
-        grid-template-columns: 1fr;
-      }
-
-      .ranking-title {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .calendar-item {
-        grid-template-columns: 75px 1fr;
-        gap: 12px;
-        padding: 14px;
-      }
-
-      .two-columns {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>Judo | Seguimiento Diario - DDeportes Dani</title>
+
+<style>
+:root{
+  --navy:#071b35;
+  --navy-light:#102b50;
+  --blue:#0878e8;
+  --blue-light:#39a2ff;
+  --cyan:#62d5ff;
+  --white:#fff;
+  --bg:#f3f7fc;
+  --text:#17283e;
+  --muted:#718096;
+  --border:#dce6f1;
+  --green:#15966b;
+  --shadow:0 12px 35px rgba(7,27,53,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 5px 20px rgba(0,0,0,.18)}
+.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.logo span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav a{font-size:.79rem;font-weight:700;color:#dceaff;transition:color .2s}
+nav a:hover,nav a.active{color:var(--cyan)}
+.menu-toggle{display:none;background:transparent;color:white;border:0;font-size:1.7rem;cursor:pointer}
+
+.hero{
+  background:radial-gradient(circle at 85% 20%,rgba(57,162,255,.25),transparent 30%),
+  linear-gradient(125deg,#06162d 0%,#0c3564 58%,#0878e8 100%);
+  color:white;padding:82px 0 75px;overflow:hidden;position:relative
+}
+.hero::after{content:"柔道";position:absolute;right:5%;bottom:-75px;font-size:clamp(8rem,19vw,17rem);line-height:1;font-weight:900;color:rgba(255,255,255,.055);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{display:inline-block;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:.76rem;font-weight:800;margin-bottom:15px}
+.hero h1{font-size:clamp(2.8rem,7vw,5.3rem);line-height:1;font-weight:900;margin-bottom:20px;letter-spacing:-2px}
+.hero p{max-width:650px;font-size:1.08rem;color:#e0edff;margin-bottom:30px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border-radius:8px;padding:12px 20px;font-size:.88rem;font-weight:800;transition:.2s}
+.btn-primary{background:white;color:var(--navy)}
+.btn-primary:hover{transform:translateY(-2px);background:#eaf5ff}
+.btn-outline{border:1px solid rgba(255,255,255,.55);color:white}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-28px;position:relative;z-index:3}
+.stat-card{background:white;border-radius:12px;padding:23px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.stat-card strong{display:block;font-size:2rem;color:var(--blue);line-height:1.2;margin-bottom:5px}
+.stat-card span{font-size:.83rem;color:var(--muted);font-weight:700}
+
+section{padding:75px 0}
+.section-heading{margin-bottom:30px}
+.section-heading .eyebrow{color:var(--blue);margin-bottom:7px}
+.section-heading h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--navy);line-height:1.15;margin-bottom:10px}
+.section-heading p{color:var(--muted);max-width:760px}
+
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.intro-copy p{color:#53647a;margin-bottom:14px}
+.intro-highlight{background:linear-gradient(135deg,var(--navy),#104d89);color:white;border-radius:16px;padding:30px;box-shadow:var(--shadow)}
+.intro-highlight h3{font-size:1.3rem;margin-bottom:12px}
+.intro-highlight p{color:#d8eaff;font-size:.92rem}
+.highlight-number{font-size:2.5rem;color:var(--cyan);font-weight:900;line-height:1.2;margin-bottom:5px}
+
+#rankings{background:#eaf1f9}
+.ranking-panel{background:white;border:1px solid var(--border);border-radius:16px;padding:27px;box-shadow:var(--shadow)}
+.ranking-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
+.control-group label{display:block;font-size:.78rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+.control-group select{width:100%;background:#f5f8fc;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--navy);font-weight:700;outline:none;cursor:pointer}
+.control-group select:focus{border-color:var(--blue)}
+.ranking-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}
+.ranking-title h3{color:var(--navy);font-size:1.25rem}
+.ranking-tag{background:#e8f3ff;color:#0867bd;font-size:.72rem;font-weight:800;border-radius:30px;padding:6px 11px;white-space:nowrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:480px}
+thead{background:var(--navy);color:white}
+th{padding:14px 16px;text-align:left;font-size:.76rem;text-transform:uppercase;letter-spacing:.5px}
+td{padding:15px 16px;border-bottom:1px solid #e8eef5;font-size:.9rem}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f5f9ff}
+.position{font-weight:900;color:var(--blue);white-space:nowrap}
+.athlete-name{font-weight:800;color:var(--navy)}
+.points{font-weight:800;color:#40546d;white-space:nowrap}
+.no-points{color:#98a5b5;font-size:.82rem;font-style:italic}
+.ranking-note{margin-top:16px;color:var(--muted);font-size:.78rem}
+.empty-ranking{padding:25px;text-align:center;color:var(--muted);background:#f7f9fc;border-radius:8px}
+
+/* CAMINO A LA28 */
+#la28{background:#fff}
+.la-intro{
+  background:linear-gradient(125deg,#061b37,#0d4c86);
+  color:white;border-radius:16px;padding:30px;
+  margin-bottom:22px;position:relative;overflow:hidden
+}
+.la-intro:after{
+  content:"LA28";position:absolute;right:20px;bottom:-35px;
+  font-size:clamp(5rem,12vw,9rem);font-weight:900;
+  color:rgba(255,255,255,.06);line-height:1
+}
+.la-intro h3{font-size:1.65rem;margin-bottom:8px;position:relative;z-index:1}
+.la-intro p{max-width:760px;color:#d9ebff;font-size:.91rem;position:relative;z-index:1}
+.la-date{display:inline-block;margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 11px;border-radius:7px;font-size:.72rem;font-weight:800;position:relative;z-index:1}
+.la-disclaimer{background:#fff7e7;border:1px solid #f1dfb7;border-left:4px solid #dca52c;padding:15px 17px;border-radius:9px;color:#765a20;font-size:.82rem;line-height:1.6;margin-bottom:22px}
+.la-disclaimer strong{color:#684900}
+.la-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.la-controls button{border:1px solid var(--border);background:white;color:#52657c;border-radius:8px;padding:9px 15px;font-weight:800;font-size:.8rem;cursor:pointer}
+.la-controls button.active{background:var(--blue);border-color:var(--blue);color:white}
+.la-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.la-card{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:0 6px 20px rgba(7,27,53,.045)}
+.la-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:13px}
+.la-card h3{font-size:1.08rem;color:var(--navy)}
+.la-card .gender{font-size:.68rem;color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.la-badge{font-size:.65rem;font-weight:900;padding:6px 8px;border-radius:6px;white-space:nowrap}
+.la-direct{background:#e7f7ef;color:#13794e}
+.la-continental{background:#fff3dc;color:#94620a}
+.la-follow{background:#edf2f7;color:#52657c}
+.la-athlete{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #edf1f6}
+.la-athlete-name{font-size:.87rem;font-weight:800;color:#183b5b}
+.la-athlete-detail{font-size:.72rem;color:#8190a2;margin-top:3px}
+.la-athlete-position{font-size:1.05rem;font-weight:900;color:var(--blue);white-space:nowrap}
+.la-empty{color:var(--muted);font-size:.82rem;padding:10px 0}
+.la-card-foot{font-size:.72rem;color:#8390a0;margin-top:12px;line-height:1.5}
+.la-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.la-rule{background:#f5f9fe;border:1px solid #e1eaf4;border-radius:11px;padding:17px}
+.la-rule strong{display:block;color:#123b65;font-size:.88rem;margin-bottom:7px}
+.la-rule p{font-size:.77rem;color:#718096;line-height:1.55}
+.la-mixed{margin-top:18px;background:#edf6ff;border-left:4px solid var(--blue);border-radius:9px;padding:16px;color:#31516f;font-size:.82rem;line-height:1.6}
+.la-mixed strong{color:#0a3767}
+.la-update{font-size:.74rem;color:#8190a2;margin-top:15px}
+
+/* CALENDARIO */
+.calendar-list{display:grid;gap:13px}
+.calendar-item{display:grid;grid-template-columns:115px 1fr auto;align-items:center;gap:20px;background:white;border:1px solid var(--border);border-radius:12px;padding:18px 22px;transition:.2s}
+.calendar-item:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.calendar-date{background:#eaf4ff;color:var(--blue);border-radius:8px;text-align:center;padding:10px 8px;font-size:.82rem;font-weight:900;line-height:1.4}
+.calendar-info h3{color:var(--navy);font-size:1rem;margin-bottom:3px}
+.calendar-info p{color:var(--muted);font-size:.83rem}
+.calendar-type{background:#eef2f7;color:#52657c;border-radius:30px;padding:6px 10px;font-size:.7rem;font-weight:800;white-space:nowrap}
+
+/* RESULTADOS Y ACTUALIDAD */
+.two-columns{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.content-card{background:white;border:1px solid var(--border);border-radius:14px;padding:26px;box-shadow:0 6px 20px rgba(7,27,53,.04)}
+.content-card h3{color:var(--navy);font-size:1.2rem;margin-bottom:12px}
+.content-card p{color:var(--muted);font-size:.9rem}
+.coming-soon{display:inline-block;margin-top:18px;background:#eaf4ff;color:#0870ce;border-radius:6px;padding:6px 10px;font-size:.72rem;font-weight:800;text-transform:uppercase}
+
+footer{background:var(--navy);color:#d5e5f8;padding:35px 0;text-align:center}
+footer strong{color:white;font-size:1.1rem}
+footer p{font-size:.8rem;margin-top:8px;color:#a9bfd9}
+
+@media(max-width:850px){
+  .header-inner{flex-wrap:wrap;padding:15px 0}
+  .menu-toggle{display:block}
+  nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:12px;padding:10px 0}
+  nav.open{display:flex}
+  .intro-grid{grid-template-columns:1fr}
+  .ranking-controls{grid-template-columns:1fr 1fr}
+  .calendar-item{grid-template-columns:90px 1fr}
+  .calendar-type{grid-column:2;justify-self:start}
+}
+@media(max-width:650px){
+  .hero{padding:65px 0 60px}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .stat-card{padding:17px}
+  .stat-card strong{font-size:1.6rem}
+  section{padding:55px 0}
+  .ranking-panel{padding:16px}
+  .ranking-controls{grid-template-columns:1fr}
+  .ranking-title{align-items:flex-start;flex-direction:column}
+  .calendar-item{grid-template-columns:75px 1fr;gap:12px;padding:14px}
+  .two-columns,.la-grid{grid-template-columns:1fr}
+  .la-rules{grid-template-columns:1fr}
+  .la-intro{padding:23px}
+}
+</style>
 </head>
 
 <body>
 
-  <!-- CABECERA -->
+<header>
+  <div class="container header-inner">
+    <a href="../index.html" class="logo">D<span>DEPORTES</span> DANI</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <nav id="mainNav">
+      <a href="../index.html">INICIO</a>
+      <a href="index.html">SEGUIMIENTO DIARIO</a>
+      <a href="#rankings" class="active">JUDO</a>
+      <a href="#la28">CAMINO A LA28</a>
+      <a href="#calendario">CALENDARIO</a>
+      <a href="#actualidad">ACTUALIDAD</a>
+    </nav>
+  </div>
+</header>
 
-  <header>
-    <div class="container header-inner">
-      <a href="../index.html" class="logo">D<span>DEPORTES</span> DANI</a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-        ☰
-      </button>
-
-      <nav id="mainNav">
-        <a href="../index.html">INICIO</a>
-        <a href="index.html">SEGUIMIENTO DIARIO</a>
-        <a href="#rankings" class="active">JUDO</a>
-        <a href="#calendario">CALENDARIO</a>
-        <a href="#actualidad">ACTUALIDAD</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- HERO -->
-
-  <section class="hero">
-    <div class="container hero-content">
-      <span class="eyebrow">Seguimiento Diario · Deportes olímpicos</span>
-      <h1>JUDO</h1>
-      <p>
-        Toda la actualidad del judo español e internacional.
-        Consulta la clasificación mundial de los judocas españoles,
-        las principales citas del calendario y los resultados de la temporada.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#rankings" class="btn btn-primary">Consultar ranking</a>
-        <a href="#calendario" class="btn btn-outline">Calendario internacional</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESUMEN -->
-
-  <div class="container">
-    <div class="stats">
-      <div class="stat-card">
-        <strong>14</strong>
-        <span>Categorías de peso absolutas</span>
-      </div>
-
-      <div class="stat-card">
-        <strong>2</strong>
-        <span>Modalidades: masculina y femenina</span>
-      </div>
-
-      <div class="stat-card">
-        <strong>2027</strong>
-        <span>Temporada de seguimiento</span>
-      </div>
+<section class="hero">
+  <div class="container hero-content">
+    <span class="eyebrow">Seguimiento Diario · Deportes olímpicos</span>
+    <h1>JUDO</h1>
+    <p>
+      Toda la actualidad del judo español e internacional.
+      Consulta la clasificación mundial de los judocas españoles,
+      las principales citas del calendario, los resultados de la temporada
+      y el camino hacia los Juegos Olímpicos de Los Ángeles 2028.
+    </p>
+    <div class="hero-buttons">
+      <a href="#rankings" class="btn btn-primary">Consultar ranking</a>
+      <a href="#la28" class="btn btn-outline">Camino a LA28</a>
     </div>
   </div>
+</section>
 
-  <!-- PRESENTACIÓN -->
-
-  <section id="presentacion">
-    <div class="container intro-grid">
-      <div class="intro-copy">
-        <div class="section-heading">
-          <span class="eyebrow">El deporte</span>
-          <h2>El judo español, bajo seguimiento</h2>
-        </div>
-
-        <p>
-          El judo es una de las disciplinas con mayor tradición dentro
-          del deporte olímpico español. Sus deportistas compiten en
-          diferentes categorías de peso y buscan consolidarse entre
-          los mejores del panorama internacional.
-        </p>
-
-        <p>
-          En DDeportes Dani seguimos la evolución de los judocas españoles
-          en el ranking mundial absoluto, además de las principales
-          competiciones internacionales y los resultados más destacados.
-        </p>
-      </div>
-
-      <div class="intro-highlight">
-        <div class="highlight-number">14</div>
-        <h3>Categorías de peso</h3>
-        <p>
-          Siete categorías masculinas y siete femeninas forman el
-          programa de competición del judo olímpico.
-        </p>
-      </div>
+<div class="container">
+  <div class="stats">
+    <div class="stat-card">
+      <strong>14</strong>
+      <span>Categorías de peso absolutas</span>
     </div>
-  </section>
-
-  <!-- RANKINGS -->
-
-  <section id="rankings">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">Clasificación internacional</span>
-        <h2>Ranking mundial de españoles</h2>
-        <p>
-          Seguimiento de los judocas españoles en la clasificación
-          mundial absoluta, organizado por sexo y categoría de peso.
-        </p>
-      </div>
-
-      <div class="ranking-panel">
-
-        <div class="ranking-controls">
-
-          <div class="control-group">
-            <label for="genderSelect">Categoría</label>
-            <select id="genderSelect">
-              <option value="masculino">Masculino</option>
-              <option value="femenino">Femenino</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <label for="weightSelect">Peso</label>
-            <select id="weightSelect"></select>
-          </div>
-
-          <div class="control-group">
-            <label for="levelSelect">Clasificación</label>
-            <select id="levelSelect">
-              <option value="absoluta">Absoluta</option>
-            </select>
-          </div>
-
-        </div>
-
-        <div class="ranking-title">
-          <h3 id="rankingHeading">Ranking masculino -60 kg</h3>
-          <span class="ranking-tag">RANKING MUNDIAL</span>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Posición</th>
-                <th>Deportista</th>
-                <th>Puntos</th>
-              </tr>
-            </thead>
-            <tbody id="rankingBody"></tbody>
-          </table>
-        </div>
-
-        <p class="ranking-note" id="rankingNote">
-          Los puntos se muestran únicamente cuando se dispone de una
-          cifra identificada. Las posiciones sin puntos no se completan
-          mediante estimaciones.
-        </p>
-
-      </div>
+    <div class="stat-card">
+      <strong>2</strong>
+      <span>Modalidades: masculina y femenina</span>
     </div>
-  </section>
+    <div class="stat-card">
+      <strong>2027</strong>
+      <span>Temporada de seguimiento</span>
+    </div>
+  </div>
+</div>
 
-  <!-- CALENDARIO -->
-
-  <section id="calendario">
-    <div class="container">
+<section id="presentacion">
+  <div class="container intro-grid">
+    <div class="intro-copy">
       <div class="section-heading">
-        <span class="eyebrow">Temporada 2027</span>
-        <h2>Calendario internacional</h2>
-        <p>
-          Algunas de las principales citas internacionales del calendario
-          de judo previstas para la temporada.
-        </p>
+        <span class="eyebrow">El deporte</span>
+        <h2>El judo español, bajo seguimiento</h2>
       </div>
-
-      <div class="calendar-list">
-
-        <article class="calendar-item">
-          <div class="calendar-date">30-31<br>ENERO</div>
-          <div class="calendar-info">
-            <h3>European Open de Sofía</h3>
-            <p>Sofía · Bulgaria</p>
-          </div>
-          <span class="calendar-type">European Open</span>
-        </article>
-
-        <article class="calendar-item">
-          <div class="calendar-date">5-7<br>FEBRERO</div>
-          <div class="calendar-info">
-            <h3>Grand Slam de París</h3>
-            <p>París · Francia</p>
-          </div>
-          <span class="calendar-type">Grand Slam</span>
-        </article>
-
-        <article class="calendar-item">
-          <div class="calendar-date">13-14<br>FEBRERO</div>
-          <div class="calendar-info">
-            <h3>European Open de Liubliana</h3>
-            <p>Liubliana · Eslovenia</p>
-          </div>
-          <span class="calendar-type">European Open</span>
-        </article>
-
-        <article class="calendar-item">
-          <div class="calendar-date">26-28<br>MARZO</div>
-          <div class="calendar-info">
-            <h3>Grand Slam de Tiflis</h3>
-            <p>Tiflis · Georgia</p>
-          </div>
-          <span class="calendar-type">Grand Slam</span>
-        </article>
-
-        <article class="calendar-item">
-          <div class="calendar-date">29-31<br>OCTUBRE</div>
-          <div class="calendar-info">
-            <h3>Campeonato de Europa Sub-23</h3>
-            <p>Gran Canaria · España</p>
-          </div>
-          <span class="calendar-type">Europeo Sub-23</span>
-        </article>
-
-      </div>
-
-      <p class="ranking-note">
-        Calendario en actualización. Las fechas y sedes podrán modificarse
-        conforme se publiquen las confirmaciones oficiales.
+      <p>
+        El judo es una de las disciplinas con mayor tradición dentro
+        del deporte olímpico español. Sus deportistas compiten en
+        diferentes categorías de peso y buscan consolidarse entre
+        los mejores del panorama internacional.
+      </p>
+      <p>
+        En DDeportes Dani seguimos la evolución de los judocas españoles
+        en el ranking mundial absoluto, además de las principales
+        competiciones internacionales, los resultados más destacados
+        y la carrera hacia Los Ángeles 2028.
       </p>
     </div>
-  </section>
+    <div class="intro-highlight">
+      <div class="highlight-number">14</div>
+      <h3>Categorías de peso</h3>
+      <p>
+        Siete categorías masculinas y siete femeninas forman el
+        programa individual del judo olímpico.
+      </p>
+    </div>
+  </div>
+</section>
 
-  <!-- RESULTADOS -->
+<!-- RANKING MUNDIAL -->
+<section id="rankings">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Clasificación internacional</span>
+      <h2>Ranking mundial de españoles</h2>
+      <p>
+        Seguimiento de los judocas españoles en la clasificación
+        mundial absoluta, organizado por sexo y categoría de peso.
+      </p>
+    </div>
 
-  <section id="resultados" style="background:#eaf1f9;">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">Competición</span>
-        <h2>Resultados</h2>
+    <div class="ranking-panel">
+      <div class="ranking-controls">
+        <div class="control-group">
+          <label for="genderSelect">Categoría</label>
+          <select id="genderSelect">
+            <option value="masculino">Masculino</option>
+            <option value="femenino">Femenino</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="weightSelect">Peso</label>
+          <select id="weightSelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="levelSelect">Clasificación</label>
+          <select id="levelSelect">
+            <option value="absoluta">Absoluta</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ranking-title">
+        <h3 id="rankingHeading">Ranking masculino -60 kg</h3>
+        <span class="ranking-tag">RANKING MUNDIAL</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Posición</th>
+              <th>Deportista</th>
+              <th>Puntos</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+
+      <p class="ranking-note" id="rankingNote">
+        Los puntos se muestran únicamente cuando se dispone de una
+        cifra identificada. Las posiciones sin puntos no se completan
+        mediante estimaciones.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMINO A LOS ÁNGELES 2028 -->
+<section id="la28">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Objetivo olímpico</span>
+      <h2>Camino a Los Ángeles 2028</h2>
+      <p>
+        Seguimiento de la situación de los judocas españoles en las
+        categorías olímpicas y de sus opciones de clasificación.
+      </p>
+    </div>
+
+    <div class="la-intro">
+      <h3>LA28 · La carrera olímpica ya está en marcha</h3>
+      <p>
+        El periodo oficial de clasificación comenzó el 15 de junio de 2026
+        y finalizará el 12 de junio de 2028. Durante este periodo, los
+        resultados internacionales y los puntos del ranking IJF serán
+        fundamentales para conseguir una plaza olímpica.
+      </p>
+      <span class="la-date">Periodo de clasificación · 15/06/2026 – 12/06/2028</span>
+    </div>
+
+    <div class="la-disclaimer">
+      <strong>Importante:</strong> las posiciones que aparecen en este
+      apartado son las del ranking mundial recogido en esta página y
+      sirven como referencia de seguimiento. No deben interpretarse
+      como una clasificación olímpica definitiva ni como una plaza
+      asegurada. La asignación final dependerá del ranking y de los
+      criterios oficiales durante todo el periodo de clasificación.
+    </div>
+
+    <div class="la-controls">
+      <button type="button" class="active" data-la-gender="todos">Todas las categorías</button>
+      <button type="button" data-la-gender="masculino">Masculino</button>
+      <button type="button" data-la-gender="femenino">Femenino</button>
+    </div>
+
+    <div class="la-grid" id="laGrid"></div>
+
+    <div class="la-rules">
+      <div class="la-rule">
+        <strong>Clasificación directa</strong>
         <p>
-          Seguimiento de las actuaciones de los judocas españoles
-          en las competiciones nacionales e internacionales.
+          Los 17 primeros deportistas de cada categoría en el ranking
+          mundial IJF del periodo olímpico obtienen una plaza directa,
+          con un máximo de un judoca por país y categoría.
         </p>
       </div>
-
-      <div class="two-columns">
-        <article class="content-card">
-          <h3>Resultados internacionales</h3>
-          <p>
-            En este apartado se incorporarán los resultados de los
-            representantes españoles en Grand Slam, Grand Prix,
-            European Open y campeonatos internacionales.
-          </p>
-          <span class="coming-soon">En actualización</span>
-        </article>
-
-        <article class="content-card">
-          <h3>Resultados nacionales</h3>
-          <p>
-            Espacio dedicado a los principales campeonatos nacionales
-            y a la evolución de los judocas españoles durante la temporada.
-          </p>
-          <span class="coming-soon">En actualización</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACTUALIDAD -->
-
-  <section id="actualidad">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">Últimas novedades</span>
-        <h2>Actualidad del judo</h2>
+      <div class="la-rule">
+        <strong>Cuotas continentales</strong>
         <p>
-          Noticias, convocatorias y seguimiento de los deportistas
-          españoles en el panorama internacional.
+          Se reparten 104 plazas adicionales mediante listas continentales.
+          Europa cuenta con 13 plazas masculinas y 13 femeninas.
+          La cuota continental está limitada a un deportista por país,
+          sumando todas las categorías y ambos sexos.
         </p>
       </div>
-
-      <div class="two-columns">
-        <article class="content-card">
-          <h3>Actualidad internacional</h3>
-          <p>
-            Aquí se recogerán las noticias más destacadas de las
-            competiciones internacionales y del circuito mundial.
-          </p>
-          <span class="coming-soon">Próximamente</span>
-        </article>
-
-        <article class="content-card">
-          <h3>Judo español</h3>
-          <p>
-            Seguimiento de los deportistas españoles, sus resultados,
-            convocatorias y participación en las grandes citas.
-          </p>
-          <span class="coming-soon">Próximamente</span>
-        </article>
+      <div class="la-rule">
+        <strong>Otras vías</strong>
+        <p>
+          El sistema contempla plazas para el país anfitrión, invitaciones
+          vinculadas a la competición por equipos mixtos y plazas de
+          universalidad.
+        </p>
       </div>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-
-  <footer>
-    <div class="container">
-      <strong>DDEPORTES DANI</strong>
-      <p>Seguimiento Diario · Judo</p>
-      <p>Información y seguimiento del deporte español.</p>
+    <div class="la-mixed">
+      <strong>Equipos mixtos:</strong> la competición olímpica por equipos
+      mixtos combina tres categorías femeninas (-57, -70 y +70 kg) y
+      tres masculinas (-73, -90 y +90 kg). El sistema contempla seis
+      plazas de invitación para completar equipos que cumplan los
+      requisitos establecidos.
     </div>
-  </footer>
 
-  <script>
-    /* ==========================================
-       RANKING MUNDIAL ABSOLUTO DE JUDO
-       ==========================================
+    <p class="la-update">
+      Referencia de posiciones: ranking mundial incluido en esta página,
+      con datos facilitados el 22 de diciembre de 2026. La situación
+      olímpica se actualizará conforme avance el periodo de clasificación.
+    </p>
+  </div>
+</section>
 
-       Los puntos se incorporan únicamente cuando
-       existe una cifra identificada.
+<!-- CALENDARIO -->
+<section id="calendario">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Temporada 2027</span>
+      <h2>Calendario internacional</h2>
+      <p>
+        Algunas de las principales citas internacionales del calendario
+        de judo previstas para la temporada.
+      </p>
+    </div>
 
-       En los deportistas cuyos puestos se han
-       actualizado con los datos facilitados desde
-       JudoTV el 22/12/2026, se deja el campo puntos
-       vacío si no tenemos una cifra coincidente
-       con esa posición.
+    <div class="calendar-list">
+      <article class="calendar-item">
+        <div class="calendar-date">30-31<br>ENERO</div>
+        <div class="calendar-info">
+          <h3>European Open de Sofía</h3>
+          <p>Sofía · Bulgaria</p>
+        </div>
+        <span class="calendar-type">European Open</span>
+      </article>
 
-    */
+      <article class="calendar-item">
+        <div class="calendar-date">5-7<br>FEBRERO</div>
+        <div class="calendar-info">
+          <h3>Grand Slam de París</h3>
+          <p>París · Francia</p>
+        </div>
+        <span class="calendar-type">Grand Slam</span>
+      </article>
 
-    const rankings = {
+      <article class="calendar-item">
+        <div class="calendar-date">13-14<br>FEBRERO</div>
+        <div class="calendar-info">
+          <h3>European Open de Liubliana</h3>
+          <p>Liubliana · Eslovenia</p>
+        </div>
+        <span class="calendar-type">European Open</span>
+      </article>
 
-      masculino: {
+      <article class="calendar-item">
+        <div class="calendar-date">26-28<br>MARZO</div>
+        <div class="calendar-info">
+          <h3>Grand Slam de Tiflis</h3>
+          <p>Tiflis · Georgia</p>
+        </div>
+        <span class="calendar-type">Grand Slam</span>
+      </article>
 
-        "-60": [
-          { nombre: "Luis Barroso López", posicion: "36.º", puntos: "1.386" },
-          { nombre: "Francisco Garrigós", posicion: "67.º", puntos: "605" },
-          { nombre: "Asier Murillo", posicion: "88.º", puntos: "428" }
-        ],
+      <article class="calendar-item">
+        <div class="calendar-date">29-31<br>OCTUBRE</div>
+        <div class="calendar-info">
+          <h3>Campeonato de Europa Sub-23</h3>
+          <p>Gran Canaria · España</p>
+        </div>
+        <span class="calendar-type">Europeo Sub-23</span>
+      </article>
+    </div>
 
-        "-66": [
-          { nombre: "David García Torne", posicion: "4.º", puntos: "4.012" },
-          { nombre: "Adrián Nieto Chinarro", posicion: "30.º", puntos: "1.589" }
-        ],
+    <p class="ranking-note">
+      Calendario en actualización. Las fechas y sedes podrán modificarse
+      conforme se publiquen las confirmaciones oficiales.
+    </p>
+  </div>
+</section>
 
-        "-73": [
-          { nombre: "Anton Shuhaliieiev", posicion: "36.º", puntos: "1.425" },
-          { nombre: "Salvador Cases Roca", posicion: "89.º", puntos: "500" }
-        ],
+<!-- RESULTADOS -->
+<section id="resultados" style="background:#eaf1f9">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Competición</span>
+      <h2>Resultados</h2>
+      <p>
+        Seguimiento de las actuaciones de los judocas españoles
+        en las competiciones nacionales e internacionales.
+      </p>
+    </div>
 
-        "-81": [
-          { nombre: "José María Mendiola Izquieta", posicion: "95.º", puntos: null },
-          { nombre: "Jorge Cano García", posicion: "190.º", puntos: null },
-          { nombre: "Iñaki Baztán Merchán", posicion: "229.º", puntos: null }
-        ],
+    <div class="two-columns">
+      <article class="content-card">
+        <h3>Resultados internacionales</h3>
+        <p>
+          En este apartado se incorporarán los resultados de los
+          representantes españoles en Grand Slam, Grand Prix,
+          European Open y campeonatos internacionales.
+        </p>
+        <span class="coming-soon">En actualización</span>
+      </article>
 
-        "-90": [
-          { nombre: "Aharon Santamaría Rodríguez", posicion: "75.º", puntos: "661" },
-          { nombre: "Daniel Nieto Trinidad", posicion: "90.º", puntos: "521" }
-        ],
+      <article class="content-card">
+        <h3>Resultados nacionales</h3>
+        <p>
+          Espacio dedicado a los principales campeonatos nacionales
+          y a la evolución de los judocas españoles durante la temporada.
+        </p>
+        <span class="coming-soon">En actualización</span>
+      </article>
+    </div>
+  </div>
+</section>
 
-        "-100": [
-          { nombre: "Nikoloz Sherazadishvili", posicion: "19.º", puntos: "2.210" },
-          { nombre: "Nikita Yudanov", posicion: "107.º", puntos: "310" }
-        ],
+<!-- ACTUALIDAD -->
+<section id="actualidad">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Últimas novedades</span>
+      <h2>Actualidad del judo</h2>
+      <p>
+        Noticias, convocatorias y seguimiento de los deportistas
+        españoles en el panorama internacional.
+      </p>
+    </div>
 
-        "+100": [
-          { nombre: "Irinel Vasile Chelaru Grigoras", posicion: "293.º", puntos: null },
-          { nombre: "Guillermo Cadenas Suárez", posicion: "328.º", puntos: null },
-          { nombre: "Albert Ríos Roselló", posicion: "328.º", puntos: null }
-        ]
+    <div class="two-columns">
+      <article class="content-card">
+        <h3>Actualidad internacional</h3>
+        <p>
+          Aquí se recogerán las noticias más destacadas de las
+          competiciones internacionales y del circuito mundial.
+        </p>
+        <span class="coming-soon">Próximamente</span>
+      </article>
 
-      },
+      <article class="content-card">
+        <h3>Judo español</h3>
+        <p>
+          Seguimiento de los deportistas españoles, sus resultados,
+          convocatorias y participación en las grandes citas.
+        </p>
+        <span class="coming-soon">Próximamente</span>
+      </article>
+    </div>
+  </div>
+</section>
 
-      femenino: {
+<footer>
+  <div class="container">
+    <strong>DDEPORTES DANI</strong>
+    <p>Seguimiento Diario · Judo</p>
+    <p>Información y seguimiento del deporte español.</p>
+  </div>
+</footer>
 
-        "-48": [
-          { nombre: "Laura Martínez Abelenda", posicion: "8.ª", puntos: "3.839" },
-          { nombre: "Eva Pérez Soler", posicion: "13.ª", puntos: "3.223" },
-          { nombre: "Mireia Rodríguez Salvador", posicion: "59.ª", puntos: "607" }
-        ],
+<script>
+/* ==========================================
+   RANKING MUNDIAL ABSOLUTO DE JUDO
+   Datos facilitados para DDeportes Dani
+   ========================================== */
 
-        "-52": [
-          { nombre: "Ariane Toro", posicion: "3.ª", puntos: "4.725" },
-          { nombre: "Ayumi Leiva Sánchez", posicion: "4.ª", puntos: "4.291" }
-        ],
+const rankings = {
+  masculino: {
+    "-60": [
+      {nombre:"Luis Barroso López",posicion:"36.º",puntos:"1.386"},
+      {nombre:"Francisco Garrigós",posicion:"67.º",puntos:"605"},
+      {nombre:"Asier Murillo",posicion:"88.º",puntos:"428"}
+    ],
+    "-66": [
+      {nombre:"David García Torne",posicion:"4.º",puntos:"4.012"},
+      {nombre:"Adrián Nieto Chinarro",posicion:"30.º",puntos:"1.589"}
+    ],
+    "-73": [
+      {nombre:"Anton Shuhaliieiev",posicion:"36.º",puntos:"1.425"},
+      {nombre:"Salvador Cases Roca",posicion:"89.º",puntos:"500"}
+    ],
+    "-81": [
+      {nombre:"José María Mendiola Izquieta",posicion:"95.º",puntos:null},
+      {nombre:"Jorge Cano García",posicion:"190.º",puntos:null},
+      {nombre:"Iñaki Baztán Merchán",posicion:"229.º",puntos:null}
+    ],
+    "-90": [
+      {nombre:"Aharon Santamaría Rodríguez",posicion:"75.º",puntos:"661"},
+      {nombre:"Daniel Nieto Trinidad",posicion:"90.º",puntos:"521"}
+    ],
+    "-100": [
+      {nombre:"Nikoloz Sherazadishvili",posicion:"19.º",puntos:"2.210"},
+      {nombre:"Nikita Yudanov",posicion:"107.º",puntos:"310"}
+    ],
+    "+100": [
+      {nombre:"Irinel Vasile Chelaru Grigoras",posicion:"293.º",puntos:null},
+      {nombre:"Guillermo Cadenas Suárez",posicion:"328.º",puntos:null},
+      {nombre:"Albert Ríos Roselló",posicion:"328.º",puntos:null}
+    ]
+  },
+  femenino: {
+    "-48": [
+      {nombre:"Laura Martínez Abelenda",posicion:"8.ª",puntos:"3.839"},
+      {nombre:"Eva Pérez Soler",posicion:"13.ª",puntos:"3.223"},
+      {nombre:"Mireia Rodríguez Salvador",posicion:"59.ª",puntos:"607"}
+    ],
+    "-52": [
+      {nombre:"Ariane Toro",posicion:"3.ª",puntos:"4.725"},
+      {nombre:"Ayumi Leiva Sánchez",posicion:"4.ª",puntos:"4.291"}
+    ],
+    "-57": [
+      {nombre:"Marta García Martín",posicion:"20.ª",puntos:"2.062"},
+      {nombre:"Adriana Rodríguez Salvador",posicion:"22.ª",puntos:"1.948"},
+      {nombre:"Carla Ubasart Mascaró",posicion:"69.ª",puntos:"530"}
+    ],
+    "-63": [
+      {nombre:"Laura Vázquez Fernández",posicion:"23.ª",puntos:"1.886"},
+      {nombre:"Ariela Sánchez Benítez",posicion:"35.ª",puntos:"1.214"},
+      {nombre:"Cristina Cabaña",posicion:"85.ª",puntos:"377"}
+    ],
+    "-70": [
+      {nombre:"Ai Tsunoda Roustant",posicion:"2.ª",puntos:null},
+      {nombre:"María Oliver Ferrà",posicion:"276.ª",puntos:null},
+      {nombre:"Ainoa Salazar Ramos",posicion:"312.ª",puntos:null}
+    ],
+    "-78": [
+      {nombre:"Nisrin Bousbaa Dab",posicion:"101.ª",puntos:null},
+      {nombre:"Sara Fernández Campillo",posicion:"124.ª",puntos:null},
+      {nombre:"June Moreno Campo",posicion:"243.ª",puntos:null}
+    ],
+    "+78": [
+      {nombre:"Mama Coulibaly Touré",posicion:"93.ª",puntos:null},
+      {nombre:"Ana Fuentes de los Ríos",posicion:"230.ª",puntos:null}
+    ]
+  }
+};
 
-        "-57": [
-          { nombre: "Marta García Martín", posicion: "20.ª", puntos: "2.062" },
-          { nombre: "Adriana Rodríguez Salvador", posicion: "22.ª", puntos: "1.948" },
-          { nombre: "Carla Ubasart Mascaró", posicion: "69.ª", puntos: "530" }
-        ],
+/* SELECTORES DEL RANKING */
 
-        "-63": [
-          { nombre: "Laura Vázquez Fernández", posicion: "23.ª", puntos: "1.886" },
-          { nombre: "Ariela Sánchez Benítez", posicion: "35.ª", puntos: "1.214" },
-          { nombre: "Cristina Cabaña", posicion: "85.ª", puntos: "377" }
-        ],
+const genderSelect=document.getElementById("genderSelect");
+const weightSelect=document.getElementById("weightSelect");
+const rankingBody=document.getElementById("rankingBody");
+const rankingHeading=document.getElementById("rankingHeading");
 
-        "-70": [
-          { nombre: "Ai Tsunoda Roustant", posicion: "2.ª", puntos: null },
-          { nombre: "María Oliver Ferrà", posicion: "276.ª", puntos: null },
-          { nombre: "Ainoa Salazar Ramos", posicion: "312.ª", puntos: null }
-        ],
+const weights={
+  masculino:[
+    {value:"-60",label:"-60 kg"},
+    {value:"-66",label:"-66 kg"},
+    {value:"-73",label:"-73 kg"},
+    {value:"-81",label:"-81 kg"},
+    {value:"-90",label:"-90 kg"},
+    {value:"-100",label:"-100 kg"},
+    {value:"+100",label:"+100 kg"}
+  ],
+  femenino:[
+    {value:"-48",label:"-48 kg"},
+    {value:"-52",label:"-52 kg"},
+    {value:"-57",label:"-57 kg"},
+    {value:"-63",label:"-63 kg"},
+    {value:"-70",label:"-70 kg"},
+    {value:"-78",label:"-78 kg"},
+    {value:"+78",label:"+78 kg"}
+  ]
+};
 
-        "-78": [
-          { nombre: "Nisrin Bousbaa Dab", posicion: "101.ª", puntos: null },
-          { nombre: "Sara Fernández Campillo", posicion: "124.ª", puntos: null },
-          { nombre: "June Moreno Campo", posicion: "243.ª", puntos: null }
-        ],
+function updateWeightOptions(){
+  const gender=genderSelect.value;
+  weightSelect.innerHTML="";
 
-        "+78": [
-          { nombre: "Mama Coulibaly Touré", posicion: "93.ª", puntos: null },
-          { nombre: "Ana Fuentes de los Ríos", posicion: "230.ª", puntos: null }
-        ]
+  weights[gender].forEach(weight=>{
+    const option=document.createElement("option");
+    option.value=weight.value;
+    option.textContent=weight.label;
+    weightSelect.appendChild(option);
+  });
 
-      }
+  updateRanking();
+}
 
-    };
+function updateRanking(){
+  const gender=genderSelect.value;
+  const weight=weightSelect.value;
+  const athletes=rankings[gender][weight]||[];
+  const genderLabel=gender==="masculino"?"masculino":"femenino";
 
-    /* SELECTORES */
+  rankingHeading.textContent="Ranking "+genderLabel+" "+weight+" kg";
+  rankingBody.innerHTML="";
 
-    const genderSelect = document.getElementById("genderSelect");
-    const weightSelect = document.getElementById("weightSelect");
-    const rankingBody = document.getElementById("rankingBody");
-    const rankingHeading = document.getElementById("rankingHeading");
+  if(!athletes.length){
+    rankingBody.innerHTML=`
+      <tr><td colspan="3"><div class="empty-ranking">
+        No hay datos disponibles para esta categoría.
+      </div></td></tr>`;
+    return;
+  }
 
-    const weights = {
-      masculino: [
-        { value: "-60", label: "-60 kg" },
-        { value: "-66", label: "-66 kg" },
-        { value: "-73", label: "-73 kg" },
-        { value: "-81", label: "-81 kg" },
-        { value: "-90", label: "-90 kg" },
-        { value: "-100", label: "-100 kg" },
-        { value: "+100", label: "+100 kg" }
-      ],
+  athletes.forEach(athlete=>{
+    const row=document.createElement("tr");
 
-      femenino: [
-        { value: "-48", label: "-48 kg" },
-        { value: "-52", label: "-52 kg" },
-        { value: "-57", label: "-57 kg" },
-        { value: "-63", label: "-63 kg" },
-        { value: "-70", label: "-70 kg" },
-        { value: "-78", label: "-78 kg" },
-        { value: "+78", label: "+78 kg" }
-      ]
-    };
+    const position=document.createElement("td");
+    position.className="position";
+    position.textContent=athlete.posicion;
 
-    function updateWeightOptions() {
+    const name=document.createElement("td");
+    name.className="athlete-name";
+    name.textContent=athlete.nombre;
 
-      const gender = genderSelect.value;
-
-      weightSelect.innerHTML = "";
-
-      weights[gender].forEach(weight => {
-
-        const option = document.createElement("option");
-
-        option.value = weight.value;
-        option.textContent = weight.label;
-
-        weightSelect.appendChild(option);
-
-      });
-
-      updateRanking();
-
+    const points=document.createElement("td");
+    if(athlete.puntos){
+      points.innerHTML=`<span class="points">${athlete.puntos}</span>`;
+    }else{
+      points.innerHTML='<span class="no-points">Sin dato verificado</span>';
     }
 
-    function updateRanking() {
+    row.append(position,name,points);
+    rankingBody.appendChild(row);
+  });
+}
 
-      const gender = genderSelect.value;
-      const weight = weightSelect.value;
+genderSelect.addEventListener("change",updateWeightOptions);
+weightSelect.addEventListener("change",updateRanking);
 
-      const athletes = rankings[gender][weight] || [];
+/* ==========================================
+   CAMINO A LOS ÁNGELES 2028
+   Los datos se toman del ranking mundial
+   mostrado en esta misma página.
+   ========================================== */
 
-      const genderLabel =
-        gender === "masculino" ? "masculino" : "femenino";
+const laCategories=[
+  {gender:"masculino",label:"Masculino",weight:"-60 kg",key:"-60"},
+  {gender:"masculino",label:"Masculino",weight:"-66 kg",key:"-66"},
+  {gender:"masculino",label:"Masculino",weight:"-73 kg",key:"-73"},
+  {gender:"masculino",label:"Masculino",weight:"-81 kg",key:"-81"},
+  {gender:"masculino",label:"Masculino",weight:"-90 kg",key:"-90"},
+  {gender:"masculino",label:"Masculino",weight:"-100 kg",key:"-100"},
+  {gender:"masculino",label:"Masculino",weight:"+100 kg",key:"+100"},
+  {gender:"femenino",label:"Femenino",weight:"-48 kg",key:"-48"},
+  {gender:"femenino",label:"Femenino",weight:"-52 kg",key:"-52"},
+  {gender:"femenino",label:"Femenino",weight:"-57 kg",key:"-57"},
+  {gender:"femenino",label:"Femenino",weight:"-63 kg",key:"-63"},
+  {gender:"femenino",label:"Femenino",weight:"-70 kg",key:"-70"},
+  {gender:"femenino",label:"Femenino",weight:"-78 kg",key:"-78"},
+  {gender:"femenino",label:"Femenino",weight:"+78 kg",key:"+78"}
+];
 
-      rankingHeading.textContent =
-        "Ranking " + genderLabel + " " + weight + " kg";
+function getNumericPosition(position){
+  const match=String(position).match(/\d+/);
+  return match?Number(match[0]):null;
+}
 
-      rankingBody.innerHTML = "";
+function getLaStatus(position){
+  if(position!==null && position<=17){
+    return {
+      text:"Dentro del top 17",
+      className:"la-direct"
+    };
+  }
 
-      if (athletes.length === 0) {
+  if(position!==null && position<=50){
+    return {
+      text:"En seguimiento",
+      className:"la-continental"
+    };
+  }
 
-        rankingBody.innerHTML = `
-          <tr>
-            <td colspan="3">
-              <div class="empty-ranking">
-                No hay datos disponibles para esta categoría.
-              </div>
-            </td>
-          </tr>
-        `;
+  return {
+    text:"Seguimiento continental",
+    className:"la-follow"
+  };
+}
 
-        return;
+function renderLa28(filter="todos"){
+  const grid=document.getElementById("laGrid");
+  grid.innerHTML="";
 
-      }
+  const categories=laCategories.filter(category=>
+    filter==="todos" || category.gender===filter
+  );
 
-      athletes.forEach(athlete => {
+  categories.forEach(category=>{
+    const athletes=rankings[category.gender][category.key]||[];
+    const card=document.createElement("article");
+    card.className="la-card";
 
-        const row = document.createElement("tr");
+    const top=document.createElement("div");
+    top.className="la-card-top";
 
-        const pointsHTML = athlete.puntos
-          ? `<span class="points">${athlete.puntos}</span>`
-          : `<span class="no-points">Sin dato verificado</span>`;
+    const heading=document.createElement("div");
+    heading.innerHTML=`
+      <div class="gender">${category.label}</div>
+      <h3>${category.weight}</h3>
+    `;
 
-        row.innerHTML = `
-          <td class="position">${athlete.posicion}</td>
-          <td class="athlete-name">${athlete.nombre}</td>
-          <td>${pointsHTML}</td>
-        `;
+    const best=athletes.length
+      ? getNumericPosition(athletes[0].posicion)
+      : null;
 
-        rankingBody.appendChild(row);
+    const status=getLaStatus(best);
+    const badge=document.createElement("span");
+    badge.className="la-badge "+status.className;
+    badge.textContent=athletes.length?status.text:"Sin datos";
 
+    top.append(heading,badge);
+    card.appendChild(top);
+
+    if(!athletes.length){
+      const empty=document.createElement("p");
+      empty.className="la-empty";
+      empty.textContent="No hay deportistas españoles registrados.";
+      card.appendChild(empty);
+    }else{
+      athletes.forEach(athlete=>{
+        const item=document.createElement("div");
+        item.className="la-athlete";
+
+        const details=document.createElement("div");
+        const name=document.createElement("div");
+        name.className="la-athlete-name";
+        name.textContent=athlete.nombre;
+
+        const points=document.createElement("div");
+        points.className="la-athlete-detail";
+        points.textContent=athlete.puntos
+          ? athlete.puntos+" puntos en el ranking mundial"
+          : "Puntos no verificados";
+
+        details.append(name,points);
+
+        const position=document.createElement("div");
+        position.className="la-athlete-position";
+        position.textContent=athlete.posicion;
+
+        item.append(details,position);
+        card.appendChild(item);
       });
-
     }
 
-    genderSelect.addEventListener("change", updateWeightOptions);
-    weightSelect.addEventListener("change", updateRanking);
+    const foot=document.createElement("p");
+    foot.className="la-card-foot";
+    foot.textContent=
+      "Referencia del ranking mundial actual. No equivale a una plaza olímpica confirmada.";
 
-    /* MENÚ MÓVIL */
+    card.appendChild(foot);
+    grid.appendChild(card);
+  });
+}
 
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("mainNav");
+/* FILTROS DEL APARTADO LA28 */
 
-    menuToggle.addEventListener("click", () => {
-      mainNav.classList.toggle("open");
+document.querySelectorAll("[data-la-gender]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("[data-la-gender]").forEach(item=>{
+      item.classList.toggle("active",item===button);
     });
+    renderLa28(button.dataset.laGender);
+  });
+});
 
-    mainNav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-      });
-    });
+/* MENÚ MÓVIL */
 
-    /* INICIALIZACIÓN */
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
 
-    updateWeightOptions();
+menuToggle.addEventListener("click",()=>{
+  mainNav.classList.toggle("open");
+});
 
-  </script>
+mainNav.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    mainNav.classList.remove("open");
+  });
+});
 
+/* INICIALIZACIÓN */
+
+updateWeightOptions();
+renderLa28();
+
+</script>
 </body>
 </html>
