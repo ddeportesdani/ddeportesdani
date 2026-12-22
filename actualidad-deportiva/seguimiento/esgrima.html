@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Esgrima | DDeportes Dani</title>
-<meta name="description" content="Actualidad, rankings internacionales y calendario de la esgrima española.">
+<meta name="description" content="Actualidad, rankings internacionales, Camino a Los Ángeles 2028 y calendario de la esgrima española.">
 
 <style>
 :root{
@@ -102,19 +102,67 @@ footer{background:#04152d;color:#b9c9dc;text-align:center;padding:35px 20px;font
 footer .logo{color:white;justify-content:center;margin-bottom:15px}
 footer p{margin:6px 0}
 footer a{color:#80bdff}
+
+/* CAMINO A LA28 */
+.la28-section{background:#fff}
+.la28-hero{background:linear-gradient(120deg,#071b38,#0b3970);color:white;padding:30px;border-radius:10px;margin:25px 0}
+.la28-hero h3{font-size:23px;margin-bottom:8px}
+.la28-hero p{color:#d8e7f8;font-size:14px;max-width:850px}
+.la28-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.la28-stat{background:#f1f5fa;border:1px solid var(--border);border-radius:8px;padding:18px}
+.la28-stat strong{display:block;color:var(--navy);font-size:27px;line-height:1.2}
+.la28-stat span{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;margin-top:6px}
+.la28-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+.la28-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:20px}
+.la28-card h3{color:var(--navy);font-size:18px;margin-bottom:9px}
+.la28-card p{font-size:13px;color:var(--muted)}
+.la28-card ul{padding-left:19px;margin-top:10px;color:var(--text);font-size:13px}
+.la28-card li{margin:6px 0}
+.la28-tag{display:inline-block;background:#eaf3fc;color:#1266b5;padding:5px 9px;border-radius:4px;font-size:10px;font-weight:900;margin-bottom:10px}
+.la28-warning{background:#fff8e8;border-left:4px solid #e0a12a;padding:15px 17px;color:#72551c;font-size:12px;margin:20px 0;border-radius:4px}
+.la28-table-wrap{overflow-x:auto;margin-top:15px}
+.la28-table{min-width:700px}
+.la28-table th{font-size:10px}
+.la28-table td{font-size:12px}
+.la28-status{font-weight:900;color:#7a8797}
+.la28-baseline{font-weight:800;color:var(--navy)}
+.la28-timeline{display:grid;gap:0;margin-top:20px}
+.la28-timeline-item{display:grid;grid-template-columns:145px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--border)}
+.la28-timeline-date{font-size:12px;font-weight:900;color:var(--blue)}
+.la28-timeline-item h4{color:var(--navy);font-size:14px;margin-bottom:3px}
+.la28-timeline-item p{color:var(--muted);font-size:12px}
+.la28-footnote{font-size:11px;color:var(--muted);margin-top:15px}
+.la28-subheading{font-size:20px;color:var(--navy);margin:28px 0 8px}
+.la28-selects{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.la28-selects label{display:flex;flex-direction:column;gap:6px;color:var(--navy);font-size:12px;font-weight:800}
+.la28-athlete-list{margin-top:14px}
+.la28-athlete-row{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.la28-athlete-row strong{color:var(--navy)}
+.la28-athlete-row span{color:var(--muted);text-align:right}
+.la28-team-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.la28-team-summary div{background:#f5f8fc;padding:13px;border-radius:6px}
+.la28-team-summary span{display:block;font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase}
+.la28-team-summary strong{display:block;color:var(--navy);font-size:20px}
+.la28-rule{border:1px solid var(--border);border-radius:8px;padding:20px;margin-top:15px}
+.la28-rule h4{color:var(--navy);margin-bottom:8px}
+.la28-rule p{color:var(--muted);font-size:13px}
 @media(max-width:850px){
 .latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .weapon-grid{grid-template-columns:1fr}
+.la28-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
 .masthead{padding:14px}.logo{font-size:20px}.masthead-label{display:none}
 .main-nav a{padding:11px 9px;font-size:10px}
-.latest-grid,.teams-grid{grid-template-columns:1fr}
+.latest-grid,.teams-grid,.la28-grid{grid-template-columns:1fr}
 .calendar-item{grid-template-columns:1fr;gap:5px}
 .calendar-tag{justify-self:start}
 .ranking-panel{padding:15px}
 .controls,.calendar-controls{flex-direction:column}
 select{width:100%}
+.la28-hero{padding:22px}
+.la28-timeline-item{grid-template-columns:1fr;gap:4px}
+.la28-team-summary{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -136,6 +184,7 @@ select{width:100%}
     <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
     <a href="#noticias">NOTICIAS</a>
     <a href="#rankings">RANKINGS</a>
+    <a href="#la28">CAMINO A LA28</a>
     <a href="#calendario">CALENDARIO</a>
   </nav>
   <nav class="sport-nav">
@@ -256,6 +305,158 @@ select{width:100%}
         Los rankings individuales y por equipos se presentan por separado. En categoría cadete no se muestra ranking por equipos en esta página.
       </div>
     </div>
+  </div>
+</section>
+
+<!-- NUEVO APARTADO CAMINO A LA28 -->
+<section class="la28-section" id="la28">
+  <div class="container">
+    <div class="section-label">OBJETIVO LOS ÁNGELES 2028</div>
+    <h2 class="section-heading">Camino a LA28</h2>
+    <p class="section-intro">Seguimiento de las opciones de clasificación de la esgrima española para los Juegos Olímpicos de Los Ángeles 2028.</p>
+
+    <div class="la28-hero">
+      <h3>El camino olímpico empieza el 1 de abril de 2027</h3>
+      <p>La clasificación se decidirá mediante los rankings oficiales de la FIE y los torneos zonales. España buscará obtener plazas en las seis armas olímpicas, tanto en la competición individual como por equipos.</p>
+    </div>
+
+    <div class="la28-stats">
+      <div class="la28-stat">
+        <strong>12</strong>
+        <span>Pruebas olímpicas</span>
+      </div>
+      <div class="la28-stat">
+        <strong>212</strong>
+        <span>Plazas totales</span>
+      </div>
+      <div class="la28-stat">
+        <strong>48</strong>
+        <span>Equipos clasificados</span>
+      </div>
+      <div class="la28-stat">
+        <strong>60</strong>
+        <span>Plazas individuales</span>
+      </div>
+    </div>
+
+    <div class="la28-warning">
+      <strong>Situación actual:</strong> el periodo oficial de clasificación olímpica todavía no ha comenzado. Las posiciones de la temporada 2026-2027 que aparecen en esta página son una referencia del nivel internacional de los españoles, no posiciones de clasificación olímpica ni plazas obtenidas para LA28.
+    </div>
+
+    <h3 class="la28-subheading">Seguimiento de las seis armas</h3>
+    <p class="section-intro">Consulta la referencia actual de los tiradores españoles y de los equipos nacionales. La clasificación olímpica oficial se actualizará cuando comience el periodo clasificatorio.</p>
+
+    <div class="la28-selects">
+      <label>Arma
+        <select id="la28-weapon">
+          <option value="espada">Espada</option>
+          <option value="florete">Florete</option>
+          <option value="sable">Sable</option>
+        </select>
+      </label>
+      <label>Sexo
+        <select id="la28-gender">
+          <option value="masculino">Masculino</option>
+          <option value="femenino">Femenino</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="la28-card" id="la28-current-card">
+      <span class="la28-tag">REFERENCIA FIE · 2026-2027</span>
+      <h3 id="la28-current-heading">Espada masculina</h3>
+      <div class="la28-team-summary" id="la28-current-team"></div>
+      <div class="la28-athlete-list" id="la28-current-athletes"></div>
+      <p class="la28-footnote">Estos datos corresponden al ranking FIE recogido en el apartado de rankings de DDeportes Dani. No son el ranking ajustado olímpico (AOR) de LA28.</p>
+    </div>
+
+    <h3 class="la28-subheading">Cómo se consigue la clasificación</h3>
+
+    <div class="la28-grid">
+      <article class="la28-card">
+        <span class="la28-tag">CLASIFICACIÓN POR EQUIPOS</span>
+        <h3>144 plazas · 48 equipos</h3>
+        <p>Se clasifican ocho equipos de tres tiradores en cada una de las seis pruebas por equipos.</p>
+        <ul>
+          <li>Los cuatro primeros equipos del ranking mundial de cada arma obtienen plaza.</li>
+          <li>También se clasifica el mejor equipo de cada zona continental entre los puestos 5.º y 24.º.</li>
+          <li>Una de las zonas es Europa, por lo que España deberá luchar por esa vía si no alcanza los cuatro primeros puestos mundiales.</li>
+        </ul>
+      </article>
+
+      <article class="la28-card">
+        <span class="la28-tag">CLASIFICACIÓN INDIVIDUAL</span>
+        <h3>60 plazas individuales</h3>
+        <p>Para los países que no hayan conseguido equipo en el arma correspondiente, existe una vía individual con un máximo de un tirador por país y arma.</p>
+        <ul>
+          <li>Dos plazas para los mejores elegibles del ranking individual ajustado mundial (AOR).</li>
+          <li>Cuatro plazas por zona continental: una para Europa, una para Asia-Oceanía, una para América y una para África.</li>
+          <li>Cuatro plazas mediante los torneos clasificatorios zonales de abril de 2028.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="la28-rule">
+      <h4>¿Qué ocurre si España clasifica un equipo?</h4>
+      <p>Los tres integrantes del equipo obtienen también el derecho a competir en la prueba individual de esa misma arma. Cada país puede clasificar un máximo de un equipo de tres deportistas por prueba y no puede superar los tres tiradores por arma.</p>
+    </div>
+
+    <div class="la28-rule">
+      <h4>¿Qué ocurre si España no clasifica un equipo?</h4>
+      <p>Podrá aspirar a una plaza individual por el ranking ajustado mundial, por el ranking ajustado de la zona europea o mediante el torneo clasificatorio europeo. Estas vías están sujetas a los criterios de elegibilidad y a que el país no haya conseguido ya una plaza en esa arma.</p>
+    </div>
+
+    <h3 class="la28-subheading">Calendario de clasificación olímpica</h3>
+    <div class="la28-timeline">
+      <div class="la28-timeline-item">
+        <div class="la28-timeline-date">1 ABRIL 2027</div>
+        <div>
+          <h4>Inicio del periodo clasificatorio</h4>
+          <p>Comienza el periodo de resultados que contará para los rankings olímpicos individuales y por equipos.</p>
+        </div>
+      </div>
+      <div class="la28-timeline-item">
+        <div class="la28-timeline-date">1 ABRIL 2028</div>
+        <div>
+          <h4>Cierre de los rankings oficiales</h4>
+          <p>Se establece el ranking mundial de equipos y el ranking individual ajustado que determinarán las plazas olímpicas.</p>
+        </div>
+      </div>
+      <div class="la28-timeline-item">
+        <div class="la28-timeline-date">12–30 ABRIL 2028</div>
+        <div>
+          <h4>Torneos clasificatorios zonales</h4>
+          <p>Última vía de clasificación individual para los países que no hayan conseguido plaza en esa arma por las vías anteriores.</p>
+        </div>
+      </div>
+      <div class="la28-timeline-item">
+        <div class="la28-timeline-date">8 MAYO 2028</div>
+        <div>
+          <h4>Confirmación de plazas por la FIE</h4>
+          <p>La Federación Internacional de Esgrima comunicará oficialmente los equipos y deportistas clasificados.</p>
+        </div>
+      </div>
+      <div class="la28-timeline-item">
+        <div class="la28-timeline-date">31 MAYO 2028</div>
+        <div>
+          <h4>Confirmación de plazas por los comités olímpicos</h4>
+          <p>Fecha límite para que los comités olímpicos nacionales confirmen el uso de las plazas obtenidas.</p>
+        </div>
+      </div>
+      <div class="la28-timeline-item">
+        <div class="la28-timeline-date">14–30 JULIO 2028</div>
+        <div>
+          <h4>Juegos Olímpicos de Los Ángeles</h4>
+          <p>Celebración de los Juegos Olímpicos LA28.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="la28-warning">
+      <strong>Cómo interpretamos el seguimiento:</strong> una buena posición en el ranking FIE actual no garantiza una plaza olímpica. La clasificación se calculará con los resultados obtenidos dentro del periodo oficial y aplicando el ranking ajustado y los criterios específicos de la FIE.
+    </div>
+
+    <p class="la28-footnote">Sistema de clasificación: documento oficial FIE / LA28, versión de 17 de septiembre de 2026. Las reglas pueden actualizarse mediante futuras comunicaciones oficiales.</p>
   </div>
 </section>
 
@@ -606,6 +807,61 @@ function renderRankings(){
   }
 }
 
+/* CAMINO A LA28
+   Se muestran los rankings FIE de la temporada 2026-2027 como referencia.
+   No son el ranking olímpico AOR ni el ranking olímpico por equipos.
+*/
+function renderLA28(){
+  const weapon=document.getElementById("la28-weapon").value;
+  const gender=document.getElementById("la28-gender").value;
+  const data=rankingData.senior[weapon][gender];
+
+  document.getElementById("la28-current-heading").textContent=
+    `${weaponNames[weapon]} ${genderNames[gender]}`;
+
+  const teamContainer=document.getElementById("la28-current-team");
+
+  if(data.team){
+    teamContainer.innerHTML=`
+      <div>
+        <span>Ranking FIE por equipos</span>
+        <strong>${data.team.rank}.º</strong>
+      </div>
+      <div>
+        <span>Puntos FIE</span>
+        <strong>${formatPoints(data.team.points)}</strong>
+      </div>
+      <div>
+        <span>Ranking olímpico LA28</span>
+        <strong class="la28-status">Pendiente</strong>
+      </div>
+    `;
+  }else{
+    teamContainer.innerHTML=`
+      <div>
+        <span>Ranking FIE por equipos</span>
+        <strong>Sin dato</strong>
+      </div>
+      <div>
+        <span>Puntos FIE</span>
+        <strong>Sin dato</strong>
+      </div>
+      <div>
+        <span>Ranking olímpico LA28</span>
+        <strong class="la28-status">Pendiente</strong>
+      </div>
+    `;
+  }
+
+  const athletesContainer=document.getElementById("la28-current-athletes");
+  athletesContainer.innerHTML=data.athletes.map((athlete,index)=>`
+    <div class="la28-athlete-row">
+      <strong>${index+1}. ${escapeHTML(athlete.name)}</strong>
+      <span>${athlete.worldRank}.º mundial · ${formatPoints(athlete.points)} puntos</span>
+    </div>
+  `).join("");
+}
+
 /* CALENDARIO INTERNACIONAL
    Se incorporan las citas recopiladas durante la revisión.
    Las fechas/sedes no confirmadas se identifican en la descripción.
@@ -694,11 +950,14 @@ document.getElementById("weapon-select").addEventListener("change",renderRanking
 document.getElementById("gender-select").addEventListener("change",renderRankings);
 document.getElementById("calendar-category").addEventListener("change",renderCalendar);
 document.getElementById("calendar-weapon").addEventListener("change",renderCalendar);
+document.getElementById("la28-weapon").addEventListener("change",renderLA28);
+document.getElementById("la28-gender").addEventListener("change",renderLA28);
 
 document.addEventListener("DOMContentLoaded",()=>{
   cargarNoticias();
   renderRankings();
   renderCalendar();
+  renderLA28();
 });
 </script>
 </body>
