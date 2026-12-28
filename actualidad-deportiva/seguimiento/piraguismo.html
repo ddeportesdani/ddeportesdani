@@ -3,1223 +3,857 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Piragüismo | Seguimiento Diario - DDeportes Dani</title>
-<meta name="description" content="Actualidad del piragüismo español, aguas tranquilas, eslalon, kayak cross, calendario internacional, resultados y rankings.">
+<meta name="description" content="Actualidad, modalidades, rankings internacionales y calendario del piragüismo español en DDeportes Dani.">
 
 <style>
 :root{
   --navy:#071b38;
-  --blue:#164878;
-  --lightblue:#80bcff;
-  --accent:#2875bd;
-  --bg:#f1f5fa;
-  --text:#26364a;
-  --muted:#687b91;
-  --white:#ffffff;
-  --border:#e1e8f0;
+  --blue:#0878df;
+  --blue2:#1597ff;
+  --light:#eef6ff;
+  --text:#172b45;
+  --muted:#66788e;
+  --white:#fff;
+  --border:#dce7f2;
+  --shadow:0 12px 30px rgba(7,27,56,.09);
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box}
 
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:145px;
-}
+html{scroll-behavior:smooth}
 
 body{
+  margin:0;
   font-family:Arial,Helvetica,sans-serif;
   color:var(--text);
-  background:white;
-  line-height:1.6;
+  background:#f5f8fc;
 }
 
-a{
-  text-decoration:none;
-  color:inherit;
-}
+a{color:inherit;text-decoration:none}
 
-.container{
-  width:min(1200px,92%);
-  margin:auto;
-}
-
-/* CABECERA */
-
-header{
+.topbar{
   background:var(--navy);
   color:white;
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-.header-inner{
-  width:min(1200px,92%);
-  min-height:72px;
-  margin:auto;
+  padding:17px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:20px;
+  flex-wrap:wrap;
 }
 
 .logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:19px;
+  font-size:23px;
   font-weight:900;
+  letter-spacing:1px;
 }
 
-.logo img{
-  height:40px;
-  width:auto;
-}
+.logo span{color:#38a4ff}
 
-.logo strong{
-  color:var(--lightblue);
-}
-
-nav{
+.main-nav{
   display:flex;
-  gap:20px;
+  gap:23px;
   flex-wrap:wrap;
 }
 
-nav a{
+.main-nav a{
   color:white;
-  font-size:11px;
-  font-weight:bold;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.5px;
+  opacity:.9;
 }
 
-nav a:hover{
-  color:var(--lightblue);
-}
-
-/* FRANJA SUPERIOR */
-
-.topline{
-  background:#eaf3fc;
-  padding:9px 0;
-  font-size:11px;
-  color:var(--blue);
-  font-weight:bold;
-}
-
-.topline-inner{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-/* PORTADA */
+.main-nav a:hover{color:#52b1ff}
 
 .hero{
   min-height:390px;
-  background:
-    linear-gradient(90deg,rgba(7,27,56,.95),rgba(7,27,56,.52)),
-    url("https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1800&q=85")
-    center 55%/cover;
+  padding:75px 7%;
   display:flex;
   align-items:center;
   color:white;
+  background:
+    linear-gradient(90deg,rgba(4,20,43,.94),rgba(4,20,43,.45)),
+    url("https://www.canoeicf.com/sites/default/files/news-top-images/kayak_cross_sportler_von_m.stenglein.jpg")
+    center 48%/cover no-repeat;
 }
 
-.hero-content{
-  width:min(1200px,92%);
-  margin:auto;
-  padding:65px 0;
-}
+.hero-content{max-width:760px}
 
-.hero-label{
-  color:var(--lightblue);
+.eyebrow{
+  display:inline-block;
+  background:rgba(21,151,255,.2);
+  border:1px solid rgba(255,255,255,.3);
+  padding:8px 13px;
+  border-radius:30px;
   font-size:12px;
-  font-weight:900;
-  letter-spacing:3px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
 
 .hero h1{
-  font-size:clamp(42px,7vw,75px);
-  line-height:1.05;
-  margin:12px 0;
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.04;
+  margin:19px 0 15px;
   font-weight:900;
-  letter-spacing:-2px;
-}
-
-.hero h1 span{
-  color:var(--lightblue);
 }
 
 .hero p{
   max-width:650px;
-  color:#e0eaf5;
-  font-size:16px;
+  font-size:17px;
+  line-height:1.7;
+  color:#e4efff;
+  margin:0;
 }
-
-.hero-buttons{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:25px;
-}
-
-.hero-button{
-  display:inline-block;
-  padding:12px 19px;
-  background:var(--lightblue);
-  color:var(--navy);
-  font-size:11px;
-  font-weight:900;
-  border-radius:3px;
-}
-
-.hero-button.secondary{
-  background:transparent;
-  border:1px solid white;
-  color:white;
-}
-
-.hero-button:hover{
-  opacity:.85;
-}
-
-/* MENÚ INTERNO */
 
 .section-nav{
-  background:white;
-  border-bottom:1px solid var(--border);
   position:sticky;
-  top:72px;
-  z-index:90;
-}
-
-.section-nav .container{
+  top:0;
+  z-index:20;
+  background:white;
+  box-shadow:0 5px 18px rgba(0,0,0,.07);
   display:flex;
-  gap:25px;
-  padding:15px 0;
-  overflow-x:auto;
-  white-space:nowrap;
+  justify-content:center;
+  gap:8px;
+  padding:13px 3%;
+  flex-wrap:wrap;
 }
 
 .section-nav a{
-  font-size:11px;
-  font-weight:900;
+  padding:10px 17px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:800;
   color:var(--navy);
-}
-
-.section-nav a:hover{
-  color:var(--accent);
-}
-
-/* SECCIONES */
-
-section{
-  scroll-margin-top:145px;
-}
-
-.section{
-  padding:55px 0;
-}
-
-.section.grey{
-  background:var(--bg);
-}
-
-.section-label{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:22px;
-}
-
-.section-label span{
-  background:var(--navy);
-  color:white;
-  padding:7px 12px;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.section-label:after{
-  content:"";
-  height:1px;
-  background:var(--border);
-  flex:1;
-}
-
-.section h2{
-  color:var(--navy);
-  font-size:30px;
-  line-height:1.2;
-  margin-bottom:10px;
-}
-
-.section-intro{
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:28px;
-  max-width:850px;
-}
-
-/* MODALIDADES */
-
-.modalities-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px;
-}
-
-.modality-card{
-  border:1px solid var(--border);
-  background:white;
-  overflow:hidden;
   transition:.2s;
 }
 
-.modality-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 8px 22px #071b3810;
-  border-color:var(--lightblue);
+.section-nav a:hover{
+  background:var(--blue);
+  color:white;
 }
+
+.container{
+  width:min(1160px,91%);
+  margin:auto;
+}
+
+section{padding:65px 0}
+
+.section-heading{
+  margin-bottom:30px;
+}
+
+.section-heading .kicker{
+  color:var(--blue);
+  font-weight:900;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+}
+
+.section-heading h2{
+  color:var(--navy);
+  font-size:clamp(27px,4vw,38px);
+  margin:9px 0;
+}
+
+.section-heading p{
+  color:var(--muted);
+  line-height:1.7;
+  max-width:760px;
+  margin:0;
+}
+
+.modalities{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:23px;
+}
+
+.modality-card{
+  background:white;
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+  transition:transform .25s;
+}
+
+.modality-card:hover{transform:translateY(-5px)}
 
 .modality-card img{
-  display:block;
   width:100%;
-  height:245px;
+  height:225px;
   object-fit:cover;
+  display:block;
 }
 
-.modality-content{
-  padding:23px;
-}
-
-.modality-number{
-  color:var(--accent);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1px;
-}
+.modality-content{padding:23px}
 
 .modality-content h3{
   color:var(--navy);
-  font-size:23px;
-  margin:6px 0 10px;
+  font-size:21px;
+  margin:0 0 12px;
 }
 
 .modality-content p{
   color:var(--muted);
-  font-size:13px;
+  line-height:1.7;
+  font-size:14px;
+  margin:0;
 }
 
-.modality-link{
+.modality-tag{
   display:inline-block;
-  color:var(--accent);
+  margin-top:17px;
+  background:var(--light);
+  color:var(--blue);
+  padding:7px 11px;
+  border-radius:20px;
   font-size:11px;
   font-weight:900;
-  margin-top:17px;
+  text-transform:uppercase;
 }
 
-/* TARJETAS */
+.news-box{
+  background:linear-gradient(120deg,#071b38,#0b3970);
+  border-radius:18px;
+  padding:35px;
+  color:white;
+  box-shadow:var(--shadow);
+}
 
-.info-grid{
+.news-box h3{
+  font-size:24px;
+  margin:0 0 12px;
+}
+
+.news-box p{
+  color:#dceaff;
+  line-height:1.7;
+  margin:0;
+}
+
+.rankings-grid{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
 }
 
-.info-card{
+.ranking-card{
   background:white;
   border:1px solid var(--border);
-  padding:23px;
+  border-radius:17px;
+  padding:27px;
+  box-shadow:var(--shadow);
 }
 
-.info-card h3{
+.ranking-card h3{
   color:var(--navy);
-  font-size:17px;
-  margin-bottom:9px;
+  font-size:21px;
+  margin:0 0 12px;
 }
 
-.info-card p{
+.ranking-card p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.ranking-details{
+  background:var(--light);
+  border-radius:12px;
+  padding:15px;
+  margin:18px 0;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.ranking-link{
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:12px 17px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.ranking-link:hover{background:var(--navy)}
+
+.ranking-note{
+  margin-top:24px;
+  background:#fff;
+  border-left:4px solid var(--blue);
+  padding:18px 20px;
+  border-radius:8px;
   color:var(--muted);
   font-size:13px;
+  line-height:1.7;
 }
 
-/* TABLAS */
+.calendar-controls{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:23px;
+}
 
-.table-container{
-  width:100%;
-  overflow-x:auto;
+.calendar-controls select{
+  padding:12px 15px;
+  border:1px solid var(--border);
+  border-radius:9px;
   background:white;
+  color:var(--navy);
+  font-weight:700;
+  min-width:190px;
+  outline:none;
+}
+
+.calendar-wrap{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
   border:1px solid var(--border);
 }
 
-.data-table{
+table{
   width:100%;
   border-collapse:collapse;
-  min-width:600px;
-  font-size:13px;
 }
 
-.data-table th{
+thead{
   background:var(--navy);
   color:white;
+}
+
+th,td{
+  padding:16px 18px;
   text-align:left;
-  padding:14px;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.4px;
-}
-
-.data-table td{
-  padding:14px;
-  border-bottom:1px solid var(--border);
-  color:var(--text);
-}
-
-.data-table tr:last-child td{
-  border-bottom:none;
-}
-
-.data-table tbody tr:hover{
-  background:#f6f9fd;
-}
-
-.empty-state{
-  background:white;
-  border:1px dashed #b7c8da;
-  padding:35px 20px;
-  text-align:center;
-  color:var(--muted);
-}
-
-.empty-state h3{
-  color:var(--navy);
-  font-size:18px;
-  margin-bottom:7px;
-}
-
-.empty-state p{
   font-size:13px;
 }
 
-/* FILTROS */
-
-.filters{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:22px;
-  align-items:center;
-}
-
-.filters label{
-  color:var(--navy);
+th{
   font-size:12px;
-  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.5px;
 }
 
-.filters select{
-  padding:11px 14px;
-  min-width:190px;
-  border:1px solid var(--border);
-  background:white;
-  color:var(--text);
-  font-size:13px;
-  border-radius:3px;
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:0}
+tbody tr:hover{background:#f4f9ff}
+
+.event-name{
+  font-weight:800;
+  color:var(--navy);
 }
 
-/* CALENDARIO */
+.event-type{
+  display:inline-block;
+  background:var(--light);
+  color:var(--blue);
+  padding:6px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+}
 
 .calendar-note{
-  padding:17px 20px;
-  background:#eaf3fc;
-  border-left:4px solid var(--accent);
-  color:var(--blue);
-  font-size:13px;
-  margin-bottom:22px;
-}
-
-/* DEPORTISTAS */
-
-.athletes-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
-
-.athlete-card{
-  border:1px solid var(--border);
-  background:white;
-  overflow:hidden;
-}
-
-.athlete-placeholder{
-  height:180px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#eaf3fc;
-  color:var(--blue);
-  font-size:45px;
-}
-
-.athlete-content{
-  padding:18px;
-}
-
-.athlete-content h3{
-  color:var(--navy);
-  font-size:17px;
-}
-
-.athlete-content p{
-  color:var(--muted);
+  padding:18px 20px;
   font-size:12px;
-  margin-top:5px;
-}
-
-/* ACTUALIDAD */
-
-.news-placeholder{
-  background:white;
-  border:1px solid var(--border);
-  padding:35px;
-  text-align:center;
-}
-
-.news-placeholder h3{
-  color:var(--navy);
-  margin-bottom:8px;
-}
-
-.news-placeholder p{
   color:var(--muted);
-  font-size:13px;
+  line-height:1.7;
 }
 
-/* BLOQUE DESTACADO */
-
-.feature-box{
-  background:var(--navy);
-  color:white;
-  padding:35px;
-  border-left:5px solid var(--lightblue);
+.empty-message{
+  display:none;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
 }
-
-.feature-box h2{
-  color:white;
-  font-size:25px;
-  margin-bottom:10px;
-}
-
-.feature-box p{
-  color:#d4e2f1;
-  font-size:14px;
-}
-
-/* PIE */
 
 footer{
   background:var(--navy);
   color:white;
-  padding:38px 5%;
+  padding:32px 5%;
   text-align:center;
 }
 
-footer .logo{
-  justify-content:center;
-  margin-bottom:12px;
-}
+footer strong{color:#42a8ff}
 
 footer p{
-  color:#c4d5ea;
   font-size:12px;
-  margin-top:7px;
+  color:#c7d7eb;
+  margin:9px 0 0;
 }
-
-footer a:hover{
-  color:var(--lightblue);
-}
-
-/* RESPONSIVE */
 
 @media(max-width:850px){
-
-  .header-inner{
-    flex-direction:column;
-    justify-content:center;
-    padding:13px 0;
-  }
-
-  nav{
-    justify-content:center;
-  }
-
-  .section-nav{
-    top:105px;
-  }
-
-  .modalities-grid{
-    grid-template-columns:1fr;
-  }
-
-  .info-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .athletes-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
+  .modalities{grid-template-columns:1fr 1fr}
+  .rankings-grid{grid-template-columns:1fr}
 }
 
 @media(max-width:600px){
-
-  .hero{
-    min-height:350px;
-  }
-
-  .hero h1{
-    font-size:45px;
-  }
-
-  .section{
-    padding:40px 0;
-  }
-
-  .section h2{
-    font-size:25px;
-  }
-
-  .info-grid{
-    grid-template-columns:1fr;
-  }
-
-  .athletes-grid{
-    grid-template-columns:1fr;
-  }
-
-  .modality-card img{
-    height:200px;
-  }
-
-  .feature-box{
-    padding:24px;
-  }
-
-  .section-nav .container{
-    gap:19px;
-  }
+  .topbar{justify-content:center;text-align:center}
+  .main-nav{justify-content:center;gap:14px}
+  .hero{min-height:330px;padding:55px 6%}
+  .modalities{grid-template-columns:1fr}
+  .modality-card img{height:210px}
+  section{padding:48px 0}
+  .section-nav{gap:2px}
+  .section-nav a{padding:9px 10px;font-size:11px}
+  .calendar-wrap{overflow-x:auto}
+  table{min-width:720px}
+  .news-box{padding:25px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- CABECERA -->
+<header class="topbar">
+  <a href="../../index.html" class="logo">D <span>DEPORTES</span> DANI</a>
 
-<header>
-  <div class="header-inner">
-
-    <a class="logo" href="/">
-      <img src="../../logo.jpg" alt="DDeportes Dani">
-      <span>DDEPORTES <strong>DANI</strong></span>
-    </a>
-
-    <nav>
-      <a href="/">INICIO</a>
-      <a href="../">ACTUALIDAD</a>
-      <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
-      <a href="#actualidad">NOTICIAS</a>
-    </nav>
-
-  </div>
+  <nav class="main-nav">
+    <a href="../../index.html">INICIO</a>
+    <a href="index.html">SEGUIMIENTO DIARIO</a>
+    <a href="../index.html">ACTUALIDAD</a>
+  </nav>
 </header>
 
-<div class="topline">
-  <div class="container topline-inner">
-    <span>PERIÓDICO DEPORTIVO DIGITAL</span>
-    <span>PIRAGÜISMO · COMPETICIÓN · ACTUALIDAD</span>
-  </div>
-</div>
-
-<!-- PORTADA -->
-
-<section class="hero">
-
+<div class="hero">
   <div class="hero-content">
-
-    <span class="hero-label">DDEPORTES DANI · SEGUIMIENTO DIARIO</span>
-
-    <h1>PIRAGÜISMO <span>ESPAÑOL</span></h1>
-
+    <span class="eyebrow">Seguimiento diario · Deportes olímpicos</span>
+    <h1>Piragüismo</h1>
     <p>
-      Toda la actualidad del piragüismo español, las competiciones
-      internacionales y el seguimiento de nuestros deportistas
-      en aguas tranquilas, eslalon y kayak cross.
+      Toda la actualidad del piragüismo internacional y español.
+      Seguimiento de las modalidades olímpicas, rankings de clasificación
+      y calendario de las grandes competiciones.
     </p>
-
-    <div class="hero-buttons">
-      <a href="#modalidades" class="hero-button">EXPLORAR MODALIDADES</a>
-      <a href="#calendario" class="hero-button secondary">CALENDARIO INTERNACIONAL</a>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- NAVEGACIÓN INTERNA -->
-
-<div class="section-nav">
-  <div class="container">
-    <a href="#modalidades">MODALIDADES</a>
-    <a href="#actualidad">ACTUALIDAD</a>
-    <a href="#calendario">CALENDARIO</a>
-    <a href="#resultados">RESULTADOS</a>
-    <a href="#rankings">RANKINGS</a>
-    <a href="#deportistas">DEPORTISTAS</a>
   </div>
 </div>
+
+<nav class="section-nav">
+  <a href="#modalidades">MODALIDADES</a>
+  <a href="#actualidad">ACTUALIDAD</a>
+  <a href="#rankings">RANKINGS</a>
+  <a href="#calendario">CALENDARIO</a>
+</nav>
 
 <main>
 
 <!-- MODALIDADES -->
-
-<section class="section" id="modalidades">
-
+<section id="modalidades">
   <div class="container">
 
-    <div class="section-label">
-      <span>DISCIPLINAS</span>
+    <div class="section-heading">
+      <span class="kicker">El deporte</span>
+      <h2>Modalidades olímpicas</h2>
+      <p>
+        El programa olímpico del piragüismo reúne pruebas de velocidad
+        en aguas tranquilas y competiciones de habilidad en aguas bravas.
+        Estas son las tres modalidades que seguimos en DDeportes Dani.
+      </p>
     </div>
 
-    <h2>Modalidades del piragüismo</h2>
-
-    <p class="section-intro">
-      Seguimiento de las disciplinas olímpicas del piragüismo,
-      con especial atención a los deportistas españoles
-      y las grandes competiciones internacionales.
-    </p>
-
-    <div class="modalities-grid">
-
-      <!-- AGUAS TRANQUILAS -->
+    <div class="modalities">
 
       <article class="modality-card">
-
         <img
-          src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1100&q=85"
-          alt="Piragüismo en aguas tranquilas"
+          src="https://www.canoeicf.com/sites/default/files/news-top-images/canoe_sprint_world_cup.jpg"
+          alt="Piragüismo de velocidad en aguas tranquilas"
           loading="lazy"
         >
-
         <div class="modality-content">
-
-          <span class="modality-number">MODALIDAD 01</span>
-
-          <h3>Aguas tranquilas</h3>
-
+          <h3>Aguas tranquilas (esprint)</h3>
           <p>
-            Seguimiento de las pruebas de esprint en kayak y canoa,
-            tanto masculinas como femeninas, en las grandes citas
-            internacionales.
+            Los palistas compiten en un recorrido recto y delimitado por
+            calles sobre aguas tranquilas. Las embarcaciones son de kayak
+            (K), con pala de dos hojas, o canoa (C), con pala de una hoja.
+            Se disputan pruebas individuales y de equipo en distintas
+            distancias.
           </p>
-
-          <a href="#resultados" class="modality-link">
-            CONSULTAR RESULTADOS →
-          </a>
-
+          <span class="modality-tag">Canoe Sprint</span>
         </div>
-
       </article>
 
-      <!-- ESLALON -->
-
       <article class="modality-card">
-
         <img
-          src="https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=1100&q=85"
-          alt="Piragüismo en aguas bravas"
+          src="https://www.canoeicf.com/sites/default/files/news-top-images/noemie_fox_prague.jpg-compressor_1.jpg"
+          alt="Competición de eslalon en aguas bravas"
           loading="lazy"
         >
-
         <div class="modality-content">
-
-          <span class="modality-number">MODALIDAD 02</span>
-
           <h3>Eslalon</h3>
-
           <p>
-            Seguimiento de las pruebas de kayak y canoa en aguas bravas,
-            con especial atención a los representantes españoles
-            en el circuito internacional.
+            Los deportistas recorren un canal de aguas bravas atravesando
+            un circuito de puertas. Deben completar el trazado en el menor
+            tiempo posible y evitar penalizaciones por tocar o saltarse
+            las puertas.
           </p>
-
-          <a href="#resultados" class="modality-link">
-            CONSULTAR RESULTADOS →
-          </a>
-
+          <span class="modality-tag">Canoe Slalom</span>
         </div>
-
       </article>
 
-      <!-- KAYAK CROSS -->
-
       <article class="modality-card">
-
         <img
-          src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1100&q=85"
-          alt="Competición de kayak"
+          src="https://www.slalomtroja.cz/images/2025/Articles_photo/cross_lukas_rohan.JPG"
+          alt="Competición de Kayak Cross"
           loading="lazy"
         >
-
         <div class="modality-content">
-
-          <span class="modality-number">MODALIDAD 03</span>
-
-          <h3>Kayak cross</h3>
-
+          <h3>Kayak Cross</h3>
           <p>
-            Seguimiento de esta espectacular prueba de eslalon,
-            con enfrentamientos entre varios palistas
-            en un recorrido de aguas bravas.
+            Cuatro palistas compiten simultáneamente en un recorrido de
+            aguas bravas con obstáculos, puertas y una zona de esquimotaje.
+            Los deportistas luchan por avanzar en rondas eliminatorias
+            hasta alcanzar la final.
           </p>
-
-          <a href="#resultados" class="modality-link">
-            CONSULTAR RESULTADOS →
-          </a>
-
+          <span class="modality-tag">Kayak Cross</span>
         </div>
-
       </article>
 
     </div>
-
   </div>
-
 </section>
 
 <!-- ACTUALIDAD -->
-
-<section class="section grey" id="actualidad">
-
+<section id="actualidad" style="background:#eaf3fc">
   <div class="container">
 
-    <div class="section-label">
-      <span>ACTUALIDAD</span>
+    <div class="section-heading">
+      <span class="kicker">Noticias</span>
+      <h2>Actualidad del piragüismo</h2>
+      <p>
+        Las principales noticias, competiciones y novedades del
+        piragüismo español e internacional.
+      </p>
     </div>
 
-    <h2>Últimas noticias del piragüismo</h2>
-
-    <p class="section-intro">
-      Noticias, crónicas y seguimiento de los deportistas españoles
-      en las competiciones internacionales.
-    </p>
-
-    <div class="news-placeholder">
-
-      <h3>Próximamente, actualidad del piragüismo</h3>
-
+    <div class="news-box">
+      <h3>El camino hacia Los Ángeles 2028</h3>
       <p>
-        Aquí aparecerán las noticias y contenidos propios
-        de DDeportes Dani relacionados con el piragüismo español.
+        La clasificación olímpica ya está en marcha. Los resultados
+        de las grandes competiciones internacionales serán decisivos
+        para conseguir las plazas de los próximos Juegos Olímpicos.
+        En esta página seguiremos la evolución de los rankings y las
+        principales citas del calendario.
       </p>
-
     </div>
 
   </div>
+</section>
 
+<!-- RANKINGS -->
+<section id="rankings">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="kicker">Clasificación internacional</span>
+      <h2>Rankings internacionales</h2>
+      <p>
+        Seguimiento de los rankings oficiales de la Federación
+        Internacional de Piragüismo (ICF), con especial atención
+        a los sistemas de clasificación para Los Ángeles 2028.
+      </p>
+    </div>
+
+    <div class="rankings-grid">
+
+      <article class="ranking-card">
+        <h3>Clasificación olímpica · Sprint</h3>
+        <p>
+          El ranking de aguas tranquilas se organiza por pruebas
+          olímpicas y asigna puntos a los Comités Olímpicos Nacionales.
+          Incluye diez clasificaciones: K1, K2, K4, C1 y C2 masculinos
+          y femeninos.
+        </p>
+
+        <div class="ranking-details">
+          <strong>Ventana de clasificación:</strong> abril de 2026 –
+          diciembre de 2027.<br>
+          <strong>Resultados contabilizados:</strong> los ocho mejores
+          de cada Comité Olímpico Nacional.<br>
+          <strong>Plazas olímpicas:</strong> 236.
+        </div>
+
+        <a class="ranking-link"
+           href="https://rankings.canoeicf.com/sprint"
+           target="_blank" rel="noopener">
+          Consultar ranking oficial de Sprint
+        </a>
+      </article>
+
+      <article class="ranking-card">
+        <h3>Clasificación olímpica · Eslalon</h3>
+        <p>
+          El ranking de eslalon clasifica individualmente a los
+          deportistas en seis pruebas: K1, C1 y Kayak Cross,
+          tanto en categoría masculina como femenina.
+        </p>
+
+        <div class="ranking-details">
+          <strong>Ventana de clasificación:</strong> julio de 2026 –
+          octubre de 2027.<br>
+          <strong>Resultados contabilizados:</strong> los cinco mejores
+          de cada palista.<br>
+          <strong>Plazas olímpicas:</strong> 82.
+        </div>
+
+        <a class="ranking-link"
+           href="https://rankings.canoeicf.com/slalom"
+           target="_blank" rel="noopener">
+          Consultar ranking oficial de Eslalon
+        </a>
+      </article>
+
+    </div>
+
+    <div class="ranking-note">
+      <strong>Importante:</strong> estos enlaces muestran los rankings
+      oficiales de clasificación olímpica de la ICF, que no deben
+      confundirse con los rankings mundiales ordinarios. Las posiciones
+      y puntuaciones pueden cambiar después de cada competición.
+      DDeportes Dani enlaza directamente con las clasificaciones oficiales
+      para evitar publicar datos desactualizados.
+    </div>
+
+  </div>
 </section>
 
 <!-- CALENDARIO -->
-
-<section class="section" id="calendario">
-
+<section id="calendario" style="background:#eaf3fc">
   <div class="container">
 
-    <div class="section-label">
-      <span>COMPETICIONES</span>
+    <div class="section-heading">
+      <span class="kicker">Temporada 2027</span>
+      <h2>Calendario internacional</h2>
+      <p>
+        Principales competiciones internacionales de las modalidades
+        olímpicas de piragüismo. El calendario se actualizará conforme
+        se confirmen nuevas sedes y fechas.
+      </p>
     </div>
 
-    <h2>Calendario internacional 2027</h2>
+    <div class="calendar-controls">
 
-    <p class="section-intro">
-      Seguimiento de las principales competiciones internacionales
-      de las disciplinas olímpicas del piragüismo.
-    </p>
+      <select id="filterModality">
+        <option value="all">Todas las modalidades</option>
+        <option value="sprint">Aguas tranquilas (Sprint)</option>
+        <option value="slalom">Eslalon</option>
+        <option value="kayakcross">Kayak Cross</option>
+      </select>
 
-    <div class="calendar-note">
-      El calendario se actualizará con las fechas y sedes
-      confirmadas oficialmente para cada competición.
-    </div>
-
-    <div class="filters">
-
-      <label for="calendar-modality">Modalidad:</label>
-
-      <select id="calendar-modality">
-        <option value="todas">Todas las modalidades</option>
-        <option value="aguas">Aguas tranquilas</option>
-        <option value="eslalon">Eslalon</option>
-        <option value="cross">Kayak cross</option>
+      <select id="filterCategory">
+        <option value="all">Todas las categorías</option>
+        <option value="senior">Absoluta</option>
+        <option value="u23">Sub-23</option>
+        <option value="junior">Júnior</option>
+        <option value="youth">Juvenil</option>
       </select>
 
     </div>
 
-    <div class="table-container">
-
-      <table class="data-table">
-
+    <div class="calendar-wrap">
+      <table>
         <thead>
           <tr>
             <th>Fecha</th>
             <th>Competición</th>
             <th>Modalidad</th>
+            <th>Categoría</th>
             <th>Sede</th>
           </tr>
         </thead>
 
         <tbody id="calendar-body">
 
-          <tr>
-            <td colspan="4">
-              <div class="empty-state">
-                <h3>Calendario pendiente de actualización</h3>
-                <p>
-                  Incorporaremos las competiciones internacionales
-                  cuando sus fechas y sedes estén confirmadas.
-                </p>
-              </div>
-            </td>
+          <tr data-modality="slalom" data-category="senior">
+            <td>20–23 mayo</td>
+            <td class="event-name">Campeonato de Europa de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Absoluta</td>
+            <td>Cracovia (Polonia)</td>
+          </tr>
+
+          <tr data-modality="sprint" data-category="senior">
+            <td>27–30 mayo</td>
+            <td class="event-name">Copa del Mundo ICF de Sprint</td>
+            <td><span class="event-type">Sprint</span></td>
+            <td>Absoluta</td>
+            <td>Duisburgo (Alemania)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="senior">
+            <td>4–6 junio</td>
+            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Absoluta</td>
+            <td>Praga (República Checa)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="senior">
+            <td>11–13 junio</td>
+            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Absoluta</td>
+            <td>Augsburgo (Alemania)</td>
+          </tr>
+
+          <tr data-modality="sprint" data-category="senior">
+            <td>24–27 junio</td>
+            <td class="event-name">Juegos Europeos Estambul 2027</td>
+            <td><span class="event-type">Sprint</span></td>
+            <td>Absoluta</td>
+            <td>Estambul (Turquía)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="junior">
+            <td>7–11 julio</td>
+            <td class="event-name">Campeonato de Europa Júnior y Sub-23 de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Júnior / Sub-23</td>
+            <td>Tacen – Liubliana (Eslovenia)</td>
+          </tr>
+
+          <tr data-modality="sprint" data-category="junior">
+            <td>14–18 julio</td>
+            <td class="event-name">Campeonato del Mundo Júnior y Sub-23 de Sprint</td>
+            <td><span class="event-type">Sprint</span></td>
+            <td>Júnior / Sub-23</td>
+            <td>Plovdiv (Bulgaria)</td>
+          </tr>
+
+          <tr data-modality="sprint" data-category="youth">
+            <td>27–29 julio</td>
+            <td class="event-name">Festival Olímpico de la Juventud Europea</td>
+            <td><span class="event-type">Sprint</span></td>
+            <td>Juvenil</td>
+            <td>Lignano (Italia)</td>
+          </tr>
+
+          <tr data-modality="sprint" data-category="senior">
+            <td>11–15 agosto</td>
+            <td class="event-name">Campeonato del Mundo ICF de Sprint</td>
+            <td><span class="event-type">Sprint</span></td>
+            <td>Absoluta</td>
+            <td>Szeged (Hungría)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="senior">
+            <td>13–15 agosto</td>
+            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Absoluta</td>
+            <td>Lee Valley (Reino Unido)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="senior">
+            <td>20–22 agosto</td>
+            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Absoluta</td>
+            <td>Pau (Francia)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="senior">
+            <td>7–12 septiembre</td>
+            <td class="event-name">Campeonato del Mundo ICF de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Absoluta</td>
+            <td>La Seu d'Urgell (España)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="senior">
+            <td>30 septiembre – 3 octubre</td>
+            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Absoluta</td>
+            <td>Montgomery (Estados Unidos)</td>
+          </tr>
+
+          <tr data-modality="slalom" data-category="junior">
+            <td>9–14 noviembre</td>
+            <td class="event-name">Campeonato del Mundo Júnior y Sub-23 de Eslalon</td>
+            <td><span class="event-type">Eslalon</span></td>
+            <td>Júnior / Sub-23</td>
+            <td>Pattaya (Tailandia)</td>
           </tr>
 
         </tbody>
-
       </table>
 
+      <div class="empty-message" id="emptyMessage">
+        No hay competiciones para los filtros seleccionados.
+      </div>
+
+      <div class="calendar-note">
+        Calendario elaborado a partir de las programaciones publicadas
+        por la ICF y Paddle Europe. Algunas pruebas y campeonatos
+        continentales pueden incorporar nuevas fechas o sedes conforme
+        avance la temporada.
+      </div>
     </div>
 
   </div>
-
-</section>
-
-<!-- RESULTADOS -->
-
-<section class="section grey" id="resultados">
-
-  <div class="container">
-
-    <div class="section-label">
-      <span>COMPETICIÓN</span>
-    </div>
-
-    <h2>Resultados</h2>
-
-    <p class="section-intro">
-      Resultados de los deportistas españoles en las principales
-      competiciones internacionales de piragüismo.
-    </p>
-
-    <div class="filters">
-
-      <label for="results-modality">Modalidad:</label>
-
-      <select id="results-modality">
-        <option value="todas">Todas las modalidades</option>
-        <option value="aguas">Aguas tranquilas</option>
-        <option value="eslalon">Eslalon</option>
-        <option value="cross">Kayak cross</option>
-      </select>
-
-      <label for="results-gender">Categoría:</label>
-
-      <select id="results-gender">
-        <option value="todas">Masculina y femenina</option>
-        <option value="masculina">Masculina</option>
-        <option value="femenina">Femenina</option>
-        <option value="mixta">Mixta</option>
-      </select>
-
-    </div>
-
-    <div class="table-container">
-
-      <table class="data-table">
-
-        <thead>
-          <tr>
-            <th>Competición</th>
-            <th>Prueba</th>
-            <th>Deportista / Equipo</th>
-            <th>Resultado</th>
-            <th>Puesto</th>
-          </tr>
-        </thead>
-
-        <tbody id="results-body">
-
-          <tr>
-            <td colspan="5">
-              <div class="empty-state">
-                <h3>Resultados pendientes de actualización</h3>
-                <p>
-                  Aquí publicaremos los resultados de los representantes
-                  españoles en las competiciones internacionales.
-                </p>
-              </div>
-            </td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- RANKINGS -->
-
-<section class="section" id="rankings">
-
-  <div class="container">
-
-    <div class="section-label">
-      <span>CLASIFICACIONES</span>
-    </div>
-
-    <h2>Rankings internacionales</h2>
-
-    <p class="section-intro">
-      Clasificaciones internacionales del piragüismo,
-      con especial atención a la posición de los deportistas españoles.
-    </p>
-
-    <div class="filters">
-
-      <label for="ranking-modality">Modalidad:</label>
-
-      <select id="ranking-modality">
-        <option value="aguas">Aguas tranquilas</option>
-        <option value="eslalon">Eslalon</option>
-        <option value="cross">Kayak cross</option>
-      </select>
-
-      <label for="ranking-gender">Categoría:</label>
-
-      <select id="ranking-gender">
-        <option value="masculina">Masculina</option>
-        <option value="femenina">Femenina</option>
-        <option value="mixta">Mixta</option>
-      </select>
-
-    </div>
-
-    <div class="table-container">
-
-      <table class="data-table">
-
-        <thead>
-          <tr>
-            <th>Posición</th>
-            <th>Deportista / Equipo</th>
-            <th>País</th>
-            <th>Puntos</th>
-          </tr>
-        </thead>
-
-        <tbody id="ranking-body">
-
-          <tr>
-            <td colspan="4">
-              <div class="empty-state">
-                <h3>Ranking pendiente de actualización</h3>
-                <p>
-                  Se incorporarán las clasificaciones oficiales
-                  cuando estén disponibles para cada modalidad y prueba.
-                </p>
-              </div>
-            </td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <p style="font-size:11px;color:#687b91;margin-top:12px">
-      Las posiciones y puntuaciones se publicarán únicamente
-      cuando exista una clasificación oficial verificable.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- DEPORTISTAS -->
-
-<section class="section grey" id="deportistas">
-
-  <div class="container">
-
-    <div class="section-label">
-      <span>PROTAGONISTAS</span>
-    </div>
-
-    <h2>Deportistas españoles</h2>
-
-    <p class="section-intro">
-      Seguimiento de los representantes españoles del piragüismo,
-      sus resultados y actuaciones en el panorama internacional.
-    </p>
-
-    <div class="athletes-grid" id="athletes-grid">
-
-      <article class="athlete-card">
-
-        <div class="athlete-placeholder">A</div>
-
-        <div class="athlete-content">
-          <h3>Próximamente</h3>
-          <p>
-            Perfiles de los deportistas españoles de aguas tranquilas.
-          </p>
-        </div>
-
-      </article>
-
-      <article class="athlete-card">
-
-        <div class="athlete-placeholder">E</div>
-
-        <div class="athlete-content">
-          <h3>Próximamente</h3>
-          <p>
-            Perfiles de los representantes españoles de eslalon.
-          </p>
-        </div>
-
-      </article>
-
-      <article class="athlete-card">
-
-        <div class="athlete-placeholder">K</div>
-
-        <div class="athlete-content">
-          <h3>Próximamente</h3>
-          <p>
-            Perfiles de los representantes españoles de kayak cross.
-          </p>
-        </div>
-
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CIERRE -->
-
-<section class="section">
-
-  <div class="container">
-
-    <div class="feature-box">
-
-      <h2>El piragüismo español, en seguimiento diario</h2>
-
-      <p>
-        DDeportes Dani acerca las competiciones, los resultados
-        y los protagonistas del piragüismo español a los aficionados
-        al deporte olímpico.
-      </p>
-
-    </div>
-
-  </div>
-
 </section>
 
 </main>
 
-<!-- PIE DE PÁGINA -->
-
 <footer>
-
-  <a class="logo" href="/">
-    <img src="../../logo.jpg" alt="DDeportes Dani">
-    <span>DDEPORTES <strong>DANI</strong></span>
-  </a>
-
-  <p>PIRAGÜISMO · SEGUIMIENTO DIARIO</p>
-
-  <p>
-    Actualidad, competiciones y deportistas españoles.
-  </p>
-
-  <p style="margin-top:15px">
-
-    <a href="../seguimiento-diario.html">
-      Volver a Seguimiento Diario
-    </a>
-
-    &nbsp; | &nbsp;
-
-    <a href="/">
-      Página principal
-    </a>
-
-  </p>
-
+  <strong>D DEPORTES DANI</strong>
+  <p>Seguimiento del deporte español e internacional.</p>
+  <p>© 2027 DDeportes Dani</p>
 </footer>
 
 <script>
+const modalityFilter = document.getElementById("filterModality");
+const categoryFilter = document.getElementById("filterCategory");
+const rows = document.querySelectorAll("#calendar-body tr");
+const emptyMessage = document.getElementById("emptyMessage");
 
-/* FILTROS DE MODALIDAD Y CATEGORÍA */
+function filterCalendar(){
 
-const calendarModality = document.getElementById("calendar-modality");
-const resultsModality = document.getElementById("results-modality");
-const resultsGender = document.getElementById("results-gender");
-const rankingModality = document.getElementById("ranking-modality");
-const rankingGender = document.getElementById("ranking-gender");
+  const modality = modalityFilter.value;
+  const category = categoryFilter.value;
 
-/*
-  Los filtros quedan preparados para conectarlos
-  con los datos oficiales de cada competición.
-*/
+  let visible = 0;
 
-function actualizarFiltros(){
+  rows.forEach(row => {
 
-  const filtros = {
-    calendario: calendarModality.value,
-    resultadosModalidad: resultsModality.value,
-    resultadosCategoria: resultsGender.value,
-    rankingModalidad: rankingModality.value,
-    rankingCategoria: rankingGender.value
-  };
+    const rowModality = row.dataset.modality;
+    const rowCategory = row.dataset.category;
 
-  console.log("Filtros de piragüismo:", filtros);
+    const modalityMatch =
+      modality === "all" || modality === rowModality;
 
+    const categoryMatch =
+      category === "all" ||
+      category === rowCategory ||
+      (category === "u23" && rowCategory === "junior");
+
+    if(modalityMatch && categoryMatch){
+      row.style.display = "";
+      visible++;
+    }else{
+      row.style.display = "none";
+    }
+
+  });
+
+  emptyMessage.style.display = visible === 0 ? "block" : "none";
 }
 
-calendarModality.addEventListener("change", actualizarFiltros);
-resultsModality.addEventListener("change", actualizarFiltros);
-resultsGender.addEventListener("change", actualizarFiltros);
-rankingModality.addEventListener("change", actualizarFiltros);
-rankingGender.addEventListener("change", actualizarFiltros);
+modalityFilter.addEventListener("change",filterCalendar);
+categoryFilter.addEventListener("change",filterCalendar);
 
+filterCalendar();
 </script>
 
 </body>
