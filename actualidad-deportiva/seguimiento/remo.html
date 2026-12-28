@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Remo | Seguimiento Diario - DDeportes Dani</title>
-<meta name="description" content="Actualidad del remo español, remo olímpico, Beach Sprint, calendario internacional y resultados de las competiciones europeas y mundiales.">
+<meta name="description" content="Actualidad del remo español, remo olímpico, Beach Sprint, calendario internacional y resultados.">
 
 <style>
 :root{
@@ -17,11 +17,8 @@
   --bg:#f1f5fa;
   --text:#26364a;
   --muted:#687b91;
-  --white:#ffffff;
+  --white:#fff;
   --border:#e1e8f0;
-  --gold:#c99a25;
-  --silver:#8795a5;
-  --bronze:#a96b42;
 }
 
 *{
@@ -32,7 +29,7 @@
 
 html{
   scroll-behavior:smooth;
-  scroll-padding-top:100px;
+  scroll-padding-top:90px;
 }
 
 body{
@@ -125,11 +122,11 @@ nav a:hover{
 /* PORTADA */
 
 .hero{
-  min-height:410px;
+  min-height:390px;
   background:
     linear-gradient(90deg,rgba(7,27,56,.95),rgba(7,27,56,.55)),
-    url("https://conpaas.einzelnet.com/services/mediaservice/api/media/5e2d300740e018404964170a4a5d218f6d7c2565")
-    center 55%/cover;
+    url("https://worldrowing.com/wp-content/uploads/2024/08/DSC_5709-scaled.jpg")
+    center 48%/cover;
   display:flex;
   align-items:center;
   color:white;
@@ -296,7 +293,7 @@ section{
 .modality-card img{
   display:block;
   width:100%;
-  height:245px;
+  height:270px;
   object-fit:cover;
 }
 
@@ -320,6 +317,7 @@ section{
 .modality-content p{
   color:var(--muted);
   font-size:13px;
+  line-height:1.75;
 }
 
 .modality-link{
@@ -361,7 +359,7 @@ section{
 .data-table{
   width:100%;
   border-collapse:collapse;
-  min-width:720px;
+  min-width:680px;
   font-size:13px;
 }
 
@@ -376,7 +374,7 @@ section{
 }
 
 .data-table td{
-  padding:13px 14px;
+  padding:14px;
   border-bottom:1px solid var(--border);
   color:var(--text);
   vertical-align:middle;
@@ -390,40 +388,33 @@ section{
   background:#f6f9fd;
 }
 
-.data-table .competition{
-  font-weight:bold;
-  color:var(--navy);
-}
-
-.data-table .athlete{
-  font-weight:bold;
-}
-
 .medal{
   display:inline-block;
   padding:4px 9px;
   border-radius:3px;
-  font-size:11px;
+  font-size:10px;
   font-weight:900;
   white-space:nowrap;
 }
 
-.medal.gold{
-  color:#75530b;
-  background:#fff0bd;
-  border:1px solid #e8cf83;
+.gold{
+  background:#fff2c7;
+  color:#8b6500;
 }
 
-.medal.silver{
-  color:#526171;
-  background:#e9edf2;
-  border:1px solid #cbd3dc;
+.silver{
+  background:#edf0f4;
+  color:#536273;
 }
 
-.medal.bronze{
-  color:#80502e;
-  background:#f5e1d3;
-  border:1px solid #dfb99f;
+.bronze{
+  background:#f8e2d2;
+  color:#92502a;
+}
+
+.diploma{
+  background:#eaf3fc;
+  color:#164878;
 }
 
 .position{
@@ -484,50 +475,6 @@ section{
   color:var(--blue);
   font-size:13px;
   margin-bottom:22px;
-}
-
-/* RESUMEN DE MEDALLAS */
-
-.medal-summary{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:25px;
-}
-
-.medal-box{
-  background:white;
-  border:1px solid var(--border);
-  padding:20px;
-  text-align:center;
-}
-
-.medal-box .number{
-  display:block;
-  font-size:32px;
-  line-height:1.2;
-  font-weight:900;
-  margin-bottom:5px;
-}
-
-.medal-box.gold-box .number{
-  color:var(--gold);
-}
-
-.medal-box.silver-box .number{
-  color:var(--silver);
-}
-
-.medal-box.bronze-box .number{
-  color:var(--bronze);
-}
-
-.medal-box span:last-child{
-  color:var(--muted);
-  font-size:11px;
-  font-weight:900;
-  text-transform:uppercase;
-  letter-spacing:.5px;
 }
 
 /* BLOQUE DESTACADO */
@@ -595,10 +542,6 @@ footer a:hover{
   .modalities-grid{
     grid-template-columns:1fr;
   }
-
-  .medal-summary{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
 }
 
 @media(max-width:600px){
@@ -619,24 +562,8 @@ footer a:hover{
     font-size:25px;
   }
 
-  .medal-summary{
-    gap:8px;
-  }
-
-  .medal-box{
-    padding:13px 5px;
-  }
-
-  .medal-box .number{
-    font-size:25px;
-  }
-
-  .medal-box span:last-child{
-    font-size:9px;
-  }
-
   .modality-card img{
-    height:200px;
+    height:210px;
   }
 
   .feature-box{
@@ -651,6 +578,8 @@ footer a:hover{
 </head>
 
 <body>
+
+<!-- CABECERA -->
 
 <header>
   <div class="header-inner">
@@ -688,8 +617,9 @@ footer a:hover{
     <h1>REMO <span>ESPAÑOL</span></h1>
 
     <p>
-      Toda la actualidad del remo español, las grandes competiciones
-      internacionales, los resultados y las medallas de nuestros deportistas.
+      Seguimiento del remo español en las grandes competiciones
+      internacionales, desde el remo olímpico hasta el Beach Sprint,
+      con sus resultados y calendario.
     </p>
 
     <div class="hero-buttons">
@@ -727,18 +657,19 @@ footer a:hover{
     <h2>Modalidades del remo</h2>
 
     <p class="section-intro">
-      Seguimiento de las modalidades olímpicas del remo,
-      con especial atención a los representantes españoles
-      y las principales citas del calendario internacional.
+      Dos disciplinas con formatos diferentes: el remo olímpico
+      de banco móvil y el espectacular formato costero del Beach Sprint.
     </p>
 
     <div class="modalities-grid">
 
+      <!-- REMO OLÍMPICO -->
+
       <article class="modality-card">
 
         <img
-          src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1100&q=85"
-          alt="Embarcaciones de remo en competición"
+          src="https://worldrowing.com/wp-content/uploads/2024/08/DSC_5709-scaled.jpg"
+          alt="Embarcación de remo olímpico en las instalaciones de París 2024"
           loading="lazy"
         >
 
@@ -749,9 +680,13 @@ footer a:hover{
           <h3>Remo olímpico</h3>
 
           <p>
-            Seguimiento del remo de banco móvil, sus pruebas
-            masculinas y femeninas y las principales citas
-            del calendario internacional.
+            El remo olímpico se disputa sobre aguas tranquilas,
+            en un recorrido recto de 2.000 metros. Los deportistas
+            compiten en embarcaciones individuales o de equipo,
+            utilizando uno o dos remos según la prueba. La victoria
+            corresponde a la embarcación que cruza primero la línea
+            de meta. Se compite en pruebas de scull, en las que cada
+            remero utiliza dos remos, y de punta, en las que utiliza uno.
           </p>
 
           <a href="#resultados" class="modality-link">
@@ -762,11 +697,13 @@ footer a:hover{
 
       </article>
 
+      <!-- BEACH SPRINT -->
+
       <article class="modality-card">
 
         <img
-          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=85"
-          alt="Competición deportiva en la costa"
+          src="https://www.rowingnews.com/wp-content/uploads/2025/10/2024_09_13-Friday-Beach-Sprints-Worlds-Genoa-0109-scaled.jpg"
+          alt="Deportista finalizando una prueba de Beach Sprint en la playa"
           loading="lazy"
         >
 
@@ -777,9 +714,13 @@ footer a:hover{
           <h3>Beach Sprint</h3>
 
           <p>
-            Seguimiento del remo costero en formato Beach Sprint,
-            una modalidad que combina carrera por la playa,
-            navegación y velocidad.
+            El Beach Sprint es una modalidad de remo costero que combina
+            carrera y navegación. Los deportistas comienzan corriendo
+            desde la playa hasta su embarcación, reman mar adentro
+            realizando un recorrido entre boyas y regresan a la costa.
+            Tras salir del bote, completan un último sprint por la arena
+            hasta la línea de meta. Las eliminatorias se disputan
+            mediante enfrentamientos directos.
           </p>
 
           <a href="#resultados" class="modality-link">
@@ -879,70 +820,70 @@ footer a:hover{
 
           <tr data-modality="beach">
             <td>26–28 marzo</td>
-            <td class="competition">World Rowing Beach Sprint Series</td>
+            <td>World Rowing Beach Sprint Series</td>
             <td>Beach Sprint</td>
             <td>Antalya / Manavgat (Turquía)</td>
           </tr>
 
           <tr data-modality="beach">
             <td>14–15 abril</td>
-            <td class="competition">World Rowing China Beach Sprints</td>
+            <td>World Rowing China Beach Sprints</td>
             <td>Beach Sprint</td>
             <td>Yangjiang (China)</td>
           </tr>
 
           <tr data-modality="olimpico">
             <td>15–16 mayo</td>
-            <td class="competition">Campeonato de Europa sub-19</td>
+            <td>Campeonato de Europa sub-19</td>
             <td>Remo olímpico</td>
             <td>Zagreb (Croacia)</td>
           </tr>
 
           <tr data-modality="olimpico">
             <td>28–30 mayo</td>
-            <td class="competition">Campeonato de Europa absoluto</td>
+            <td>Campeonato de Europa absoluto</td>
             <td>Remo olímpico</td>
             <td>Bled (Eslovenia)</td>
           </tr>
 
           <tr data-modality="olimpico">
             <td>18–20 junio</td>
-            <td class="competition">Copa del Mundo de Szeged</td>
+            <td>Copa del Mundo</td>
             <td>Remo olímpico</td>
             <td>Szeged (Hungría)</td>
           </tr>
 
           <tr data-modality="olimpico">
             <td>9–11 julio</td>
-            <td class="competition">Copa del Mundo de Račice</td>
+            <td>Copa del Mundo</td>
             <td>Remo olímpico</td>
             <td>Račice (Chequia)</td>
           </tr>
 
           <tr data-modality="olimpico">
             <td>3–8 agosto</td>
-            <td class="competition">Mundiales sub-19 y sub-23</td>
+            <td>Campeonatos del Mundo sub-19 y sub-23</td>
             <td>Remo olímpico</td>
             <td>Plovdiv (Bulgaria)</td>
           </tr>
 
           <tr data-modality="olimpico">
             <td>23–29 agosto</td>
-            <td class="competition">Campeonato del Mundo absoluto</td>
+            <td>Campeonato del Mundo absoluto</td>
             <td>Remo olímpico</td>
             <td>Lucerna (Suiza)</td>
           </tr>
 
           <tr data-modality="beach">
             <td>21–26 septiembre</td>
-            <td class="competition">Europeo de remo costero y Beach Sprint</td>
+            <td>Europeo de remo costero y Beach Sprint</td>
             <td>Beach Sprint</td>
             <td>Harderwijk (Países Bajos)</td>
           </tr>
 
           <tr data-modality="beach">
             <td>7–10 octubre</td>
-            <td class="competition">World Rowing Beach Sprint Finals</td>
+            <td>World Rowing Beach Sprint Finals</td>
             <td>Beach Sprint</td>
             <td>Oeiras (Portugal)</td>
           </tr>
@@ -967,32 +908,13 @@ footer a:hover{
       <span>COMPETICIÓN</span>
     </div>
 
-    <h2>Resultados y medallas</h2>
+    <h2>Resultados del remo español</h2>
 
     <p class="section-intro">
-      Seguimiento de los resultados españoles en Campeonatos de Europa,
-      Campeonatos del Mundo y Juegos Olímpicos de la Juventud.
-      Se distinguen el remo olímpico y el Beach Sprint.
+      Medallas y actuaciones destacadas de los deportistas españoles
+      en Campeonatos de Europa, Campeonatos del Mundo y Juegos
+      Olímpicos de la Juventud.
     </p>
-
-    <div class="medal-summary">
-
-      <div class="medal-box gold-box">
-        <span class="number">6</span>
-        <span>Medallas de oro</span>
-      </div>
-
-      <div class="medal-box silver-box">
-        <span class="number">3</span>
-        <span>Medallas de plata</span>
-      </div>
-
-      <div class="medal-box bronze-box">
-        <span class="number">5</span>
-        <span>Medallas de bronce</span>
-      </div>
-
-    </div>
 
     <div class="filters">
 
@@ -1004,13 +926,14 @@ footer a:hover{
         <option value="beach">Beach Sprint</option>
       </select>
 
-      <label for="results-gender">Categoría:</label>
+      <label for="results-category">Categoría:</label>
 
-      <select id="results-gender">
+      <select id="results-category">
         <option value="todas">Todas las categorías</option>
-        <option value="masculina">Masculina</option>
-        <option value="femenina">Femenina</option>
-        <option value="mixta">Mixta</option>
+        <option value="absoluta">Absoluta</option>
+        <option value="sub23">Sub-23</option>
+        <option value="sub19">Sub-19</option>
+        <option value="juvenil">Juegos Olímpicos de la Juventud</option>
       </select>
 
     </div>
@@ -1022,9 +945,8 @@ footer a:hover{
         <thead>
           <tr>
             <th>Competición</th>
-            <th>Modalidad / categoría</th>
             <th>Prueba</th>
-            <th>Deportista / equipo</th>
+            <th>Deportista / Equipo</th>
             <th>Resultado</th>
             <th>Puesto</th>
           </tr>
@@ -1032,179 +954,159 @@ footer a:hover{
 
         <tbody id="results-body">
 
-          <!-- REMO OLÍMPICO: CATEGORÍAS INFERIORES -->
+          <!-- REMO OLÍMPICO ABSOLUTO -->
 
-          <tr data-modality="olimpico" data-gender="masculina">
-            <td class="competition">Mundial sub-19 2026</td>
-            <td>Remo olímpico · Sub-19</td>
-            <td>Cuatro sin timonel masculino</td>
-            <td class="athlete">
-              Borja Núñez, Juan Jesús Ortega, Robert Privistirescu y Manuel Cruz
-            </td>
-            <td><span class="medal gold">ORO</span></td>
-            <td class="position">1.º</td>
-          </tr>
-
-          <tr data-modality="olimpico" data-gender="femenina">
-            <td class="competition">Mundial sub-23 2026</td>
-            <td>Remo olímpico · Sub-23</td>
-            <td>Skiff femenino</td>
-            <td class="athlete">Esther Fuerte</td>
-            <td><span class="medal bronze">BRONCE</span></td>
-            <td class="position">3.ª</td>
-          </tr>
-
-          <tr data-modality="olimpico" data-gender="femenina">
-            <td class="competition">Mundial sub-23 2026</td>
-            <td>Remo olímpico · Sub-23</td>
-            <td>Cuatro sin timonel femenino</td>
-            <td class="athlete">
-              Emma Alimbau, Aina Arteman, Lidia Florido y Amanda Gil
-            </td>
-            <td><span class="medal bronze">BRONCE</span></td>
-            <td class="position">3.º</td>
-          </tr>
-
-          <!-- REMO OLÍMPICO: ABSOLUTO -->
-
-          <tr data-modality="olimpico" data-gender="masculina">
-            <td class="competition">Mundial absoluto 2026</td>
-            <td>Remo olímpico · Absoluta</td>
+          <tr data-modality="olimpico" data-category="absoluta">
+            <td>Mundial absoluto 2026</td>
             <td>Doble scull masculino</td>
-            <td class="athlete">Rodrigo Conde y Caetano Horta</td>
+            <td>Rodrigo Conde / Caetano Horta</td>
             <td>Final A</td>
             <td class="position">4.º</td>
           </tr>
 
-          <tr data-modality="olimpico" data-gender="masculina">
-            <td class="competition">Mundial absoluto 2026</td>
-            <td>Remo olímpico · Absoluta</td>
+          <tr data-modality="olimpico" data-category="absoluta">
+            <td>Mundial absoluto 2026</td>
             <td>Dos sin timonel masculino</td>
-            <td class="athlete">Jaime Canalejo y Javier García</td>
+            <td>Jaime Canalejo / Javier García</td>
             <td>Final A</td>
             <td class="position">5.º</td>
           </tr>
 
-          <tr data-modality="olimpico" data-gender="masculina">
-            <td class="competition">Europeo absoluto 2026</td>
-            <td>Remo olímpico · Absoluta</td>
+          <tr data-modality="olimpico" data-category="absoluta">
+            <td>Europeo absoluto 2026</td>
             <td>Doble scull masculino</td>
-            <td class="athlete">Rodrigo Conde y Caetano Horta</td>
+            <td>Rodrigo Conde / Caetano Horta</td>
             <td><span class="medal silver">PLATA</span></td>
             <td class="position">2.º</td>
           </tr>
 
+          <!-- REMO OLÍMPICO SUB-19 -->
+
+          <tr data-modality="olimpico" data-category="sub19">
+            <td>Mundial sub-19 2026</td>
+            <td>Cuatro sin timonel masculino</td>
+            <td>Borja Núñez, Juan Jesús Ortega, Robert Privistirescu y Manuel Cruz</td>
+            <td><span class="medal gold">ORO</span></td>
+            <td class="position">1.º</td>
+          </tr>
+
+          <!-- REMO OLÍMPICO SUB-23 -->
+
+          <tr data-modality="olimpico" data-category="sub23">
+            <td>Mundial sub-23 2026</td>
+            <td>Skiff femenino</td>
+            <td>Esther Fuerte</td>
+            <td><span class="medal bronze">BRONCE</span></td>
+            <td class="position">3.º</td>
+          </tr>
+
+          <tr data-modality="olimpico" data-category="sub23">
+            <td>Mundial sub-23 2026</td>
+            <td>Cuatro sin timonel femenino</td>
+            <td>Emma Alimbau, Aina Arteman, Lidia Florido y Amanda Gil</td>
+            <td><span class="medal bronze">BRONCE</span></td>
+            <td class="position">3.º</td>
+          </tr>
+
           <!-- BEACH SPRINT: MUNDIAL -->
 
-          <tr data-modality="beach" data-gender="mixta">
-            <td class="competition">Mundial Beach Sprint 2026</td>
-            <td>Beach Sprint · Absoluta</td>
+          <tr data-modality="beach" data-category="absoluta">
+            <td>Mundial Beach Sprint 2026</td>
             <td>Doble mixto inclusivo</td>
-            <td class="athlete">Marcos Delgado y Rocío Fraguela</td>
+            <td>Marcos Delgado / Rocío Fraguela</td>
             <td><span class="medal gold">ORO</span></td>
             <td class="position">1.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="masculina">
-            <td class="competition">Mundial Beach Sprint 2026</td>
-            <td>Beach Sprint · Sub-19</td>
-            <td>Solo masculino</td>
-            <td class="athlete">Xavier Torres Montoro</td>
+          <tr data-modality="beach" data-category="sub19">
+            <td>Mundial Beach Sprint 2026</td>
+            <td>Solo masculino sub-19</td>
+            <td>Xavier Torres Montoro</td>
             <td><span class="medal gold">ORO</span></td>
             <td class="position">1.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="mixta">
-            <td class="competition">Mundial Beach Sprint 2026</td>
-            <td>Beach Sprint · Sub-19</td>
-            <td>Doble mixto</td>
-            <td class="athlete">Alfredo Mena y Blanca López Valera</td>
+          <tr data-modality="beach" data-category="sub19">
+            <td>Mundial Beach Sprint 2026</td>
+            <td>Doble mixto sub-19</td>
+            <td>Alfredo Mena / Blanca López Valera</td>
             <td><span class="medal bronze">BRONCE</span></td>
             <td class="position">3.º</td>
           </tr>
 
           <!-- BEACH SPRINT: EUROPEO -->
 
-          <tr data-modality="beach" data-gender="masculina">
-            <td class="competition">Europeo Beach Sprint 2026</td>
-            <td>Beach Sprint · Absoluta</td>
+          <tr data-modality="beach" data-category="absoluta">
+            <td>Europeo Beach Sprint 2026</td>
             <td>Solo masculino</td>
-            <td class="athlete">Ander Martín</td>
+            <td>Ander Martín</td>
             <td><span class="medal gold">ORO</span></td>
             <td class="position">1.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="femenina">
-            <td class="competition">Europeo Beach Sprint 2026</td>
-            <td>Beach Sprint · Absoluta</td>
+          <tr data-modality="beach" data-category="absoluta">
+            <td>Europeo Beach Sprint 2026</td>
             <td>Solo femenino</td>
-            <td class="athlete">Esther Briz</td>
+            <td>Esther Briz</td>
             <td><span class="medal gold">ORO</span></td>
-            <td class="position">1.ª</td>
+            <td class="position">1.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="mixta">
-            <td class="competition">Europeo Beach Sprint 2026</td>
-            <td>Beach Sprint · Absoluta</td>
+          <tr data-modality="beach" data-category="absoluta">
+            <td>Europeo Beach Sprint 2026</td>
             <td>Doble mixto inclusivo</td>
-            <td class="athlete">Rocío Fraguela y Marcos Delgado</td>
+            <td>Rocío Fraguela / Marcos Delgado</td>
             <td><span class="medal gold">ORO</span></td>
             <td class="position">1.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="mixta">
-            <td class="competition">Europeo Beach Sprint 2026</td>
-            <td>Beach Sprint · Sub-19</td>
-            <td>Doble mixto</td>
-            <td class="athlete">Blanca López y Alfredo Mena</td>
+          <tr data-modality="beach" data-category="sub19">
+            <td>Europeo Beach Sprint 2026</td>
+            <td>Doble mixto sub-19</td>
+            <td>Blanca López / Alfredo Mena</td>
             <td><span class="medal gold">ORO</span></td>
             <td class="position">1.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="femenina">
-            <td class="competition">Europeo Beach Sprint 2026</td>
-            <td>Beach Sprint · Sub-19</td>
-            <td>Solo femenino</td>
-            <td class="athlete">Marina López</td>
-            <td><span class="medal silver">PLATA</span></td>
-            <td class="position">2.ª</td>
-          </tr>
-
-          <tr data-modality="beach" data-gender="masculina">
-            <td class="competition">Europeo Beach Sprint 2026</td>
-            <td>Beach Sprint · Sub-19</td>
-            <td>Solo masculino</td>
-            <td class="athlete">Xavier Torres</td>
+          <tr data-modality="beach" data-category="sub19">
+            <td>Europeo Beach Sprint 2026</td>
+            <td>Solo femenino sub-19</td>
+            <td>Marina López</td>
             <td><span class="medal silver">PLATA</span></td>
             <td class="position">2.º</td>
           </tr>
 
-          <!-- JUEGOS OLÍMPICOS DE LA JUVENTUD -->
-
-          <tr data-modality="beach" data-gender="masculina">
-            <td class="competition">Juegos Olímpicos de la Juventud Dakar 2026</td>
-            <td>Beach Sprint · Juvenil</td>
-            <td>Solo masculino</td>
-            <td class="athlete">Diego Molina Martínez</td>
+          <tr data-modality="beach" data-category="sub19">
+            <td>Europeo Beach Sprint 2026</td>
+            <td>Solo masculino sub-19</td>
+            <td>Xavier Torres</td>
             <td><span class="medal silver">PLATA</span></td>
             <td class="position">2.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="femenina">
-            <td class="competition">Juegos Olímpicos de la Juventud Dakar 2026</td>
-            <td>Beach Sprint · Juvenil</td>
+          <!-- BEACH SPRINT: JUEGOS OLÍMPICOS DE LA JUVENTUD -->
+
+          <tr data-modality="beach" data-category="juvenil">
+            <td>Juegos Olímpicos de la Juventud Dakar 2026</td>
+            <td>Solo masculino</td>
+            <td>Diego Molina Martínez</td>
+            <td><span class="medal silver">PLATA</span></td>
+            <td class="position">2.º</td>
+          </tr>
+
+          <tr data-modality="beach" data-category="juvenil">
+            <td>Juegos Olímpicos de la Juventud Dakar 2026</td>
             <td>Solo femenino</td>
-            <td class="athlete">Blanca López Valera</td>
+            <td>Blanca López Valera</td>
             <td><span class="medal bronze">BRONCE</span></td>
-            <td class="position">3.ª</td>
+            <td class="position">3.º</td>
           </tr>
 
-          <tr data-modality="beach" data-gender="mixta">
-            <td class="competition">Juegos Olímpicos de la Juventud Dakar 2026</td>
-            <td>Beach Sprint · Juvenil</td>
+          <tr data-modality="beach" data-category="juvenil">
+            <td>Juegos Olímpicos de la Juventud Dakar 2026</td>
             <td>Doble mixto</td>
-            <td class="athlete">Blanca López y Diego Molina</td>
-            <td>Diploma olímpico</td>
+            <td>Blanca López / Diego Molina</td>
+            <td><span class="medal diploma">DIPLOMA</span></td>
             <td class="position">5.º</td>
           </tr>
 
@@ -1215,9 +1117,9 @@ footer a:hover{
     </div>
 
     <p style="font-size:11px;color:#687b91;margin-top:12px">
-      El apartado recoge resultados españoles en competiciones europeas,
-      mundiales y Juegos Olímpicos de la Juventud. Las pruebas de remo
-      olímpico convencional y Beach Sprint se muestran diferenciadas.
+      El seguimiento de categorías inferiores incluye únicamente
+      Campeonatos de Europa, Campeonatos del Mundo y Juegos Olímpicos
+      de la Juventud. No se incluyen otras regatas o competiciones.
     </p>
 
   </div>
@@ -1284,13 +1186,13 @@ footer a:hover{
 /* FILTRO DEL CALENDARIO */
 
 const calendarModality = document.getElementById("calendar-modality");
+const calendarRows = document.querySelectorAll("#calendar-body tr");
 
 function filterCalendar(){
 
   const modality = calendarModality.value;
-  const rows = document.querySelectorAll("#calendar-body tr[data-modality]");
 
-  rows.forEach(row => {
+  calendarRows.forEach(row => {
 
     const rowModality = row.dataset.modality;
 
@@ -1303,41 +1205,40 @@ function filterCalendar(){
 
 }
 
-calendarModality.addEventListener("change",filterCalendar);
+calendarModality.addEventListener("change", filterCalendar);
 
 
 /* FILTROS DE RESULTADOS */
 
 const resultsModality = document.getElementById("results-modality");
-const resultsGender = document.getElementById("results-gender");
+const resultsCategory = document.getElementById("results-category");
+const resultRows = document.querySelectorAll("#results-body tr");
 
 function filterResults(){
 
   const modality = resultsModality.value;
-  const gender = resultsGender.value;
+  const category = resultsCategory.value;
 
-  const rows = document.querySelectorAll("#results-body tr[data-modality]");
-
-  rows.forEach(row => {
+  resultRows.forEach(row => {
 
     const rowModality = row.dataset.modality;
-    const rowGender = row.dataset.gender;
+    const rowCategory = row.dataset.category;
 
-    const modalityMatch =
+    const modalityMatches =
       modality === "todas" || modality === rowModality;
 
-    const genderMatch =
-      gender === "todas" || gender === rowGender;
+    const categoryMatches =
+      category === "todas" || category === rowCategory;
 
     row.style.display =
-      modalityMatch && genderMatch ? "" : "none";
+      modalityMatches && categoryMatches ? "" : "none";
 
   });
 
 }
 
-resultsModality.addEventListener("change",filterResults);
-resultsGender.addEventListener("change",filterResults);
+resultsModality.addEventListener("change", filterResults);
+resultsCategory.addEventListener("change", filterResults);
 
 </script>
 
