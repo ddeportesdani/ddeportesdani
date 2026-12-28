@@ -1,0 +1,1179 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Remo | Seguimiento Diario - DDeportes Dani</title>
+<meta name="description" content="Actualidad del remo español, remo olímpico, Beach Sprint, calendario internacional, resultados y rankings.">
+
+<style>
+:root{
+  --navy:#071b38;
+  --blue:#164878;
+  --lightblue:#80bcff;
+  --accent:#2875bd;
+  --bg:#f1f5fa;
+  --text:#26364a;
+  --muted:#687b91;
+  --white:#ffffff;
+  --border:#e1e8f0;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.6;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.container{
+  width:min(1200px,92%);
+  margin:auto;
+}
+
+/* CABECERA */
+
+header{
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.header-inner{
+  width:min(1200px,92%);
+  min-height:72px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:900;
+}
+
+.logo img{
+  height:40px;
+  width:auto;
+}
+
+.logo strong{
+  color:var(--lightblue);
+}
+
+nav{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:white;
+  font-size:11px;
+  font-weight:bold;
+}
+
+nav a:hover{
+  color:var(--lightblue);
+}
+
+/* FRANJA SUPERIOR */
+
+.topline{
+  background:#eaf3fc;
+  padding:9px 0;
+  font-size:11px;
+  color:var(--blue);
+  font-weight:bold;
+}
+
+.topline-inner{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+/* PORTADA */
+
+.hero{
+  min-height:390px;
+  background:
+    linear-gradient(90deg,rgba(7,27,56,.95),rgba(7,27,56,.55)),
+    url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1800&q=85")
+    center 55%/cover;
+  display:flex;
+  align-items:center;
+  color:white;
+}
+
+.hero-content{
+  width:min(1200px,92%);
+  margin:auto;
+  padding:65px 0;
+}
+
+.hero-label{
+  color:var(--lightblue);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.hero h1{
+  font-size:clamp(42px,7vw,75px);
+  line-height:1.05;
+  margin:12px 0;
+  font-weight:900;
+  letter-spacing:-2px;
+}
+
+.hero h1 span{
+  color:var(--lightblue);
+}
+
+.hero p{
+  max-width:650px;
+  color:#e0eaf5;
+  font-size:16px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.hero-button{
+  display:inline-block;
+  padding:12px 19px;
+  background:var(--lightblue);
+  color:var(--navy);
+  font-size:11px;
+  font-weight:900;
+  border-radius:3px;
+}
+
+.hero-button.secondary{
+  background:transparent;
+  border:1px solid white;
+  color:white;
+}
+
+.hero-button:hover{
+  opacity:.85;
+}
+
+/* MENÚ DE SECCIONES */
+
+.section-nav{
+  background:white;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:72px;
+  z-index:90;
+}
+
+.section-nav .container{
+  display:flex;
+  gap:25px;
+  padding:15px 0;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+.section-nav a{
+  font-size:11px;
+  font-weight:900;
+  color:var(--navy);
+}
+
+.section-nav a:hover{
+  color:var(--accent);
+}
+
+/* ESTRUCTURA GENERAL */
+
+section{
+  scroll-margin-top:135px;
+}
+
+.section{
+  padding:55px 0;
+}
+
+.section.grey{
+  background:var(--bg);
+}
+
+.section-label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.section-label span{
+  background:var(--navy);
+  color:white;
+  padding:7px 12px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.section-label:after{
+  content:"";
+  height:1px;
+  background:var(--border);
+  flex:1;
+}
+
+.section h2{
+  color:var(--navy);
+  font-size:30px;
+  line-height:1.2;
+  margin-bottom:10px;
+}
+
+.section-intro{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:28px;
+  max-width:850px;
+}
+
+/* MODALIDADES */
+
+.modalities-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+}
+
+.modality-card{
+  border:1px solid var(--border);
+  background:white;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.modality-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 22px #071b3810;
+  border-color:var(--lightblue);
+}
+
+.modality-card img{
+  display:block;
+  width:100%;
+  height:245px;
+  object-fit:cover;
+}
+
+.modality-content{
+  padding:23px;
+}
+
+.modality-number{
+  color:var(--accent);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.modality-content h3{
+  color:var(--navy);
+  font-size:23px;
+  margin:6px 0 10px;
+}
+
+.modality-content p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.modality-link{
+  display:inline-block;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:900;
+  margin-top:17px;
+}
+
+/* BLOQUES INFORMATIVOS */
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.info-card{
+  background:white;
+  border:1px solid var(--border);
+  padding:23px;
+}
+
+.info-card h3{
+  color:var(--navy);
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.info-card p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* TABLAS */
+
+.table-container{
+  width:100%;
+  overflow-x:auto;
+  background:white;
+  border:1px solid var(--border);
+}
+
+.data-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:600px;
+  font-size:13px;
+}
+
+.data-table th{
+  background:var(--navy);
+  color:white;
+  text-align:left;
+  padding:14px;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+
+.data-table td{
+  padding:14px;
+  border-bottom:1px solid var(--border);
+  color:var(--text);
+}
+
+.data-table tr:last-child td{
+  border-bottom:none;
+}
+
+.data-table tbody tr:hover{
+  background:#f6f9fd;
+}
+
+.empty-state{
+  background:white;
+  border:1px dashed #b7c8da;
+  padding:35px 20px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.empty-state h3{
+  color:var(--navy);
+  font-size:18px;
+  margin-bottom:7px;
+}
+
+.empty-state p{
+  font-size:13px;
+}
+
+/* FILTROS */
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:22px;
+  align-items:center;
+}
+
+.filters label{
+  color:var(--navy);
+  font-size:12px;
+  font-weight:900;
+}
+
+.filters select{
+  padding:11px 14px;
+  min-width:190px;
+  border:1px solid var(--border);
+  background:white;
+  color:var(--text);
+  font-size:13px;
+  border-radius:3px;
+}
+
+/* CALENDARIO */
+
+.calendar-note{
+  padding:17px 20px;
+  background:#eaf3fc;
+  border-left:4px solid var(--accent);
+  color:var(--blue);
+  font-size:13px;
+  margin-bottom:22px;
+}
+
+/* DEPORTISTAS */
+
+.athletes-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.athlete-card{
+  border:1px solid var(--border);
+  background:white;
+  overflow:hidden;
+}
+
+.athlete-placeholder{
+  height:180px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#eaf3fc;
+  color:var(--blue);
+  font-size:45px;
+}
+
+.athlete-content{
+  padding:18px;
+}
+
+.athlete-content h3{
+  color:var(--navy);
+  font-size:17px;
+}
+
+.athlete-content p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+/* ACTUALIDAD */
+
+.news-placeholder{
+  background:white;
+  border:1px solid var(--border);
+  padding:35px;
+  text-align:center;
+}
+
+.news-placeholder h3{
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.news-placeholder p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* BLOQUE DESTACADO */
+
+.feature-box{
+  background:var(--navy);
+  color:white;
+  padding:35px;
+  border-left:5px solid var(--lightblue);
+}
+
+.feature-box h2{
+  color:white;
+  font-size:25px;
+  margin-bottom:10px;
+}
+
+.feature-box p{
+  color:#d4e2f1;
+  font-size:14px;
+}
+
+/* PIE */
+
+footer{
+  background:var(--navy);
+  color:white;
+  padding:38px 5%;
+  text-align:center;
+}
+
+footer .logo{
+  justify-content:center;
+  margin-bottom:12px;
+}
+
+footer p{
+  color:#c4d5ea;
+  font-size:12px;
+  margin-top:7px;
+}
+
+footer a:hover{
+  color:var(--lightblue);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+  .header-inner{
+    flex-direction:column;
+    justify-content:center;
+    padding:13px 0;
+  }
+
+  nav{
+    justify-content:center;
+  }
+
+  .section-nav{
+    top:105px;
+  }
+
+  .modalities-grid{
+    grid-template-columns:1fr;
+  }
+
+  .info-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .athletes-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px){
+
+  .hero{
+    min-height:350px;
+  }
+
+  .hero h1{
+    font-size:45px;
+  }
+
+  .section{
+    padding:40px 0;
+  }
+
+  .section h2{
+    font-size:25px;
+  }
+
+  .info-grid{
+    grid-template-columns:1fr;
+  }
+
+  .athletes-grid{
+    grid-template-columns:1fr;
+  }
+
+  .modality-card img{
+    height:200px;
+  }
+
+  .feature-box{
+    padding:24px;
+  }
+
+  .section-nav .container{
+    gap:19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CABECERA -->
+
+<header>
+  <div class="header-inner">
+
+    <a class="logo" href="/">
+      <img src="../../logo.jpg" alt="DDeportes Dani">
+      <span>DDEPORTES <strong>DANI</strong></span>
+    </a>
+
+    <nav>
+      <a href="/">INICIO</a>
+      <a href="../">ACTUALIDAD</a>
+      <a href="../seguimiento-diario.html">SEGUIMIENTO DIARIO</a>
+      <a href="#actualidad">NOTICIAS</a>
+    </nav>
+
+  </div>
+</header>
+
+<div class="topline">
+  <div class="container topline-inner">
+    <span>PERIÓDICO DEPORTIVO DIGITAL</span>
+    <span>REMO · COMPETICIÓN · ACTUALIDAD</span>
+  </div>
+</div>
+
+<!-- PORTADA -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <span class="hero-label">DDEPORTES DANI · SEGUIMIENTO DIARIO</span>
+
+    <h1>REMO <span>ESPAÑOL</span></h1>
+
+    <p>
+      Toda la actualidad del remo español, las grandes competiciones
+      internacionales, los resultados y el seguimiento de nuestros deportistas.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#modalidades" class="hero-button">EXPLORAR MODALIDADES</a>
+      <a href="#calendario" class="hero-button secondary">CALENDARIO INTERNACIONAL</a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NAVEGACIÓN INTERNA -->
+
+<div class="section-nav">
+  <div class="container">
+    <a href="#modalidades">MODALIDADES</a>
+    <a href="#actualidad">ACTUALIDAD</a>
+    <a href="#calendario">CALENDARIO</a>
+    <a href="#resultados">RESULTADOS</a>
+    <a href="#rankings">RANKINGS</a>
+    <a href="#deportistas">DEPORTISTAS</a>
+  </div>
+</div>
+
+<main>
+
+<!-- MODALIDADES -->
+
+<section class="section" id="modalidades">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span>DISCIPLINAS</span>
+    </div>
+
+    <h2>Modalidades del remo</h2>
+
+    <p class="section-intro">
+      Seguimiento de las modalidades olímpicas del remo,
+      con especial atención a los representantes españoles
+      y las principales competiciones internacionales.
+    </p>
+
+    <div class="modalities-grid">
+
+      <!-- REMO OLÍMPICO -->
+
+      <article class="modality-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1100&q=85"
+          alt="Embarcaciones de remo en competición"
+          loading="lazy"
+        >
+
+        <div class="modality-content">
+
+          <span class="modality-number">MODALIDAD 01</span>
+
+          <h3>Remo olímpico</h3>
+
+          <p>
+            Seguimiento del remo de banco móvil, sus pruebas
+            masculinas y femeninas y las principales citas
+            del calendario internacional.
+          </p>
+
+          <a href="#resultados" class="modality-link">
+            CONSULTAR RESULTADOS →
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- BEACH SPRINT -->
+
+      <article class="modality-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=85"
+          alt="Competición deportiva en la costa"
+          loading="lazy"
+        >
+
+        <div class="modality-content">
+
+          <span class="modality-number">MODALIDAD 02</span>
+
+          <h3>Beach Sprint</h3>
+
+          <p>
+            Seguimiento del remo costero en formato Beach Sprint,
+            una modalidad que combina carrera por la playa,
+            navegación y velocidad.
+          </p>
+
+          <a href="#resultados" class="modality-link">
+            CONSULTAR RESULTADOS →
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ACTUALIDAD -->
+
+<section class="section grey" id="actualidad">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span>ACTUALIDAD</span>
+    </div>
+
+    <h2>Últimas noticias del remo</h2>
+
+    <p class="section-intro">
+      Noticias, crónicas y seguimiento de los deportistas
+      españoles en las competiciones internacionales.
+    </p>
+
+    <div class="news-placeholder">
+
+      <h3>Próximamente, actualidad del remo</h3>
+
+      <p>
+        Aquí aparecerán las noticias y contenidos propios
+        de DDeportes Dani relacionados con el remo español.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CALENDARIO -->
+
+<section class="section" id="calendario">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span>COMPETICIONES</span>
+    </div>
+
+    <h2>Calendario internacional 2027</h2>
+
+    <p class="section-intro">
+      Seguimiento de las principales competiciones internacionales
+      de remo olímpico y Beach Sprint.
+    </p>
+
+    <div class="calendar-note">
+      El calendario se actualizará con las fechas y sedes
+      confirmadas oficialmente para cada competición.
+    </div>
+
+    <div class="filters">
+
+      <label for="calendar-modality">Modalidad:</label>
+
+      <select id="calendar-modality">
+        <option value="todas">Todas las modalidades</option>
+        <option value="olimpico">Remo olímpico</option>
+        <option value="beach">Beach Sprint</option>
+      </select>
+
+    </div>
+
+    <div class="table-container">
+
+      <table class="data-table">
+
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Competición</th>
+            <th>Modalidad</th>
+            <th>Sede</th>
+          </tr>
+        </thead>
+
+        <tbody id="calendar-body">
+
+          <tr>
+            <td colspan="4">
+              <div class="empty-state">
+                <h3>Calendario pendiente de actualización</h3>
+                <p>
+                  Incorporaremos las competiciones internacionales
+                  cuando sus fechas y sedes estén confirmadas.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- RESULTADOS -->
+
+<section class="section grey" id="resultados">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span>COMPETICIÓN</span>
+    </div>
+
+    <h2>Resultados</h2>
+
+    <p class="section-intro">
+      Resultados de los deportistas españoles en las principales
+      competiciones internacionales de remo.
+    </p>
+
+    <div class="filters">
+
+      <label for="results-modality">Modalidad:</label>
+
+      <select id="results-modality">
+        <option value="todas">Todas las modalidades</option>
+        <option value="olimpico">Remo olímpico</option>
+        <option value="beach">Beach Sprint</option>
+      </select>
+
+      <label for="results-gender">Categoría:</label>
+
+      <select id="results-gender">
+        <option value="todas">Masculina y femenina</option>
+        <option value="masculina">Masculina</option>
+        <option value="femenina">Femenina</option>
+        <option value="mixta">Mixta</option>
+      </select>
+
+    </div>
+
+    <div class="table-container">
+
+      <table class="data-table">
+
+        <thead>
+          <tr>
+            <th>Competición</th>
+            <th>Prueba</th>
+            <th>Deportista / Equipo</th>
+            <th>Resultado</th>
+            <th>Puesto</th>
+          </tr>
+        </thead>
+
+        <tbody id="results-body">
+
+          <tr>
+            <td colspan="5">
+              <div class="empty-state">
+                <h3>Resultados pendientes de actualización</h3>
+                <p>
+                  Aquí publicaremos los resultados de los representantes
+                  españoles en las competiciones internacionales.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- RANKINGS -->
+
+<section class="section" id="rankings">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span>CLASIFICACIONES</span>
+    </div>
+
+    <h2>Rankings internacionales</h2>
+
+    <p class="section-intro">
+      Clasificaciones internacionales de las pruebas de remo,
+      con especial atención a la posición de los deportistas españoles.
+    </p>
+
+    <div class="filters">
+
+      <label for="ranking-modality">Modalidad:</label>
+
+      <select id="ranking-modality">
+        <option value="olimpico">Remo olímpico</option>
+        <option value="beach">Beach Sprint</option>
+      </select>
+
+      <label for="ranking-gender">Categoría:</label>
+
+      <select id="ranking-gender">
+        <option value="masculina">Masculina</option>
+        <option value="femenina">Femenina</option>
+        <option value="mixta">Mixta</option>
+      </select>
+
+    </div>
+
+    <div class="table-container">
+
+      <table class="data-table">
+
+        <thead>
+          <tr>
+            <th>Posición</th>
+            <th>Deportista / Equipo</th>
+            <th>País</th>
+            <th>Puntos</th>
+          </tr>
+        </thead>
+
+        <tbody id="ranking-body">
+
+          <tr>
+            <td colspan="4">
+              <div class="empty-state">
+                <h3>Ranking pendiente de actualización</h3>
+                <p>
+                  Se incorporarán las clasificaciones oficiales
+                  cuando estén disponibles para cada modalidad y prueba.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p style="font-size:11px;color:#687b91;margin-top:12px">
+      Las posiciones y puntuaciones se publicarán únicamente
+      cuando exista una clasificación oficial verificable.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- DEPORTISTAS -->
+
+<section class="section grey" id="deportistas">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span>PROTAGONISTAS</span>
+    </div>
+
+    <h2>Deportistas españoles</h2>
+
+    <p class="section-intro">
+      Seguimiento de los representantes españoles del remo,
+      sus resultados y actuaciones en el panorama internacional.
+    </p>
+
+    <div class="athletes-grid" id="athletes-grid">
+
+      <article class="athlete-card">
+
+        <div class="athlete-placeholder">R</div>
+
+        <div class="athlete-content">
+          <h3>Próximamente</h3>
+          <p>
+            Perfiles de los deportistas españoles de remo olímpico.
+          </p>
+        </div>
+
+      </article>
+
+      <article class="athlete-card">
+
+        <div class="athlete-placeholder">B</div>
+
+        <div class="athlete-content">
+          <h3>Próximamente</h3>
+          <p>
+            Perfiles de los representantes españoles de Beach Sprint.
+          </p>
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CIERRE -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="feature-box">
+
+      <h2>El remo español, en seguimiento diario</h2>
+
+      <p>
+        DDeportes Dani acerca las competiciones, los resultados
+        y los protagonistas del remo español a los aficionados
+        al deporte olímpico.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+  <a class="logo" href="/">
+    <img src="../../logo.jpg" alt="DDeportes Dani">
+    <span>DDEPORTES <strong>DANI</strong></span>
+  </a>
+
+  <p>REMO · SEGUIMIENTO DIARIO</p>
+
+  <p>
+    Actualidad, competiciones y deportistas españoles.
+  </p>
+
+  <p style="margin-top:15px">
+
+    <a href="../seguimiento-diario.html">
+      Volver a Seguimiento Diario
+    </a>
+
+    &nbsp; | &nbsp;
+
+    <a href="/">
+      Página principal
+    </a>
+
+  </p>
+
+</footer>
+
+<script>
+
+/* FILTROS DE MODALIDAD Y CATEGORÍA */
+
+const calendarModality = document.getElementById("calendar-modality");
+const resultsModality = document.getElementById("results-modality");
+const resultsGender = document.getElementById("results-gender");
+const rankingModality = document.getElementById("ranking-modality");
+const rankingGender = document.getElementById("ranking-gender");
+
+/*
+  Los filtros quedan preparados para conectarlos
+  con los datos oficiales de cada competición.
+*/
+
+function actualizarFiltros(){
+
+  const filtros = {
+    calendario: calendarModality.value,
+    resultadosModalidad: resultsModality.value,
+    resultadosCategoria: resultsGender.value,
+    rankingModalidad: rankingModality.value,
+    rankingCategoria: rankingGender.value
+  };
+
+  console.log("Filtros de remo:", filtros);
+
+}
+
+calendarModality.addEventListener("change", actualizarFiltros);
+resultsModality.addEventListener("change", actualizarFiltros);
+resultsGender.addEventListener("change", actualizarFiltros);
+rankingModality.addEventListener("change", actualizarFiltros);
+rankingGender.addEventListener("change", actualizarFiltros);
+
+</script>
+
+</body>
+</html>
