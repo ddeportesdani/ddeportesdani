@@ -4,9 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Piragüismo | Seguimiento Diario - DDeportes Dani</title>
-<meta name="description" content="Actualidad, modalidades, rankings internacionales y calendario del piragüismo español en DDeportes Dani.">
+<title>Remo | Seguimiento Diario - DDeportes Dani</title>
+<meta name="description" content="Actualidad, modalidades, calendario internacional y resultados del remo español en DDeportes Dani.">
 
 <style>
 :root{
@@ -20,20 +19,15 @@
   --border:#dce7f2;
   --shadow:0 12px 30px rgba(7,27,56,.09);
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
   color:var(--text);
   background:#f5f8fc;
 }
-
 a{color:inherit;text-decoration:none}
-
 .topbar{
   background:var(--navy);
   color:white;
@@ -44,31 +38,16 @@ a{color:inherit;text-decoration:none}
   gap:20px;
   flex-wrap:wrap;
 }
-
-.logo{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span{color:#38a4ff}
-
-.main-nav{
-  display:flex;
-  gap:23px;
-  flex-wrap:wrap;
-}
-
+.main-nav{display:flex;gap:23px;flex-wrap:wrap}
 .main-nav a{
   color:white;
   font-size:13px;
   font-weight:700;
   letter-spacing:.5px;
-  opacity:.9;
 }
-
 .main-nav a:hover{color:#52b1ff}
-
 .hero{
   min-height:390px;
   padding:75px 7%;
@@ -76,13 +55,11 @@ a{color:inherit;text-decoration:none}
   align-items:center;
   color:white;
   background:
-    linear-gradient(90deg,rgba(4,20,43,.94),rgba(4,20,43,.45)),
-    url("https://www.canoeicf.com/sites/default/files/news-top-images/kayak_cross_sportler_von_m.stenglein.jpg")
-    center 48%/cover no-repeat;
+    linear-gradient(90deg,rgba(4,20,43,.94),rgba(4,20,43,.4)),
+    url("https://worldrowing.com/wp-content/uploads/2024/08/DSC_5709-scaled.jpg")
+    center/cover no-repeat;
 }
-
 .hero-content{max-width:760px}
-
 .eyebrow{
   display:inline-block;
   background:rgba(21,151,255,.2);
@@ -94,14 +71,12 @@ a{color:inherit;text-decoration:none}
   letter-spacing:1px;
   text-transform:uppercase;
 }
-
 .hero h1{
   font-size:clamp(38px,6vw,65px);
   line-height:1.04;
   margin:19px 0 15px;
   font-weight:900;
 }
-
 .hero p{
   max-width:650px;
   font-size:17px;
@@ -109,7 +84,6 @@ a{color:inherit;text-decoration:none}
   color:#e4efff;
   margin:0;
 }
-
 .section-nav{
   position:sticky;
   top:0;
@@ -122,32 +96,17 @@ a{color:inherit;text-decoration:none}
   padding:13px 3%;
   flex-wrap:wrap;
 }
-
 .section-nav a{
   padding:10px 17px;
   border-radius:30px;
   font-size:13px;
   font-weight:800;
   color:var(--navy);
-  transition:.2s;
 }
-
-.section-nav a:hover{
-  background:var(--blue);
-  color:white;
-}
-
-.container{
-  width:min(1160px,91%);
-  margin:auto;
-}
-
+.section-nav a:hover{background:var(--blue);color:white}
+.container{width:min(1160px,91%);margin:auto}
 section{padding:65px 0}
-
-.section-heading{
-  margin-bottom:30px;
-}
-
+.section-heading{margin-bottom:30px}
 .section-heading .kicker{
   color:var(--blue);
   font-weight:900;
@@ -155,26 +114,22 @@ section{padding:65px 0}
   text-transform:uppercase;
   letter-spacing:1.5px;
 }
-
 .section-heading h2{
   color:var(--navy);
   font-size:clamp(27px,4vw,38px);
   margin:9px 0;
 }
-
 .section-heading p{
   color:var(--muted);
   line-height:1.7;
   max-width:760px;
   margin:0;
 }
-
 .modalities{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(2,1fr);
   gap:23px;
 }
-
 .modality-card{
   background:white;
   border-radius:17px;
@@ -183,31 +138,25 @@ section{padding:65px 0}
   border:1px solid var(--border);
   transition:transform .25s;
 }
-
 .modality-card:hover{transform:translateY(-5px)}
-
 .modality-card img{
   width:100%;
-  height:225px;
+  height:250px;
   object-fit:cover;
   display:block;
 }
-
 .modality-content{padding:23px}
-
 .modality-content h3{
   color:var(--navy);
   font-size:21px;
   margin:0 0 12px;
 }
-
 .modality-content p{
   color:var(--muted);
   line-height:1.7;
   font-size:14px;
   margin:0;
 }
-
 .modality-tag{
   display:inline-block;
   margin-top:17px;
@@ -219,7 +168,6 @@ section{padding:65px 0}
   font-weight:900;
   text-transform:uppercase;
 }
-
 .news-box{
   background:linear-gradient(120deg,#071b38,#0b3970);
   border-radius:18px;
@@ -227,85 +175,15 @@ section{padding:65px 0}
   color:white;
   box-shadow:var(--shadow);
 }
-
-.news-box h3{
-  font-size:24px;
-  margin:0 0 12px;
-}
-
-.news-box p{
-  color:#dceaff;
-  line-height:1.7;
-  margin:0;
-}
-
-.rankings-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:22px;
-}
-
-.ranking-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:27px;
-  box-shadow:var(--shadow);
-}
-
-.ranking-card h3{
-  color:var(--navy);
-  font-size:21px;
-  margin:0 0 12px;
-}
-
-.ranking-card p{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.7;
-}
-
-.ranking-details{
-  background:var(--light);
-  border-radius:12px;
-  padding:15px;
-  margin:18px 0;
-  font-size:13px;
-  line-height:1.8;
-}
-
-.ranking-link{
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  padding:12px 17px;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:800;
-  transition:.2s;
-}
-
-.ranking-link:hover{background:var(--navy)}
-
-.ranking-note{
-  margin-top:24px;
-  background:#fff;
-  border-left:4px solid var(--blue);
-  padding:18px 20px;
-  border-radius:8px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-
-.calendar-controls{
+.news-box h3{font-size:24px;margin:0 0 12px}
+.news-box p{color:#dceaff;line-height:1.7;margin:0}
+.calendar-controls,.result-controls{
   display:flex;
   gap:12px;
   flex-wrap:wrap;
   margin-bottom:23px;
 }
-
-.calendar-controls select{
+.calendar-controls select,.result-controls select{
   padding:12px 15px;
   border:1px solid var(--border);
   border-radius:9px;
@@ -315,46 +193,29 @@ section{padding:65px 0}
   min-width:190px;
   outline:none;
 }
-
-.calendar-wrap{
+.table-wrap{
   background:white;
   border-radius:16px;
   overflow:hidden;
   box-shadow:var(--shadow);
   border:1px solid var(--border);
 }
-
-table{
-  width:100%;
-  border-collapse:collapse;
-}
-
-thead{
-  background:var(--navy);
-  color:white;
-}
-
+table{width:100%;border-collapse:collapse}
+thead{background:var(--navy);color:white}
 th,td{
-  padding:16px 18px;
+  padding:15px 17px;
   text-align:left;
   font-size:13px;
 }
-
 th{
   font-size:12px;
   text-transform:uppercase;
   letter-spacing:.5px;
 }
-
 tbody tr{border-bottom:1px solid var(--border)}
 tbody tr:last-child{border-bottom:0}
 tbody tr:hover{background:#f4f9ff}
-
-.event-name{
-  font-weight:800;
-  color:var(--navy);
-}
-
+.event-name,.result-name{font-weight:800;color:var(--navy)}
 .event-type{
   display:inline-block;
   background:var(--light);
@@ -364,41 +225,39 @@ tbody tr:hover{background:#f4f9ff}
   font-size:11px;
   font-weight:800;
 }
-
-.calendar-note{
-  padding:18px 20px;
+.table-note{
+  padding:17px 20px;
   font-size:12px;
   color:var(--muted);
   line-height:1.7;
 }
-
 .empty-message{
   display:none;
   padding:25px;
   text-align:center;
   color:var(--muted);
 }
-
+.medal{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-weight:800;
+  font-size:11px;
+}
+.gold{background:#fff1c9;color:#926000}
+.silver{background:#edf0f4;color:#56616d}
+.bronze{background:#f7e1d3;color:#92502d}
 footer{
   background:var(--navy);
   color:white;
   padding:32px 5%;
   text-align:center;
 }
-
 footer strong{color:#42a8ff}
-
-footer p{
-  font-size:12px;
-  color:#c7d7eb;
-  margin:9px 0 0;
-}
-
+footer p{font-size:12px;color:#c7d7eb;margin:9px 0 0}
 @media(max-width:850px){
   .modalities{grid-template-columns:1fr 1fr}
-  .rankings-grid{grid-template-columns:1fr}
 }
-
 @media(max-width:600px){
   .topbar{justify-content:center;text-align:center}
   .main-nav{justify-content:center;gap:14px}
@@ -408,7 +267,7 @@ footer p{
   section{padding:48px 0}
   .section-nav{gap:2px}
   .section-nav a{padding:9px 10px;font-size:11px}
-  .calendar-wrap{overflow-x:auto}
+  .table-wrap{overflow-x:auto}
   table{min-width:720px}
   .news-box{padding:25px}
 }
@@ -419,7 +278,6 @@ footer p{
 
 <header class="topbar">
   <a href="../../index.html" class="logo">D <span>DEPORTES</span> DANI</a>
-
   <nav class="main-nav">
     <a href="../../index.html">INICIO</a>
     <a href="index.html">SEGUIMIENTO DIARIO</a>
@@ -430,11 +288,11 @@ footer p{
 <div class="hero">
   <div class="hero-content">
     <span class="eyebrow">Seguimiento diario · Deportes olímpicos</span>
-    <h1>Piragüismo</h1>
+    <h1>Remo</h1>
     <p>
-      Toda la actualidad del piragüismo internacional y español.
-      Seguimiento de las modalidades olímpicas, rankings de clasificación
-      y calendario de las grandes competiciones.
+      Toda la actualidad del remo español e internacional.
+      Seguimiento de las modalidades olímpicas, grandes competiciones
+      y resultados de los principales campeonatos.
     </p>
   </div>
 </div>
@@ -442,23 +300,21 @@ footer p{
 <nav class="section-nav">
   <a href="#modalidades">MODALIDADES</a>
   <a href="#actualidad">ACTUALIDAD</a>
-  <a href="#rankings">RANKINGS</a>
   <a href="#calendario">CALENDARIO</a>
+  <a href="#resultados">RESULTADOS</a>
 </nav>
 
 <main>
 
-<!-- MODALIDADES -->
 <section id="modalidades">
   <div class="container">
-
     <div class="section-heading">
       <span class="kicker">El deporte</span>
       <h2>Modalidades olímpicas</h2>
       <p>
-        El programa olímpico del piragüismo reúne pruebas de velocidad
-        en aguas tranquilas y competiciones de habilidad en aguas bravas.
-        Estas son las tres modalidades que seguimos en DDeportes Dani.
+        El programa olímpico del remo reúne las pruebas de banco móvil
+        en aguas tranquilas y la modalidad de Beach Sprint, que combina
+        carrera por la playa y competición en el agua.
       </p>
     </div>
 
@@ -466,56 +322,39 @@ footer p{
 
       <article class="modality-card">
         <img
-          src="https://www.canoeicf.com/sites/default/files/news-top-images/canoe_sprint_world_cup.jpg"
-          alt="Piragüismo de velocidad en aguas tranquilas"
+          src="https://worldrowing.com/wp-content/uploads/2024/08/DSC_5709-scaled.jpg"
+          alt="Competición internacional de remo olímpico"
           loading="lazy"
         >
         <div class="modality-content">
-          <h3>Aguas tranquilas (esprint)</h3>
+          <h3>Remo olímpico</h3>
           <p>
-            Los palistas compiten en un recorrido recto y delimitado por
-            calles sobre aguas tranquilas. Las embarcaciones son de kayak
-            (K), con pala de dos hojas, o canoa (C), con pala de una hoja.
-            Se disputan pruebas individuales y de equipo en distintas
-            distancias.
+            El remo olímpico se disputa en aguas tranquilas sobre un
+            recorrido recto de 2.000 metros. Los deportistas compiten
+            en embarcaciones individuales y de equipo. Existen pruebas
+            de scull, en las que cada remero utiliza dos remos, y de
+            punta, en las que utiliza uno solo.
           </p>
-          <span class="modality-tag">Canoe Sprint</span>
+          <span class="modality-tag">Olympic Rowing</span>
         </div>
       </article>
 
       <article class="modality-card">
         <img
-          src="https://www.canoeicf.com/sites/default/files/news-top-images/noemie_fox_prague.jpg-compressor_1.jpg"
-          alt="Competición de eslalon en aguas bravas"
+          src="https://www.rowingnews.com/wp-content/uploads/2025/10/2024_09_13-Friday-Beach-Sprints-Worlds-Genoa-0109-scaled.jpg"
+          alt="Competición de remo Beach Sprint"
           loading="lazy"
         >
         <div class="modality-content">
-          <h3>Eslalon</h3>
+          <h3>Beach Sprint</h3>
           <p>
-            Los deportistas recorren un canal de aguas bravas atravesando
-            un circuito de puertas. Deben completar el trazado en el menor
-            tiempo posible y evitar penalizaciones por tocar o saltarse
-            las puertas.
+            El Beach Sprint combina carrera y remo en una competición
+            eliminatoria. Los deportistas comienzan corriendo desde
+            la playa hasta su embarcación, realizan un recorrido de
+            slalom entre boyas y regresan a la costa para terminar
+            con un sprint por la arena.
           </p>
-          <span class="modality-tag">Canoe Slalom</span>
-        </div>
-      </article>
-
-      <article class="modality-card">
-        <img
-          src="https://www.slalomtroja.cz/images/2025/Articles_photo/cross_lukas_rohan.JPG"
-          alt="Competición de Kayak Cross"
-          loading="lazy"
-        >
-        <div class="modality-content">
-          <h3>Kayak Cross</h3>
-          <p>
-            Cuatro palistas compiten simultáneamente en un recorrido de
-            aguas bravas con obstáculos, puertas y una zona de esquimotaje.
-            Los deportistas luchan por avanzar en rondas eliminatorias
-            hasta alcanzar la final.
-          </p>
-          <span class="modality-tag">Kayak Cross</span>
+          <span class="modality-tag">Beach Sprint</span>
         </div>
       </article>
 
@@ -523,284 +362,346 @@ footer p{
   </div>
 </section>
 
-<!-- ACTUALIDAD -->
 <section id="actualidad" style="background:#eaf3fc">
   <div class="container">
-
     <div class="section-heading">
       <span class="kicker">Noticias</span>
-      <h2>Actualidad del piragüismo</h2>
+      <h2>Actualidad del remo</h2>
       <p>
         Las principales noticias, competiciones y novedades del
-        piragüismo español e internacional.
+        remo español e internacional.
       </p>
     </div>
 
     <div class="news-box">
-      <h3>El camino hacia Los Ángeles 2028</h3>
+      <h3>El remo español, rumbo a Los Ángeles 2028</h3>
       <p>
-        La clasificación olímpica ya está en marcha. Los resultados
-        de las grandes competiciones internacionales serán decisivos
-        para conseguir las plazas de los próximos Juegos Olímpicos.
-        En esta página seguiremos la evolución de los rankings y las
-        principales citas del calendario.
+        El remo español afronta un nuevo ciclo olímpico con el objetivo
+        de consolidar su presencia internacional en las distintas
+        modalidades. En esta página seguiremos las grandes citas
+        internacionales y los resultados de los representantes españoles.
       </p>
     </div>
-
   </div>
 </section>
 
-<!-- RANKINGS -->
-<section id="rankings">
+<section id="calendario">
   <div class="container">
-
-    <div class="section-heading">
-      <span class="kicker">Clasificación internacional</span>
-      <h2>Rankings internacionales</h2>
-      <p>
-        Seguimiento de los rankings oficiales de la Federación
-        Internacional de Piragüismo (ICF), con especial atención
-        a los sistemas de clasificación para Los Ángeles 2028.
-      </p>
-    </div>
-
-    <div class="rankings-grid">
-
-      <article class="ranking-card">
-        <h3>Clasificación olímpica · Sprint</h3>
-        <p>
-          El ranking de aguas tranquilas se organiza por pruebas
-          olímpicas y asigna puntos a los Comités Olímpicos Nacionales.
-          Incluye diez clasificaciones: K1, K2, K4, C1 y C2 masculinos
-          y femeninos.
-        </p>
-
-        <div class="ranking-details">
-          <strong>Ventana de clasificación:</strong> abril de 2026 –
-          diciembre de 2027.<br>
-          <strong>Resultados contabilizados:</strong> los ocho mejores
-          de cada Comité Olímpico Nacional.<br>
-          <strong>Plazas olímpicas:</strong> 236.
-        </div>
-
-        <a class="ranking-link"
-           href="https://rankings.canoeicf.com/sprint"
-           target="_blank" rel="noopener">
-          Consultar ranking oficial de Sprint
-        </a>
-      </article>
-
-      <article class="ranking-card">
-        <h3>Clasificación olímpica · Eslalon</h3>
-        <p>
-          El ranking de eslalon clasifica individualmente a los
-          deportistas en seis pruebas: K1, C1 y Kayak Cross,
-          tanto en categoría masculina como femenina.
-        </p>
-
-        <div class="ranking-details">
-          <strong>Ventana de clasificación:</strong> julio de 2026 –
-          octubre de 2027.<br>
-          <strong>Resultados contabilizados:</strong> los cinco mejores
-          de cada palista.<br>
-          <strong>Plazas olímpicas:</strong> 82.
-        </div>
-
-        <a class="ranking-link"
-           href="https://rankings.canoeicf.com/slalom"
-           target="_blank" rel="noopener">
-          Consultar ranking oficial de Eslalon
-        </a>
-      </article>
-
-    </div>
-
-    <div class="ranking-note">
-      <strong>Importante:</strong> estos enlaces muestran los rankings
-      oficiales de clasificación olímpica de la ICF, que no deben
-      confundirse con los rankings mundiales ordinarios. Las posiciones
-      y puntuaciones pueden cambiar después de cada competición.
-      DDeportes Dani enlaza directamente con las clasificaciones oficiales
-      para evitar publicar datos desactualizados.
-    </div>
-
-  </div>
-</section>
-
-<!-- CALENDARIO -->
-<section id="calendario" style="background:#eaf3fc">
-  <div class="container">
-
     <div class="section-heading">
       <span class="kicker">Temporada 2027</span>
       <h2>Calendario internacional</h2>
       <p>
-        Principales competiciones internacionales de las modalidades
-        olímpicas de piragüismo. El calendario se actualizará conforme
-        se confirmen nuevas sedes y fechas.
+        Las principales competiciones internacionales de remo olímpico
+        y Beach Sprint. El calendario se organiza por modalidad.
       </p>
     </div>
 
     <div class="calendar-controls">
-
-      <select id="filterModality">
+      <select id="calendarModality">
         <option value="all">Todas las modalidades</option>
-        <option value="sprint">Aguas tranquilas (Sprint)</option>
-        <option value="slalom">Eslalon</option>
-        <option value="kayakcross">Kayak Cross</option>
+        <option value="olimpico">Remo olímpico</option>
+        <option value="beach">Beach Sprint</option>
       </select>
-
-      <select id="filterCategory">
-        <option value="all">Todas las categorías</option>
-        <option value="senior">Absoluta</option>
-        <option value="u23">Sub-23</option>
-        <option value="junior">Júnior</option>
-        <option value="youth">Juvenil</option>
-      </select>
-
     </div>
 
-    <div class="calendar-wrap">
+    <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Fecha</th>
             <th>Competición</th>
             <th>Modalidad</th>
-            <th>Categoría</th>
             <th>Sede</th>
           </tr>
         </thead>
-
         <tbody id="calendar-body">
 
-          <tr data-modality="slalom" data-category="senior">
-            <td>20–23 mayo</td>
-            <td class="event-name">Campeonato de Europa de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Absoluta</td>
-            <td>Cracovia (Polonia)</td>
+          <tr data-modality="beach">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Beach Sprint Series</td>
+            <td><span class="event-type">Beach Sprint</span></td>
+            <td>Antalya / Manavgat (Turquía)</td>
           </tr>
 
-          <tr data-modality="sprint" data-category="senior">
-            <td>27–30 mayo</td>
-            <td class="event-name">Copa del Mundo ICF de Sprint</td>
-            <td><span class="event-type">Sprint</span></td>
-            <td>Absoluta</td>
-            <td>Duisburgo (Alemania)</td>
+          <tr data-modality="beach">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">China Beach Sprints</td>
+            <td><span class="event-type">Beach Sprint</span></td>
+            <td>Yangjiang (China)</td>
           </tr>
 
-          <tr data-modality="slalom" data-category="senior">
-            <td>4–6 junio</td>
-            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Absoluta</td>
-            <td>Praga (República Checa)</td>
+          <tr data-modality="olimpico">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Campeonato de Europa Sub-19</td>
+            <td><span class="event-type">Remo olímpico</span></td>
+            <td>Por confirmar</td>
           </tr>
 
-          <tr data-modality="slalom" data-category="senior">
-            <td>11–13 junio</td>
-            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Absoluta</td>
-            <td>Augsburgo (Alemania)</td>
+          <tr data-modality="olimpico">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Campeonato de Europa Absoluto</td>
+            <td><span class="event-type">Remo olímpico</span></td>
+            <td>Bled (Eslovenia)</td>
           </tr>
 
-          <tr data-modality="sprint" data-category="senior">
-            <td>24–27 junio</td>
-            <td class="event-name">Juegos Europeos Estambul 2027</td>
-            <td><span class="event-type">Sprint</span></td>
-            <td>Absoluta</td>
-            <td>Estambul (Turquía)</td>
-          </tr>
-
-          <tr data-modality="slalom" data-category="junior">
-            <td>7–11 julio</td>
-            <td class="event-name">Campeonato de Europa Júnior y Sub-23 de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Júnior / Sub-23</td>
-            <td>Tacen – Liubliana (Eslovenia)</td>
-          </tr>
-
-          <tr data-modality="sprint" data-category="junior">
-            <td>14–18 julio</td>
-            <td class="event-name">Campeonato del Mundo Júnior y Sub-23 de Sprint</td>
-            <td><span class="event-type">Sprint</span></td>
-            <td>Júnior / Sub-23</td>
-            <td>Plovdiv (Bulgaria)</td>
-          </tr>
-
-          <tr data-modality="sprint" data-category="youth">
-            <td>27–29 julio</td>
-            <td class="event-name">Festival Olímpico de la Juventud Europea</td>
-            <td><span class="event-type">Sprint</span></td>
-            <td>Juvenil</td>
-            <td>Lignano (Italia)</td>
-          </tr>
-
-          <tr data-modality="sprint" data-category="senior">
-            <td>11–15 agosto</td>
-            <td class="event-name">Campeonato del Mundo ICF de Sprint</td>
-            <td><span class="event-type">Sprint</span></td>
-            <td>Absoluta</td>
+          <tr data-modality="olimpico">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Copa del Mundo de Szeged</td>
+            <td><span class="event-type">Remo olímpico</span></td>
             <td>Szeged (Hungría)</td>
           </tr>
 
-          <tr data-modality="slalom" data-category="senior">
-            <td>13–15 agosto</td>
-            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Absoluta</td>
-            <td>Lee Valley (Reino Unido)</td>
+          <tr data-modality="beach">
+            <td>17–18 junio</td>
+            <td class="event-name">Juegos Europeos Estambul 2027</td>
+            <td><span class="event-type">Beach Sprint</span></td>
+            <td>Estambul (Turquía)</td>
           </tr>
 
-          <tr data-modality="slalom" data-category="senior">
-            <td>20–22 agosto</td>
-            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Absoluta</td>
-            <td>Pau (Francia)</td>
+          <tr data-modality="olimpico">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Copa del Mundo de Račice</td>
+            <td><span class="event-type">Remo olímpico</span></td>
+            <td>Račice (República Checa)</td>
           </tr>
 
-          <tr data-modality="slalom" data-category="senior">
-            <td>7–12 septiembre</td>
-            <td class="event-name">Campeonato del Mundo ICF de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Absoluta</td>
-            <td>La Seu d'Urgell (España)</td>
+          <tr data-modality="olimpico">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Campeonato del Mundo Sub-19</td>
+            <td><span class="event-type">Remo olímpico</span></td>
+            <td>Plovdiv (Bulgaria)</td>
           </tr>
 
-          <tr data-modality="slalom" data-category="senior">
-            <td>30 septiembre – 3 octubre</td>
-            <td class="event-name">Copa del Mundo ICF de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Absoluta</td>
-            <td>Montgomery (Estados Unidos)</td>
+          <tr data-modality="olimpico">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Campeonato del Mundo Sub-23</td>
+            <td><span class="event-type">Remo olímpico</span></td>
+            <td>Plovdiv (Bulgaria)</td>
           </tr>
 
-          <tr data-modality="slalom" data-category="junior">
-            <td>9–14 noviembre</td>
-            <td class="event-name">Campeonato del Mundo Júnior y Sub-23 de Eslalon</td>
-            <td><span class="event-type">Eslalon</span></td>
-            <td>Júnior / Sub-23</td>
-            <td>Pattaya (Tailandia)</td>
+          <tr data-modality="olimpico">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">Campeonato del Mundo Absoluto</td>
+            <td><span class="event-type">Remo olímpico</span></td>
+            <td>Lucerna (Suiza)</td>
+          </tr>
+
+          <tr data-modality="beach">
+            <td>21–26 septiembre</td>
+            <td class="event-name">Campeonato de Europa de Remo Costero y Beach Sprint</td>
+            <td><span class="event-type">Beach Sprint</span></td>
+            <td>Harderwijk (Países Bajos)</td>
+          </tr>
+
+          <tr data-modality="beach">
+            <td>Fechas por confirmar</td>
+            <td class="event-name">World Rowing Beach Sprint Finals</td>
+            <td><span class="event-type">Beach Sprint</span></td>
+            <td>Oeiras (Portugal)</td>
+          </tr>
+
+        </tbody>
+      </table>
+      <div class="empty-message" id="calendarEmpty">
+        No hay competiciones para la modalidad seleccionada.
+      </div>
+      <div class="table-note">
+        Las fechas que aparecen como pendientes se completarán cuando
+        estén confirmadas en el calendario oficial de World Rowing.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados" style="background:#eaf3fc">
+  <div class="container">
+    <div class="section-heading">
+      <span class="kicker">Palmarés internacional</span>
+      <h2>Resultados españoles</h2>
+      <p>
+        Medallas y principales puestos de España en Campeonatos
+        de Europa, Campeonatos del Mundo y Juegos Olímpicos de la Juventud.
+      </p>
+    </div>
+
+    <div class="result-controls">
+      <select id="resultModality">
+        <option value="all">Todas las modalidades</option>
+        <option value="olimpico">Remo olímpico</option>
+        <option value="beach">Beach Sprint</option>
+      </select>
+
+      <select id="resultCategory">
+        <option value="all">Todas las categorías</option>
+        <option value="senior">Absoluta</option>
+        <option value="u23">Sub-23</option>
+        <option value="u19">Sub-19</option>
+        <option value="youth">Juegos Olímpicos de la Juventud</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Competición</th>
+            <th>Prueba</th>
+            <th>Deportistas</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody id="results-body">
+
+          <!-- REMO OLÍMPICO ABSOLUTO -->
+
+          <tr data-modality="olimpico" data-category="senior">
+            <td class="result-name">Mundial Absoluto 2026</td>
+            <td>Doble scull masculino</td>
+            <td>Rodrigo Conde / Caetano Horta</td>
+            <td>4.º puesto</td>
+          </tr>
+
+          <tr data-modality="olimpico" data-category="senior">
+            <td class="result-name">Mundial Absoluto 2026</td>
+            <td>Dos sin timonel masculino</td>
+            <td>Jaime Canalejo / Javier García</td>
+            <td>5.º puesto</td>
+          </tr>
+
+          <tr data-modality="olimpico" data-category="senior">
+            <td class="result-name">Europeo Absoluto 2026</td>
+            <td>Doble scull masculino</td>
+            <td>Rodrigo Conde / Caetano Horta</td>
+            <td><span class="medal silver">Plata</span></td>
+          </tr>
+
+          <!-- REMO OLÍMPICO SUB-19 -->
+
+          <tr data-modality="olimpico" data-category="u19">
+            <td class="result-name">Mundial Sub-19 2026</td>
+            <td>Cuatro sin timonel masculino</td>
+            <td>Borja Núñez, Juan Jesús Ortega, Robert Privistirescu y Manuel Cruz</td>
+            <td><span class="medal gold">Oro</span></td>
+          </tr>
+
+          <!-- REMO OLÍMPICO SUB-23 -->
+
+          <tr data-modality="olimpico" data-category="u23">
+            <td class="result-name">Mundial Sub-23 2026</td>
+            <td>Skiff femenino</td>
+            <td>Esther Fuerte</td>
+            <td><span class="medal bronze">Bronce</span></td>
+          </tr>
+
+          <tr data-modality="olimpico" data-category="u23">
+            <td class="result-name">Mundial Sub-23 2026</td>
+            <td>Cuatro sin timonel femenino</td>
+            <td>Emma Alimbau, Aina Arteman, Lidia Florido y Amanda Gil</td>
+            <td><span class="medal bronze">Bronce</span></td>
+          </tr>
+
+          <!-- BEACH SPRINT MUNDIAL -->
+
+          <tr data-modality="beach" data-category="senior">
+            <td class="result-name">Mundial Beach Sprint 2026</td>
+            <td>Doble mixto inclusivo</td>
+            <td>Marcos Delgado / Rocío Fraguela</td>
+            <td><span class="medal gold">Oro</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="u19">
+            <td class="result-name">Mundial Beach Sprint 2026</td>
+            <td>Solo masculino</td>
+            <td>Xavier Torres Montoro</td>
+            <td><span class="medal gold">Oro</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="u19">
+            <td class="result-name">Mundial Beach Sprint 2026</td>
+            <td>Doble mixto</td>
+            <td>Alfredo Mena / Blanca López Valera</td>
+            <td><span class="medal bronze">Bronce</span></td>
+          </tr>
+
+          <!-- BEACH SPRINT EUROPEO -->
+
+          <tr data-modality="beach" data-category="senior">
+            <td class="result-name">Europeo Beach Sprint 2026</td>
+            <td>Solo masculino</td>
+            <td>Ander Martín</td>
+            <td><span class="medal gold">Oro</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="senior">
+            <td class="result-name">Europeo Beach Sprint 2026</td>
+            <td>Solo femenino</td>
+            <td>Esther Briz</td>
+            <td><span class="medal gold">Oro</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="senior">
+            <td class="result-name">Europeo Beach Sprint 2026</td>
+            <td>Doble mixto inclusivo</td>
+            <td>Rocío Fraguela / Marcos Delgado</td>
+            <td><span class="medal gold">Oro</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="u19">
+            <td class="result-name">Europeo Beach Sprint 2026</td>
+            <td>Doble mixto Sub-19</td>
+            <td>Blanca López / Alfredo Mena</td>
+            <td><span class="medal gold">Oro</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="u19">
+            <td class="result-name">Europeo Beach Sprint 2026</td>
+            <td>Solo femenino Sub-19</td>
+            <td>Marina López</td>
+            <td><span class="medal silver">Plata</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="u19">
+            <td class="result-name">Europeo Beach Sprint 2026</td>
+            <td>Solo masculino Sub-19</td>
+            <td>Xavier Torres</td>
+            <td>Finalista</td>
+          </tr>
+
+          <!-- JUEGOS OLÍMPICOS DE LA JUVENTUD -->
+
+          <tr data-modality="beach" data-category="youth">
+            <td class="result-name">Juegos Olímpicos de la Juventud 2026</td>
+            <td>Solo masculino</td>
+            <td>Diego Molina Martínez</td>
+            <td><span class="medal silver">Plata</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="youth">
+            <td class="result-name">Juegos Olímpicos de la Juventud 2026</td>
+            <td>Solo femenino</td>
+            <td>Blanca López Valera</td>
+            <td><span class="medal bronze">Bronce</span></td>
+          </tr>
+
+          <tr data-modality="beach" data-category="youth">
+            <td class="result-name">Juegos Olímpicos de la Juventud 2026</td>
+            <td>Doble mixto</td>
+            <td>Blanca López / Diego Molina</td>
+            <td>5.º puesto · Diploma olímpico</td>
           </tr>
 
         </tbody>
       </table>
 
-      <div class="empty-message" id="emptyMessage">
-        No hay competiciones para los filtros seleccionados.
+      <div class="empty-message" id="resultsEmpty">
+        No hay resultados para los filtros seleccionados.
       </div>
 
-      <div class="calendar-note">
-        Calendario elaborado a partir de las programaciones publicadas
-        por la ICF y Paddle Europe. Algunas pruebas y campeonatos
-        continentales pueden incorporar nuevas fechas o sedes conforme
-        avance la temporada.
+      <div class="table-note">
+        Se recogen exclusivamente resultados de Campeonatos de Europa,
+        Campeonatos del Mundo y Juegos Olímpicos de la Juventud.
       </div>
     </div>
-
   </div>
 </section>
 
@@ -809,51 +710,65 @@ footer p{
 <footer>
   <strong>D DEPORTES DANI</strong>
   <p>Seguimiento del deporte español e internacional.</p>
-  <p>© 2027 DDeportes Dani</p>
+  <p>© 2026 DDeportes Dani</p>
 </footer>
 
 <script>
-const modalityFilter = document.getElementById("filterModality");
-const categoryFilter = document.getElementById("filterCategory");
-const rows = document.querySelectorAll("#calendar-body tr");
-const emptyMessage = document.getElementById("emptyMessage");
+const calendarModality = document.getElementById("calendarModality");
+const calendarRows = document.querySelectorAll("#calendar-body tr");
+const calendarEmpty = document.getElementById("calendarEmpty");
 
 function filterCalendar(){
-
-  const modality = modalityFilter.value;
-  const category = categoryFilter.value;
-
+  const modality = calendarModality.value;
   let visible = 0;
 
-  rows.forEach(row => {
+  calendarRows.forEach(row => {
+    const match =
+      modality === "all" ||
+      row.dataset.modality === modality;
 
-    const rowModality = row.dataset.modality;
-    const rowCategory = row.dataset.category;
+    row.style.display = match ? "" : "none";
+    if(match) visible++;
+  });
 
+  calendarEmpty.style.display = visible === 0 ? "block" : "none";
+}
+
+calendarModality.addEventListener("change",filterCalendar);
+
+const resultModality = document.getElementById("resultModality");
+const resultCategory = document.getElementById("resultCategory");
+const resultRows = document.querySelectorAll("#results-body tr");
+const resultsEmpty = document.getElementById("resultsEmpty");
+
+function filterResults(){
+  const modality = resultModality.value;
+  const category = resultCategory.value;
+  let visible = 0;
+
+  resultRows.forEach(row => {
     const modalityMatch =
-      modality === "all" || modality === rowModality;
+      modality === "all" ||
+      row.dataset.modality === modality;
 
     const categoryMatch =
       category === "all" ||
-      category === rowCategory ||
-      (category === "u23" && rowCategory === "junior");
+      row.dataset.category === category;
 
-    if(modalityMatch && categoryMatch){
-      row.style.display = "";
-      visible++;
-    }else{
-      row.style.display = "none";
-    }
+    const match = modalityMatch && categoryMatch;
 
+    row.style.display = match ? "" : "none";
+    if(match) visible++;
   });
 
-  emptyMessage.style.display = visible === 0 ? "block" : "none";
+  resultsEmpty.style.display = visible === 0 ? "block" : "none";
 }
 
-modalityFilter.addEventListener("change",filterCalendar);
-categoryFilter.addEventListener("change",filterCalendar);
+resultModality.addEventListener("change",filterResults);
+resultCategory.addEventListener("change",filterResults);
 
 filterCalendar();
+filterResults();
 </script>
 
 </body>
