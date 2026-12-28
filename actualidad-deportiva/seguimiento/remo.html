@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Remo | Seguimiento Diario - DDeportes Dani</title>
-<meta name="description" content="Actualidad del remo español, remo olímpico, Beach Sprint, calendario internacional, resultados y rankings.">
+<meta name="description" content="Actualidad del remo español, remo olímpico, Beach Sprint, calendario internacional y resultados.">
 
 <style>
 :root{
@@ -125,7 +125,7 @@ nav a:hover{
   min-height:390px;
   background:
     linear-gradient(90deg,rgba(7,27,56,.95),rgba(7,27,56,.55)),
-    url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1800&q=85")
+    url("https://conpaas.einzelnet.com/services/mediaservice/api/media/5e2d300740e018404964170a4a5d218f6d7c2565")
     center 55%/cover;
   display:flex;
   align-items:center;
@@ -327,31 +327,6 @@ section{
   margin-top:17px;
 }
 
-/* BLOQUES INFORMATIVOS */
-
-.info-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
-
-.info-card{
-  background:white;
-  border:1px solid var(--border);
-  padding:23px;
-}
-
-.info-card h3{
-  color:var(--navy);
-  font-size:17px;
-  margin-bottom:9px;
-}
-
-.info-card p{
-  color:var(--muted);
-  font-size:13px;
-}
-
 /* TABLAS */
 
 .table-container{
@@ -392,22 +367,8 @@ section{
   background:#f6f9fd;
 }
 
-.empty-state{
-  background:white;
-  border:1px dashed #b7c8da;
-  padding:35px 20px;
-  text-align:center;
-  color:var(--muted);
-}
-
-.empty-state h3{
-  color:var(--navy);
-  font-size:18px;
-  margin-bottom:7px;
-}
-
-.empty-state p{
-  font-size:13px;
+.data-table tr[hidden]{
+  display:none;
 }
 
 /* FILTROS */
@@ -438,6 +399,11 @@ section{
 
 /* CALENDARIO */
 
+.calendar-detail{
+  color:var(--muted);
+  font-size:11px;
+}
+
 .calendar-note{
   padding:17px 20px;
   background:#eaf3fc;
@@ -445,45 +411,6 @@ section{
   color:var(--blue);
   font-size:13px;
   margin-bottom:22px;
-}
-
-/* DEPORTISTAS */
-
-.athletes-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
-
-.athlete-card{
-  border:1px solid var(--border);
-  background:white;
-  overflow:hidden;
-}
-
-.athlete-placeholder{
-  height:180px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#eaf3fc;
-  color:var(--blue);
-  font-size:45px;
-}
-
-.athlete-content{
-  padding:18px;
-}
-
-.athlete-content h3{
-  color:var(--navy);
-  font-size:17px;
-}
-
-.athlete-content p{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:5px;
 }
 
 /* ACTUALIDAD */
@@ -570,14 +497,6 @@ footer a:hover{
   .modalities-grid{
     grid-template-columns:1fr;
   }
-
-  .info-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .athletes-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
 }
 
 @media(max-width:600px){
@@ -596,14 +515,6 @@ footer a:hover{
 
   .section h2{
     font-size:25px;
-  }
-
-  .info-grid{
-    grid-template-columns:1fr;
-  }
-
-  .athletes-grid{
-    grid-template-columns:1fr;
   }
 
   .modality-card img{
@@ -646,7 +557,7 @@ footer a:hover{
 <div class="topline">
   <div class="container topline-inner">
     <span>PERIÓDICO DEPORTIVO DIGITAL</span>
-    <span>REMO · COMPETICIÓN · ACTUALIDAD</span>
+    <span>REMO · CALENDARIO · RESULTADOS</span>
   </div>
 </div>
 
@@ -662,7 +573,7 @@ footer a:hover{
 
     <p>
       Toda la actualidad del remo español, las grandes competiciones
-      internacionales, los resultados y el seguimiento de nuestros deportistas.
+      internacionales y los resultados de las principales citas de remo olímpico y Beach Sprint.
     </p>
 
     <div class="hero-buttons">
@@ -682,8 +593,6 @@ footer a:hover{
     <a href="#actualidad">ACTUALIDAD</a>
     <a href="#calendario">CALENDARIO</a>
     <a href="#resultados">RESULTADOS</a>
-    <a href="#rankings">RANKINGS</a>
-    <a href="#deportistas">DEPORTISTAS</a>
   </div>
 </div>
 
@@ -714,8 +623,8 @@ footer a:hover{
       <article class="modality-card">
 
         <img
-          src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1100&q=85"
-          alt="Embarcaciones de remo en competición"
+          src="https://filippiboats.com/application/files/3017/4826/7112/ERU19Ch-2025_flex-slider_19.JPG.jpg"
+          alt="Tripulación española compitiendo en remo olímpico"
           loading="lazy"
         >
 
@@ -744,8 +653,8 @@ footer a:hover{
       <article class="modality-card">
 
         <img
-          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=85"
-          alt="Competición deportiva en la costa"
+          src="https://img.asmedia.epimg.net/resizer/v2/NHBOL6L2TVEHBIRG5YNEKFDKFA.jpeg?auth=c3634b639d4b039b4dad2aca2b23097ac6a5c4ad05771c39d00c95e6869d5b94&focal=2508%2C1232&height=828&width=1472"
+          alt="Equipo español compitiendo en Beach Sprint"
           loading="lazy"
         >
 
@@ -825,8 +734,7 @@ footer a:hover{
     </p>
 
     <div class="calendar-note">
-      El calendario se actualizará con las fechas y sedes
-      confirmadas oficialmente para cada competición.
+      Calendario internacional 2027 con las fechas y sedes publicadas por World Rowing. Las pruebas o sedes que todavía estén pendientes de confirmación se incorporarán cuando se anuncien oficialmente.
     </div>
 
     <div class="filters">
@@ -856,16 +764,77 @@ footer a:hover{
 
         <tbody id="calendar-body">
 
-          <tr>
-            <td colspan="4">
-              <div class="empty-state">
-                <h3>Calendario pendiente de actualización</h3>
-                <p>
-                  Incorporaremos las competiciones internacionales
-                  cuando sus fechas y sedes estén confirmadas.
-                </p>
-              </div>
+          <tr data-modality="beach">
+            <td>26–28 marzo 2027</td>
+            <td>World Rowing Beach Sprint Series – Antalya</td>
+            <td>Beach Sprint</td>
+            <td>Manavgat, Antalya (Turquía)</td>
+          </tr>
+
+          <tr data-modality="beach">
+            <td>14–15 abril 2027</td>
+            <td>World Rowing China Beach Sprints</td>
+            <td>Beach Sprint</td>
+            <td>Yangjiang (China)</td>
+          </tr>
+
+          <tr data-modality="olimpico">
+            <td>15–16 mayo 2027</td>
+            <td>Campeonato de Europa sub-19</td>
+            <td>Remo olímpico</td>
+            <td>Zagreb (Croacia)</td>
+          </tr>
+
+          <tr data-modality="olimpico">
+            <td>28–30 mayo 2027</td>
+            <td>Campeonato de Europa absoluto</td>
+            <td>Remo olímpico</td>
+            <td>Bled (Eslovenia)</td>
+          </tr>
+
+          <tr data-modality="olimpico">
+            <td>18–20 junio 2027</td>
+            <td>Copa del Mundo de remo – Szeged</td>
+            <td>Remo olímpico</td>
+            <td>Szeged (Hungría)</td>
+          </tr>
+
+          <tr data-modality="olimpico">
+            <td>9–11 julio 2027</td>
+            <td>Copa del Mundo de remo – Račice</td>
+            <td>Remo olímpico</td>
+            <td>Račice (Chequia)</td>
+          </tr>
+
+          <tr data-modality="olimpico">
+            <td>3–8 agosto 2027</td>
+            <td>Campeonatos del Mundo sub-19 y sub-23</td>
+            <td>Remo olímpico</td>
+            <td>Plovdiv (Bulgaria)</td>
+          </tr>
+
+          <tr data-modality="olimpico">
+            <td>23–29 agosto 2027</td>
+            <td>Campeonato del Mundo absoluto</td>
+            <td>Remo olímpico</td>
+            <td>Lucerna (Suiza)</td>
+          </tr>
+
+          <tr data-modality="beach">
+            <td>21–26 septiembre 2027</td>
+            <td>
+              Campeonato de Europa de remo costero y Beach Sprint
+              <span class="calendar-detail">(Beach Sprint: 23–24 septiembre)</span>
             </td>
+            <td>Beach Sprint</td>
+            <td>Harderwijk (Países Bajos)</td>
+          </tr>
+
+          <tr data-modality="beach">
+            <td>7–10 octubre 2027</td>
+            <td>World Rowing Beach Sprint Finals</td>
+            <td>Beach Sprint</td>
+            <td>Oeiras (Portugal)</td>
           </tr>
 
         </tbody>
@@ -888,11 +857,11 @@ footer a:hover{
       <span>COMPETICIÓN</span>
     </div>
 
-    <h2>Resultados</h2>
+    <h2>Resultados internacionales</h2>
 
     <p class="section-intro">
-      Resultados de los deportistas españoles en las principales
-      competiciones internacionales de remo.
+      Resultados destacados de la selección española en las principales
+      competiciones internacionales de remo olímpico y Beach Sprint.
     </p>
 
     <div class="filters">
@@ -908,7 +877,7 @@ footer a:hover{
       <label for="results-gender">Categoría:</label>
 
       <select id="results-gender">
-        <option value="todas">Masculina y femenina</option>
+        <option value="todas">Todas las categorías</option>
         <option value="masculina">Masculina</option>
         <option value="femenina">Femenina</option>
         <option value="mixta">Mixta</option>
@@ -932,150 +901,65 @@ footer a:hover{
 
         <tbody id="results-body">
 
-          <tr>
-            <td colspan="5">
-              <div class="empty-state">
-                <h3>Resultados pendientes de actualización</h3>
-                <p>
-                  Aquí publicaremos los resultados de los representantes
-                  españoles en las competiciones internacionales.
-                </p>
-              </div>
-            </td>
+          <tr data-modality="olimpico" data-gender="masculina">
+            <td>Campeonato del Mundo absoluto 2026</td>
+            <td>Doble scull masculino</td>
+            <td>Rodrigo Conde / Caetano Horta</td>
+            <td>Final A</td>
+            <td>4.º</td>
+          </tr>
+
+          <tr data-modality="olimpico" data-gender="masculina">
+            <td>Campeonato del Mundo absoluto 2026</td>
+            <td>Dos sin timonel masculino</td>
+            <td>Jaime Canalejo / Javier García</td>
+            <td>Final A</td>
+            <td>5.º</td>
+          </tr>
+
+          <tr data-modality="olimpico" data-gender="masculina">
+            <td>Campeonato de Europa absoluto 2026</td>
+            <td>Doble scull masculino</td>
+            <td>Rodrigo Conde / Caetano Horta</td>
+            <td>Medalla de plata</td>
+            <td>2.º</td>
+          </tr>
+
+          <tr data-modality="beach" data-gender="mixta">
+            <td>Campeonato del Mundo Beach Sprint 2026</td>
+            <td>Doble mixto inclusivo</td>
+            <td>Marcos Delgado / Rocío Fraguela</td>
+            <td>Medalla de oro</td>
+            <td>1.º</td>
+          </tr>
+
+          <tr data-modality="beach" data-gender="masculina">
+            <td>Campeonato del Mundo Beach Sprint 2026</td>
+            <td>Solo masculino sub-19</td>
+            <td>Xavier Torres Montoro</td>
+            <td>Medalla de oro</td>
+            <td>1.º</td>
+          </tr>
+
+          <tr data-modality="beach" data-gender="mixta">
+            <td>Campeonato del Mundo Beach Sprint 2026</td>
+            <td>Doble mixto sub-19</td>
+            <td>Alfredo Mena / Blanca López</td>
+            <td>Medalla de bronce</td>
+            <td>3.º</td>
+          </tr>
+
+          <tr data-modality="beach" data-gender="todas">
+            <td>Campeonato del Mundo Beach Sprint 2026</td>
+            <td>Medallero español</td>
+            <td>Selección española</td>
+            <td>2 oros y 1 bronce; segunda en el medallero</td>
+            <td>2.ª</td>
           </tr>
 
         </tbody>
 
       </table>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- RANKINGS -->
-
-<section class="section" id="rankings">
-
-  <div class="container">
-
-    <div class="section-label">
-      <span>CLASIFICACIONES</span>
-    </div>
-
-    <h2>Rankings internacionales</h2>
-
-    <p class="section-intro">
-      Clasificaciones internacionales de las pruebas de remo,
-      con especial atención a la posición de los deportistas españoles.
-    </p>
-
-    <div class="filters">
-
-      <label for="ranking-modality">Modalidad:</label>
-
-      <select id="ranking-modality">
-        <option value="olimpico">Remo olímpico</option>
-        <option value="beach">Beach Sprint</option>
-      </select>
-
-      <label for="ranking-gender">Categoría:</label>
-
-      <select id="ranking-gender">
-        <option value="masculina">Masculina</option>
-        <option value="femenina">Femenina</option>
-        <option value="mixta">Mixta</option>
-      </select>
-
-    </div>
-
-    <div class="table-container">
-
-      <table class="data-table">
-
-        <thead>
-          <tr>
-            <th>Posición</th>
-            <th>Deportista / Equipo</th>
-            <th>País</th>
-            <th>Puntos</th>
-          </tr>
-        </thead>
-
-        <tbody id="ranking-body">
-
-          <tr>
-            <td colspan="4">
-              <div class="empty-state">
-                <h3>Ranking pendiente de actualización</h3>
-                <p>
-                  Se incorporarán las clasificaciones oficiales
-                  cuando estén disponibles para cada modalidad y prueba.
-                </p>
-              </div>
-            </td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <p style="font-size:11px;color:#687b91;margin-top:12px">
-      Las posiciones y puntuaciones se publicarán únicamente
-      cuando exista una clasificación oficial verificable.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- DEPORTISTAS -->
-
-<section class="section grey" id="deportistas">
-
-  <div class="container">
-
-    <div class="section-label">
-      <span>PROTAGONISTAS</span>
-    </div>
-
-    <h2>Deportistas españoles</h2>
-
-    <p class="section-intro">
-      Seguimiento de los representantes españoles del remo,
-      sus resultados y actuaciones en el panorama internacional.
-    </p>
-
-    <div class="athletes-grid" id="athletes-grid">
-
-      <article class="athlete-card">
-
-        <div class="athlete-placeholder">R</div>
-
-        <div class="athlete-content">
-          <h3>Próximamente</h3>
-          <p>
-            Perfiles de los deportistas españoles de remo olímpico.
-          </p>
-        </div>
-
-      </article>
-
-      <article class="athlete-card">
-
-        <div class="athlete-placeholder">B</div>
-
-        <div class="athlete-content">
-          <h3>Próximamente</h3>
-          <p>
-            Perfiles de los representantes españoles de Beach Sprint.
-          </p>
-        </div>
-
-      </article>
 
     </div>
 
@@ -1095,7 +979,7 @@ footer a:hover{
 
       <p>
         DDeportes Dani acerca las competiciones, los resultados
-        y los protagonistas del remo español a los aficionados
+        y la actualidad del remo español a los aficionados
         al deporte olímpico.
       </p>
 
@@ -1119,7 +1003,7 @@ footer a:hover{
   <p>REMO · SEGUIMIENTO DIARIO</p>
 
   <p>
-    Actualidad, competiciones y deportistas españoles.
+    Actualidad, calendario internacional y resultados.
   </p>
 
   <p style="margin-top:15px">
@@ -1139,39 +1023,56 @@ footer a:hover{
 </footer>
 
 <script>
-
-/* FILTROS DE MODALIDAD Y CATEGORÍA */
+/* FILTROS DE CALENDARIO Y RESULTADOS */
 
 const calendarModality = document.getElementById("calendar-modality");
 const resultsModality = document.getElementById("results-modality");
 const resultsGender = document.getElementById("results-gender");
-const rankingModality = document.getElementById("ranking-modality");
-const rankingGender = document.getElementById("ranking-gender");
 
-/*
-  Los filtros quedan preparados para conectarlos
-  con los datos oficiales de cada competición.
-*/
+function actualizarCalendario(){
 
-function actualizarFiltros(){
+  const modalidad = calendarModality.value;
 
-  const filtros = {
-    calendario: calendarModality.value,
-    resultadosModalidad: resultsModality.value,
-    resultadosCategoria: resultsGender.value,
-    rankingModalidad: rankingModality.value,
-    rankingCategoria: rankingGender.value
-  };
+  document.querySelectorAll("#calendar-body tr[data-modality]").forEach(fila => {
 
-  console.log("Filtros de remo:", filtros);
+    fila.hidden =
+      modalidad !== "todas" &&
+      fila.dataset.modality !== modalidad;
+
+  });
 
 }
 
-calendarModality.addEventListener("change", actualizarFiltros);
-resultsModality.addEventListener("change", actualizarFiltros);
-resultsGender.addEventListener("change", actualizarFiltros);
-rankingModality.addEventListener("change", actualizarFiltros);
-rankingGender.addEventListener("change", actualizarFiltros);
+function actualizarResultados(){
+
+  const modalidad = resultsModality.value;
+  const categoria = resultsGender.value;
+
+  document.querySelectorAll("#results-body tr[data-modality]").forEach(fila => {
+
+    const coincideModalidad =
+      modalidad === "todas" ||
+      fila.dataset.modality === modalidad;
+
+    const generoFila = fila.dataset.gender;
+
+    const coincideCategoria =
+      categoria === "todas" ||
+      generoFila === categoria ||
+      generoFila === "todas";
+
+    fila.hidden = !(coincideModalidad && coincideCategoria);
+
+  });
+
+}
+
+calendarModality.addEventListener("change", actualizarCalendario);
+resultsModality.addEventListener("change", actualizarResultados);
+resultsGender.addEventListener("change", actualizarResultados);
+
+actualizarCalendario();
+actualizarResultados();
 
 </script>
 
