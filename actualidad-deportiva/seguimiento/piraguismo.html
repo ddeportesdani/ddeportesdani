@@ -19,6 +19,10 @@
   --white:#fff;
   --border:#dce7f2;
   --shadow:0 12px 30px rgba(7,27,56,.09);
+  --green:#16834a;
+  --green-bg:#e8f7ef;
+  --red:#b54747;
+  --red-bg:#fff0f0;
 }
 
 *{box-sizing:border-box}
@@ -236,64 +240,158 @@ section{padding:65px 0}
   margin:0;
 }
 
-.rankings-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:22px;
+/* RANKINGS */
+
+.ranking-intro{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px 25px;
+  margin-bottom:25px;
+  box-shadow:var(--shadow);
+}
+
+.ranking-intro p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin:0;
+}
+
+.ranking-date{
+  display:inline-block;
+  margin-top:12px;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+.ranking-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:20px 0 28px;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 11px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.status-in{
+  color:var(--green);
+  background:var(--green-bg);
+}
+
+.status-out{
+  color:var(--red);
+  background:var(--red-bg);
+}
+
+.ranking-subtitle{
+  color:var(--navy);
+  font-size:23px;
+  font-weight:900;
+  margin:35px 0 8px;
+}
+
+.ranking-description{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0 0 18px;
 }
 
 .ranking-card{
   background:white;
   border:1px solid var(--border);
   border-radius:17px;
-  padding:27px;
+  padding:25px;
   box-shadow:var(--shadow);
+  margin-bottom:23px;
 }
 
 .ranking-card h3{
   color:var(--navy);
-  font-size:21px;
-  margin:0 0 12px;
+  font-size:19px;
+  margin:0 0 8px;
 }
 
-.ranking-card p{
+.ranking-card>p{
   color:var(--muted);
-  font-size:14px;
+  font-size:13px;
   line-height:1.7;
+  margin:0 0 17px;
 }
 
-.ranking-details{
-  background:var(--light);
-  border-radius:12px;
-  padding:15px;
-  margin:18px 0;
+.ranking-table-wrap{
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:11px;
+}
+
+.ranking-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:540px;
+}
+
+.ranking-table thead{
+  background:var(--navy);
+  color:white;
+}
+
+.ranking-table th,
+.ranking-table td{
+  padding:13px 15px;
+  text-align:left;
+  font-size:13px;
+  border-bottom:1px solid var(--border);
+}
+
+.ranking-table th{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+
+.ranking-table tbody tr:last-child td{border-bottom:0}
+.ranking-table tbody tr:hover{background:#f5f9ff}
+
+.ranking-table .position{
+  color:var(--navy);
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.ranking-table .athlete{
+  font-weight:800;
+  color:var(--navy);
+}
+
+.ranking-table .status-cell{min-width:175px}
+
+.ranking-note{
+  margin-top:25px;
+  background:#fff;
+  border-left:4px solid var(--blue);
+  padding:19px 21px;
+  border-radius:8px;
+  color:var(--muted);
   font-size:13px;
   line-height:1.8;
 }
 
-.ranking-link{
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  padding:12px 17px;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:800;
-  transition:.2s;
-}
-
-.ranking-link:hover{background:var(--navy)}
-
-.ranking-note{
-  margin-top:24px;
-  background:#fff;
-  border-left:4px solid var(--blue);
-  padding:18px 20px;
-  border-radius:8px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
+.ranking-note strong{color:var(--navy)}
 
 .calendar-controls{
   display:flex;
@@ -326,26 +424,27 @@ table{
   border-collapse:collapse;
 }
 
-thead{
+.calendar-wrap thead{
   background:var(--navy);
   color:white;
 }
 
-th,td{
+.calendar-wrap th,
+.calendar-wrap td{
   padding:16px 18px;
   text-align:left;
   font-size:13px;
 }
 
-th{
+.calendar-wrap th{
   font-size:12px;
   text-transform:uppercase;
   letter-spacing:.5px;
 }
 
-tbody tr{border-bottom:1px solid var(--border)}
-tbody tr:last-child{border-bottom:0}
-tbody tr:hover{background:#f4f9ff}
+.calendar-wrap tbody tr{border-bottom:1px solid var(--border)}
+.calendar-wrap tbody tr:last-child{border-bottom:0}
+.calendar-wrap tbody tr:hover{background:#f4f9ff}
 
 .event-name{
   font-weight:800;
@@ -393,7 +492,6 @@ footer p{
 
 @media(max-width:850px){
   .modalities{grid-template-columns:1fr 1fr}
-  .rankings-grid{grid-template-columns:1fr}
 }
 
 @media(max-width:600px){
@@ -406,8 +504,10 @@ footer p{
   .section-nav{gap:2px}
   .section-nav a{padding:9px 10px;font-size:11px}
   .calendar-wrap{overflow-x:auto}
-  table{min-width:720px}
+  .calendar-wrap table{min-width:720px}
   .news-box{padding:25px}
+  .ranking-card{padding:17px}
+  .ranking-intro{padding:18px}
 }
 </style>
 </head>
@@ -556,72 +656,297 @@ footer p{
 
     <div class="section-heading">
       <span class="kicker">Clasificación internacional</span>
-      <h2>Rankings internacionales</h2>
+      <h2>Camino a Los Ángeles 2028</h2>
       <p>
-        Seguimiento de los rankings oficiales de la Federación
-        Internacional de Piragüismo (ICF), con especial atención
-        a los sistemas de clasificación para Los Ángeles 2028.
+        Seguimiento de la clasificación olímpica del piragüismo.
+        Consulta la posición de España en Sprint y la situación
+        de los mejores palistas españoles en Slalom y Kayak Cross.
       </p>
     </div>
 
-    <div class="rankings-grid">
-
-      <article class="ranking-card">
-        <h3>Clasificación olímpica · Sprint</h3>
-        <p>
-          El ranking de aguas tranquilas se organiza por pruebas
-          olímpicas y asigna puntos a los Comités Olímpicos Nacionales.
-          Incluye diez clasificaciones: K1, K2, K4, C1 y C2 masculinos
-          y femeninos.
-        </p>
-
-        <div class="ranking-details">
-          <strong>Ventana de clasificación:</strong> abril de 2026 –
-          diciembre de 2027.<br>
-          <strong>Resultados contabilizados:</strong> los ocho mejores
-          de cada Comité Olímpico Nacional.<br>
-          <strong>Plazas olímpicas:</strong> 236.
-        </div>
-
-        <a class="ranking-link"
-           href="https://rankings.canoeicf.com/sprint"
-           target="_blank" rel="noopener">
-          Consultar ranking oficial de Sprint
-        </a>
-      </article>
-
-      <article class="ranking-card">
-        <h3>Clasificación olímpica · Slalom</h3>
-        <p>
-          El ranking de Slalom clasifica individualmente a los
-          deportistas en seis pruebas: K1, C1 y Kayak Cross,
-          tanto en categoría masculina como femenina.
-        </p>
-
-        <div class="ranking-details">
-          <strong>Ventana de clasificación:</strong> julio de 2026 –
-          octubre de 2027.<br>
-          <strong>Resultados contabilizados:</strong> los cinco mejores
-          de cada palista.<br>
-          <strong>Plazas olímpicas:</strong> 82.
-        </div>
-
-        <a class="ranking-link"
-           href="https://rankings.canoeicf.com/slalom"
-           target="_blank" rel="noopener">
-          Consultar ranking oficial de Slalom
-        </a>
-      </article>
-
+    <div class="ranking-intro">
+      <p>
+        Las siguientes tablas muestran la clasificación provisional
+        de la ICF. La situación de plaza olímpica puede cambiar con
+        cada competición y no supone todavía una plaza adjudicada
+        para los Juegos de Los Ángeles 2028.
+      </p>
+      <span class="ranking-date">
+        Sprint: actualización 14 diciembre 2026 · Slalom: actualización 1 diciembre 2026
+      </span>
     </div>
 
+    <div class="ranking-legend">
+      <span class="status status-in">En plaza provisional</span>
+      <span class="status status-out">Fuera del corte provisional</span>
+    </div>
+
+    <!-- SPRINT -->
+    <h3 class="ranking-subtitle">Aguas tranquilas (Sprint)</h3>
+    <p class="ranking-description">
+      Clasificación por países en las diez pruebas olímpicas.
+      Se indica la posición de España y si actualmente se encuentra
+      dentro del corte provisional de plazas por ranking.
+    </p>
+
+    <article class="ranking-card">
+      <h3>Ranking olímpico · España</h3>
+      <p>Clasificación por embarcación y categoría.</p>
+
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Prueba</th>
+              <th>Posición de España</th>
+              <th>Situación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>K4 masculino</td>
+              <td class="position">6.º</td>
+              <td class="status-cell"><span class="status status-in">En plaza provisional</span></td>
+            </tr>
+            <tr>
+              <td>K2 masculino</td>
+              <td class="position">6.º</td>
+              <td class="status-cell"><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td>K1 masculino</td>
+              <td class="position">8.º</td>
+              <td class="status-cell"><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td>C2 masculino</td>
+              <td class="position">1.º</td>
+              <td class="status-cell"><span class="status status-in">En plaza provisional</span></td>
+            </tr>
+            <tr>
+              <td>C1 masculino</td>
+              <td class="position">5.º</td>
+              <td class="status-cell"><span class="status status-in">En plaza provisional</span></td>
+            </tr>
+            <tr>
+              <td>K4 femenino</td>
+              <td class="position">2.º</td>
+              <td class="status-cell"><span class="status status-in">En plaza provisional</span></td>
+            </tr>
+            <tr>
+              <td>K2 femenino</td>
+              <td class="position">7.º</td>
+              <td class="status-cell"><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td>K1 femenino</td>
+              <td class="position">8.º</td>
+              <td class="status-cell"><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td>C2 femenino</td>
+              <td class="position">4.º</td>
+              <td class="status-cell"><span class="status status-in">En plaza provisional</span></td>
+            </tr>
+            <tr>
+              <td>C1 femenino</td>
+              <td class="position">11.º</td>
+              <td class="status-cell"><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- SLALOM -->
+    <h3 class="ranking-subtitle">Slalom</h3>
+    <p class="ranking-description">
+      Los dos mejores españoles de cada ranking olímpico individual,
+      con su posición mundial y situación dentro o fuera del corte
+      provisional de clasificación.
+    </p>
+
+    <article class="ranking-card">
+      <h3>K1 masculino</h3>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Deportista</th>
+              <th>Ranking</th>
+              <th>Situación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="athlete">Pau Echaniz</td>
+              <td class="position">15.º</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td class="athlete">Miquel Travé</td>
+              <td class="position">21.º</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="ranking-card">
+      <h3>C1 masculino</h3>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Deportista</th>
+              <th>Ranking</th>
+              <th>Situación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="athlete">Miquel Travé</td>
+              <td class="position">1.º</td>
+              <td><span class="status status-in">En plaza provisional</span></td>
+            </tr>
+            <tr>
+              <td class="athlete">Alex Segura</td>
+              <td class="position">44.º</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="ranking-card">
+      <h3>K1 femenino</h3>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Deportista</th>
+              <th>Ranking</th>
+              <th>Situación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="athlete">Maialen Chourraut</td>
+              <td class="position">9.ª</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td class="athlete">Laia Sorribes</td>
+              <td class="position">20.ª</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="ranking-card">
+      <h3>C1 femenino</h3>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Deportista</th>
+              <th>Ranking</th>
+              <th>Situación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="athlete">Miren Lazkano</td>
+              <td class="position">5.ª</td>
+              <td><span class="status status-in">En plaza provisional</span></td>
+            </tr>
+            <tr>
+              <td class="athlete">Klara Olazabal</td>
+              <td class="position">28.ª</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- KAYAK CROSS -->
+    <h3 class="ranking-subtitle">Kayak Cross</h3>
+    <p class="ranking-description">
+      Los dos mejores españoles de cada clasificación de Kayak Cross,
+      separados por categoría masculina y femenina.
+    </p>
+
+    <article class="ranking-card">
+      <h3>Kayak Cross masculino</h3>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Deportista</th>
+              <th>Ranking</th>
+              <th>Situación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="athlete">Manuel Ochoa</td>
+              <td class="position">7.º</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td class="athlete">Pau Echaniz</td>
+              <td class="position">14.º</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="ranking-card">
+      <h3>Kayak Cross femenino</h3>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Deportista</th>
+              <th>Ranking</th>
+              <th>Situación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="athlete">Miren Lazkano</td>
+              <td class="position">9.ª</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+            <tr>
+              <td class="athlete">Laia Sorribes</td>
+              <td class="position">25.ª</td>
+              <td><span class="status status-out">Fuera del corte</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
     <div class="ranking-note">
-      <strong>Importante:</strong> estos enlaces muestran los rankings
-      oficiales de clasificación olímpica de la ICF, que no deben
-      confundirse con los rankings mundiales ordinarios. Las posiciones
-      y puntuaciones pueden cambiar después de cada competición.
-      DDeportes Dani enlaza directamente con las clasificaciones oficiales
-      para evitar publicar datos desactualizados.
+      <strong>Cómo interpretar las plazas:</strong><br>
+      La etiqueta «En plaza provisional» indica que España o el deportista
+      aparecen actualmente dentro de los puestos que otorgan plaza por
+      ranking según la clasificación de la ICF. «Fuera del corte» indica
+      que todavía no se encuentran en esos puestos.<br><br>
+
+      Estas posiciones no equivalen a plazas olímpicas adjudicadas.
+      Los rankings continúan abiertos y las plazas se asignarán una vez
+      finalizados los respectivos periodos de clasificación. Además,
+      existen otras vías de clasificación, como los clasificatorios
+      continentales.
     </div>
 
   </div>
