@@ -275,6 +275,11 @@ tbody tr:hover{background:#f2f8ff}
   color:var(--blue);
 }
 
+.points{
+  font-weight:bold;
+  color:var(--navy);
+}
+
 .category{
   display:inline-block;
   padding:5px 9px;
@@ -429,8 +434,6 @@ footer a:hover{color:#53b3ff}
 
 </header>
 
-<!-- PORTADA -->
-
 <section class="hero">
 
   <div class="hero-content">
@@ -457,8 +460,6 @@ footer a:hover{color:#53b3ff}
 </section>
 
 <main>
-
-<!-- MODALIDADES -->
 
 <section class="container" id="modalidades">
 
@@ -510,8 +511,6 @@ footer a:hover{color:#53b3ff}
 
 </section>
 
-<!-- CAMINO A LOS ÁNGELES -->
-
 <section class="container" id="los-angeles">
 
   <div class="feature-box">
@@ -539,8 +538,6 @@ footer a:hover{color:#53b3ff}
   </div>
 
 </section>
-
-<!-- CALENDARIO -->
 
 <section class="container" id="calendario">
 
@@ -670,13 +667,6 @@ footer a:hover{color:#53b3ff}
         </tr>
 
         <tr data-month="abril">
-          <td>12-18 abril</td>
-          <td>Czechia Para Badminton International</td>
-          <td><span class="category">Parabádminton</span></td>
-          <td>Praga (Chequia)</td>
-        </tr>
-
-        <tr data-month="abril">
           <td>16-18 abril</td>
           <td>Swedish Junior</td>
           <td><span class="category">Junior International Series</span></td>
@@ -747,13 +737,6 @@ footer a:hover{color:#53b3ff}
         </tr>
 
         <tr data-month="junio">
-          <td>23-27 junio</td>
-          <td>British and Irish Para Badminton International</td>
-          <td><span class="category">Parabádminton</span></td>
-          <td>Sheffield (Reino Unido)</td>
-        </tr>
-
-        <tr data-month="junio">
           <td>29 junio - 3 julio</td>
           <td>Italian Open</td>
           <td><span class="category">International Series</span></td>
@@ -779,13 +762,6 @@ footer a:hover{color:#53b3ff}
           <td>Spanish International</td>
           <td><span class="category">International Series</span></td>
           <td>Huesca (España)</td>
-        </tr>
-
-        <tr data-month="agosto">
-          <td>2 agosto</td>
-          <td>Campeonato de Europa de Parabádminton</td>
-          <td><span class="category">Europeo</span></td>
-          <td>Ginebra (Suiza)</td>
         </tr>
 
         <tr data-month="agosto">
@@ -942,13 +918,6 @@ footer a:hover{color:#53b3ff}
           <td>Las Torres de Cotillas (España)</td>
         </tr>
 
-        <tr data-month="diciembre">
-          <td>8 diciembre</td>
-          <td>Thailand Para Badminton International</td>
-          <td><span class="category">Parabádminton</span></td>
-          <td>Bangkok (Tailandia)</td>
-        </tr>
-
       </tbody>
 
     </table>
@@ -965,8 +934,6 @@ footer a:hover{color:#53b3ff}
 
 </section>
 
-<!-- RESULTADOS ABSOLUTOS -->
-
 <section class="container" id="resultados">
 
   <div class="section-title">
@@ -981,7 +948,6 @@ footer a:hover{color:#53b3ff}
 
     <button class="tab active" data-result="absoluto">Absoluto</button>
     <button class="tab" data-result="junior">Junior y categorías inferiores</button>
-    <button class="tab" data-result="para">Parabádminton</button>
 
   </div>
 
@@ -1131,31 +1097,13 @@ footer a:hover{color:#53b3ff}
             <td>Río 2016</td>
           </tr>
 
-          <tr>
-            <td>Juegos Olímpicos</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal silver">🥈 Plata</span></td>
-            <td>París 2024*</td>
-          </tr>
-
         </tbody>
 
       </table>
 
     </div>
 
-    <p class="update">
-      *Corrección: Carolina Marín no consiguió medalla en París 2024;
-      se retiró por lesión durante las semifinales. Esta fila no
-      representa una medalla oficial y se retirará de la tabla
-      de medallistas. Se incluye únicamente como referencia
-      histórica de su participación.
-    </p>
-
   </div>
-
-  <!-- JUNIOR -->
 
   <div class="panel" id="junior">
 
@@ -1261,32 +1209,7 @@ footer a:hover{color:#53b3ff}
 
   </div>
 
-  <!-- PARABÁDMINTON -->
-
-  <div class="panel" id="para">
-
-    <div class="empty-state">
-
-      <h3>Parabádminton</h3>
-
-      <p>
-        El seguimiento del parabádminton incluirá los resultados
-        de los deportistas españoles en los campeonatos de Europa,
-        del mundo y grandes competiciones internacionales.
-      </p>
-
-      <p>
-        Se incorporarán las categorías funcionales y las pruebas
-        correspondientes a cada competición.
-      </p>
-
-    </div>
-
-  </div>
-
 </section>
-
-<!-- RANKING -->
 
 <section class="container" id="ranking">
 
@@ -1326,53 +1249,86 @@ footer a:hover{color:#53b3ff}
 
   </div>
 
-  <!-- INDIVIDUAL MASCULINO -->
-
   <div class="panel active" id="masculino">
 
-    <div class="empty-state">
+    <div class="table-wrap">
 
-      <h3>Individual masculino</h3>
+      <table>
 
-      <p>
-        Pablo Abián y Álvaro Leal son dos de los principales
-        referentes españoles de esta prueba.
-      </p>
+        <thead>
+          <tr>
+            <th>Posición</th>
+            <th>Deportista</th>
+            <th>País</th>
+            <th>Puntos BWF</th>
+          </tr>
+        </thead>
 
-      <p>
-        La clasificación individual completa y las posiciones
-        de los jugadores españoles fuera del top 100 quedan
-        pendientes de contrastar con el listado íntegro de BWF.
-      </p>
+        <tbody>
+
+          <tr>
+            <td class="position">130.º</td>
+            <td><strong>Álvaro Leal</strong></td>
+            <td>España</td>
+            <td class="points">15.868</td>
+          </tr>
+
+        </tbody>
+
+      </table>
 
     </div>
 
-  </div>
+    <p class="update">
+      Álvaro Leal es el español mejor clasificado en individual masculino
+      con 15.868 puntos.
+    </p>
 
-  <!-- INDIVIDUAL FEMENINO -->
+  </div>
 
   <div class="panel" id="femenino">
 
-    <div class="empty-state">
+    <div class="table-wrap">
 
-      <h3>Individual femenino</h3>
+      <table>
 
-      <p>
-        Clara Azurmendi, Ania Setién y otras representantes
-        españolas forman parte del seguimiento de esta prueba.
-      </p>
+        <thead>
+          <tr>
+            <th>Posición</th>
+            <th>Deportista</th>
+            <th>País</th>
+            <th>Puntos BWF</th>
+          </tr>
+        </thead>
 
-      <p>
-        La clasificación individual completa y las posiciones
-        de las jugadoras españolas fuera del top 100 quedan
-        pendientes de contrastar con el listado íntegro de BWF.
-      </p>
+        <tbody>
+
+          <tr>
+            <td class="position">135.ª</td>
+            <td><strong>Clara Azurmendi</strong></td>
+            <td>España</td>
+            <td class="points">14.106</td>
+          </tr>
+
+          <tr>
+            <td class="position">136.ª</td>
+            <td><strong>Ania Setién</strong></td>
+            <td>España</td>
+            <td class="points">14.090</td>
+          </tr>
+
+        </tbody>
+
+      </table>
 
     </div>
 
-  </div>
+    <p class="update">
+      Clara Azurmendi y Ania Setién ocupan las posiciones 135.ª y 136.ª,
+      respectivamente, en el ranking mundial individual femenino.
+    </p>
 
-  <!-- DOBLES MASCULINO -->
+  </div>
 
   <div class="panel" id="doblesmasc">
 
@@ -1403,8 +1359,6 @@ footer a:hover{color:#53b3ff}
     </div>
 
   </div>
-
-  <!-- DOBLES FEMENINO -->
 
   <div class="panel" id="doblesfem">
 
@@ -1441,8 +1395,6 @@ footer a:hover{color:#53b3ff}
     </div>
 
   </div>
-
-  <!-- DOBLES MIXTO -->
 
   <div class="panel" id="mixto">
 
@@ -1481,8 +1433,6 @@ footer a:hover{color:#53b3ff}
   </p>
 
 </section>
-
-<!-- DEPORTISTAS ESPAÑOLES -->
 
 <section class="container" id="deportistas">
 
@@ -1607,8 +1557,6 @@ footer a:hover{color:#53b3ff}
 
 </section>
 
-<!-- REGLAMENTO -->
-
 <section class="container" id="normativa">
 
   <div class="section-title">
@@ -1632,8 +1580,6 @@ footer a:hover{color:#53b3ff}
 
 </section>
 
-<!-- CIERRE -->
-
 <section class="container">
 
   <div class="feature-box">
@@ -1656,8 +1602,6 @@ footer a:hover{color:#53b3ff}
 </section>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer>
 
