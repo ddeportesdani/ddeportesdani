@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bádminton | Seguimiento Diario - DDeportes Dani</title>
+<meta name="description" content="Actualidad, calendario internacional, resultados y ranking mundial del bádminton español en DDeportes Dani.">
+
+<style>
+:root{
+  --navy:#071b38;
+  --blue:#0878df;
+  --blue2:#1597ff;
+  --light:#eaf4ff;
+  --text:#172b46;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce7f3;
+  --bg:#f4f7fb;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo span{color:#39a4ff}
+
+nav{
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+nav a:hover{color:#54b5ff}
+
+.hero{
+  min-height:380px;
+  display:flex;
+  align-items:center;
+  padding:65px 8%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(4,20,45,.94),rgba(4,20,45,.45)),
+  url("https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=1800&q=85")
+  center/cover;
+}
+
+.hero-content{max-width:720px}
+
+.tag{
+  display:inline-block;
+  background:var(--blue);
+  padding:8px 14px;
+  border-radius:4px;
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.hero h1{
+  font-size:48px;
+  margin:18px 0 12px;
+  text-transform:uppercase;
+}
+
+.hero p{
+  font-size:17px;
+  line-height:1.7;
+  max-width:650px;
+  color:#e4efff;
+}
+
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.hero-buttons a{
+  padding:13px 20px;
+  border-radius:5px;
+  font-size:13px;
+  font-weight:bold;
+  background:var(--blue);
+}
+
+.hero-buttons a.secondary{
+  background:transparent;
+  border:1px solid white;
+}
+
+.container{
+  width:88%;
+  max-width:1250px;
+  margin:45px auto;
+}
+
+.section-title{
+  margin-bottom:25px;
+}
+
+.section-title h2{
+  color:var(--navy);
+  font-size:27px;
+  margin:0 0 8px;
+}
+
+.section-title p{
+  color:var(--muted);
+  line-height:1.6;
+  margin:0;
+}
+
+.section-title:after{
+  content:"";
+  display:block;
+  width:55px;
+  height:4px;
+  background:var(--blue);
+  margin-top:14px;
+}
+
+.intro-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+}
+
+.modality{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:22px 15px;
+  text-align:center;
+  transition:.2s;
+}
+
+.modality:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(7,27,56,.09);
+}
+
+.modality .symbol{
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.modality h3{
+  font-size:14px;
+  color:var(--navy);
+  margin:0 0 8px;
+}
+
+.modality p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin:0;
+}
+
+.info-box{
+  background:#e9f3ff;
+  border-left:4px solid var(--blue);
+  padding:20px;
+  border-radius:5px;
+  line-height:1.7;
+  margin-top:25px;
+}
+
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:20px 0;
+}
+
+.tab{
+  border:1px solid var(--border);
+  background:white;
+  color:var(--navy);
+  padding:11px 16px;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:13px;
+}
+
+.tab.active,.tab:hover{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.table-wrap{
+  overflow-x:auto;
+  background:white;
+  border-radius:9px;
+  border:1px solid var(--border);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th{
+  background:var(--navy);
+  color:white;
+  padding:15px 13px;
+  text-align:left;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+td{
+  padding:14px 13px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  line-height:1.5;
+}
+
+tr:last-child td{border-bottom:none}
+
+tbody tr:hover{background:#f2f8ff}
+
+.position{
+  font-weight:bold;
+  color:var(--blue);
+}
+
+.category{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:4px;
+  background:var(--light);
+  color:#0756a5;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card{
+  background:white;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.card h3{
+  margin:0 0 12px;
+  color:var(--navy);
+  font-size:17px;
+}
+
+.card p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  margin:0;
+}
+
+.date{
+  color:var(--blue);
+  font-weight:bold;
+  font-size:12px;
+  margin-bottom:9px;
+}
+
+.empty-state{
+  background:white;
+  border:1px dashed #b6c9df;
+  border-radius:9px;
+  padding:35px 20px;
+  text-align:center;
+}
+
+.empty-state h3{
+  color:var(--navy);
+  margin-top:0;
+}
+
+.empty-state p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:0;
+}
+
+.update{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:15px;
+}
+
+footer{
+  background:var(--navy);
+  color:white;
+  padding:35px 6%;
+  text-align:center;
+  margin-top:60px;
+}
+
+footer strong{
+  color:#46aaff;
+}
+
+footer p{
+  font-size:12px;
+  color:#c3d4e9;
+  line-height:1.7;
+}
+
+@media(max-width:900px){
+  .intro-grid{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+  header{padding:18px 5%}
+  nav{gap:12px}
+  nav a{font-size:11px}
+  .hero{padding:55px 6%;min-height:340px}
+  .hero h1{font-size:35px}
+  .hero p{font-size:15px}
+  .container{width:92%;margin:35px auto}
+  .intro-grid{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .section-title h2{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="../../index.html" class="logo">D DEPORTES <span>DANI</span></a>
+  <nav>
+    <a href="../../index.html">Inicio</a>
+    <a href="../seguimiento-diario.html">Seguimiento diario</a>
+    <a href="../../actualidad.html">Actualidad</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">Seguimiento Diario · Deportes olímpicos</span>
+    <h1>Bádminton</h1>
+    <p>
+      Toda la actualidad del bádminton nacional e internacional.
+      Seguimiento de las cinco pruebas olímpicas, los principales
+      campeonatos, los resultados y la evolución de los jugadores
+      españoles en el ranking mundial.
+    </p>
+    <div class="hero-buttons">
+      <a href="#calendario">Calendario internacional</a>
+      <a href="#ranking" class="secondary">Ranking mundial</a>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- MODALIDADES -->
+
+<section class="container" id="modalidades">
+  <div class="section-title">
+    <h2>Modalidades olímpicas</h2>
+    <p>Las cinco pruebas que forman parte del programa olímpico.</p>
+  </div>
+
+  <div class="intro-grid">
+    <div class="modality">
+      <div class="symbol">🏸</div>
+      <h3>Individual masculino</h3>
+      <p>Competición individual masculina.</p>
+    </div>
+
+    <div class="modality">
+      <div class="symbol">🏸</div>
+      <h3>Individual femenino</h3>
+      <p>Competición individual femenina.</p>
+    </div>
+
+    <div class="modality">
+      <div class="symbol">🏸</div>
+      <h3>Dobles masculino</h3>
+      <p>Competición por parejas masculinas.</p>
+    </div>
+
+    <div class="modality">
+      <div class="symbol">🏸</div>
+      <h3>Dobles femenino</h3>
+      <p>Competición por parejas femeninas.</p>
+    </div>
+
+    <div class="modality">
+      <div class="symbol">🏸</div>
+      <h3>Dobles mixto</h3>
+      <p>Parejas formadas por un jugador y una jugadora.</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    El bádminton olímpico cuenta con cinco pruebas.
+    El seguimiento de DDeportes Dani se centrará en ellas,
+    prestando especial atención a los deportistas y parejas
+    que representan a España en las competiciones internacionales.
+  </div>
+</section>
+
+<!-- CALENDARIO -->
+
+<section class="container" id="calendario">
+  <div class="section-title">
+    <h2>Calendario internacional 2027</h2>
+    <p>
+      Principales citas del calendario internacional, con especial
+      atención al BWF World Tour y a los campeonatos continentales
+      y mundiales.
+    </p>
+  </div>
+
+  <div class="tabs" id="calendarTabs">
+    <button class="tab active" data-month="all">Todo el año</button>
+    <button class="tab" data-month="enero">Enero</button>
+    <button class="tab" data-month="febrero">Febrero</button>
+    <button class="tab" data-month="marzo">Marzo</button>
+    <button class="tab" data-month="abril">Abril</button>
+    <button class="tab" data-month="mayo">Mayo</button>
+    <button class="tab" data-month="junio">Junio</button>
+    <button class="tab" data-month="julio">Julio</button>
+    <button class="tab" data-month="agosto">Agosto</button>
+    <button class="tab" data-month="septiembre">Septiembre</button>
+    <button class="tab" data-month="octubre">Octubre</button>
+    <button class="tab" data-month="noviembre">Noviembre</button>
+    <button class="tab" data-month="diciembre">Diciembre</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Competición</th>
+          <th>Categoría</th>
+          <th>Sede</th>
+        </tr>
+      </thead>
+      <tbody id="calendarBody">
+
+        <tr data-month="enero">
+          <td>6 enero</td>
+          <td>Campeonato de Europa por Equipos Mixtos</td>
+          <td><span class="category">Europeo</span></td>
+          <td>Estonia</td>
+        </tr>
+
+        <tr data-month="febrero">
+          <td>2 febrero</td>
+          <td>India Open</td>
+          <td><span class="category">World Tour Super 750</span></td>
+          <td>Nueva Delhi (India)</td>
+        </tr>
+
+        <tr data-month="febrero">
+          <td>9 febrero</td>
+          <td>Indonesia Masters</td>
+          <td><span class="category">World Tour Super 500</span></td>
+          <td>Yakarta (Indonesia)</td>
+        </tr>
+
+        <tr data-month="febrero">
+          <td>23 febrero</td>
+          <td>German Open</td>
+          <td><span class="category">World Tour</span></td>
+          <td>Mülheim (Alemania)</td>
+        </tr>
+
+        <tr data-month="marzo">
+          <td>4 marzo</td>
+          <td>All England Open</td>
+          <td><span class="category">World Tour Super 1000</span></td>
+          <td>Birmingham (Inglaterra)</td>
+        </tr>
+
+        <tr data-month="marzo">
+          <td>10 marzo</td>
+          <td>Portugal International Championships</td>
+          <td><span class="category">International Series</span></td>
+          <td>Caldas da Rainha (Portugal)</td>
+        </tr>
+
+        <tr data-month="marzo">
+          <td>16 marzo</td>
+          <td>Swiss Open</td>
+          <td><span class="category">World Tour</span></td>
+          <td>Basilea (Suiza)</td>
+        </tr>
+
+        <tr data-month="marzo">
+          <td>23 marzo</td>
+          <td>Orléans Masters</td>
+          <td><span class="category">World Tour</span></td>
+          <td>Orleans (Francia)</td>
+        </tr>
+
+        <tr data-month="abril">
+          <td>29 abril</td>
+          <td>Luxembourg Open</td>
+          <td><span class="category">International Series</span></td>
+          <td>Luxemburgo</td>
+        </tr>
+
+        <tr data-month="junio">
+          <td>8 junio</td>
+          <td>Singapore Open</td>
+          <td><span class="category">World Tour Super 500</span></td>
+          <td>Singapur</td>
+        </tr>
+
+        <tr data-month="junio">
+          <td>10 junio</td>
+          <td>Valence Alpes International</td>
+          <td><span class="category">International Challenge</span></td>
+          <td>Valence (Francia)</td>
+        </tr>
+
+        <tr data-month="junio">
+          <td>16 junio</td>
+          <td>Juegos Europeos</td>
+          <td><span class="category">Multideporte</span></td>
+          <td>Estambul (Turquía)</td>
+        </tr>
+
+        <tr data-month="junio">
+          <td>29 junio</td>
+          <td>Canada Open</td>
+          <td><span class="category">World Tour Super 300</span></td>
+          <td>Canadá</td>
+        </tr>
+
+        <tr data-month="julio">
+          <td>6 julio</td>
+          <td>US Open</td>
+          <td><span class="category">World Tour Super 300</span></td>
+          <td>Los Ángeles (Estados Unidos)</td>
+        </tr>
+
+        <tr data-month="julio">
+          <td>26 julio</td>
+          <td>Spanish International</td>
+          <td><span class="category">International Series</span></td>
+          <td>Huesca (España)</td>
+        </tr>
+
+        <tr data-month="agosto">
+          <td>2 agosto</td>
+          <td>Campeonato de Europa de Parabádminton</td>
+          <td><span class="category">Europeo</span></td>
+          <td>Ginebra (Suiza)</td>
+        </tr>
+
+        <tr data-month="agosto">
+          <td>10 agosto</td>
+          <td>Thailand Open</td>
+          <td><span class="category">World Tour Super 500</span></td>
+          <td>Bangkok (Tailandia)</td>
+        </tr>
+
+        <tr data-month="agosto">
+          <td>17 agosto</td>
+          <td>Malaysia Masters</td>
+          <td><span class="category">World Tour Super 500</span></td>
+          <td>Kuala Lumpur (Malasia)</td>
+        </tr>
+
+        <tr data-month="agosto">
+          <td>24 agosto</td>
+          <td>Japan Open</td>
+          <td><span class="category">World Tour Super 750</span></td>
+          <td>Tokio (Japón)</td>
+        </tr>
+
+        <tr data-month="octubre">
+          <td>5 octubre</td>
+          <td>French Open</td>
+          <td><span class="category">World Tour Super 750</span></td>
+          <td>París (Francia)</td>
+        </tr>
+
+        <tr data-month="octubre">
+          <td>14 octubre</td>
+          <td>Denmark Open</td>
+          <td><span class="category">World Tour Super 1000</span></td>
+          <td>Odense (Dinamarca)</td>
+        </tr>
+
+        <tr data-month="noviembre">
+          <td>2 noviembre</td>
+          <td>China Masters</td>
+          <td><span class="category">World Tour Super 750</span></td>
+          <td>Shenzhen (China)</td>
+        </tr>
+
+        <tr data-month="noviembre">
+          <td>9 noviembre</td>
+          <td>Kumamoto Masters Japan</td>
+          <td><span class="category">World Tour Super 500</span></td>
+          <td>Kumamoto (Japón)</td>
+        </tr>
+
+        <tr data-month="noviembre">
+          <td>16 noviembre</td>
+          <td>Australian Open</td>
+          <td><span class="category">World Tour Super 500</span></td>
+          <td>Sídney (Australia)</td>
+        </tr>
+
+        <tr data-month="noviembre">
+          <td>23 noviembre</td>
+          <td>Macau Open</td>
+          <td><span class="category">World Tour Super 300</span></td>
+          <td>Macao</td>
+        </tr>
+
+        <tr data-month="diciembre">
+          <td>1 diciembre</td>
+          <td>BWF World Tour Finals</td>
+          <td><span class="category">Finales</span></td>
+          <td>Sede por confirmar</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <p class="update">
+    Calendario 2027. Fechas y sedes sujetas a posibles modificaciones
+    y confirmación de los organizadores.
+  </p>
+</section>
+
+<!-- RESULTADOS -->
+
+<section class="container" id="resultados">
+  <div class="section-title">
+    <h2>Resultados</h2>
+    <p>
+      Seguimiento de los resultados del bádminton español
+      en campeonatos internacionales y grandes citas.
+    </p>
+  </div>
+
+  <div class="tabs" id="resultTabs">
+    <button class="tab active" data-result="absoluto">Absoluto</button>
+    <button class="tab" data-result="inferiores">Categorías inferiores</button>
+    <button class="tab" data-result="parabadminton">Parabádminton</button>
+  </div>
+
+  <div class="panel active" id="absoluto">
+    <div class="empty-state">
+      <h3>Resultados internacionales</h3>
+      <p>
+        Aquí recogeremos las medallas y los resultados más destacados
+        de los deportistas españoles en campeonatos de Europa,
+        campeonatos del mundo, Juegos Europeos y grandes torneos
+        internacionales.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel" id="inferiores">
+    <div class="empty-state">
+      <h3>Resultados de categorías inferiores</h3>
+      <p>
+        Seguimiento de los resultados españoles en los campeonatos
+        de Europa y del mundo Sub-19 y Sub-17, así como en las
+        principales competiciones internacionales juveniles.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel" id="parabadminton">
+    <div class="empty-state">
+      <h3>Resultados de parabádminton</h3>
+      <p>
+        Recopilación de las medallas y resultados españoles
+        en los campeonatos de Europa, del mundo y grandes
+        competiciones internacionales de parabádminton.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RANKING -->
+
+<section class="container" id="ranking">
+  <div class="section-title">
+    <h2>Ranking mundial BWF</h2>
+    <p>
+      Seguimiento de los deportistas y parejas españolas
+      en la clasificación mundial de la Federación Internacional
+      de Bádminton.
+    </p>
+  </div>
+
+  <div class="tabs" id="rankingTabs">
+    <button class="tab active" data-ranking="masculino">Individual masculino</button>
+    <button class="tab" data-ranking="femenino">Individual femenino</button>
+    <button class="tab" data-ranking="doblesmasc">Dobles masculino</button>
+    <button class="tab" data-ranking="doblesfem">Dobles femenino</button>
+    <button class="tab" data-ranking="mixto">Dobles mixto</button>
+  </div>
+
+  <div class="panel active" id="masculino">
+    <div class="empty-state">
+      <h3>Individual masculino</h3>
+      <p>
+        Incorporaremos las posiciones actualizadas de los jugadores
+        españoles en el ranking mundial BWF.
+      </p>
+      <p class="update">Pendiente de completar la clasificación individual española.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="femenino">
+    <div class="empty-state">
+      <h3>Individual femenino</h3>
+      <p>
+        Incorporaremos las posiciones actualizadas de las jugadoras
+        españolas en el ranking mundial BWF.
+      </p>
+      <p class="update">Pendiente de completar la clasificación individual española.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="doblesmasc">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Posición mundial</th>
+            <th>Deportistas</th>
+            <th>País</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="position">85.º</td>
+            <td>Jacobo Fernández / Alberto Perals</td>
+            <td>España</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="doblesfem">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Posición mundial</th>
+            <th>Deportistas</th>
+            <th>País</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="position">67.º</td>
+            <td>Paula López / Lucía Rodríguez</td>
+            <td>España</td>
+          </tr>
+          <tr>
+            <td class="position">87.º</td>
+            <td>Nikol Carulla / Carmen María Jiménez</td>
+            <td>España</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="mixto">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Posición mundial</th>
+            <th>Deportistas</th>
+            <th>País</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="position">31.º</td>
+            <td>Rubén García / Lucía Rodríguez</td>
+            <td>España</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="update">
+    Clasificaciones de dobles: referencia publicada el 15 de diciembre
+    de 2026. Los puestos deberán actualizarse con cada nueva lista BWF.
+  </p>
+</section>
+
+<!-- SEGUIMIENTO ESPAÑOL -->
+
+<section class="container" id="espanoles">
+  <div class="section-title">
+    <h2>Seguimiento del bádminton español</h2>
+    <p>
+      Deportistas y parejas que protagonizan el panorama internacional
+      del bádminton español.
+    </p>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <h3>Rubén García / Lucía Rodríguez</h3>
+      <p>
+        Dobles mixto. Una de las parejas españolas más destacadas
+        del panorama internacional. Alcanzaron el puesto 31 mundial
+        en la referencia de diciembre de 2026.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Jacobo Fernández / Alberto Perals</h3>
+      <p>
+        Dobles masculino. Pareja española presente en grandes
+        campeonatos internacionales y en el circuito mundial.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Paula López / Lucía Rodríguez</h3>
+      <p>
+        Dobles femenino. Pareja española situada entre las cien
+        mejores del mundo en la clasificación de diciembre de 2026.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Nikol Carulla / Carmen María Jiménez</h3>
+      <p>
+        Dobles femenino. Pareja española con presencia en
+        competiciones internacionales y campeonatos mundiales.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Pablo Abián</h3>
+      <p>
+        Individual masculino. Uno de los grandes referentes
+        históricos del bádminton español, con una extensa
+        trayectoria internacional.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Individual femenino</h3>
+      <p>
+        Seguimiento de las jugadoras españolas y su evolución
+        en las competiciones internacionales.
+      </p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">D DEPORTES <strong>DANI</strong></div>
+  <p>
+    Seguimiento Diario · Bádminton<br>
+    Actualidad, calendario, resultados y rankings del deporte español.
+  </p>
+  <p>© DDeportes Dani</p>
+</footer>
+
+<script>
+
+// FILTRO DEL CALENDARIO
+
+const calendarTabs=document.querySelectorAll('#calendarTabs .tab');
+const calendarRows=document.querySelectorAll('#calendarBody tr');
+
+calendarTabs.forEach(button=>{
+  button.addEventListener('click',()=>{
+    calendarTabs.forEach(tab=>tab.classList.remove('active'));
+    button.classList.add('active');
+
+    const month=button.dataset.month;
+
+    calendarRows.forEach(row=>{
+      row.style.display=
+        month==='all'||row.dataset.month===month?'':'none';
+    });
+  });
+});
+
+// PESTAÑAS DE RESULTADOS
+
+const resultTabs=document.querySelectorAll('#resultTabs .tab');
+
+resultTabs.forEach(button=>{
+  button.addEventListener('click',()=>{
+    resultTabs.forEach(tab=>tab.classList.remove('active'));
+    button.classList.add('active');
+
+    document.querySelectorAll('#resultados .panel').forEach(panel=>{
+      panel.classList.remove('active');
+    });
+
+    document.getElementById(button.dataset.result).classList.add('active');
+  });
+});
+
+// PESTAÑAS DE RANKING
+
+const rankingTabs=document.querySelectorAll('#rankingTabs .tab');
+
+rankingTabs.forEach(button=>{
+  button.addEventListener('click',()=>{
+    rankingTabs.forEach(tab=>tab.classList.remove('active'));
+    button.classList.add('active');
+
+    document.querySelectorAll('#ranking .panel').forEach(panel=>{
+      panel.classList.remove('active');
+    });
+
+    document.getElementById(button.dataset.ranking).classList.add('active');
+  });
+});
+
+</script>
+
+</body>
+</html>
