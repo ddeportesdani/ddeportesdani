@@ -17,21 +17,12 @@
   --muted:#66758a;
   --white:#fff;
   --border:#dce5ef;
-  --gold:#e5ad28;
-  --silver:#9ba9b8;
-  --bronze:#bd7947;
   --shadow:0 10px 30px rgba(7,27,56,.09);
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
   font-family:Arial,Helvetica,sans-serif;
@@ -40,10 +31,7 @@ body{
   line-height:1.6;
 }
 
-a{
-  color:inherit;
-  text-decoration:none;
-}
+a{color:inherit;text-decoration:none}
 
 header{
   background:var(--navy);
@@ -79,9 +67,7 @@ header{
   object-fit:contain;
 }
 
-.logo span{
-  color:#43a5ff;
-}
+.logo span{color:#43a5ff}
 
 nav{
   display:flex;
@@ -98,9 +84,7 @@ nav a{
   transition:.2s;
 }
 
-nav a:hover{
-  color:#53b0ff;
-}
+nav a:hover{color:#53b0ff}
 
 .hero{
   min-height:390px;
@@ -156,9 +140,7 @@ main{
   scroll-margin-top:90px;
 }
 
-.section-heading{
-  margin-bottom:22px;
-}
+.section-heading{margin-bottom:22px}
 
 .section-heading .eyebrow{
   color:var(--blue);
@@ -211,10 +193,7 @@ main{
   border-color:var(--blue);
 }
 
-.modality-icon{
-  font-size:30px;
-  margin-bottom:10px;
-}
+.modality-icon{font-size:30px;margin-bottom:10px}
 
 .modality-card h3{
   color:var(--navy);
@@ -234,14 +213,8 @@ main{
   box-shadow:var(--shadow);
 }
 
-.info-banner h3{
-  font-size:23px;
-  margin-bottom:8px;
-}
-
-.info-banner p{
-  color:#d6e6f8;
-}
+.info-banner h3{font-size:23px;margin-bottom:8px}
+.info-banner p{color:#d6e6f8}
 
 .info-date{
   background:rgba(255,255,255,.12);
@@ -294,13 +267,8 @@ td{
   font-size:14px;
 }
 
-tr:last-child td{
-  border-bottom:none;
-}
-
-tbody tr:hover{
-  background:#f5f9fe;
-}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f5f9fe}
 
 .position{
   color:var(--blue);
@@ -340,13 +308,8 @@ tbody tr:hover{
   color:white;
 }
 
-.tab-panel{
-  display:none;
-}
-
-.tab-panel.active{
-  display:block;
-}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
 
 .result-table td:first-child{
   font-weight:800;
@@ -362,20 +325,9 @@ tbody tr:hover{
   text-transform:uppercase;
 }
 
-.gold{
-  background:#fff3cb;
-  color:#946500;
-}
-
-.silver{
-  background:#e9edf2;
-  color:#526171;
-}
-
-.bronze{
-  background:#f7e5d9;
-  color:#94532b;
-}
+.gold{background:#fff3cb;color:#946500}
+.silver{background:#e9edf2;color:#526171}
+.bronze{background:#f7e5d9;color:#94532b}
 
 .calendar-filters{
   display:flex;
@@ -401,10 +353,7 @@ tbody tr:hover{
   border-color:var(--blue);
 }
 
-.calendar-list{
-  display:grid;
-  gap:10px;
-}
+.calendar-list{display:grid;gap:10px}
 
 .calendar-item{
   background:white;
@@ -431,10 +380,7 @@ tbody tr:hover{
   margin-bottom:3px;
 }
 
-.calendar-info p{
-  color:var(--muted);
-  font-size:12px;
-}
+.calendar-info p{color:var(--muted);font-size:12px}
 
 .calendar-category{
   background:#eaf3fc;
@@ -465,10 +411,7 @@ tbody tr:hover{
   text-align:center;
 }
 
-.feature-box h2{
-  font-size:25px;
-  margin-bottom:10px;
-}
+.feature-box h2{font-size:25px;margin-bottom:10px}
 
 .feature-box p{
   color:#d6e6f8;
@@ -484,59 +427,23 @@ footer{
   font-size:12px;
 }
 
-footer strong{
-  color:white;
-}
+footer strong{color:white}
 
 @media(max-width:900px){
-  .modalities-grid{
-    grid-template-columns:repeat(3,1fr);
-  }
+  .modalities-grid{grid-template-columns:repeat(3,1fr)}
 }
 
 @media(max-width:650px){
-  .nav-container{
-    flex-direction:column;
-    gap:10px;
-  }
-
-  nav{
-    justify-content:center;
-    gap:13px;
-  }
-
-  nav a{
-    font-size:11px;
-  }
-
-  .hero{
-    min-height:330px;
-  }
-
-  .modalities-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .info-banner{
-    grid-template-columns:1fr;
-  }
-
-  .info-date{
-    text-align:left;
-  }
-
-  .calendar-item{
-    grid-template-columns:1fr;
-    gap:6px;
-  }
-
-  .calendar-category{
-    justify-self:start;
-  }
-
-  .section-heading h2{
-    font-size:25px;
-  }
+  .nav-container{flex-direction:column;gap:10px}
+  nav{justify-content:center;gap:13px}
+  nav a{font-size:11px}
+  .hero{min-height:330px}
+  .modalities-grid{grid-template-columns:repeat(2,1fr)}
+  .info-banner{grid-template-columns:1fr}
+  .info-date{text-align:left}
+  .calendar-item{grid-template-columns:1fr;gap:6px}
+  .calendar-category{justify-self:start}
+  .section-heading h2{font-size:25px}
 }
 </style>
 </head>
@@ -587,22 +494,18 @@ footer strong{
       <div class="modality-icon">🏸</div>
       <h3>Individual masculino</h3>
     </div>
-
     <div class="modality-card">
       <div class="modality-icon">🏸</div>
       <h3>Individual femenino</h3>
     </div>
-
     <div class="modality-card">
       <div class="modality-icon">👥</div>
       <h3>Dobles masculino</h3>
     </div>
-
     <div class="modality-card">
       <div class="modality-icon">👥</div>
       <h3>Dobles femenino</h3>
     </div>
-
     <div class="modality-card">
       <div class="modality-icon">🤝</div>
       <h3>Dobles mixto</h3>
@@ -627,7 +530,6 @@ footer strong{
         conseguir una plaza olímpica.
       </p>
     </div>
-
     <div class="info-date">
       <strong>2027–28</strong>
       <span>Periodo de clasificación</span>
@@ -657,11 +559,7 @@ footer strong{
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Posición</th>
-            <th>Deportista</th>
-            <th>Puntos</th>
-          </tr>
+          <tr><th>Posición</th><th>Deportista</th><th>Puntos</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -678,11 +576,7 @@ footer strong{
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Posición</th>
-            <th>Deportista</th>
-            <th>Puntos</th>
-          </tr>
+          <tr><th>Posición</th><th>Deportista</th><th>Puntos</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -704,11 +598,7 @@ footer strong{
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Posición</th>
-            <th>Pareja</th>
-            <th>Puntos</th>
-          </tr>
+          <tr><th>Posición</th><th>Pareja</th><th>Puntos</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -725,11 +615,7 @@ footer strong{
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Posición</th>
-            <th>Pareja</th>
-            <th>Puntos</th>
-          </tr>
+          <tr><th>Posición</th><th>Pareja</th><th>Puntos</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -751,11 +637,7 @@ footer strong{
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Posición</th>
-            <th>Pareja</th>
-            <th>Puntos</th>
-          </tr>
+          <tr><th>Posición</th><th>Pareja</th><th>Puntos</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -781,7 +663,7 @@ footer strong{
     <h2>Resultados internacionales</h2>
     <p>
       Medallas y principales resultados del bádminton español
-      en competiciones internacionales.
+      en competiciones internacionales desde 2025.
     </p>
   </div>
 
@@ -830,90 +712,6 @@ footer strong{
             <td>Adolfo López / Carmen Jiménez</td>
             <td><span class="medal bronze">Bronce</span></td>
             <td>2026</td>
-          </tr>
-          <tr>
-            <td>Juegos Europeos</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2023</td>
-          </tr>
-          <tr>
-            <td>Juegos Europeos</td>
-            <td>Individual masculino</td>
-            <td>Pablo Abián</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2019</td>
-          </tr>
-          <tr>
-            <td>Campeonato de Europa</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2024</td>
-          </tr>
-          <tr>
-            <td>Campeonato de Europa</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2022</td>
-          </tr>
-          <tr>
-            <td>Campeonato de Europa</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2021</td>
-          </tr>
-          <tr>
-            <td>Campeonato de Europa</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2018</td>
-          </tr>
-          <tr>
-            <td>Campeonato de Europa</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2017</td>
-          </tr>
-          <tr>
-            <td>Campeonato de Europa</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2016</td>
-          </tr>
-          <tr>
-            <td>Campeonato del Mundo</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2018</td>
-          </tr>
-          <tr>
-            <td>Campeonato del Mundo</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2015</td>
-          </tr>
-          <tr>
-            <td>Campeonato del Mundo</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>2014</td>
-          </tr>
-          <tr>
-            <td>Juegos Olímpicos</td>
-            <td>Individual femenino</td>
-            <td>Carolina Marín</td>
-            <td><span class="medal gold">Oro</span></td>
-            <td>Río 2016</td>
           </tr>
         </tbody>
       </table>
@@ -1060,8 +858,8 @@ footer strong{
     <article class="calendar-item" data-month="febrero">
       <div class="calendar-date">Febrero</div>
       <div class="calendar-info">
-        <h3>Europeu de clubes y torneos internacionales</h3>
-        <p>Calendario internacional europeo</p>
+        <h3>Competiciones internacionales europeas</h3>
+        <p>Calendario internacional</p>
       </div>
       <span class="calendar-category">Internacional</span>
     </article>
